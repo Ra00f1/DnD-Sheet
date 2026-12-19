@@ -3824,7 +3824,7 @@ function libBanner0(){const e=ACTIVE&&rEntry(ACTIVE);if(!e)return '';
     if(!SY.user)return `<div class="note5 lib-sh">This character is in <b>${esc(nm)}</b>. Sign in to use its library.</div>`;
     if(libLocked())return '';
     if(own)return `<div class="note5 lib-sh">☁ <b>This game's own library.</b> It's kept online with <b>${esc(nm)}</b>, separate from every other game.</div>`;
-    return `<div class="note5 lib-sh">☁ <b>Shared with everyone in ${esc(nm)}.</b> Everything here, plus the table rules, is the same for every character in this game, and your DM decides who can change it. Changes reach everyone right away, and that includes "Restore defaults". Other games have their own library.</div>`}
+    return `<div class="note5 lib-sh">☁ <b>Shared with everyone in ${esc(nm)}.</b> Everything here, plus the table rules, is the same for every character in this game, and ${libGameDM(e.link.g)&&!SY.admin?'you decide (as its DM)':'your DM decides'} who can change it. Changes reach everyone right away, and that includes "Restore defaults". Other games have their own library.</div>`}
   if(e.libOwn)return `<div class="note5 lib-sh">This character keeps its own library: changes here stay here. <button class="btn sm" data-act="libShare" data-v="1">Share with my other characters</button></div>`;
   const n=R.chars.filter(x=>x!==e&&libShares(x)).length;
   return `<div class="note5 lib-sh">📚 <b>Shared with ${n?'your '+n+' other character'+(n===1?'':'s'):'every character'} on this device</b> (not ones in an online game). Edits, new homebrew and deletions show up in them too, and new characters start with them. <button class="btn sm ghost" data-act="libShare" data-v="">Keep this character's library separate</button></div>`}
@@ -5896,9 +5896,12 @@ function libLockMode(t){t=t||SY.libTree;if(!libLockOn(t))return 'off';return t._
 /* v33: the game's DM (and the admin) can always change everything in their game's library; locks are for players */
 function libLockedP(p,exists){if(libIsDM())return false;const v=lkVal(p);if(v===true)return true;if(v===false)return false;if(!libLockOn())return false;
   if(!exists&&libLockMode()==='add')return false;return true}
+/* v33b: the lock controls live on the DM screen. On a character sheet the DM is playing, so they see what players see
+   (and can still change entries); only the admin in Full admin mode gets the controls on a sheet */
+function libCtl(){return !!SY.admin||(VIEW==='dm'&&libIsDM())}
 function libLockBtn(k,key){if(!libShared()||!key)return '';const p=lkPath(k,key),on=lkOn(p);
   /* with everything locked the bar says so once; entries only get a tag when they differ from the rest */
-  if(!libIsDM()){const v=lkVal(p);if(libLockOn())return v===false?`<span class="lk-tag off" title="Unlocked on its own: it can still be changed">${LK_OFF}<span>Open</span></span>`:'';
+  if(!libCtl()){const v=lkVal(p);if(libLockOn())return v===false?`<span class="lk-tag off" title="Unlocked on its own: it can still be changed">${LK_OFF}<span>Open</span></span>`:'';
     return on?`<span class="lk-tag" title="Locked: only your DM can change it">${LK_ON}<span>Locked</span></span>`:''}
   return `<button type="button" class="lk-b ${on?'on':''}" data-act="libLk" data-p="${esc(p)}" title="${on?'Locked: players can\'t change it. Click to unlock.':'Unlocked: players can change it. Click to lock it.'}" aria-pressed="${on}" aria-label="${on?'Unlock':'Lock'}">${on?LK_ON:LK_OFF}</button>`}
 function libLockCount(){let on=0,off=0;const t=SY.libLk||{};for(const k in t)for(const kk in (t[k]||{})){if(t[k][kk]===true)on++;else if(t[k][kk]===false)off++}return {on,off}}
@@ -5910,7 +5913,9 @@ function libLockSay(md,n){const ex=n.off?` Entries you unlocked one by one (${n.
     :`Players can change entries without a lock${n.on?`; ${n.on} entr${n.on===1?'y is':'ies are'} locked`:''}. Use the lock on an entry, or pick a mode for everything. Only this game is affected.`}
 function lkWho(){return 'your DM'}
 function libLockBar(){if(!libShared())return '';const md=libLockMode(),all=md!=='off',n=libLockCount();
-  if(libIsDM())return `<div class="lk-bar ${all?'on':''}"><span class="lk-bi">${all?LK_ON:LK_OFF}</span><div class="lk-bt"><b>${md==='all'?'Locked for players':md==='add'?'Players can only add':'Who can change this game\'s library'}</b><span class="hint">${libLockSay(md,n)}</span></div>
+  if(libIsDM()&&!libCtl()){const say=md==='all'?'Locked: players can\'t change anything':md==='add'?'Players can only add new entries':'Open: players can change entries without a lock';
+    return `<div class="lk-bar"><span class="lk-bi">${all?LK_ON:LK_OFF}</span><div class="lk-bt"><b>You're this game's DM</b><span class="hint">${say}${n.on&&md==='off'?` (${n.on} locked)`:''}. You can still change everything here. To change who can edit it, use the Library tab on your DM screen.</span></div></div>`}
+  if(libCtl())return `<div class="lk-bar ${all?'on':''}"><span class="lk-bi">${all?LK_ON:LK_OFF}</span><div class="lk-bt"><b>${md==='all'?'Locked for players':md==='add'?'Players can only add':'Who can change this game\'s library'}</b><span class="hint">${libLockSay(md,n)}</span></div>
     ${libLockSeg(md)}</div>`;
   if(md==='add')return `<div class="lk-bar on"><span class="lk-bi">${LK_ON}</span><div class="lk-bt"><b>You can add, not change</b><span class="hint">Your DM lets you add new entries here, but not change or delete what's already in the library${n.off?` (apart from entries marked Open)`:''}.</span></div></div>`;
   if(all)return `<div class="lk-bar on"><span class="lk-bi">${LK_ON}</span><div class="lk-bt"><b>Locked by your DM</b><span class="hint">You can use everything here, but only your DM can change it${n.off?` (apart from entries marked Open)`:''}.</span></div></div>`;
