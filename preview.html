@@ -1770,6 +1770,14 @@ tr.df-add mark{background:rgba(46,160,67,.45);color:inherit;border-radius:2px}
 tr.df-del mark{background:rgba(248,81,73,.45);color:inherit;border-radius:2px}
 tr.df-fold td{background:var(--panel2);color:var(--muted);text-align:center;font-size:12px;padding:2px}
 .df-modal h2 .tag{vertical-align:middle;font-size:11px}
+/* ---------- v35 ---------- */
+.rq-mini{display:grid;gap:6px;margin:0 0 10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+.rq-mini .chip{font-size:12px}.rq-mini .chip.ok{border-color:#2e9e4f;color:#2e9e4f}.rq-mini .chip.bad{border-color:#d9534f;color:#d9534f}.rq-mini .chip.wait{opacity:.6}
+.pill.off,.pill:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.statusbar label.off{opacity:.45;cursor:not-allowed}
+.inv-lk{margin:0 0 10px}
+.sec-r{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
+.sec-r .tag.curse{color:#d9534f;border-color:#d9534f}
 </style>
 </head>
 <body>
@@ -2512,7 +2520,7 @@ const FSTYLE_LV={fighter:1,paladin:2,ranger:2};
 
 /* ---------- state ---------- */
 let S=null,C={},saveT=null;
-const BUILD='v34';
+const BUILD='v35';
 /* objects keyed by ids or dice: take the saved one as it is, never fill it in from the defaults */
 const MAPS=new Set(['skillProf','hitReady','fight','ui.bag','ui.craftN','ui.miVar','ui.open','ui.mif','ui.spf','slots.used','slots.ov']);
 function mergeDefaults(d,s,p){
@@ -2783,6 +2791,7 @@ function d20Roll(label,b,opts){
   ex.push(...runTriggers('d20',ctx));
   if(ex.length)e.extras=ex;
   if(opts.after)opts.after(e);
+  if(!opts.noReq)try{reqAuto(opts,e)}catch(x){}   /* v35: rolling what the DM asked for answers the request */
   pushRoll(e);
   return e;
 }
@@ -3005,7 +3014,7 @@ function outTarget(o){
   if(r==='item'&&o.item)return{name:o.item};
   return null;
 }
-function doCraft(r,n){
+function doCraft(r,n){invAllow();
   (r.inputs||[]).forEach(x=>takeStock(x.item,(+x.qty||0)*n));
   (r.outputs||[]).forEach(o=>{const q=(+o.qty||0)*n,ref=String(o.ref||'');if(q<=0)return;
     if(ref.startsWith('ammo:')){const a=S.ammo.find(x=>x.id===ref.slice(5));if(a)a.qty=(parseInt(a.qty)||0)+q}
@@ -3257,7 +3266,7 @@ function rosterInit(){
   R.remind=R.remind==null?14:R.remind;R.trash=R.trash||[];R.legacyDone=R.legacyDone||[];rosterSave();
 }
 function saveNow(){
-  if(!ACTIVE||!S)return;storeChar(ACTIVE,S);
+  if(!ACTIVE||!S)return;try{if(invGuard())render()}catch(e){}storeChar(ACTIVE,S);
   const e=rEntry(ACTIVE);if(!e)return;const h=dataHash(S);
   if(h!==e.hash){e.hash=h;e.updated=Date.now()}
   e.name=S.name||'Unnamed';e.cls=S.classLine||'';e.lvl=S.level||1;if(!S.portrait&&e.pic)e.pic='';else if(S.portrait&&!e.pic){e.pic=S.portrait;picThumb(e.id,S.portrait)}rosterSave();
@@ -3617,7 +3626,7 @@ function sySheetIn(id,v){const e=rEntry(id);if(!e||!e.link)return;const L=e.link
   if(id!==ACTIVE)return;
   if(M&&M.kind&&M.kind!=='conflict'&&!SAFEM.includes(M.kind)){SY.pendIn={id,v};return}   /* an editing window is open: wait until it closes */
   syTake(e,v)}
-function syApplyRemote(e,v,say){let st;try{st=stateFromRaw(v.data)}catch(x){return false}const loc=localState(e.id);syKeepLibs(st,loc);
+function syApplyRemote(e,v,say){INV.ok=true;let st;try{st=stateFromRaw(v.data)}catch(x){return false}const loc=localState(e.id);syKeepLibs(st,loc);
   /* this device's own state (battle mode, roll log…) stays: the online copy of it is old, because it never uploads on its own */
   if(loc){NOSYNC.filter(k=>k!=='ui').forEach(k=>{if(loc[k]!==undefined)st[k]=loc[k]});
     const hp=x=>(+((x.hp||{}).cur)||0)+(+((x.hp||{}).temp)||0),lost=hp(loc)-hp(st);if(lost>0&&st.battle&&st.battle.on)st.battle.taken=(+st.battle.taken||0)+lost}
@@ -3729,8 +3738,10 @@ function dmOpen(g){dmStop();SY.dm={g,meta:null,members:{},presence:{},cards:{},e
   syListen('dmPres',`games/${g}/presence`,v=>{if(SY.dm){SY.dm.presence=v||{};dmSoon()}});
   syListen('dmCards',`games/${g}/cards`,v=>{if(SY.dm){SY.dm.cards=v||{};try{cbTurnDone()}catch(e){}try{cbInitIn()}catch(e){}dmSoon()}},e=>{if(SY.dm){SY.dm.err=syErr(e);render()}});
   syListen('dmLib',`games/${g}/lib`,v=>{if(SY.dm&&SY.dm.g===g){SY.dm.lib=v||{};dmSoon()}});
+  syListen('dmSec',`games/${g}/dm/sec`,v=>{if(SY.dm&&SY.dm.g===g){SY.dm.sec=secRead(v);dmSoon()}},()=>{});
+  syListen('dmPerm',`games/${g}/pub/perm`,v=>{if(SY.dm&&SY.dm.g===g){SY.dm.perm=permOf(v);dmSoon()}},()=>{});
   syListen('dmLibh',`games/${g}/libh`,v=>{if(SY.dm&&SY.dm.g===g){SY.dm.libh=v||{};dmSoon()}},()=>{});dmOpenMore();render()}
-function dmStop(){if(SY.dm)dmFlush(SY.dm);['dmMeta','dmMem','dmPres','dmCards','dmLib','dmLibh','dmMon','dm_combat','dm_notes','dm_npcs','dm_quests','dmReq','dmHand','dm_shops','dm_cal','dmPool','dmCur','dmBuy','dmMsg','dmTab','dmActs','dmQs'].forEach(syUnlisten);SY.dm=null}
+function dmStop(){if(SY.dm)dmFlush(SY.dm);['dmMeta','dmMem','dmPres','dmCards','dmLib','dmLibh','dmSec','dmPerm','dmMon','dm_combat','dm_notes','dm_npcs','dm_quests','dmReq','dmHand','dm_shops','dm_cal','dmPool','dmCur','dmBuy','dmMsg','dmTab','dmActs','dmQs'].forEach(syUnlisten);SY.dm=null}
 setInterval(()=>{if(VIEW==='dm'&&SY.dm&&!(M&&M.kind)&&!syTyping())render()},30000);
 async function dmRotate(g){const s=await SY.F.get(rf(`games/${g}/meta`)),m=s.val();const code=rnd(8,CODEABC),p={};
   if(m.code)p[`codes/${m.code}`]=null;p[`codes/${code}`]={g,dm:SY.user.uid};p[`games/${g}/meta`]=Object.assign({},m,{code});await SY.F.update(rf(),p);return code}
@@ -3917,7 +3928,7 @@ function syTake(e,v){const L=e.link,id=e.id;
   if(SY.conflict&&SY.conflict.id===id){SY.conflict.v=v;return}
   if(syMergeIn(e,v))return;
   SY.conflict={id,v};openPanel('conflict',syConflictHTML())}
-function syMergeIn(e,v){const base=baseGet(e.id);if(!base||e.id!==ACTIVE)return false;let rs;try{rs=stateFromRaw(v.data)}catch(x){return false}
+function syMergeIn(e,v){INV.ok=true;const base=baseGet(e.id);if(!base||e.id!==ACTIVE)return false;let rs;try{rs=stateFromRaw(v.data)}catch(x){return false}
   const res=syMerge3(base,S,rs);if(res.conf.length)return false;
   const st=res.st;['ui'].forEach(k=>{if(S[k])st[k]=S[k]});S=st;storeChar(e.id,S);
   const L=e.link;L.rev=+v.rev;L.hash=syHash(rs);e.hash=dataHash(S);L.dirty=syHash(S)!==L.hash;baseSet(e.id,rs);
@@ -4110,6 +4121,8 @@ function stHurt(st,n,cap,o){return hpHurt(st,n,Object.assign({cap:cap==null?null
 function stHeal(st,n,cap){hpHeal(st,n,cap)}
 /* find an item by name: the shared library first, then the magic item catalog; otherwise a plain item */
 function lootItemFor(name){const n=nk(name);const T=(SY.dm&&SY.dm.lib)||SY.libTree||{};
+  /* v35: the DM's hidden items first */
+  const H=(SY.dm&&SY.dm.libh&&SY.dm.libh.item)||{};for(const kk in H){const r=H[kk];if(!r||r.del||typeof r.d!=='string')continue;try{const x=libNoHid(JSON.parse(r.d));if(nk(x.name)===n)return x}catch(e){}}
   for(const kk in (T.item||{})){const r=T.item[kk];if(!r||r.del||typeof r.d!=='string')continue;try{const x=JSON.parse(r.d);if(nk(x.name)===n)return x}catch(e){}}
   const s=MI_SRD.find(e=>nk(e.n)===n);if(s)return miFresh('srd:'+s.k);const b=MI_BOOK.find(e=>nk(e[0])===n);if(b)return miFresh('book:'+b[0]);return null}
 function stAddItem(st,name,qty,note){const keep=S;S=st;try{const t=lootItemFor(name);if(t){const it=addFromLib(t,qty);if(it&&note&&!it.note)it.note=note}
@@ -4191,7 +4204,7 @@ function tableWatch(){['tReq','tFight','tHand','tPub','tPool','tBuy','tMsg','tAc
   syListen('tReq',`games/${g}/req`,v=>{const old=SY.tb.req;SY.tb.req=v||{};if(!first)Object.keys(SY.tb.req).forEach(k=>{if(!old[k]&&reqFor(SY.tb.req[k],c))toast({label:'🎲 Your DM asks for a roll',sub:reqText(reqD(SY.tb.req[k])),total:'?',parts:[]})});first=false;syRenderSoon()},()=>{});
   syListen('tFight',`games/${g}/fight`,v=>{SY.tb.fight=v&&v.on?v:null;fightTurnPing(c);try{fightSync()}catch(e){console.warn(e)}syRenderSoon()},()=>{});
   syListen('tHand',`games/${g}/hand/${c}`,v=>{const old=SY.tb.hand;SY.tb.hand=v||{};if(!firstH)Object.keys(SY.tb.hand).forEach(k=>{if(!old[k])toast({label:'📜 New handout',sub:SY.tb.hand[k].t||'',total:'📜',parts:[]})});firstH=false;syRenderSoon()},()=>{});
-  syListen('tPub',`games/${g}/pub`,v=>{SY.tb.pub=v||{};if(SY.tb.pub.cal)calTick(SY.tb.pub.cal);syRenderSoon()},()=>{});
+  syListen('tPub',`games/${g}/pub`,v=>{const wasLk=invLocked();SY.tb.pub=v||{};if(SY.tb.pub.cal)calTick(SY.tb.pub.cal);if(SY.tb.pub.roll)prIn(SY.tb.pub.roll);if(invLocked()&&!wasLk)invBase();syRenderSoon()},()=>{});
   syListen('tActs',`games/${g}/acts`,v=>{try{dmActsBack(v)}catch(e){}},()=>{});
   syListen('tParty',`games/${g}/party`,v=>{const was=JSON.stringify(SY.tb.party||null);SY.tb.party=v||{};if(was!==JSON.stringify(SY.tb.party)&&M&&M.kind==='pot')$('#modal').innerHTML=potHTML()},()=>{});
   syListen('tAid',`games/${g}/aid/${c}`,v=>{try{aidIn(v)}catch(x){console.warn(x)}},()=>{});
@@ -4209,7 +4222,7 @@ function reqText(d){const w=d.kind==='rest'?(d.rest==='long'?'Long rest':'Short 
 /* player answers a request with the sheet's own roller */
 function reqAnswer(rid){const e=activeLink();const r=SY.tb.req[rid];if(!e||!r)return;const d=reqD(r),c=e.link.c;
   if(d.kind==='rest'){act({dataset:{act:d.rest==='long'?'longRest':'shortRest'},closest:()=>null});const res={by:SY.user.uid,at:ts(),t:'✓ rested',nm:S.name||''};SY.F.set(rf(`games/${e.link.g}/req/${rid}/r/${c}`),res).catch(()=>{});(r.r=r.r||{})[c]=res;render();return}
-  const o={mode:d.mode&&d.mode!=='normal'?d.mode:undefined,dc:+d.dc||undefined};let x=null;
+  const o={mode:d.mode&&d.mode!=='normal'?d.mode:undefined,dc:+d.dc||undefined,noReq:true};let x=null;
   try{if(d.kind==='save')x=d20Roll(ABN[d.ab]+' save',C.save[d.ab],Object.assign(o,{event:'save',ctx:{ab:d.ab}}));
     else if(d.kind==='check')x=d20Roll(ABN[d.ab]+' check',C.check[d.ab],Object.assign(o,{event:'check',ctx:{ab:d.ab}}));
     else if(d.kind==='skill'){const k=C.skills[d.sk];if(k)x=d20Roll(k.name+' check',k,Object.assign(o,{event:'check',ctx:{ab:k.ab}}))}
@@ -4218,6 +4231,14 @@ function reqAnswer(rid){const e=activeLink();const r=SY.tb.req[rid];if(!e||!r)re
   if(!x)return;const res={by:SY.user.uid,at:ts(),t:x.total,n:x.nat||null,ok:x.pass==null?null:!!x.pass,nm:S.name||'',fx:cdieFx(x.parts)};
   SY.F.set(rf(`games/${e.link.g}/req/${rid}/r/${c}`),res).catch(err=>syToast('Roll not sent',syErr(err)==='denied'?'the request may have been closed':'check the connection'));
   (SY.tb.req[rid].r=SY.tb.req[rid].r||{})[c]=res;render()}
+/* v35: a player who rolls the asked-for save, check, skill or initiative from the sheet (not the Roll button) still answers the DM */
+function reqAuto(o,x){const e=activeLink();if(!e||e.link.dme||!SY.tb||!SY.tb.req||!o||!o.event||!SY.user)return;const c=e.link.c,ctx=o.ctx||{};
+  const hit=Object.entries(SY.tb.req).filter(([,r])=>reqFor(r,c)&&!(r.r&&r.r[c])).map(([k,r])=>[k,r,reqD(r)]).sort((a,b)=>(+a[1].at||0)-(+b[1].at||0)).find(([,,d])=>
+    (d.kind==='save'&&o.event==='save'&&d.ab===ctx.ab)||(d.kind==='check'&&o.event==='check'&&!ctx.sk&&d.ab===ctx.ab)||(d.kind==='skill'&&o.event==='check'&&ctx.sk===d.sk)||(d.kind==='init'&&o.event==='init'));
+  if(!hit)return;const [rid,r,d]=hit,ok=d.dc?(!x.autoFail&&x.total>=+d.dc):null;
+  const res={by:SY.user.uid,at:ts(),t:x.total,n:x.nat||null,ok,nm:S.name||'',fx:cdieFx(x.parts)};(r.r=r.r||{})[c]=res;
+  x.sub=(x.sub?x.sub+' · ':'')+'sent to your DM'+(d.dc?(ok?' (DC '+d.dc+': pass)':' (DC '+d.dc+': fail)'):'');
+  SY.F.set(rf(`games/${e.link.g}/req/${rid}/r/${c}`),res).catch(err=>syToast('Roll not sent',syErr(err)==='denied'?'the request may have been closed':'check the connection'));setTimeout(render,0)}
 function reqSkip(rid){const e=activeLink();if(!e)return;const r=SY.tb.req[rid];if(!r)return;(r.r=r.r||{})[e.link.c]={skip:true};SY.F.set(rf(`games/${e.link.g}/req/${rid}/r/${e.link.c}`),{by:SY.user.uid,at:ts(),skip:true,nm:S.name||''}).catch(()=>{});render()}
 function cdieFx(parts){return (parts||[]).filter(p=>p.kind==='cdie').flatMap(p=>p.faces.filter(f=>f.fx).map(f=>f.label+': '+f.fx)).join(' · ')||null}
 function fightTurnPing(c){const f=SY.tb.fight;if(!f||S.battle.on&&S.battle.dm||dmFightMine())return;let d;try{d=JSON.parse(f.d)}catch(e){return}const now=(d.list||[])[d.turn];const key=d.round+':'+d.turn;
@@ -4230,7 +4251,7 @@ function fightView(){const D=SY.dm,cb=D.combat,cards=D.cards||{};const vis=cb.li
     return {id:x.id,n:x.name,k:x.k,c:pc?x.c:undefined,init:x.init===''?null:x.init,hp:pc||md==='num'?{cur:+h.cur||0,max:+h.max||0}:md==='hide'?'':hpWord(+h.cur||0,+h.max||0),conds:pc?arr(v.conds):x.conds,ct:fvTimers(x,cb)}});
   const cur=cb.list[cb.turn],ti=cur&&!cur.hide?vis.findIndex(o=>o.x===cur):-1;
   /* pcs: every character in the fight (their sheets go into battle mode); tk: changes every turn; turnC: whose turn, if it's a character */
-  const ex={fk:cb.fk||'',pinit:Object.fromEntries(cb.list.filter(x=>x.k==='pc'&&x.c).map(x=>[x.c,x.init===''||x.init==null?null:x.init])),pcs:cb.list.filter(x=>x.k==='pc'&&x.c).map(x=>x.c),tk:cb.on&&cur?cb.round+':'+cur.id:'',turnC:cb.on&&cur&&cur.k==='pc'?cur.c:''};
+  const ex={fk:cb.fk||'',pinit:Object.fromEntries(cb.list.filter(x=>x.k==='pc'&&x.c).map(x=>[x.c,x.init===''||x.init==null?null:x.init])),pcs:cb.list.filter(x=>x.k==='pc'&&x.c).map(x=>x.c),tk:cb.on&&cur?cb.round+':'+cur.id:'',turnC:cb.on&&cur&&cur.k==='pc'?cur.c:'',ot:cb.ot!==false};
   if(!cb.show)return Object.assign({round:cb.round,turn:-1,on:cb.on,list:[],hidden:true},ex);
   return Object.assign({round:cb.round,turn:cb.on?ti:-1,on:cb.on,list},ex)}
 function fightPub(){const D=SY.dm;if(!D||D.ro)return;clearTimeout(D.fpT);D.fpT=setTimeout(()=>{if(!SY.dm)return;const cb=SY.dm.combat;
@@ -4361,7 +4382,7 @@ function itemInfo(t){if(!t)return '';const p=[];if(t.rar)p.push(RARN[t.rar]||t.r
   if(Array.isArray(t.effects)&&t.effects.length)p.push(t.effects.length+' effect'+(t.effects.length>1?'s':''));if(t.cursed)p.push('cursed');
   return (p.length?p.join(' · ')+'\n':'')+String(t.desc||t.notes||t.note||'').slice(0,1500)}
 function shopPub(){const D=SY.dm;pubSave('shops',(D.shops||[]).filter(s=>s.shown).map(s=>({id:s.id,name:s.name,keeper:s.keeper,desc:s.desc,pic:s.pic,
-  items:s.items.filter(i=>i.stage!=='hidden').map(i=>({id:i.id,name:i.stage==='full'?i.name:(String(i.tn||'').trim()||i.name),pic:i.pic,price:i.price,stock:i.stock,blurb:i.blurb,stage:i.stage,info:i.stage==='full'?i.info:''}))})))}
+  items:s.items.filter(i=>i.stage!=='hidden').map(i=>({id:i.id,name:i.stage==='full'?(i.sn||i.name):(String(i.tn||'').trim()||i.name),pic:i.pic,price:i.price,stock:i.stock,blurb:i.blurb,stage:i.stage,info:i.stage==='full'?i.info:''}))})))}
 /* the DM's screen fills orders as they come in */
 async function buyFill(id,b){const D=SY.dm;if(!D||D.ro||D.buying&&D.buying[id])return;(D.buying=D.buying||{})[id]=1;const sh=(D.shops||[]).find(s=>s.id===b.shop),it=sh&&sh.items.find(i=>i.id===b.item),q=Math.max(1,+b.qty||1);
   const done=(st,msg)=>SY.F.update(rf(`games/${D.g}/buy/${id}`),{st,msg:msg||'',done:ts()}).catch(()=>{});
@@ -4369,9 +4390,10 @@ async function buyFill(id,b){const D=SY.dm;if(!D||D.ro||D.buying&&D.buying[id])r
   if(it.stock!==''&&+it.stock<q){await done('no','Only '+(+it.stock)+' left');return}
   const cost=(+it.price||0)*q;let paid=true;
   /* v34: what they bought is the item as it is in the library now; before the DM reveals it, only what the buyer saw */
-  const full=it.stage==='full',tpl=full?(shTpl(it)||it.tpl):null;
-  try{await dmApply(b.c,st=>{if(!stPay(st,cost)){paid=false;return}if(full)stAddTpl(st,tpl||it.name,q,'Bought at '+sh.name);else stAddTpl(st,shMystery(it,sh),q,'')},null)}catch(e){await done('no',e.message);return}
+  const full=it.stage==='full',tpl=full?(shTpl(it)||it.tpl):null,sec=full&&secLive(tpl);
+  try{await dmApply(b.c,st=>{if(!stPay(st,cost)){paid=false;return}if(sec)return;if(full)stAddTpl(st,tpl||it.name,q,'Bought at '+sh.name);else stAddTpl(st,shMystery(it,sh),q,'')},null)}catch(e){await done('no',e.message);return}
   if(!paid){await done('no','Not enough money (needs '+cost+' gp)');return}
+  if(sec)try{await secGive(D.g,b.c,tpl,q,'Bought at '+sh.name)}catch(e){}
   if(!full){it.sold=[...new Set((it.sold||[]).concat(b.c))]}
   if(it.stock!=='')it.stock=Math.max(0,+it.stock-q);dmData('shops',D.shops);shopPub();await done('ok','');
   toast({label:'🛒 '+(((D.cards||{})[b.c]||{}).name||'Someone')+' bought '+it.name+(q>1?' ×'+q:''),sub:cost+' gp · '+sh.name+(full?'':' · details when you reveal it'),total:'🛒',parts:[]})}
@@ -4636,7 +4658,7 @@ function rVitals(){
   <span class="muted" style="margin-left:auto;font-size:12px">Death saves</span> ${deathRow()}</div>
   <div class="hprow"><span class="muted" style="font-size:12px" title="Spend these when you finish a short rest to heal">Hit Point Dice · spend on a short rest</span> ${hdRow()}</div></div></div>
   <div class="card statusbar">
-  <label><input type="checkbox" data-path="turn.action" ${t.action?'checked':''}> Action</label><label><input type="checkbox" data-path="turn.bonus" ${t.bonus?'checked':''}> Bonus action</label><label><input type="checkbox" data-path="turn.reaction" ${t.reaction?'checked':''}> Reaction</label>
+  ${(()=>{const ot=offTurn(),dis=ot?` disabled title="${OFFT}"`:'';return `<label class="${ot?'off':''}"${ot?` title="${OFFT}"`:''}><input type="checkbox" data-path="turn.action" ${t.action?'checked':''}${dis}> Action</label><label class="${ot?'off':''}"${ot?` title="${OFFT}"`:''}><input type="checkbox" data-path="turn.bonus" ${t.bonus?'checked':''}${dis}> Bonus action</label>`})()}<label><input type="checkbox" data-path="turn.reaction" ${t.reaction?'checked':''}> Reaction</label>
   ${concChips()}${rWarn()}<span class="muted">Conditions:</span>${condRow()}<input data-path="defenses" value="${esc(S.defenses)}" placeholder="Resistances / immunities" style="flex:1;min-width:160px" data-nr="1"></div>`;
 }
 function rSaves(){return AB.map(a=>`<div class="row ${S.saveProf[a]?'sk-p1':'sk-p0'}"><button class="dot ${S.saveProf[a]?'p1':''}" data-act="saveProf" data-ab="${a}" title="Toggle proficiency"></button><span class="ab">${a}</span><span class="nm">${ABN[a]}</span><button class="bonus" data-act="rollSave" data-ab="${a}" title="${btip(C.save[a])}">${btxt(C.save[a])}</button></div>`).join('')}
@@ -4747,7 +4769,7 @@ function rNotes(){
 function battleHud(){
   if(!S.battle.on)return '';if(S.battle.dm)return dmBattleHud();
   const b=S.battle,t=S.turn;
-  const pill=(p,l)=>`<button class="pill ${getPath(S,p)?'used':''}" data-act="flip" data-p="${p}" title="Click when used">${l}</button>`;
+  const ot=offTurn(),pill=(p,l)=>{const off=ot&&p!=='turn.reaction';return `<button class="pill ${getPath(S,p)?'used':''} ${off?'off':''}" data-act="flip" data-p="${p}" title="${off?OFFT:'Click when used'}" ${off?'disabled':''}>${l}</button>`};
   return `<div class="hud"><span class="hud-round">⚔ Round <b>${b.round}</b></span><button class="btn primary" data-act="nextTurn">Next turn \u25b6</button><span class="hud-turn">${(()=>{const tc=b.order.find(x=>x.id===b.turnId);return tc?(tc.side==='self'?'<b class="mine">Your turn</b>':'Turn: <b>'+esc(tc.name)+'</b>'):''})()}</span>
   ${NEWSKIN()?`<span class="hud-hp" title="Hit points and armor class">Hit points <b>${+S.hp.cur||0}</b>/${C.hpMax}${+S.hp.temp?` <em>+${+S.hp.temp}</em>`:''} · Armor class <b>${C.ac.total}</b></span>`:''}${pill('turn.action','Action')}${pill('turn.bonus','Bonus action')}${pill('turn.reaction','Reaction')}${potBtn('sm hud-pot')}${concChips()}
   <span class="hud-tm">${timerChips()}</span>
@@ -4973,7 +4995,7 @@ function rInventory(){
   const m=S.money;
   const curL=curList(),extra=curExtra(m),gold=curL.reduce((a,c)=>a+(+m[c.k]||0)*c.v,0);
   const rows=S.items.map((it,i)=>({it,i})).filter(({it})=>!it.special&&(!q||it.name.toLowerCase().includes(q))&&!(S.ui.hideZero&&String(it.qty).trim().startsWith('0')&&!/[1-9]/.test(String(it.qty))));
-  return `<div class="money">${curL.map(c=>`<div class="${curCls(c.k)}"${curDot(c.k)}><label for="mny-${c.k}"><i class="coin-d" aria-hidden="true"></i>${esc(c.n)} (${esc(c.a)})</label><input id="mny-${c.k}" type="number" data-path="money.${c.k}" data-type="num" value="${esc(m[c.k]==null?0:m[c.k])}"></div>`).join('')}${extra.map(k=>`<div class="mny-old" title="Your DM doesn't use this currency in this game any more. You keep what you have."><label for="mny-${k}">${esc(curName(k))} · not used in this game</label><input id="mny-${k}" type="number" data-path="money.${k}" data-type="num" value="${esc(m[k])}"></div>`).join('')}</div>
+  return `${invBanner()}<div class="money">${curL.map(c=>`<div class="${curCls(c.k)}"${curDot(c.k)}><label for="mny-${c.k}"><i class="coin-d" aria-hidden="true"></i>${esc(c.n)} (${esc(c.a)})</label><input id="mny-${c.k}" type="number" data-path="money.${c.k}" data-type="num" value="${esc(m[c.k]==null?0:m[c.k])}"></div>`).join('')}${extra.map(k=>`<div class="mny-old" title="Your DM doesn't use this currency in this game any more. You keep what you have."><label for="mny-${k}">${esc(curName(k))} · not used in this game</label><input id="mny-${k}" type="number" data-path="money.${k}" data-type="num" value="${esc(m[k])}"></div>`).join('')}</div>
   ${rWeight()}<div class="hint" style="margin:4px 0 8px">Total: ${gold.toLocaleString(undefined,{maximumFractionDigits:2})} gp · Attuned items: ${C.attuned}/3${C.attuned>3?' <b style="color:var(--bad)">over the limit</b>':''}</div>
   ${rDoll()}
   <div class="chips"><input data-path="ui.invSearch" data-live="1" value="${esc(S.ui.invSearch)}" placeholder="search items" style="width:160px"><label><input type="checkbox" data-path="ui.hideZero" ${S.ui.hideZero?'checked':''}> hide 0-qty</label><span class="sp"></span><button class="btn sm" data-act="goLib" data-v="items">Item library</button><button class="btn sm primary" data-act="add" data-kind="item">+ Add item</button></div>
@@ -4999,11 +5021,11 @@ function rCraft(){
 function libItemCard(t){
   const tags=[t.wpn&&t.wpn.on?`weapon ${t.wpn.dice}${+t.wpn.magic?' +'+t.wpn.magic:''}`:'',t.armor&&t.armor.type!=='none'?({armor:'armor AC '+t.armor.base,shield:'shield +'+t.armor.base,layer:'layer +'+t.armor.base}[t.armor.type]):'',t.slot&&slotDef(t.slot)?slotDef(t.slot)[1]:'',t.use&&t.use.on?(t.use.label||'Use')+(t.use.roll?' '+t.use.roll:''):'',t.attune?'attunement':'',t.cursed?'☠ cursed':''].filter(Boolean);
   const hc=libHidCtl();
-  return `<div class="lib-c ${t.cursed?'cursed':''} ${t.hid?'hid':''}"><div class="lib-h">${t.pic?pimg(t.pic,'it-th'):''}<b>${esc(t.name)}</b>${t.hid?'<span class="tag hid-t" title="Only you can see this. Reveal it here, or from a shop.">🙈 Hidden from players</span>':libLockBtn('item',libKey('item',t))}${t.mi?`<span class="tag c-home" title="Your version of a catalog item">edited ${String(t.mi).startsWith('book:')?'book':'SRD'} item</span>`:''}${tags.map(x=>`<span class="tag ${/cursed/.test(x)?'curse':''}">${esc(x)}</span>`).join('')}<span class="sp"></span>${hc?(t.hid?`<button class="btn sm" data-act="libReveal" data-id="${t.id}" title="Everyone in the game gets it in their library">👁 Reveal</button>`:`<button class="btn sm ghost" data-act="libHide" data-id="${t.id}" title="Take it out of the players' library until you reveal it">🙈 Hide</button>`):''}<button class="btn sm primary" data-act="libAdd" data-id="${t.id}">+ Add to my sheet</button><button class="btn sm ghost" data-act="edit" data-kind="libitem" data-id="${t.id}">Edit</button></div>${t.desc?`<div class="hint">${esc(String(t.desc).slice(0,220))}</div>`:''}${effList(t)}${(t.curseEffects||[]).length?`<div class="effs">${t.curseEffects.map(e=>effLine(e,t)).join('')}</div>`:''}</div>`;
+  return `<div class="lib-c ${t.cursed?'cursed':''} ${t.hid?'hid':''}"><div class="lib-h">${t.pic?pimg(t.pic,'it-th'):''}<b>${esc(t.name)}</b>${t.hid?'<span class="tag hid-t" title="Only you can see this. Reveal it here, or from a shop.">🙈 Hidden from players</span>':libLockBtn('item',libKey('item',t))}${hc&&secLive(t)?`<span class="tag" title="Players get a plain-looking copy">🔮 ${[t.sec.c?'curse':'',t.sec.m?'magic':''].filter(Boolean).join(' + ')} secret</span>`:''}${t.mi?`<span class="tag c-home" title="Your version of a catalog item">edited ${String(t.mi).startsWith('book:')?'book':'SRD'} item</span>`:''}${tags.map(x=>`<span class="tag ${/cursed/.test(x)?'curse':''}">${esc(x)}</span>`).join('')}<span class="sp"></span>${hc?(t.hid?`<button class="btn sm" data-act="libReveal" data-id="${t.id}" title="Everyone in the game gets it in their library">👁 Reveal</button>`:`<button class="btn sm ghost" data-act="libHide" data-id="${t.id}" title="Take it out of the players' library until you reveal it">🙈 Hide</button>`):''}<button class="btn sm primary" data-act="libAdd" data-id="${t.id}">+ Add to my sheet</button><button class="btn sm ghost" data-act="edit" data-kind="libitem" data-id="${t.id}">Edit</button></div>${t.desc?`<div class="hint">${esc(String(t.desc).slice(0,220))}</div>`:''}${effList(t)}${(t.curseEffects||[]).length?`<div class="effs">${t.curseEffects.map(e=>effLine(e,t)).join('')}</div>`:''}</div>`;
 }
 function featCard(f){
   const auto=featAuto(f);
-  return `<div class="lib-c"><div class="lib-h"><b>${esc(f.name)}</b>${libLockBtn('feat',libKey('feat',f))}<span class="tag">${esc(f.cat)}</span><span class="tag src">${esc(f.src)}</span>${f.prereq?`<span class="hint">needs ${esc(f.prereq)}</span>`:''}<span class="sp"></span><button class="btn sm primary" data-act="featTake" data-id="${f.id}">Take</button><button class="btn sm ghost" data-act="edit" data-kind="feat" data-id="${f.id}">Edit</button></div><div class="hint">${esc(f.desc)}</div>${auto.length?`<div class="auto">⚙ On the sheet: ${esc(auto.join(' · '))}</div>`:''}</div>`;
+  return `<div class="lib-c ${f.hid?'hid':''}"><div class="lib-h"><b>${esc(f.name)}</b>${f.hid?'':libLockBtn('feat',libKey('feat',f))}${libHidUI('feat',f)}<span class="tag">${esc(f.cat)}</span><span class="tag src">${esc(f.src)}</span>${f.prereq?`<span class="hint">needs ${esc(f.prereq)}</span>`:''}<span class="sp"></span><button class="btn sm primary" data-act="featTake" data-id="${f.id}">Take</button><button class="btn sm ghost" data-act="edit" data-kind="feat" data-id="${f.id}">Edit</button></div><div class="hint">${esc(f.desc)}</div>${auto.length?`<div class="auto">⚙ On the sheet: ${esc(auto.join(' · '))}</div>`:''}</div>`;
 }
 function rLibrary(){
   const t=S.ui.libTab||'cond';
@@ -5012,17 +5034,17 @@ function rLibrary(){
     const f=S.ui.condCat||'all',L=S.condLib.filter(c=>f==='all'||(c.cat||'Condition')===f);
     b=`<div class="chips">${['all'].concat(CCATS).map(k=>`<button class="chip ${f===k?'on':''} ${CATCLS[k]||''}" data-act="condCat" data-v="${k}">${k==='all'?'All':k+'s'} <span class="muted">${k==='all'?S.condLib.length:S.condLib.filter(c=>(c.cat||'Condition')===k).length}</span></button>`).join('')}</div>
     <div class="hint" style="margin-bottom:8px">Pick these from the conditions menu under your HP. Everything here is editable, and you can add your own homebrew buffs and debuffs. Numbers can use formulas like <code>@prof</code> or <code>2*@lvl</code>; "multiply" halves or doubles things (speed ×0.5).</div>`+
-    L.map(c=>`<div class="lib-c"><div class="lib-h"><b>${esc(c.name)}</b>${libLockBtn('cond',libKey('cond',c))}<span class="tag ${CATCLS[c.cat||'Condition']}">${esc(c.cat||'Condition')}</span>${c.stack?'<span class="tag">stacks</span>':''}<span class="sp"></span><button class="btn sm" data-act="condAdd" data-v="${esc(c.name)}">Apply to me</button><button class="btn sm ghost" data-act="edit" data-kind="cond" data-id="${c.id}">Edit</button></div><div class="hint">${esc(c.desc)}</div>${effList(c)}</div>`).join('')+
-    `<div class="chips"><button class="btn sm primary" data-act="condNew" data-cat="${f==='all'?'Homebrew':f}">+ New ${f==='all'?'homebrew':f.toLowerCase()}</button><button class="btn sm danger" data-act="libReset" data-v="cond">Restore defaults</button></div>`;
+    L.map(c=>`<div class="lib-c ${c.hid?'hid':''}"><div class="lib-h"><b>${esc(c.name)}</b>${c.hid?'':libLockBtn('cond',libKey('cond',c))}${libHidUI('cond',c)}<span class="tag ${CATCLS[c.cat||'Condition']}">${esc(c.cat||'Condition')}</span>${c.stack?'<span class="tag">stacks</span>':''}<span class="sp"></span><button class="btn sm" data-act="condAdd" data-v="${esc(c.name)}">Apply to me</button><button class="btn sm ghost" data-act="edit" data-kind="cond" data-id="${c.id}">Edit</button></div><div class="hint">${esc(c.desc)}</div>${effList(c)}</div>`).join('')+
+    `<div class="chips"><button class="btn sm primary" data-act="condNew" data-cat="${f==='all'?'Homebrew':f}">+ New ${f==='all'?'homebrew':f.toLowerCase()}</button>${libHidAllUI('cond')}<button class="btn sm danger" data-act="libReset" data-v="cond">Restore defaults</button></div>`;
   }
   else if(t==='items')b=`<div class="hint" style="margin-bottom:8px">Your own magic items, potions, poisons, food, weapons and armor. Each one gets the full item editor: effects, curses with penalties and triggers, attunement, a body slot, a Use button, weapon stats. "Add to my sheet" puts a copy in your inventory (weapons also get an attack row). Crafting recipes can make these too. Looking for official magic items? They're in the Magic items tab; ones you edit there show up here too.</div>
-    <div class="chips"><button class="btn sm primary" data-act="libNew" data-v="item">+ New item</button><button class="btn sm" data-act="libNew" data-v="weapon">+ New magic weapon</button><button class="btn sm" data-act="libNew" data-v="armor">+ New magic armor</button><button class="btn sm" data-act="libNew" data-v="potion">+ New potion / food</button>${libHidCtl()?'<button class="btn sm" data-act="libHidNew" title="Only you can see it until you reveal it (here or from a shop)">🙈 + New hidden item</button>':''}<button class="btn sm danger" data-act="libReset" data-v="items">Restore examples</button></div>`+
+    <div class="chips"><button class="btn sm primary" data-act="libNew" data-v="item">+ New item</button><button class="btn sm" data-act="libNew" data-v="weapon">+ New magic weapon</button><button class="btn sm" data-act="libNew" data-v="armor">+ New magic armor</button><button class="btn sm" data-act="libNew" data-v="potion">+ New potion / food</button>${libHidCtl()?'<button class="btn sm" data-act="libHidNew" title="Only you can see it until you reveal it (here or from a shop)">🙈 + New hidden item</button>':''}${libHidAllUI('item')}<button class="btn sm danger" data-act="libReset" data-v="items">Restore examples</button></div>`+
     (libHidCtl()&&(S.itemLib||[]).some(x=>x&&x.hid)?`<h3 class="lib-hh">🙈 Hidden from players <span class="muted">${(S.itemLib||[]).filter(x=>x&&x.hid).length}</span></h3><p class="hint">Only you can see these: they aren't in your players' library at all. Put them in a shop, and reveal them here or from the shop when you want.</p>`+(S.itemLib||[]).filter(x=>x&&x.hid).map(libItemCard).join('')+'<h3 class="lib-hh">In the players\' library</h3>':'')+
     (S.itemLib||[]).filter(x=>!(x&&x.hid)).map(libItemCard).join('');
   else if(t==='feats'){
     const f=S.ui.featCat||'all',q=String(S.ui.featQ||'').toLowerCase(),cats=['all'].concat([...new Set((S.featLib||[]).map(x=>x.cat))]);
     const L=(S.featLib||[]).filter(x=>(f==='all'||x.cat===f)&&(!q||(x.name+' '+x.desc+' '+x.src).toLowerCase().includes(q)));
-    b=`<div class="chips">${cats.map(k=>`<button class="chip ${f===k?'on':''}" data-act="featCat" data-v="${esc(k)}">${k==='all'?'All':esc(k)}</button>`).join('')}<input data-path="ui.featQ" data-live="1" value="${esc(S.ui.featQ||'')}" placeholder="search feats" style="width:150px"></div>
+    b=`<div class="chips">${cats.map(k=>`<button class="chip ${f===k?'on':''}" data-act="featCat" data-v="${esc(k)}">${k==='all'?'All':esc(k)}</button>`).join('')}<input data-path="ui.featQ" data-live="1" value="${esc(S.ui.featQ||'')}" placeholder="search feats" style="width:150px">${libHidAllUI('feat')}</div>
     <div class="hint" style="margin-bottom:8px">${L.length} feats. Descriptions are short summaries, not book text. The ⚙ line is what the sheet does for you when you take it (ability bonuses, effects, uses, switches like Sharpshooter's −5/+10). Edit any feat or add homebrew ones.</div>
     <div class="chips"><button class="btn sm primary" data-act="featNew">+ New homebrew feat</button><button class="btn sm danger" data-act="libReset" data-v="feats">Restore default feats</button></div>${L.map(featCard).join('')}`;
   }
@@ -5031,7 +5053,7 @@ function rLibrary(){
   else if(t==='weap')b=rWeapLib();
   else if(t==='dice')b=rLibDice();
   else if(t==='arm')b=`<table class="lib"><tr><th>Armor</th><th>Category</th><th>AC</th><th>STR</th><th>Stealth</th><th>lb</th><th></th></tr>${ARMORS.map((a,i)=>`<tr><td><b>${a[0]}</b></td><td>${a[1]}</td><td>${a[1]==='shield'?'+2':a[2]+(a[3]==='full'?' + DEX':a[3]==='2'?' + DEX (max 2)':'')}</td><td>${a[4]||'–'}</td><td>${a[5]?'disadvantage':'–'}</td><td>${a[6]}</td><td class="nw"><button class="btn sm" data-act="libArm" data-i="${i}">+ Add</button><button class="btn sm ghost" data-act="libMagic" data-a="${i}">✦ Magic</button></td></tr>`).join('')}</table><div class="hint">Want a chain vest under plate? Make an item with armor type "Layer (adds to AC)" and put it in the torso slot.</div>`;
-  else b=`<div class="hint" style="margin-bottom:8px">Templates are used when you add a class or level up. Edit them, make your own, or restore the defaults.</div><table class="lib"><tr><th>Class</th><th>Hit die</th><th>Saves</th><th>Skills</th><th>Armor</th><th></th></tr>${(S.clsLib||[]).map(c=>`<tr><td><b>${esc(c.name)}</b>${libLockBtn('cls',libKey('cls',c))}</td><td>d${c.hd}</td><td>${(c.saves||[]).map(x=>x.toUpperCase()).join(', ')}</td><td>choose ${c.skN}</td><td class="hint">${['light','medium','heavy','shields'].filter(k=>c.armor[k]).join(', ')||'none'}</td><td><button class="btn sm ghost" data-act="edit" data-kind="tpl" data-id="${c.id}">Edit</button></td></tr>`).join('')}</table><div class="chips"><button class="btn sm primary" data-act="add" data-kind="tpl">+ New class template</button><button class="btn sm danger" data-act="libReset" data-v="tpl">Restore default templates</button></div>
+  else b=`<div class="hint" style="margin-bottom:8px">Templates are used when you add a class or level up. Edit them, make your own, or restore the defaults.</div>${libHidCtl()?`<div class="chips">${libHidAllUI('cls')}</div>`:''}<table class="lib"><tr><th>Class</th><th>Hit die</th><th>Saves</th><th>Skills</th><th>Armor</th><th></th></tr>${(S.clsLib||[]).map(c=>`<tr><td><b>${esc(c.name)}</b>${c.hid?'':libLockBtn('cls',libKey('cls',c))}${libHidUI('cls',c)}</td><td>d${c.hd}</td><td>${(c.saves||[]).map(x=>x.toUpperCase()).join(', ')}</td><td>choose ${c.skN}</td><td class="hint">${['light','medium','heavy','shields'].filter(k=>c.armor[k]).join(', ')||'none'}</td><td><button class="btn sm ghost" data-act="edit" data-kind="tpl" data-id="${c.id}">Edit</button></td></tr>`).join('')}</table><div class="chips"><button class="btn sm primary" data-act="add" data-kind="tpl">+ New class template</button><button class="btn sm danger" data-act="libReset" data-v="tpl">Restore default templates</button></div>
   <div class="h">All classes and subclasses</div><div class="hint" style="margin-bottom:6px">Names and the books they come from, to pick from when you level up. ${esc(BOOKS)}</div>${Object.keys(SUBS).map(k=>`<div class="sub-l"><b>${esc(k)}</b> <span class="muted">${SUBS[k].length}</span><div class="chips">${SUBS[k].map(([n,s])=>`<span class="tag" title="${esc(s)}">${esc(n)} <i>${esc(s)}</i></span>`).join('')}</div></div>`).join('')}`;
   b=libBanner()+`<div class="chips hb-bar"><button class="btn sm" data-act="hbPack">Share homebrew…</button><button class="btn sm" data-act="hbImport">Import homebrew…</button></div>`+b;
   return `<div class="chips libtabs">${[['cond','Conditions & buffs'],['magic','Magic items'],['items','My items'],['feats','Feats'],['spells','Spells'],['weap','Weapons'],['arm','Armor'],['dice','Dice'],['cls','Classes & subclasses']].map(([k,l])=>`<button class="chip ${t===k?'on':''}" data-act="libTab" data-v="${k}">${l}</button>`).join('')}</div>${b}<p class="hint" style="margin-top:14px">Rules data is based on the D&amp;D System Reference Document 5.2.1 by Wizards of the Coast (CC-BY-4.0). Descriptions are short summaries; your DM's call wins.</p>`;
@@ -5060,8 +5082,8 @@ function rProf(){
 function rWeapLib(){
   const L=allWeapons();
   return `<div class="hint" style="margin-bottom:6px">"+ Add" gives you a plain weapon. "✦ Magic" starts a magic version in your item library. Make your own weapon types with "+ New weapon type": choose its kind, properties and what it needs.</div>
-  <div class="chips"><button class="btn sm primary" data-act="weapNew">+ New weapon type</button></div>
-  <div class="scroll"><table class="lib"><tr><th>Weapon</th><th>Type</th><th>Damage</th><th>Properties</th><th>Range</th><th>Mastery</th><th>Requires</th><th>lb</th><th></th></tr>${L.map((w,i)=>`<tr class="${w[9]?'hb':''}"><td><b>${esc(w[0])}</b>${w[9]?' <span class="tag c-home">homebrew</span>'+libLockBtn('weap',nk(w[0])):''}</td><td>${esc(w[1]==='other'?'special':w[1])} ${esc(w[2])}</td><td>${esc(w[3])} ${esc(w[4])}</td><td class="hint">${esc(w[5])}</td><td>${esc(w[6])}</td><td>${esc(w[8])}</td><td class="hint">${esc(weapReqTxt(w))}</td><td>${esc(w[7])}</td><td class="nw"><button class="btn sm" data-act="libWeap" data-i="${i}">+ Add</button><button class="btn sm ghost" data-act="libMagic" data-w="${i}">✦ Magic</button>${w[9]?`<button class="btn sm ghost" data-act="edit" data-kind="weap" data-id="${w[9].id}">Edit</button>`:''}</td></tr>`).join('')}</table></div>`;
+  <div class="chips"><button class="btn sm primary" data-act="weapNew">+ New weapon type</button>${libHidAllUI('weap')}</div>
+  <div class="scroll"><table class="lib"><tr><th>Weapon</th><th>Type</th><th>Damage</th><th>Properties</th><th>Range</th><th>Mastery</th><th>Requires</th><th>lb</th><th></th></tr>${L.map((w,i)=>`<tr class="${w[9]?'hb':''}"><td><b>${esc(w[0])}</b>${w[9]?' <span class="tag c-home">homebrew</span>'+(()=>{const x=libFindK('weap',{n:nk(w[0])});return (x&&x.hid?'':libLockBtn('weap',nk(w[0])))+libHidUI('weap',x)})():''}</td><td>${esc(w[1]==='other'?'special':w[1])} ${esc(w[2])}</td><td>${esc(w[3])} ${esc(w[4])}</td><td class="hint">${esc(w[5])}</td><td>${esc(w[6])}</td><td>${esc(w[8])}</td><td class="hint">${esc(weapReqTxt(w))}</td><td>${esc(w[7])}</td><td class="nw"><button class="btn sm" data-act="libWeap" data-i="${i}">+ Add</button><button class="btn sm ghost" data-act="libMagic" data-w="${i}">✦ Magic</button>${w[9]?`<button class="btn sm ghost" data-act="edit" data-kind="weap" data-id="${w[9].id}">Edit</button>`:''}</td></tr>`).join('')}</table></div>`;
 }
 function edWeapon(o,h){
   const has=p=>(o.props||[]).includes(p),tg=p=>`<button class="chip ${has(p)?'on':''}" data-ma="togArr" data-key="props" data-v="${p}">${p}</button>`;
@@ -5207,11 +5229,11 @@ function rLibSpells(){
    <select data-path="ui.spf.cls">${selO([['all','Every class']].concat(SPELL_CLASSES.map(c=>[c,c[0].toUpperCase()+c.slice(1)])),f.cls||'all')}</select>
    <select data-path="ui.spf.src">${selO([['all','All sources'],['srd','Free SRD (full text)'],['book','Other books (names)'],['hb','Homebrew / mine']],f.src||'all')}</select>
    <label class="tag"><input type="checkbox" data-path="ui.spf.co" ${f.co?'checked':''}> concentration</label><label class="tag"><input type="checkbox" data-path="ui.spf.ri" ${f.ri?'checked':''}> ritual</label>
-   <span class="sp"></span><button class="btn sm primary" data-act="spNew">+ New homebrew spell</button></div>
+   <span class="sp"></span>${libHidAllUI('spell')}<button class="btn sm primary" data-act="spNew">+ New homebrew spell</button></div>
   <div class="hint">${R.length} spells${R.length>max?`, showing the first ${max}`:''}. Click a name for the details.</div>
   <div class="lsp"><div class="lsp-r lsp-h"><span>Spell</span><span>Level</span><span class="lsp-s">School</span><span class="lsp-c">Classes</span><span class="lsp-src">Source</span><span></span></div>${R.slice(0,max).map(r=>{const open=S.ui.spOpen===r.id,got=mine.has(r.ref)||(r.book&&false);
     return `<div class="lsp-r ${r.book?'book':''}"><span class="lsp-nm"><button class="sp-n" data-act="spOpen" data-v="${esc(r.id)}">${esc(r.n)}</button>${r.sp?spTags(r.sp):''}</span><span class="lsp-l">${r.l===0?'Cantrip':'Lv '+r.l}</span><span class="hint lsp-s">${esc(r.s||'')}</span><span class="hint lsp-c">${esc(clsShort(r.cl))}</span><span class="tag ${r.book||r.bk?'':r.hb||r.ed?'c-home':'src'}">${esc(r.src)}</span>
-    <span class="lsp-b">${libLockBtn('spell',spLkKey(r))}${got?'<span class="tag c-buff">mine</span>':`<button class="btn sm" data-act="spAdd" data-ref="${esc(r.ref)}">+ Mine</button>`}<button class="btn sm ghost" data-act="spEdit" data-ref="${esc(r.ref)}">Edit</button></span>
+    <span class="lsp-b">${r.hb&&r.sp&&r.sp.hid?'':libLockBtn('spell',spLkKey(r))}${r.hb&&r.sp?libHidUI('spell',r.sp):''}${got?'<span class="tag c-buff">mine</span>':`<button class="btn sm" data-act="spAdd" data-ref="${esc(r.ref)}">+ Mine</button>`}<button class="btn sm ghost" data-act="spEdit" data-ref="${esc(r.ref)}">Edit</button></span>
     ${open?`<div class="lsp-d">${r.book?`<p class="muted">${esc(r.n)} is a level ${r.l} spell from <b>${esc(r.src)}</b>. Its text isn't free to include here. Use Edit to type in the details from your book.</p>`:spDetail(r.sp)}<div class="chips" style="margin-top:6px">${r.sp&&!r.hb?`<button class="btn sm ghost" data-act="spCopy" data-k="${esc(r.ref.slice(4))}">Copy as a new spell</button>`:''}${r.ed?`<button class="btn sm ghost" data-act="spReset" data-ref="${esc(r.ref)}">Reset to original</button>`:''}</div></div>`:''}</div>`}).join('')}</div>
   ${R.length>max?`<button class="btn sm" data-act="spMore">Show all ${R.length}</button>`:''}`;
 }
@@ -5736,6 +5758,9 @@ function dmFightD(){const f=SY.tb&&SY.tb.fight;if(!f||!f.d)return null;try{retur
 function myGameC(){const e=activeLink();return e&&!e.link.dme&&SY.user?e.link.c:null}
 /* is my character in the fight the DM has started? */
 function dmFightMine(){const d=dmFightD(),c=myGameC();if(!d||!c||!d.on)return false;return (d.pcs||[]).includes(c)||(d.list||[]).some(x=>x.c===c)}
+/* v35: in the DM's fight, off your turn you only have your reaction (the DM can switch this off) */
+function offTurn(){const d=dmFightD(),c=myGameC();return !!(d&&d.on&&d.ot!==false&&c&&dmFightMine()&&d.turnC!==c)}
+const OFFT='Not your turn: only your reaction';
 function dmTurnName(d){if(!d||!d.on)return '';const c=myGameC();if(d.turnC&&d.turnC===c)return '';const x=(d.list||[])[d.turn];return x?x.n:''}
 /* called whenever the DM's fight changes (and when the character changes) */
 function fightSync(){
@@ -5880,7 +5905,7 @@ function dmFightPanel(){const d=dmFightD(),c=myGameC();
      <div class="ipc-bot">${hp}${(x.conds||[]).length?`<span class="ipc-c">${x.conds.map(cn=>{const t=(x.ct||{})[cn];return esc(cn)+(t?` <small>(${esc(t)})</small>`:'')}).join(', ')}</span>`:''}</div></li>`}).join('');
   return `<aside class="ip dmf" aria-label="Turn order">${head}<div class="ip-turn">${turn}</div>${pTgLine()}<ol class="ip-list">${rows}</ol><p class="hint ip-foot">Your DM runs this fight: the order, the monsters and whose turn it is.</p></aside>`}
 function dmBattleHud(){const b=S.battle,d=dmFightD(),c=myGameC(),mine=!!(d&&d.on&&d.turnC&&d.turnC===c);
-  const pill=(p,l)=>`<button class="pill ${getPath(S,p)?'used':''}" data-act="flip" data-p="${p}" title="Click when used">${l}</button>`;
+  const ot=offTurn(),pill=(p,l)=>{const off=ot&&p!=='turn.reaction';return `<button class="pill ${getPath(S,p)?'used':''} ${off?'off':''}" data-act="flip" data-p="${p}" title="${off?OFFT:'Click when used'}" ${off?'disabled':''}>${l}</button>`};
   const who=d&&d.on?(mine?'<b class="mine">Your turn</b>':dmTurnName(d)?'Turn: <b>'+esc(dmTurnName(d))+'</b>':''):'<span>Getting ready</span>';
   return `<div class="hud dmf"><span class="hud-round">⚔ Round <b>${d&&d.on?(+d.round||1):b.round}</b></span><span class="hud-turn">${who}</span>${mine?'<button class="btn primary" data-act="dmTurnEnd" title="Tell your DM you are done">End my turn ▶</button>':''}
   ${NEWSKIN()?`<span class="hud-hp" title="Hit points and armor class">Hit points <b>${+S.hp.cur||0}</b>/${C.hpMax}${+S.hp.temp?` <em>+${+S.hp.temp}</em>`:''} · Armor class <b>${C.ac.total}</b></span>`:''}${pill('turn.action','Action')}${pill('turn.bonus','Bonus action')}${pill('turn.reaction','Reaction')}${potBtn('sm hud-pot')}${concChips()}
@@ -5961,7 +5986,7 @@ function miLkKey(r){return 'mi '+r.ref}
 
 /* ---------- v26: health words the players see ---------- */
 const HPW=[['Healthy','ok'],['Hurt','hurt'],['Bloodied','bloodied'],['Near death','near'],['Down','down']];
-function hpWord5(cur,max){if(!max)return '';if(cur<=0)return 'Down';if(cur>=max)return 'Healthy';if(cur>max/2)return 'Hurt';if(cur>max/4)return 'Bloodied';return 'Near death'}
+function hpWord5(cur,max){if(!max)return '';if(cur<=0)return 'Down';if(cur>=max)return 'Healthy';if(cur>max/2)return 'Hurt';if(cur>max*0.1)return 'Bloodied';return 'Near death'}   /* v35: near death at 10% or less (was 25%) */
 const hpSlug=w=>(HPW.find(x=>x[0]===w)||[0,''])[1];
 /* what players see of a monster's health: 'words' (default), 'num' (exact) or 'hide' */
 function cbHpMode(x){const cb=SY.dm&&SY.dm.combat;return x.hpv||(cb&&cb.hpv)||'words'}
@@ -6339,7 +6364,7 @@ function potRoll(u,max){if(!u.roll)return {total:0,parts:[],d20:[],none:true};if
 /* drink it yourself */
 function potDrink(it,o){o=o||{};const u=potUse(it);if(!u)return false;const n=+u.consume||0;
   if(n&&qtyNum(it.qty)<n){toast({label:'None left',sub:it.name,total:'0',parts:[]});return false}
-  if(!(it.use&&it.use.on)||useBlank(it.use))it.use=Object.assign({},u);
+  if(!(it.use&&it.use.on)||useBlank(it.use)){invAllow();it.use=Object.assign({},u)}
   const r=potRoll(u,o.max&&isDrink(u)&&!u.dmg);if(!r)return false;const amt=Math.max(0,r.total||0);
   const pc=potCond(u),D=pc.c?potDur(u.dur):null,rounds=D?D.rounds:0;
   const sub=potApply(S,Object.assign({},u,{cond:u.save?'':pc.c}),amt,C.hpMax,{rounds,from:it.name});
@@ -6357,7 +6382,7 @@ async function potGive(it,c,o){o=o||{};const u=potUse(it),e=activeLink(),tb=SY.t
   if(u.temp)aid.temp=Math.min(999,amt);else if(u.heal)aid.heal=Math.min(999,amt);
   const pc=potCond(u),D=pc.c?potDur(u.dur):null;if(pc.c){aid.cond=pc.c;if(D)aid.dur=Math.min(144000,D.rounds)}
   try{await SY.F.set(rf(`games/${e.link.g}/aid/${c}/${id}`),aid)}catch(x){syFail(x,'Giving the potion');return false}
-  if(!(it.use&&it.use.on)||useBlank(it.use))it.use=Object.assign({},u);setQty(it,qtyNum(it.qty)-n);
+  if(!(it.use&&it.use.on)||useBlank(it.use)){invAllow();it.use=Object.assign({},u)}setQty(it,qtyNum(it.qty)-n);
   const sub=[u.temp?amt+' temporary hit points':u.heal?amt+' healing':'',pc.c?pc.c+(aid.dur?' for '+durTxt(aid.dur):''):'',pc.why||'',D&&D.roll||'',potEcon(o.max,u),qtyNum(it.qty)+' left'].filter(Boolean);
   pushRoll({label:'Gave '+who+' · '+it.name,sub:(r.max?'maximum · ':'')+sub.join(' · '),total:r.none?'✓':amt,parts:r.parts||[],d20:r.d20||[]});save();render();return true}
 /* someone gave this character a potion */
@@ -6389,8 +6414,8 @@ function act31(el){const a=el.dataset.act,d=el.dataset;if(!a||!a.startsWith('pot
   const it=d.id&&S.items.find(x=>x.id===d.id);
   switch(a){
     case 'potOpen':openPanel('pot',potHTML());return true;
-    case 'potDrink':{if(!it)return true;const ok=potDrink(it,{max:!!S.ui.potMax});closeModal();if(ok){save();render()}return true}
-    case 'potGive':{if(!it)return true;const sel=$('#potTo-'+it.id),c=sel&&sel.value;if(!c){if(sel)sel.focus();return true}
+    case 'potDrink':{if(!it)return true;if(offTurn()&&!potSlow(potUse(it)||{})){toast({label:OFFT,sub:'drinking a potion takes your '+(S.rules==='2014'?'action':'bonus action'),total:'⏳',parts:[]});return true}const ok=potDrink(it,{max:!!S.ui.potMax});closeModal();if(ok){save();render()}return true}
+    case 'potGive':{if(!it)return true;if(offTurn()){toast({label:OFFT,sub:'giving a potion takes your action',total:'⏳',parts:[]});return true}const sel=$('#potTo-'+it.id),c=sel&&sel.value;if(!c){if(sel)sel.focus();return true}
       const mx=!!S.ui.potMax;closeModal();syBusy(potGive(it,c,{max:mx}),'Giving');return true}
   }
   return false}
@@ -6484,9 +6509,11 @@ function libRevealKey(g,kk){const H=((SY.dm&&SY.dm.libh)||{}).item||{},r=H[kk];i
 function libHidCount(){const H=((SY.dm&&SY.dm.libh)||{}).item||{};return Object.values(H).filter(r=>r&&!r.del).length}
 function act33(el){const a=el.dataset.act,d=el.dataset;if(!a||!['libHide','libReveal','libHidNew'].includes(a))return false;if(!libHidCtl())return true;
   if(a==='libHidNew'){openEditor('libitem',null,{name:'New hidden item',hid:true});return true}
-  const t=(S.itemLib||[]).find(x=>x.id===d.id);if(!t)return true;
-  if(a==='libHide')syBusy(libHide(t).then(()=>toast({label:'Hidden: '+t.name,sub:'players can\'t see it any more; reveal it here or from a shop',total:'🙈',parts:[]})),'Hiding');
-  else syBusy(libReveal(t).then(()=>toast({label:'Revealed: '+t.name,sub:'everyone in the game has it in their library now',total:'👁',parts:[]})),'Revealing');
+  const k=d.k||'item',t=libFindK(k,d);if(!t)return true;const nm=t.name||t.n||'it';
+  /* v35: an item with secrets shows them to everyone once it's in the library */
+  if(a==='libReveal'&&secLive(t)&&!armed(el)){toast({label:'It has secrets',sub:'in the library everyone can read its curse and magic: click Reveal again to do it anyway',total:'🔮',parts:[]});return true}
+  if(a==='libHide')syBusy(libHideMany(k,[t],true).then(()=>toast({label:'Hidden: '+nm,sub:'players can\'t see it any more'+(k==='item'?'; reveal it here or from a shop':''),total:'🙈',parts:[]})),'Hiding');
+  else syBusy(libHideMany(k,[t],false).then(()=>toast({label:'Revealed: '+nm,sub:'everyone in the game has it in their library now',total:'👁',parts:[]})),'Revealing');
   return true}
 
 /* ===== shops and hidden items ===== */
@@ -6494,14 +6521,18 @@ function act33(el){const a=el.dataset.act,d=el.dataset;if(!a||!['libHide','libRe
 function shTpl(it){const D=SY.dm,kk=it&&it.lk;if(kk){for(const T of [(D&&D.libh)||{},(D&&D.lib)||{}]){const r=(T.item||{})[kk];if(r&&!r.del&&typeof r.d==='string')try{return libNoHid(JSON.parse(r.d))}catch(e){}}}return it&&it.tpl}
 const shHid=it=>!!(it&&it.lk&&(((SY.dm&&SY.dm.libh)||{}).item||{})[it.lk]&&!SY.dm.libh.item[it.lk].del);
 /* a shop item goes to Revealed: its library entry is revealed too (not the other way round), and anyone who bought it before gets the real thing */
-async function shRevealed(sh,its){const D=SY.dm;if(!D||D.ro)return;const names=[];
-  for(const it of its){const tpl=shTpl(it);if(tpl){it.tpl=tpl;it.info=itemInfo(tpl)}
-    if(shHid(it)){try{const n=await libRevealKey(D.g,it.lk);if(n)names.push(n)}catch(e){}}
+/* v35: what players learn about an item with secrets: its plain look */
+function shShown(tpl){return tpl&&secLive(tpl)?secCover(tpl,!!tpl.sec.c,!!tpl.sec.m,tpl.sec):tpl}
+async function shRevealed(sh,its){const D=SY.dm;if(!D||D.ro)return;const names=[],kept=[];
+  for(const it of its){const tpl=shTpl(it);if(tpl){it.tpl=tpl;const sh2=shShown(tpl);it.info=itemInfo(sh2);it.sn=sh2&&sh2.name!==tpl.name?sh2.name:''}
+    if(shHid(it)){if(secLive(tpl))kept.push(it.name);else try{const n=await libRevealKey(D.g,it.lk);if(n)names.push(n)}catch(e){}}
     const buyers=[...new Set(it.sold||[])];it.sold=[];
-    for(const c of buyers){try{await dmApply(c,st=>{const mine=(st.items||[]).filter(x=>x&&x.myst===it.id);if(!mine.length)return;const q=mine.reduce((a,x)=>a+qtyNum(x.qty),0);
-      st.items=st.items.filter(x=>!(x&&x.myst===it.id));stAddTpl(st,it.tpl||it.name,q||1,'Bought at '+sh.name)},null)}catch(e){}}}
+    for(const c of buyers){try{let q=0;await dmApply(c,st=>{const mine=(st.items||[]).filter(x=>x&&x.myst===it.id);q=mine.reduce((a,x)=>a+qtyNum(x.qty),0);if(!mine.length)return;
+      st.items=st.items.filter(x=>!(x&&x.myst===it.id));if(!secLive(it.tpl))stAddTpl(st,it.tpl||it.name,q||1,'Bought at '+sh.name)},null);
+      if(q&&secLive(it.tpl))await secGive(D.g,c,it.tpl,q,'Bought at '+sh.name)}catch(e){}}}
   dmData('shops',D.shops);shopPub();
-  if(names.length)toast({label:'Also revealed in the library',sub:names.join(', '),total:'👁',parts:[]})}
+  if(names.length)toast({label:'Also revealed in the library',sub:names.join(', '),total:'👁',parts:[]});
+  if(kept.length)toast({label:'Still hidden in the library',sub:kept.join(', ')+': it has secrets, so players only get its plain look',total:'🔮',parts:[]})}
 /* bought before the DM revealed it: the buyer gets what they saw (name, picture, description), the rules come when it's revealed */
 function shMystery(it,sh){const x=mkItem(it.tn||it.name||'Item',1);Object.assign(x,{pic:it.pic||'',desc:it.blurb||'',kind:'Not identified yet',myst:it.id,note:'Bought at '+sh.name+' · the shopkeeper hasn\'t told you everything about it yet'});return x}
 
@@ -6559,6 +6590,150 @@ async function admNames(){if(ADM.memLoaded||!SY.F||!SY.adminReal)return;ADM.memL
     await Promise.all(gs.map(g=>Promise.all([SY.F.get(rf(`games/${g}/members`)),SY.F.get(rf(`games/${g}/meta/name`))]).then(([m,n])=>{const gn=n.val()||'a game';
       Object.entries(m.val()||{}).forEach(([u,x])=>{if(!x||!x.name)return;const r=mem[u]||(mem[u]={name:x.name,games:[]});r.games.push(gn)})}).catch(()=>{})))}catch(e){}
   ADM.mem=mem;ADM.dirty=true;admDraw()}
+/* ---------- v35: public rolls, the DM's say over items and money, hiding any library entry, item secrets ---------- */
+
+/* ===== a public roll: the DM rolls, everyone sees the title, the dice and the total ===== */
+const PRX=[['+1d4','Bless'],['-1d4','Bane'],['+1d4','Guidance'],['+1d6','Inspiration'],['+2','+2'],['-2','−2']];
+const PR={mode:'normal',x:[],t:'',w:'',e:'1d20',dc:'',n:''};
+function prKeep(){[['t','#prT'],['w','#prW'],['e','#prE'],['dc','#prD'],['n','#prN']].forEach(([k,s])=>{const el=$(s);if(el)PR[k]=el.value})}
+function prHTML(){const D=SY.dm,who=[...new Set(((D.combat||{}).list||[]).filter(x=>x.k!=='pc').map(x=>x.name).concat((D.npcs||[]).map(n=>n.name)).filter(Boolean))].slice(0,80);
+  return `<div class="mbox"><h2>🎲 Public roll</h2><p class="hint">Everyone in the game sees it pop up: your title, who rolled, the dice and the total.</p>
+   <label class="fl">Title<input id="prT" maxlength="80" value="${esc(PR.t)}" placeholder="e.g. Does the rope bridge hold?"></label>
+   <div class="me-g"><label class="fl">Who rolls (optional)<input id="prW" list="prWl" maxlength="60" value="${esc(PR.w)}" placeholder="e.g. Strahd, the storm"><datalist id="prWl">${who.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></label>
+    <label class="fl">Dice<input id="prE" value="${esc(PR.e)}" placeholder="1d20+5, 4d6, 2d[Star die]"></label><label class="fl">Against a DC (optional)<input id="prD" type="number" min="1" max="40" value="${esc(PR.dc)}"></label></div>
+   <div class="chips"><div class="seg">${[['dis','Disadvantage'],['normal','Normal'],['adv','Advantage']].map(([v,l])=>`<button class="${PR.mode===v?'on':''}" data-act="prMode" data-v="${v}" aria-pressed="${PR.mode===v}">${l}</button>`).join('')}</div><span class="hint">on the d20</span></div>
+   <div class="chips"><span class="hint">Add:</span>${PRX.map((x,i)=>`<button class="chip ${PR.x.includes(i)?'on':''}" data-act="prX" data-i="${i}" aria-pressed="${PR.x.includes(i)}">${esc(x[1]===x[0]?x[0]:x[1]+' '+x[0])}</button>`).join('')}</div>
+   <label class="fl">Note (optional)<input id="prN" maxlength="160" value="${esc(PR.n)}" placeholder="shown under the result"></label>
+   <div class="mfoot"><button class="btn ghost" data-ma="cancel">Cancel</button><button class="btn primary" data-act="prGo">Roll for everyone</button></div></div>`}
+/* advantage turns the first single d20 into 2d20 keep the higher (or lower) */
+function prExpr(e,mode,x){let s=String(e||'').trim()||'1d20';if(mode!=='normal'){let done=false;s=s.replace(/(^|[^0-9a-z\]])(1?)d20(?![0-9kK])/i,(m,a)=>{done=true;return a+(mode==='adv'?'2d20kh1':'2d20kl1')});if(!done)s=(mode==='adv'?'2d20kh1':'2d20kl1')+(/^[+-]/.test(s)?'':'+')+s}
+  (x||[]).forEach(i=>{const q=PRX[i];if(q)s+=q[0]});return s}
+function prGo(){const D=SY.dm;if(!D||D.ro)return;prKeep();const t=PR.t.trim();if(!t){const i=$('#prT');if(i)i.focus();return}
+  const expr=prExpr(PR.e,PR.mode,PR.x);let r;try{r=evalExpr(expr)}catch(x){toast({label:'Cannot roll that',sub:x.message,total:'!',parts:[]});return}
+  const k=r.parts.find(p=>p.kind==='dice'&&p.sides===20),nat=k?k.rolls[k.kept?k.kept[0]:0]:null,dc=+PR.dc||0,ok=dc?r.total>=dc:null;
+  const o={id:mid('pr'),t:t.slice(0,80),w:PR.w.trim().slice(0,60),n:PR.n.trim().slice(0,160),e:expr,x:PR.x.map(i=>PRX[i][1]),total:r.total,parts:r.parts,d20:r.d20,nat,dc:dc||null,ok,at:Date.now()};
+  closeModal();const e={label:'📢 '+o.t,sub:prSub(o),total:r.total,parts:r.parts,crit:nat===20,fumble:nat===1};dmLog(e);toast(e);
+  dmBusy(SY.F.set(rf(`games/${D.g}/pub/roll`),{d:JSON.stringify(o),at:ts()}),'Sharing');PR.t='';PR.n='';PR.dc=''}
+function prSub(x){return [x.w?x.w+' rolls':'',x.e,x.dc?('DC '+x.dc+': '+(x.ok?'success':'failure')):'',x.n].filter(Boolean).join(' · ')}
+/* players: show it in the roll tray when it arrives */
+function prIn(v){const T=SY.tb;if(!T||!v||typeof v.d!=='string')return;let x;try{x=JSON.parse(v.d)}catch(e){return}if(!x||!x.id)return;
+  const first=T.prSeen===undefined;if(T.prSeen===x.id)return;T.prSeen=x.id;if(first&&Date.now()-(+x.at||0)>120000)return;
+  try{pushRoll({label:'📢 '+String(x.t||'Roll').slice(0,80),sub:prSub(x)+' · rolled by your DM',total:x.total,parts:Array.isArray(x.parts)?x.parts:[],d20:Array.isArray(x.d20)?x.d20:[],crit:x.nat===20,fumble:x.nat===1})}catch(e){}}
+function act34(el){const a=el.dataset.act,d=el.dataset;if(!a||!a.startsWith('pr'))return false;const D=SY.dm;if(!D||D.ro||VIEW!=='dm')return false;
+  switch(a){case 'prOpen':openPanel('pubroll',prHTML());setTimeout(()=>{const i=$('#prT');if(i)i.focus()},30);return true;
+    case 'prMode':prKeep();PR.mode=d.v;$('#modal').innerHTML=prHTML();return true;
+    case 'prX':{prKeep();const i=+d.i;PR.x=PR.x.includes(i)?PR.x.filter(z=>z!==i):PR.x.concat(i);$('#modal').innerHTML=prHTML();return true}
+    case 'prGo':prGo();return true}
+  return false}
+
+/* ===== the DM decides whether players can add or change items and money ===== */
+/* games/<g>/pub/perm: {inv:false} means players can only use, drop, lower or spend */
+function permOf(v){try{return v&&typeof v.d==='string'?JSON.parse(v.d)||{}:{}}catch(e){return {}}}
+function invLocked(){const e=activeLink();if(!e||e.link.dme||!SY.tb||SY.admin)return false;return permOf((SY.tb.pub||{}).perm).inv===false}
+const INV={b:null,ok:false,id:''};
+const INV_V=['id','qty','equipped','carried','attuned','inspected','lib','slot'];
+function invCanon(it){const o=JSON.parse(JSON.stringify(it||{}));INV_V.forEach(k=>delete o[k]);if(o.uses)delete o.uses.used;if(o.toggle)delete o.toggle.on;return JSON.stringify(o)}
+function invBase(){INV.b=S?{items:JSON.parse(JSON.stringify(S.items||[])),ammo:JSON.parse(JSON.stringify(S.ammo||[])),money:Object.assign({},S.money||{})}:null;INV.ok=false;INV.id=ACTIVE}
+/* things the game itself hands out (party treasure, crafting, your DM's changes) */
+function invAllow(){INV.ok=true}
+/* run before every save: anything added, raised or changed by hand goes back; removing and lowering stay */
+function invGuard(){if(!S||!invLocked()){INV.b=null;return false}if(!INV.b||INV.ok||INV.id!==ACTIVE){invBase();return false}
+  const B=INV.b;let bad=false;
+  const fix=(cur,base,num)=>{const bm={};(base||[]).forEach(x=>{if(x&&x.id)bm[x.id]=x});const out=[];
+    (cur||[]).forEach(x=>{if(!x)return;const b=x.id&&bm[x.id];if(!b){bad=true;return}let y=x;const q=num(x),bq=num(b);
+      if(invCanon(x)!==invCanon(b)){bad=true;y=Object.assign(JSON.parse(JSON.stringify(b)),{qty:q<bq?x.qty:b.qty,equipped:x.equipped,carried:x.carried,attuned:x.attuned})}
+      else if(q>bq){bad=true;y=Object.assign({},x,{qty:b.qty})}
+      out.push(y)});return out};
+  const items=fix(S.items,B.items,x=>qtyNum(x.qty)),ammo=fix(S.ammo,B.ammo,x=>+x.qty||0),money=Object.assign({},S.money||{});
+  for(const k in money){const was=+(B.money||{})[k]||0;if((+money[k]||0)>was){money[k]=was;bad=true}}
+  if(bad){S.items=items;S.ammo=ammo;S.money=money;toast({label:'Your DM hands out items and money',sub:'you can use, drop or spend them, but not add or change them',total:'🔒',parts:[]})}
+  invBase();return bad}
+function invBanner(){return invLocked()?`<div class="note5 inv-lk">🔒 <b>Your DM hands out items and money in this game.</b> You can use, equip, drop or spend what you have, but not add things or change them.</div>`:''}
+/* the DM's switch (party tools) */
+function permHTML(){const D=SY.dm;if(!D||D.ro)return '';const p=D.perm||{},on=p.inv!==false;
+  return `<div class="cb-opt"><span class="hint">Players can add and change items and money</span><span class="seg"><button class="${on?'on':''}" data-act="permInv" data-v="1">Yes</button><button class="${on?'':'on'}" data-act="permInv" data-v="">No, I hand them out</button></span></div>`}
+
+/* ===== hiding any library entry (v34 did items) ===== */
+const HIDK={cond:'condition',item:'item',feat:'feat',spell:'spell',weap:'weapon',dice:'die',cls:'class'};
+function libFindK(k,d){const arr=S[LIBK[k]]||[];return arr.find(x=>x&&((d.id&&x.id===d.id)||(d.n&&nk(x.name||x.n)===d.n)))||null}
+function libHidUI(k,x){if(!x||!libHidCtl())return '';
+  return x.hid?`<span class="tag hid-t" title="Only you can see this">🙈 Hidden</span><button class="btn xs" data-act="libReveal" data-k="${k}" data-id="${esc(x.id||'')}" data-n="${esc(nk(x.name||x.n))}" title="Everyone in the game gets it">👁 Reveal</button>`
+    :`<button class="btn xs ghost" data-act="libHide" data-k="${k}" data-id="${esc(x.id||'')}" data-n="${esc(nk(x.name||x.n))}" title="Take it out of the players' library until you reveal it">🙈 Hide</button>`}
+function libHidAllUI(k){if(!libHidCtl())return '';const L=(S[LIBK[k]]||[]).filter(Boolean),h=L.filter(x=>x.hid).length,v=L.length-h;
+  return `${v?`<button class="btn sm ghost" data-act="libHideAll" data-k="${k}" title="Take every ${HIDK[k]} out of the players' library">🙈 Hide all</button>`:''}${h?`<button class="btn sm ghost" data-act="libRevealAll" data-k="${k}">👁 Reveal all ${h}</button>`:''}`}
+/* one write for many entries */
+function libHideMany(k,list,hide){const tg=libTarget();if(!tg||!list.length)return Promise.resolve();const b=`games/${tg.g}/`,me=SY.user.uid,bn=syMe(),at=ts(),o={};
+  list.forEach(x=>{const kk=fbKey(libKey(k,x)),body=libNoHid(x),tomb={del:true,n:String(x.name||x.n||'').slice(0,120),at,by:me,bn};
+    if(hide){o[b+`libh/${k}/`+kk]={d:JSON.stringify(Object.assign(body,{hid:true})),at,by:me,bn};o[b+`lib/${k}/`+kk]=tomb}
+    else{o[b+`lib/${k}/`+kk]={d:JSON.stringify(body),at,by:me,bn};o[b+`libh/${k}/`+kk]=tomb}});
+  return SY.F.update(rf(),o)}
+function secLive(x){return !!(x&&x.sec&&(x.sec.c||x.sec.m))}
+
+/* ===== item secrets: the DM decides which parts players see ===== */
+/* an item can hide its curse, its magic, or both. Players get a plain-looking copy (what they'd see at the table);
+   the real item waits in games/<g>/dm/sec, which only the DM reads, until the DM reveals a part */
+function secCover(full,hc,hm,cv){const x=JSON.parse(JSON.stringify(full||{}));cv=cv||{};
+  if(hc){x.cursed=false;x.curse='';x.curseEffects=[];x.curseTriggers=[]}
+  if(hm){x.effects=[];x.triggers=[];x.attune=false;x.attuned=false;x.uses={max:'',per:'none',used:0};x.toggle={label:'',on:false};x.use=USE0();x.rar='';delete x.mi;
+    if(x.wpn){x.wpn.magic=0;x.wpn.hitBonus=0;x.wpn.dmgBonus=0;x.wpn.extra=''}
+    x.name=String(cv.n||'').trim()||(x.wpn&&x.wpn.on&&x.wpn.base)||'Unidentified item';x.desc=String(cv.d||'');x.kind=x.wpn&&x.wpn.on?'Weapon':x.armor&&x.armor.type&&x.armor.type!=='none'?'Armor':'Item';x.special=false}
+  else if(hc&&cv.d2)x.desc=String(cv.d2);
+  delete x.sec;delete x.hid;return x}
+function secRead(v){try{return v&&typeof v.d==='string'?JSON.parse(v.d)||{}:{}}catch(e){return {}}}
+async function secTx(g,fn){await SY.F.runTransaction(rf(`games/${g}/dm/sec`),cur=>{const m=secRead(cur);fn(m);return {d:JSON.stringify(m),at:Date.now()}},{applyLocally:false})}
+/* give a player an item that keeps secrets */
+async function secGive(g,c,tpl,qty,note){const s=tpl.sec||{},oid=mid('o'),cover=secCover(tpl,!!s.c,!!s.m,s);cover.oid=oid;const full=JSON.parse(JSON.stringify(tpl));delete full.hid;
+  await dmApply(c,st=>{const x=JSON.parse(JSON.stringify(cover));x.id=uid('i');x.qty=qty;if(note&&!x.note)x.note=note;(st.items=st.items||[]).push(x)},null);
+  await secTx(g,m=>{m[oid]={c,full,hc:!!s.c,hm:!!s.m,cv:{n:s.n||'',d:s.d||'',d2:s.d2||''},rn:tpl.name||'',at:Date.now()}});return oid}
+/* make an item on a player's sheet secret (the DM editing their sheet): returns the plain copy that goes on the sheet */
+function secStore(o){const e=activeLink(),s=o.sec||{},oid=mid('o'),full=JSON.parse(JSON.stringify(o));delete full.id;delete full.oid;
+  const cover=secCover(o,!!s.c,!!s.m,s);Object.assign(cover,{id:o.id,oid,qty:o.qty,equipped:!!o.equipped,carried:o.carried});
+  secTx(e.link.g,m=>{m[oid]={c:e.link.c,full,hc:!!s.c,hm:!!s.m,cv:{n:s.n||'',d:s.d||'',d2:s.d2||''},rn:o.name||'',at:Date.now()}})
+    .then(()=>toast({label:'Kept secret: '+(o.name||'the item'),sub:'they see “'+cover.name+'”; reveal it from your DM screen',total:'🔮',parts:[]})).catch(err=>syFail(err,'Saving the secret'));
+  return cover}
+/* reveal a part: 'c' curse, 'm' magic, 'all' */
+async function secReveal(oid,part){const D=SY.dm;if(!D||D.ro)return;const rec=(D.sec||{})[oid];if(!rec)return;
+  const hc=part==='c'||part==='all'?false:rec.hc,hm=part==='m'||part==='all'?false:rec.hm,done=!hc&&!hm;
+  const now=done?Object.assign(JSON.parse(JSON.stringify(rec.full)),{}):secCover(rec.full,hc,hm,rec.cv);delete now.sec;
+  await dmApply(rec.c,st=>{(st.items||[]).forEach((x,i)=>{if(!x||x.oid!==oid)return;const y=JSON.parse(JSON.stringify(now));
+    Object.assign(y,{id:x.id,qty:x.qty,equipped:!!x.equipped,carried:x.carried,attuned:!!x.attuned&&!!y.attune,note:x.note||y.note||''});if(y.uses&&x.uses)y.uses.used=Math.min(+x.uses.used||0,+y.uses.max||0);
+    if(!done)y.oid=oid;st.items[i]=y})},null);
+  await secTx(D.g,m=>{if(!m[oid])return;if(done)delete m[oid];else{m[oid].hc=hc;m[oid].hm=hm}});
+  toast({label:done?'Fully revealed: '+(rec.rn||'the item'):part==='c'?'Curse revealed':'Magic revealed',sub:(((D.cards||{})[rec.c]||{}).name||'They')+' see it on their sheet now',total:'👁',parts:[]})}
+/* make an item already on their sheet keep secrets (from the DM's view of their things) */
+async function secMakeRemote(c,itemId,s){const D=SY.dm,oid=mid('o');let full=null;
+  await dmApply(c,st=>{const i=(st.items||[]).findIndex(x=>x&&x.id===itemId);if(i<0)return;const x=st.items[i];full=JSON.parse(JSON.stringify(x));delete full.id;delete full.oid;
+    const cv=secCover(x,!!s.c,!!s.m,s);Object.assign(cv,{id:x.id,oid,qty:x.qty,equipped:!!x.equipped,carried:x.carried});st.items[i]=cv},null);
+  if(!full)throw new Error('That item is gone');
+  await secTx(D.g,m=>{m[oid]={c,full,hc:!!s.c,hm:!!s.m,cv:{n:s.n||'',d:s.d||'',d2:''},rn:full.name||'',at:Date.now()}});return full}
+function secAskHTML(c,it){return `<div class="mbox"><h2>🔮 Keep secrets: ${esc(it.name)}</h2><p class="hint">They'll see a plain-looking version. You reveal each part from their card when you want.</p>
+   <label class="chk"><input type="checkbox" id="saC" ${it.cursed?'checked':''}> Hide that it's cursed${it.cursed?'':' <span class="hint">(it isn\'t cursed now)</span>'}</label>
+   <label class="chk"><input type="checkbox" id="saM" checked> Hide that it's magical (its effects, bonuses, charges, attunement, its real name)</label>
+   <div class="me-g"><label class="fl">Looks like (name)<input id="saN" value="${esc((it.wpn&&it.wpn.on&&it.wpn.base)||'')}" placeholder="e.g. Longsword, Silver ring"></label><label class="fl">What they see (description)<input id="saD" placeholder="e.g. A well-made blade"></label></div>
+   <div class="mfoot"><button class="btn ghost" data-ma="cancel">Cancel</button><button class="btn primary" data-act="secAskGo" data-c="${esc(c)}" data-id="${esc(it.id)}">Hide them</button></div></div>`}
+async function secForget(oid){const D=SY.dm;if(!D||D.ro)return;await secTx(D.g,m=>{delete m[oid]})}
+function dmSecHTML(c){const D=SY.dm,L=Object.entries(D.sec||{}).filter(([,r])=>r&&r.c===c);if(!L.length||D.ro)return '';
+  return `<section class="dm-quick"><h3>🔮 Secrets on their items</h3>${L.map(([k,r])=>{const looks=secCover(r.full,r.hc,r.hm,r.cv).name;
+    return `<div class="sec-r"><div><b>${esc(r.rn||'Item')}</b>${looks!==r.rn?` <span class="hint">looks like “${esc(looks)}”</span>`:''}<div class="chips">${r.hc?'<span class="tag curse">curse hidden</span>':''}${r.hm?'<span class="tag hid-t">magic hidden</span>':''}</div></div>
+     <div class="chips">${r.hc?`<button class="btn xs" data-act="secRv" data-o="${esc(k)}" data-v="c">Reveal the curse</button>`:''}${r.hm?`<button class="btn xs" data-act="secRv" data-o="${esc(k)}" data-v="m">Reveal the magic</button>`:''}<button class="btn xs primary" data-act="secRv" data-o="${esc(k)}" data-v="all">Reveal everything</button></div></div>`}).join('')}
+   <p class="hint">They see these as ordinary items. What's hidden doesn't count on their sheet (you handle it at the table) until you reveal it.</p></section>`}
+/* the editor section (the DM's library, or the DM editing a player's item) */
+function secEdHTML(o,h){const lib=VIEW==='dm'||libHidCtl(),e=activeLink(),dme=!!(e&&e.link.dme);if(!lib&&!dme)return '';const s=o.sec||{};
+  return `<div class="sec"><div class="h">🔮 Secrets <span class="hh">(what players see at first)</span></div>
+   <div class="two">${h.CK('sec.c','Hide that it\'s cursed',1)}${h.CK('sec.m','Hide that it\'s magical',1)}</div>
+   ${s.c||s.m?`<div class="two">${h.T('sec.n','Looks like (name)','e.g. Longsword, Silver ring')}${h.T('sec.d','What they see (description)','e.g. A well-made blade')}</div>${s.c&&!s.m?h.T('sec.d2','Description while only the curse is hidden (optional)','leave empty to show the real one'):''}
+    <div class="hint">${dme?'Saving hides these parts from them now; reveal them from your DM screen (Party › their card).':'When you give it, sell it in a shop or a player buys it, they get the plain-looking version. You reveal the curse and the magic from your DM screen (Party › their card).'}${!dme&&!o.hid?' <b>This item is in your players\' library, so they can read it there: hide it (🙈) to keep its secrets.</b>':''}</div>`:''}</div>`}
+function act35(el){const a=el.dataset.act,d=el.dataset;if(!a)return false;
+  if(invLocked()&&((a==='add'&&['item','gear'].includes(d.kind))||['libAdd','miAdd','libArm','libWeap'].includes(a))){toast({label:'Your DM hands out items in this game',sub:'ask them for it',total:'🔒',parts:[]});return true}
+  if(a==='permInv'){const D=SY.dm;if(!D||D.ro)return true;D.perm=Object.assign({},D.perm||{},{inv:!!d.v});render();dmBusy(SY.F.set(rf(`games/${D.g}/pub/perm`),{d:JSON.stringify(D.perm),at:ts()}),'Saving');
+    toast({label:d.v?'Players can add and change items':'You hand out items and money',sub:d.v?'like before':'players can still use, drop and spend things',total:'🔒',parts:[]});return true}
+  if(a==='secRv'){dmBusy(secReveal(d.o,d.v).then(render),'Revealing');return true}
+  if(a==='secAsk'){const D=SY.dm;if(!D||D.ro)return true;const st=(SY.dm.qsC===d.c?SY.dm.qs:null),it=st&&(st.items||[]).find(x=>x&&x.id===d.id);if(it)openPanel('secask',secAskHTML(d.c,it));return true}
+  if(a==='secAskGo'){const s={c:!!($('#saC')||{}).checked,m:!!($('#saM')||{}).checked,n:(($('#saN')||{}).value||'').trim(),d:(($('#saD')||{}).value||'').trim()};if(!s.c&&!s.m){closeModal();return true}closeModal();
+    dmBusy(secMakeRemote(d.c,d.id,s).then(full=>toast({label:'Kept secret: '+full.name,sub:'they see “'+secCover(full,s.c,s.m,s).name+'” now',total:'🔮',parts:[]})),'Hiding');return true}
+  if(['libHideAll','libRevealAll'].includes(a)){if(!libHidCtl())return true;const k=d.k,hide=a==='libHideAll',L=(S[LIBK[k]]||[]).filter(x=>x&&!!x.hid!==hide);if(!L.length)return true;
+    if(!armed(el))return true;syBusy(libHideMany(k,L,hide).then(()=>toast({label:(hide?'Hid ':'Revealed ')+L.length+' '+HIDK[k]+(L.length===1?'':'s'),sub:hide?'players don\'t see them any more':'everyone in the game has them again',total:hide?'🙈':'👁',parts:[]})),hide?'Hiding':'Revealing');return true}
+  return false}
 /* ---------- v26 screens ---------- */
 /* stop edits of locked library entries before the editor opens */
 function lkTarget(el){const a=el.dataset.act,d=el.dataset;
@@ -6578,6 +6753,7 @@ function cbHpvSel(x){const cb=SY.dm.combat;if(x.k==='pc'||!cb.show||SY.dm.ro)ret
   return `<select class="cb-hpv" data-cbhpv="${x.id}" title="What the players see of its health" aria-label="What the players see of ${esc(x.name)}'s health"><option value="">${'Health: '+(HPV.find(h=>h[0]===(cb.hpv||'words'))||HPV[0])[1].toLowerCase()}</option>${HPV.map(([v,l])=>`<option value="${v}" ${x.hpv===v?'selected':''}>${v==='words'?'Words (Healthy, Hurt…)':v==='num'?'Exact numbers':'Hidden'}</option>`).join('')}</select>`}
 function cbOptsHTML(){const D=SY.dm,cb=D.combat;if(D.ro||!cb.list.length)return '';
   return `<div class="cb-opts">${cb.show?`<span class="cb-opt"><span class="hint">Players see monster health as</span><span class="seg">${HPV.map(([v,l])=>`<button class="${(cb.hpv||'words')===v?'on':''}" data-act="cbHpvDef" data-v="${v}">${l}</button>`).join('')}</span></span>`:''}
+   <span class="cb-opt"><span class="hint">Action and bonus action</span><span class="seg"><button class="${cb.ot!==false?'on':''}" data-act="cbOt" data-v="1" title="Off their turn, players only have their reaction">Only on their turn</button><button class="${cb.ot===false?'on':''}" data-act="cbOt" data-v="">Any time</button></span></span>
    <span class="cb-opt"><span class="hint">Players' damage to monsters</span><span class="seg"><button class="${cb.autoPd?'':'on'}" data-act="cbAutoPd" data-v="">Ask me first</button><button class="${cb.autoPd?'on':''}" data-act="cbAutoPd" data-v="1">Apply it</button></span></span></div>`}
 function pdInboxHTML(){const D=SY.dm,L=D.pdIn||[];if(!L.length||D.ro)return '';
   return `<section class="pd-in"><div class="pd-h"><b>Players' damage</b><span class="hint">${L.length} waiting</span><span class="sp"></span><button class="btn sm primary" data-act="pdAll">Apply all</button></div>
@@ -6593,6 +6769,7 @@ function act25(el){const a=el.dataset.act,d=el.dataset,D=SY.dm;
     case 'pTgClear':S.battle.dmTg=[];save();render();return true;
     case 'cbHpvDef':if(D){D.combat.hpv=d.v;cbSaveR()}return true;
     case 'cbAutoPd':if(D){D.combat.autoPd=!!d.v;cbSaveR()}return true;
+    case 'cbOt':if(D){D.combat.ot=!!d.v;cbSaveR()}return true;
     case 'pdGo':pdApply(+d.i,d.v);return true;
     case 'pdAll':{if(!D)return true;while((D.pdIn||[]).length)pdApply(0,'full');return true}
   }
@@ -6633,9 +6810,9 @@ function dqHTML(c,v){const D=SY.dm;dqWatch(c);const st=D.qs,h=v.hp||{},cur=+h.cu
    ${slots.length||pact?`<div class="dq-sec"><div class="dq-h"><b>Spell slots</b><button class="btn xs" data-act="dqSlots" data-c="${c}">Restore all</button></div><div class="dq-slots">${slots.map(([l,left,tot])=>`<span class="dq-sl"><small>${ord(l)}</small><b>${left}</b>/${tot}</span>`).join('')}${pact?`<span class="dq-sl"><small>Pact (${ord(pact[0])})</small><b>${pact[1]}</b>/${pact[2]}</span>`:''}</div></div>`:''}
    <div class="dq-sec"><div class="dq-h"><b>Their things</b><span class="hint">${items.length} item${items.length===1?'':'s'}</span><button class="btn xs" data-act="dmGive" data-c="${c}">Give an item…</button></div>
     ${items.length>6?`<input class="dq-q" data-dqq="1" value="${esc(D.dqQ||'')}" placeholder="Find an item" aria-label="Find an item">`:''}
-    <div class="dq-items">${st?(more?shown.slice(0,10):shown).map(i=>`<div class="dq-it"><span class="dq-in">${i.pic?pimg(i.pic,'it-th sm'):''}<b>${esc(i.name)}</b>${i.equipped?'<span class="tag">worn</span>':''}${i.attuned?'<span class="tag">attuned</span>':''}</span>
+    <div class="dq-items">${st?(more?shown.slice(0,10):shown).map(i=>`<div class="dq-it"><span class="dq-in">${i.pic?pimg(i.pic,'it-th sm'):''}<b>${esc(i.name)}</b>${i.equipped?'<span class="tag">worn</span>':''}${i.attuned?'<span class="tag">attuned</span>':''}${i.oid&&(D.sec||{})[i.oid]?'<span class="tag hid-t" title="Has secrets: see 🔮 above">🔮</span>':''}</span>
       <span class="dq-q2"><button class="btn xs ghost" data-act="dqQty" data-c="${c}" data-id="${esc(i.id)}" data-d="-1" aria-label="One fewer">−</button><b>${esc(i.qty)}</b><button class="btn xs ghost" data-act="dqQty" data-c="${c}" data-id="${esc(i.id)}" data-d="1" aria-label="One more">+</button>
-      <button class="btn xs ${D.dqSure===i.id?'danger':'ghost'}" data-act="dqRm" data-c="${c}" data-id="${esc(i.id)}">${D.dqSure===i.id?'Remove?':'✕'}</button></span></div>`).join('')+(more?`<button class="btn xs ghost" data-act="dqAll">Show all ${shown.length}</button>`:'')||'<span class="hint">Nothing here.</span>':'<span class="hint">Loading their sheet…</span>'}</div></div>
+      ${i.oid&&(D.sec||{})[i.oid]?'':`<button class="btn xs ghost" data-act="secAsk" data-c="${c}" data-id="${esc(i.id)}" title="Hide its curse or magic from them">🔮</button>`}<button class="btn xs ${D.dqSure===i.id?'danger':'ghost'}" data-act="dqRm" data-c="${c}" data-id="${esc(i.id)}">${D.dqSure===i.id?'Remove?':'✕'}</button></span></div>`).join('')+(more?`<button class="btn xs ghost" data-act="dqAll">Show all ${shown.length}</button>`:'')||'<span class="hint">Nothing here.</span>':'<span class="hint">Loading their sheet…</span>'}</div></div>
    <p class="hint">Everything here goes straight to their sheet, and they get a note.</p></section>`}
 const dqName=(c)=>((SY.dm.cards||{})[c]||{}).name||'them';
 function dq(c,fn,cardOf,label){dmBusy(giveTo(c,fn,cardOf,label).then(render),'Saving')}
@@ -7073,7 +7250,9 @@ function modalAction3(a,ma){
       if(k==='attack')o.prof=o.profMode!=='no';
       if(k==='class'||k==='tpl'){o.hd=+o.hd||8;o.level=Math.max(1,+o.level||1)}
       if((k==='item'||k==='gear')&&o.cursed&&!o.equipped&&M.isNew)o.equipped=true;
-      if(ix>=0)arr[ix]=o;else arr.push(o);
+      /* v35: the DM editing a player's item: hidden parts go to the DM's secrets, the sheet gets the plain copy */
+      let put=o;{const e=activeLink();if((k==='item'||k==='gear')&&e&&e.link.dme&&secLive(o))put=secStore(o);else if(k==='item'||k==='gear')delete o.sec}
+      if(ix>=0)arr[ix]=put;else arr.push(put);
     }
     if(k==='class')syncClasses();
     closeModal();save();render();return;
@@ -7150,7 +7329,7 @@ function act2(el){
         if(dc){if(e.pass){doCraft(r,n);e.sub+=' · crafted '+n+'×'}else{if(r.failLose)(r.inputs||[]).forEach(x=>takeStock(x.item,(+x.qty||0)*n));e.sub+=' · failed'+(r.failLose?', materials lost':'')}}
         else setTimeout(()=>openPanel('craftAsk',`<div class="mbox"><h2>Crafting check: ${e.total}</h2><p>Did ${e.total} beat the DC your DM set for <b>${esc(r.name)}</b>?</p><div class="mfoot"><button class="btn" data-act="craftFail" data-id="${r.id}" data-n="${n}">No, it failed${r.failLose?' (materials lost)':''}</button><button class="btn primary" data-act="craftOk" data-id="${r.id}" data-n="${n}">Yes, craft ${n}</button></div></div>`),60)}});
       return true;}
-    case 'craftOk':{const r=S.recipes.find(x=>x.id===d.id),n=+d.n||1;closeModal();if(recipeStatus(r,n).length){toast({label:"Can't craft",sub:recipeStatus(r,n).join(', '),total:'✕',parts:[]});return true}doCraft(r,n);toast({label:'Crafted',sub:n+'× '+r.name,total:'+'+recipeOut(r)*n,parts:[]});break;}
+    case 'craftOk':{invAllow();const r=S.recipes.find(x=>x.id===d.id),n=+d.n||1;closeModal();if(recipeStatus(r,n).length){toast({label:"Can't craft",sub:recipeStatus(r,n).join(', '),total:'✕',parts:[]});return true}doCraft(r,n);toast({label:'Crafted',sub:n+'× '+r.name,total:'+'+recipeOut(r)*n,parts:[]});break;}
     case 'craftFail':{const r=S.recipes.find(x=>x.id===d.id),n=+d.n||1;if(r.failLose)(r.inputs||[]).forEach(x=>takeStock(x.item,(+x.qty||0)*n));closeModal();toast({label:'Crafting failed',sub:r.failLose?'materials lost':'materials kept',total:'✕',parts:[]});break;}
     case 'clsAdd':{const t=(S.clsLib||[]).find(x=>x.id===S.ui.addCls);{const nc=t?classFromTpl(t,1,''):newObj('class');nc.cast={auto:true};S.classes.push(nc)}syncClasses();break;}
     case 'clsDel':{if(!armed(el))return true;S.classes=S.classes.filter(x=>x.id!==d.id);S.features.forEach(f=>{if(f.cls===d.id)f.cls=''});syncClasses();break;}
@@ -7201,7 +7380,8 @@ function effEditor(o,key,title){
 function edItem(o,h,k){
   const lib=k==='libitem',sp=lib||k==='gear'||o.special,a=o.armor||{},w=o.wpn||WPN0(),u=o.use||USE0();
   const slots=[['','No body slot (held, carried, weapon, shield)']].concat(SLOTS.map(s=>[s[0],s[1]+' · '+s[2]]));
-  return `${h.T('name','Name')}<div class="it-pic">${o.pic?pimg(o.pic,'it-th lg'):''}<button class="btn sm" data-act="itPic">${o.pic?'Change picture…':'Add a picture…'}</button>${o.pic?'<button class="btn sm ghost" data-act="itPicRm">Remove</button>':''}</div>${lib?'':`<div class="two">${h.T('qty','Quantity')}${h.CK('equipped','Equipped / worn (armor, effects and triggers apply)')}</div>`}
+  if((VIEW==='dm'||libHidCtl()||(activeLink()&&activeLink().link.dme))&&!o.sec)o.sec={c:false,m:false,n:'',d:'',d2:''};
+  return `${(k==='item'||k==='gear')&&invLocked()&&!M.isNew?'<div class="note5 inv-lk">🔒 Your DM hands out items in this game: you can delete this one, but changes won\'t stick.</div>':''}${h.T('name','Name')}<div class="it-pic">${o.pic?pimg(o.pic,'it-th lg'):''}<button class="btn sm" data-act="itPic">${o.pic?'Change picture…':'Add a picture…'}</button>${o.pic?'<button class="btn sm ghost" data-act="itPicRm">Remove</button>':''}</div>${lib?'':`<div class="two">${h.T('qty','Quantity')}${h.CK('equipped','Equipped / worn (armor, effects and triggers apply)')}</div>`}
   <div class="two">${h.SEL('slot','Body slot (Worn equipment)',slots)}<div class="two">${h.N('wt','Weight (lb)')}${h.SEL('wtMode','Weight is',[['each','per item'],['total','for the whole stack']])}</div></div>
   ${lib?'':h.CK('carried','Carried (counts toward your load)')+h.TA('note','Notes',2)}${h.CK('special',lib?'Show as a special-gear card when added':'Show as a special-gear card',1)}
   ${sp?`<div class="two">${h.T('sub','Subtitle')}${h.T('kind','Kind','e.g. Wondrous item, rare')}</div>${lib?'':`<div class="two">${h.CK('bound','Bound')}${h.CK('inspected','Inspected')}</div>`}${h.TA('desc','Description / abilities',4)}<div class="two">${h.T('uses.max','Charges / uses','e.g. 3 or @prof')}${h.SEL('uses.per','Recharges on',PER)}</div><div class="two">${h.T('roll','Roll button (optional)','e.g. 1d20+@dexsave')}${h.T('rollLabel','Roll button label')}</div><div class="two">${h.CK('rollHeal','The roll heals you (adds to current HP)')}${h.CK('rollFree',"The roll doesn't use up a charge")}</div>`:''}
@@ -7218,7 +7398,7 @@ function edItem(o,h,k){
    <div class="two">${h.T('wpn.range','Range')}${h.CK('wpn.useAmmo','Uses ammunition')}</div>
    <div class="hint">On-hit surprises (a curse that bites back, a d100 surge): add a trigger below and pick "This weapon only".</div>`:''}</div>
   <div class="two">${h.CK('attune','Requires attunement (effects only work while attuned)',1)}${o.attune?h.CK('attuned','Attuned'):''}</div>
-  <div class="cursed-ed">${h.CK('cursed','☠ Cursed (cannot be taken off until the curse is removed)',1)}${o.cursed?h.TA('curse','What the curse does (story text)',3)+effEditor(o,'curseEffects','Curse penalties')+trigEditor(o,'item','curseTriggers'):''}</div>
+  <div class="cursed-ed">${h.CK('cursed','☠ Cursed (cannot be taken off until the curse is removed)',1)}${o.cursed?h.TA('curse','What the curse does (story text)',3)+effEditor(o,'curseEffects','Curse penalties')+trigEditor(o,'item','curseTriggers'):''}</div>${secEdHTML(o,h)}
   ${h.T('toggle.label','Situational switch (optional)','e.g. Raging, Blessed, In dim light')}
   <div class="h">Armor</div><div class="two">${h.SEL('armor.type','Counts as',[['none','Not armor'],['armor','Body armor (sets base AC)'],['layer','Layer (adds to AC, e.g. a chain vest under armor)'],['shield','Shield (adds AC)']],1)}${a.type&&a.type!=='none'?h.N('armor.base',a.type==='armor'?'Base AC':'AC bonus'):'<div></div>'}</div>
   ${a.type==='armor'||a.type==='layer'?`<div class="two">${h.SEL('armor.cat','Armor category (for training)',[['light','Light'],['medium','Medium'],['heavy','Heavy']])}${a.type==='armor'?h.SEL('armor.dex','DEX bonus to AC',[['full','Full DEX'],['2','Max +2'],['none','None']]):'<div></div>'}</div><div class="two">${h.N('armor.str','STR needed (0 = none)')}${h.CK('armor.stealth','Disadvantage on Stealth')}</div>`:''}
@@ -8295,7 +8475,7 @@ function rDM(){const D=SY.dm;document.title='DM screen';
   const body=t==='combat'?dmCombat():t==='mon'?dmMonsters():t==='npcs'?dmNPCs():t==='quests'?dmQuests():t==='hand'?dmHand():t==='shops'?dmShops():t==='tables'?dmTables():t==='time'?dmTime():t==='lib'?dmLibrary():t==='notes'?dmNotes():dmParty();
   return `<div class="dm-page dm2"><header class="dm-top"><div><div class="hint">DM screen${D.ro?' · <span class="tag">admin view · read-only</span>':''}</div>
     <h1>${esc(m.name||'Game')}</h1>${mine.length>1&&!D.ro?`<select class="dm-sw" data-dmchg="game" aria-label="Switch game">${mine.map(([g,x])=>`<option value="${g}" ${g===D.g?'selected':''}>${esc(x.name||'Game')}</option>`).join('')}</select>`:''}</div>
-    <div class="chips">${D.ro?'':'<button class="btn" data-act="annOpen" title="One line that pops up on every player\'s screen">📣 Message everyone</button><button class="btn" data-act="curOpen" title="Add, remove or rename the coins used in this game">🪙 Currencies</button><button class="btn" data-act="dmInvite">Invite players</button>'}<button class="btn" data-act="dmBackup" title="One file with every character, for Import">Download all</button>${SY.user?`<button class="btn" data-act="acctOpen" title="Sign out or switch to another Google account">👤 ${esc(SY.user.name)}</button>`:''}<button class="btn" data-act="dmClose">Back</button></div></header>
+    <div class="chips">${D.ro?'':'<button class="btn" data-act="annOpen" title="One line that pops up on every player\'s screen">📣 Message everyone</button><button class="btn" data-act="curOpen" title="Add, remove or rename the coins used in this game">🪙 Currencies</button><button class="btn" data-act="ptPool" title="What the party has put in the shared treasure">💰 Party treasure</button><button class="btn" data-act="prOpen" title="Roll something everyone sees, with a title">🎲 Public roll</button><button class="btn" data-act="dmInvite">Invite players</button>'}<button class="btn" data-act="dmBackup" title="One file with every character, for Import">Download all</button>${SY.user?`<button class="btn" data-act="acctOpen" title="Sign out or switch to another Google account">👤 ${esc(SY.user.name)}</button>`:''}<button class="btn" data-act="dmClose">Back</button></div></header>
   <nav class="dm-tabs">${DMTABS.map(([k,l])=>`<button class="${t===k?'on':''}" data-act="dmTab" data-v="${k}">${l}</button>`).join('')}</nav>
   <div class="dm-dice"><div class="seg">${[['dis','Disadvantage'],['normal','Normal'],['adv','Advantage']].map(([v,l])=>`<button class="${(D.mode||'normal')===v?'on':''}" data-act="dmMode" data-v="${v}">${l}</button>`).join('')}</div>
     <input id="dmExpr" placeholder="Roll anything: 1d20+5, 8d6, 4d6kh3" value="${esc(D.expr||'')}" aria-label="Dice to roll"><button class="btn sm" data-act="dmRollFree">Roll</button>
@@ -8321,9 +8501,9 @@ function dmParty(){const D=SY.dm,mem=D.members||{},cards=dmCardsList(),open=dmOp
   return `<div class="dm-party ${sel?'has-sel':''}"><div class="dm-plist"><div class="dm-bar">${D.ro?'':'<button class="btn sm primary" data-act="rqAsk">🎲 Ask for a roll</button>'}<span class="hint">Sort</span><div class="seg">${[['name','Name'],['hp','Lowest HP'],['player','Player']].map(([v,l])=>`<button class="${D.sort===v?'on':''}" data-act="dmSort" data-v="${v}">${l}</button>`).join('')}</div></div>
     ${cards.length?cards.map(row).join(''):`<div class="note5">No characters yet. Players join with the code <b>${esc((D.meta||{}).code||'')}</b>, then add a character to this game from their sheet.</div>`}
     <section class="dm-mem"><h3>Players</h3>${players.length?players.map(([u,x])=>`<div class="dm-p"><b>${esc(x.name)}</b><span class="hint">joined ${agoS(x.joined)}</span>${D.ro?'':`<button class="btn sm ghost danger" data-act="dmKick" data-u="${u}" title="Removes them from the game; their characters stay until you remove them">Remove</button>`}</div>`).join(''):'<p class="hint">Nobody has joined yet.</p>'}</section></div>
-   <div class="dm-pdet">${sel?`<button class="btn sm ghost dm-backl" data-act="dmSel" data-c="">← All characters</button>${dmCard(sel[0],sel[1],mem,open.has(sel[0]))}${D.ro?'':dmQuick(sel[0],sel[1])}${dmWhisper(sel[0])}<div class="chips"><button class="btn sm ghost" data-act="dmHist" data-c="${sel[0]}">Earlier versions…</button></div>`:summary}</div></div>`}
+   <div class="dm-pdet">${sel?`<button class="btn sm ghost dm-backl" data-act="dmSel" data-c="">← All characters</button>${dmCard(sel[0],sel[1],mem,open.has(sel[0]))}${D.ro?'':dmQuick(sel[0],sel[1])}${dmSecHTML(sel[0])}${dmWhisper(sel[0])}<div class="chips"><button class="btn sm ghost" data-act="dmHist" data-c="${sel[0]}">Earlier versions…</button></div>`:summary}</div></div>`}
 function dmQuick(c,v){return dqHTML(c,v)}
-function itemNames(){const s=new Set();const T=(SY.dm&&SY.dm.lib)||{};for(const kk in (T.item||{})){const r=T.item[kk];if(r&&!r.del&&typeof r.d==='string')try{s.add(JSON.parse(r.d).name)}catch(e){}}
+function itemNames(){const s=new Set();const T=(SY.dm&&SY.dm.lib)||{},H=(SY.dm&&SY.dm.libh&&SY.dm.libh.item)||{};for(const kk in H){const r=H[kk];if(r&&!r.del&&typeof r.d==='string')try{s.add(JSON.parse(r.d).name)}catch(e){}}for(const kk in (T.item||{})){const r=T.item[kk];if(r&&!r.del&&typeof r.d==='string')try{s.add(JSON.parse(r.d).name)}catch(e){}}
   MI_SRD.forEach(e=>s.add(e.n));return [...s].filter(Boolean).sort()}
 function dmGiveHTML(c){const v=(SY.dm.cards||{})[c]||{};
   return `<div class="mbox"><h2>Give ${esc(v.name||'them')} an item</h2><label class="fl">Item<input id="dgName" list="dgList" placeholder="Potion of Healing, a rusty key…" autocomplete="off"></label><datalist id="dgList">${itemNames().map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
@@ -8358,7 +8538,7 @@ function dmCombat(){const D=SY.dm,cb=D.combat||(D.combat=cbNorm(null)),ro=D.ro,c
      ${m&&D.cbOpen===x.id?`<div class="cb-stat">${monBlock(m,{who:x.name})}</div>${D.pend?pendHTML():''}`:''}`};
   const pendTop=D.pend&&!cb.list.some(x=>x.id===D.cbOpen&&x.k==='mon'&&mons[x.m]);
   const noPc=!cb.list.some(x=>x.k==='pc');
-  return `<div class="dm-cb">${head}${!ro&&noPc&&cb.list.length?'<p class="note5 cb-nopc">Add the party with <b>+ Party</b>: when you start, their sheets switch to battle mode and follow this order.</p>':''}${undoHTML()}${cbOptsHTML()}${chkHTML()}${pdInboxHTML()}${cbTgBar()}${pendTop?pendHTML():''}${cb.list.length?`<div class="cb-list">${cb.list.map(row).join('')}</div>`:'<div class="note5">Nobody in the fight yet. Add the party and some monsters, roll initiative, then press Start.</div>'}
+  return `<div class="dm-cb">${head}${!ro&&noPc&&cb.list.length?'<p class="note5 cb-nopc">Add the party with <b>+ Party</b>: when you start, their sheets switch to battle mode and follow this order.</p>':''}${undoHTML()}${cbOptsHTML()}${chkHTML()}${dmReqMini()}${pdInboxHTML()}${cbTgBar()}${pendTop?pendHTML():''}${cb.list.length?`<div class="cb-list">${cb.list.map(row).join('')}</div>`:'<div class="note5">Nobody in the fight yet. Add the party and some monsters, roll initiative, then press Start.</div>'}
    <p class="hint">Damage to a character goes straight to their sheet (temporary hit points first) and they get a note. Monsters' hit points stay here. When you start, everyone in the fight switches to battle mode and sees this order${cb.show?'':' (turn on "Players can see this fight" to show them the whole order)'}.</p></div>`}
 function cbMonAskHTML(pre){const ms=Object.values(monCache()).sort((a,b)=>a.name.localeCompare(b.name));
   if(!ms.length)return `<div class="mbox"><h2>Add monsters</h2><p>You don't have any monsters yet. Make some in the Monsters tab first.</p><div class="mfoot"><button class="btn ghost" data-ma="cancel">Close</button><button class="btn primary" data-act="dmTab" data-v="mon">Go to Monsters</button></div></div>`;
@@ -8553,6 +8733,8 @@ function act19(el){const a=el.dataset.act,d=el.dataset,D=SY.dm;
     case 'dmInsp':{const v=(D.cards||{})[d.c]||{},on=!v.insp;dmBusy(giveTo(d.c,st=>{st.inspiration=on},()=>({insp:on}),on?'Inspiration given':'Inspiration taken').then(render));return true}
     case 'dmGive':openPanel('dmgive',dmGiveHTML(d.c));setTimeout(()=>{const i=$('#dgName'),m=$('#modal');if(i&&!(m&&m.contains(document.activeElement)))i.focus()},30);return true;
     case 'dmGiveGo':{const nm=String(($('#dgName')||{}).value||'').trim(),q=Math.max(1,Math.round(+(($('#dgQty')||{}).value)||1)),note=String(($('#dgNote')||{}).value||'').trim();if(!nm)return true;closeModal();
+      /* v35: an item with secrets arrives looking plain */
+      const tsec=lootItemFor(nm);if(secLive(tsec)){dmBusy(secGive(D.g,d.c,tsec,q,note).then(()=>{toast({label:'Gave '+nm,sub:'they see it as “'+secCover(tsec,!!tsec.sec.c,!!tsec.sec.m,tsec.sec).name+'”',total:'🔮',parts:[]});render()}),'Giving');return true}
       dmBusy(giveTo(d.c,st=>stAddItem(st,nm,q,note),null,'Gave '+nm+(q>1?' ×'+q:'')));return true}
     case 'dmCoins':openPanel('dmcoins',dmCoinsHTML(d.c));return true;
     case 'dmCoinsGo':{const co={},tk=!!D.coinTake;curKeys().forEach(k=>{const n=Math.abs(Math.round(+(($('#dc-'+k)||{}).value)||0));if(n)co[k]=tk?-n:n});closeModal();D.coinTake=false;if(!Object.keys(co).length)return true;
@@ -8692,6 +8874,10 @@ function dmReqHTML(){const D=SY.dm,R0=D.req||{},cards=D.cards||{};const list=Obj
    ${list.length||sec.length?'':'<p class="hint">Ask the players for a check or save; results come back here live.</p>'}
    ${sec.map(s=>`<div class="rq-c"><div><b>${esc(s.text)}</b> <span class="tag">secret</span> <span class="hint">${agoS(s.at)}</span></div><ul>${s.res.map(x=>`<li><b>${esc(x.nm)}</b> <span class="rq-t">${x.t}</span>${x.ok===true?' <span class="tag ok">pass</span>':x.ok===false?' <span class="tag bad">fail</span>':''}</li>`).join('')}</ul></div>`).join('')}
    ${list.map(([k,r])=>{const d=reqD(r),to=d.to==='*'?dmCardsList().map(([c])=>c):(d.to||[]);return `<div class="rq-c"><div><b>${esc(reqText(d))}</b>${d.note?` <span class="hint">· ${esc(d.note)}</span>`:''} <span class="hint">${agoS(r.at)}</span>${D.ro?'':` <button class="btn xs ghost" data-act="rqClose" data-id="${k}">Close</button>`}</div><ul>${to.map(c=>res(r,c)).join('')}</ul></div>`}).join('')}</section>`}
+/* the latest requests, on the Combat tab too */
+function dmReqMini(){const D=SY.dm,cards=D.cards||{};const L=Object.entries(D.req||{}).filter(([,r])=>{if(!r||!r.d)return false;const d=reqD(r);return !d.tag&&d.kind!=='rest'&&d.kind!=='init'&&Date.now()-(+r.at||0)<45*60000}).sort((a,b)=>(+b[1].at||0)-(+a[1].at||0)).slice(0,3);
+  if(!L.length)return '';return `<div class="rq-mini">${L.map(([k,r])=>{const d=reqD(r),to=d.to==='*'?dmCardsList().map(([c])=>c):(d.to||[]);
+    return `<div><b>🎲 ${esc(reqText(d))}</b> ${to.map(c=>{const v=(r.r||{})[c],nm=esc((cards[c]||{}).name||'?');return v?(v.skip?`<span class="chip">${nm}: skipped</span>`:`<span class="chip ${v.ok===true?'ok':v.ok===false?'bad':''}">${nm}: <b>${esc(v.t)}</b></span>`):`<span class="chip wait">${nm}: …</span>`}).join(' ')}${D.ro?'':` <button class="btn xs ghost" data-act="rqClose" data-id="${k}">Close</button>`}</div>`}).join('')}</div>`}
 function rqAskHTML(pre){const D=SY.dm,pcs=dmCardsList(),k=(M&&M.rq&&M.rq.kind)||pre||'save';
   return `<div class="mbox"><h2>Ask for a roll</h2><div class="seg rq-k">${[['save','Saving throw'],['check','Ability check'],['skill','Skill'],['init','Initiative'],['dice','Dice']].map(([v,l])=>`<button class="${k===v?'on':''}" data-act="rqKind" data-v="${v}">${l}</button>`).join('')}</div>
    ${k==='save'||k==='check'?`<label class="fl">Ability<select id="rqAb">${AB.map(a=>`<option value="${a}">${ABN[a]}</option>`).join('')}</select></label>`:''}
@@ -8710,7 +8896,10 @@ function rqSend(){const D=SY.dm,k=(M&&M.rq&&M.rq.kind)||'save',to=[...document.q
       const r=evalExpr((d.mode==='adv'?'2d20kh1':d.mode==='dis'?'2d20kl1':'1d20')+(bn?(bn>0?'+':'')+bn:''));return {nm:v.name||c,t:r.total,ok:d.dc?r.total>=d.dc:null}});
     (D.secret=D.secret||[]).unshift({text:reqText(d),at:Date.now(),res});closeModal();render();toast({label:'Secret '+reqText(d),sub:res.map(x=>x.nm+' '+x.t).join(' · '),total:'🤫',parts:[]});return}
   const id=mid('r');closeModal();dmBusy(SY.F.set(rf(`games/${D.g}/req/${id}`),{by:SY.user.uid,bn:syMe(),at:ts(),d:JSON.stringify(d)}).then(()=>toast({label:'Asked for '+reqText(d),sub:'results show up under Rolls',total:'🎲',parts:[]})),'Sending')}
-function dmReqIn(v){const D=SY.dm;if(!D)return;D.req=v||{};const cb=D.combat;let ch=false;
+function dmReqIn(v){const D=SY.dm;if(!D)return;const old=D.req,first=!D.reqSeen;D.reqSeen=true;D.req=v||{};const cb=D.combat;let ch=false;
+  /* v35: every answer pops up, whatever tab the DM is on */
+  if(!first)Object.entries(D.req).forEach(([k,r])=>{const d=reqD(r);if(!r||d.kind==='rest')return;Object.entries(r.r||{}).forEach(([c,x])=>{if(!x||x.skip||x.t==null)return;const o=((old||{})[k]||{}).r||{};if(o[c]&&o[c].t!=null)return;
+    toast({label:'🎲 '+(((D.cards||{})[c]||{}).name||x.nm||'A player')+': '+x.t,sub:reqText(d)+(x.ok===true?' · pass':x.ok===false?' · fail':'')+(x.n===20?' · nat 20':x.n===1?' · nat 1':''),total:String(x.t),parts:[]})})});
   Object.values(D.req).forEach(r=>{const d=reqD(r);if(d.kind!=='init')return;Object.entries(r.r||{}).forEach(([c,x])=>{if(x.skip||x.t==null)return;const row=cb.list.find(y=>y.k==='pc'&&y.c===c);const key=r.at+':'+c;D.initDone=D.initDone||{};if(row&&!D.initDone[key]){D.initDone[key]=1;if(row.init!==x.t){row.init=x.t;ch=true}}})});
   if(ch&&!D.ro){cbSortList();dmData('combat',cb)}let pc=false;try{pc=pendReqIn()}catch(e){}try{pc=chkReqIn()||pc}catch(e){}if(VIEW==='dm'||pc)dmSoon()}
 
@@ -8774,7 +8963,7 @@ function dmQuests(){const D=SY.dm,ro=D.ro,qs=(D.quests||[]).slice().sort((a,b)=>
 function rLibDice(){const L=S.diceLib||[];
   return `<div class="hint" style="margin-bottom:8px">Dice with any faces you like: a d6 that's mostly 1s with one ★, a fate die, a coin. Each face has a value (added to the total), a symbol, and what happens when it comes up. Use one in any roll by writing <code>1d[Star die]</code> or <code>2d[Fate die]+3</code>: item Use rolls, weapon damage, spells, features, and the DM's dice box. Changing a die changes it everywhere.</div>
    <div class="chips"><button class="btn sm primary" data-act="cdNew">+ New die</button><button class="btn sm" data-act="cdNew" data-v="star">+ Star die</button><button class="btn sm" data-act="cdNew" data-v="fate">+ Fate die</button><button class="btn sm" data-act="cdNew" data-v="coin">+ Coin</button></div>
-   ${L.map(d=>`<div class="lib-c"><div class="lib-h"><b>${esc(d.name)}</b>${libLockBtn('dice',libKey('dice',d))}<span class="tag">d${d.faces.length} · average ${Math.round(cdieAvg(d)*100)/100}</span><span class="sp"></span><button class="btn sm primary" data-act="cdRoll" data-id="${d.id}">Roll</button><button class="btn sm" data-act="cdEdit" data-id="${d.id}">Edit</button><button class="btn sm ghost danger" data-act="cdDel" data-id="${d.id}">Delete</button></div>
+   ${libHidCtl()?`<div class="chips">${libHidAllUI('dice')}</div>`:''}${L.map(d=>`<div class="lib-c ${d.hid?'hid':''}"><div class="lib-h"><b>${esc(d.name)}</b>${d.hid?'':libLockBtn('dice',libKey('dice',d))}${libHidUI('dice',d)}<span class="tag">d${d.faces.length} · average ${Math.round(cdieAvg(d)*100)/100}</span><span class="sp"></span><button class="btn sm primary" data-act="cdRoll" data-id="${d.id}">Roll</button><button class="btn sm" data-act="cdEdit" data-id="${d.id}">Edit</button><button class="btn sm ghost danger" data-act="cdDel" data-id="${d.id}">Delete</button></div>
      ${d.desc?`<div class="hint">${esc(d.desc)}</div>`:''}<div class="cd-faces">${d.faces.map(f=>`<span class="cd-f ${f.fx?'fx':''}" title="${esc(f.fx||'')}"><b>${esc(f.label)}</b>${f.v!==''&&f.v!=null&&String(f.v)!==String(f.label)?`<small>${esc(f.v)}</small>`:''}</span>`).join('')}</div>
      ${d.faces.some(f=>f.fx)?`<ul class="cd-fx">${d.faces.filter(f=>f.fx).map(f=>`<li><b>${esc(f.label)}</b>: ${esc(f.fx)}</li>`).join('')}</ul>`:''}</div>`).join('')||'<p class="hint">No custom dice yet.</p>'}`}
 function cdEdHTML(){const d=M.die;return `<div class="mbox"><h2>${M.isNew?'New die':'Edit '+esc(d.name)}</h2><label class="fl">Name (used as 1d[Name])<input data-dd="name" value="${esc(d.name)}"></label><label class="fl">Description<input data-dd="desc" value="${esc(d.desc||'')}" placeholder="What it's for"></label>
@@ -8901,7 +9090,7 @@ function tbShopsHTML(){let shops=[];try{shops=JSON.parse(SY.tb.pub.shops.d)}catc
 function dmPartyTools(){const D=SY.dm;if(D.ro)return '';const p=poolNorm(D.pool);
   return `<section class="dm-quick"><h3>Party tools</h3><div class="chips"><button class="btn sm" data-act="ptRest" data-v="short">Short rest for everyone</button><button class="btn sm" data-act="ptRest" data-v="long">Long rest for everyone</button>
    <button class="btn sm" data-act="ptXp">Award XP…</button><button class="btn sm ghost" data-act="ptMile">Milestone: level up everyone</button><button class="btn sm" data-act="ptPool">💰 Party treasure${p.items.length?' · '+p.items.length+' items':''}</button></div>
-   <p class="hint">Rests go out as requests: each player takes the rest on their own sheet (spending hit dice and so on).</p></section>`}
+   <p class="hint">Rests go out as requests: each player takes the rest on their own sheet (spending hit dice and so on).</p>${permHTML()}</section>`}
 function dmWhisper(c){const D=SY.dm,ml=msgList((D.msg||{})[c]);return `<section class="dm-quick"><h3>Whisper</h3><div class="wh-th sm">${ml.slice(-12).map(m=>`<div class="wh-m ${m.fr==='dm'?'me':''}"><div>${m.all?'<span class="tag">📣 to everyone</span> ':''}${txtB(m.t)}</div><small>${esc(m.fr==='dm'?'You':m.bn||'Player')} · ${agoS(m.at)}${m.fr==='dm'&&m.seen?' · seen':''}</small></div>`).join('')||'<p class="hint">Private messages with this player. Nobody else sees them.</p>'}</div>
   ${D.ro?'':`<div class="wh-in"><textarea id="dwT" rows="2" placeholder="Psst…"></textarea><button class="btn primary" data-act="dwSend" data-c="${c}">Send</button></div>`}</section>`}
 function msgUnread(c){const D=SY.dm;return msgList((D.msg||{})[c]).filter(m=>m.fr==='pc'&&!m.seen).length}
@@ -8965,8 +9154,14 @@ function dmTime(){const D=SY.dm,ro=D.ro,c=D.cal||(D.cal=calNorm(null)),p=calPart
    <details class="me-sec"><summary>Calendar</summary><div class="chips">${Object.entries(CALP).map(([k,v])=>`<button class="btn xs" data-act="tmPreset" data-v="${k}">${esc(v.name)}</button>`).join('')}</div>
     <div class="me-g"><label class="fl">Era<input id="tcE" value="${esc(c.era)}" placeholder="DR"></label><label class="fl">First year<input id="tcY" type="number" value="${c.year}"></label><label class="fl wide">Months (name: days, one per line)<textarea id="tcM" rows="6">${esc(c.months.map(m=>m[0]+': '+m[1]).join('\n'))}</textarea></label></div><button class="btn sm" data-act="tmCal">Save calendar</button></details>`}
    <section class="dm-quick"><h3>Events</h3>${ro?'':`<div class="me-row"><input id="teT" class="grow" placeholder="The Feast of the Moon"><label class="fl in">in days<input id="teD" type="number" min="0" value="1" style="width:64px"></label><label class="chk"><input type="checkbox" id="teS"> players know</label><button class="btn sm" data-act="teAdd">Add</button></div>`}
-    ${up.map(e=>`<div class="lt-row"><b>${esc(calText(c,e.t,true))}</b> ${esc(e.text)} ${e.shown?'<span class="tag">players know</span>':''}<span class="sp"></span><span class="hint">in ${durText(e.t-c.t)}</span>${ro?'':`<button class="btn xs ghost danger" data-act="teDel" data-id="${e.id}">✕</button>`}</div>`).join('')||'<p class="hint">Nothing coming up.</p>'}
-    ${past.length?`<details><summary class="hint">Past</summary>${past.map(e=>`<div class="hint">${esc(calText(c,e.t,true))} · ${esc(e.text)}</div>`).join('')}</details>`:''}</section></div>`}
+    ${up.map(e=>`<div class="lt-row"><b>${esc(calText(c,e.t,true))}</b> ${esc(e.text)} ${e.shown?'<span class="tag">players know</span>':''}<span class="sp"></span><span class="hint">in ${durText(e.t-c.t)}</span>${ro?'':`<button class="btn xs ghost" data-act="teEdit" data-id="${e.id}">Edit</button><button class="btn xs ghost danger" data-act="teDel" data-id="${e.id}" aria-label="Delete">✕</button>`}</div>`).join('')||'<p class="hint">Nothing coming up.</p>'}
+    ${past.length?`<details><summary class="hint">Past</summary>${past.map(e=>`<div class="lt-row hint">${esc(calText(c,e.t,true))} · ${esc(e.text)}${e.shown?' <span class="tag">players know</span>':''}<span class="sp"></span>${ro?'':`<button class="btn xs ghost" data-act="teEdit" data-id="${e.id}">Edit</button>`}</div>`).join('')}</details>`:''}</section></div>`}
+/* v35: change an event after it's made */
+function teEditHTML(e){const c=SY.dm.cal,p=calParts(c,e.t);
+  return `<div class="mbox"><h2>Edit event</h2><label class="fl">What happens<input id="teeT" value="${esc(e.text)}" maxlength="200"></label>
+   <div class="me-g"><label class="fl">Day<input id="teeD" type="number" min="1" value="${p.d}"></label><label class="fl">Month<select id="teeM">${c.months.map((m,i)=>`<option value="${i}" ${i===p.m?'selected':''}>${esc(m[0])}</option>`).join('')}</select></label><label class="fl">Year<input id="teeY" type="number" value="${p.y}"></label><label class="fl">Hour<input id="teeH" type="number" min="0" max="23" value="${p.h}"></label><label class="fl">Minute<input id="teeN" type="number" min="0" max="59" value="${p.mn}"></label></div>
+   <label class="chk"><input type="checkbox" id="teeS" ${e.shown?'checked':''}> Players know about it (it shows on their calendar)</label>
+   <div class="mfoot"><button class="btn ghost danger" data-act="teDel" data-id="${e.id}">Delete</button><span class="chips"><button class="btn" data-ma="cancel">Cancel</button><button class="btn primary" data-act="teSave" data-id="${e.id}">Save</button></span></div></div>`}
 function tmMove(m){const D=SY.dm,c=D.cal,before=c.t;c.t=Math.max(0,c.t+m);dmData('cal',c);calPub();const hit=c.ev.filter(e=>e.t>before&&e.t<=c.t);hit.forEach(e=>toast({label:'📅 '+e.text,sub:calText(c,e.t),total:'📅',parts:[]}));render()}
 
 /* ===== library history ===== */
@@ -8996,7 +9191,7 @@ function act21(el){const a=el.dataset.act,d=el.dataset,D=SY.dm;
       const e=activeLink();if(!e)return true;syBusy(histGet(e.link.g,e.link.c,d.k).then(data=>{stReplace(S,data);save();closeModal();render();toast({label:'Restored an earlier version',sub:'saving it online now',total:'↺',parts:[]})}),'Restoring');return true}
     /* party treasure */
     case 'plTake':{const e=activeLink(),q=Math.max(1,Math.round(+(($('#plq-'+d.id)||{}).value)||1));if(!e)return true;let got=null;
-      syBusy(poolTx(e.link.g,p=>{const it=p.items.find(x=>x.id===d.id);if(!it||it.qty<q)return false;it.qty-=q;if(it.qty<=0)p.items=p.items.filter(x=>x!==it);got=Object.assign({},it);poolLog(p,S.name||syMe(),'took '+it.name+' ×'+q)}).then(()=>{stAddTpl(S,got.tpl||got.name,q,got.note||'');save();flushSave();render();$('#modal').innerHTML=poolHTML(false)}),'Taking');return true}
+      syBusy(poolTx(e.link.g,p=>{const it=p.items.find(x=>x.id===d.id);if(!it||it.qty<q)return false;it.qty-=q;if(it.qty<=0)p.items=p.items.filter(x=>x!==it);got=Object.assign({},it);poolLog(p,S.name||syMe(),'took '+it.name+' ×'+q)}).then(()=>{invAllow();stAddTpl(S,got.tpl||got.name,q,got.note||'');save();flushSave();render();$('#modal').innerHTML=poolHTML(false)}),'Taking');return true}
     case 'plPut':{const e=activeLink(),id=dmVal('#plPut'),q=Math.max(1,Math.round(+dmVal('#plPq')||1)),it=S.items.find(x=>x.id===id);if(!e||!it)return true;if(qtyNum(it.qty)<q){toast({label:'You only have '+it.qty,sub:'',total:'!',parts:[]});return true}
       const tpl=JSON.parse(JSON.stringify(it));delete tpl.id;tpl.equipped=false;
       syBusy(poolTx(e.link.g,p=>{const ex=p.items.find(x=>nk(x.name)===nk(it.name)&&JSON.stringify(x.tpl||null)===JSON.stringify(tpl));if(ex)ex.qty+=q;else p.items.push({id:mid('p'),name:it.name,qty:q,pic:it.pic||'',tpl});poolLog(p,S.name||syMe(),'put in '+it.name+' ×'+q)}).then(()=>{const left=qtyNum(it.qty)-q;if(left<=0)S.items=S.items.filter(x=>x!==it);else setQty(it,left);save();flushSave();render();$('#modal').innerHTML=poolHTML(false)}),'Putting in');return true}
@@ -9006,7 +9201,7 @@ function act21(el){const a=el.dataset.act,d=el.dataset,D=SY.dm;
         syBusy(poolTx(D.g,p=>{for(const k in co){if((+p.coins[k]||0)<co[k])return false}for(const k in co)p.coins[k]-=share[k]*list.length;poolLog(p,'DM','gave out '+coinTxt(co))}).then(()=>Promise.all(list.map(c=>dmApply(c,st=>stAddCoins(st,share),null)))).then(()=>{$('#modal').innerHTML=poolHTML(true)}),'Giving');return true}
       const e=activeLink();if(!e)return true;if(inn){for(const k in co)if((+S.money[k]||0)<co[k]){toast({label:'You don\'t have '+coinLong(k,co[k]),sub:'',total:'!',parts:[]});return true}}
       syBusy(poolTx(e.link.g,p=>{if(!inn)for(const k in co)if((+p.coins[k]||0)<co[k])return false;for(const k in co)p.coins[k]=(+p.coins[k]||0)+(inn?co[k]:-co[k]);poolLog(p,S.name||syMe(),(inn?'put in ':'took ')+coinTxt(co))})
-        .then(()=>{for(const k in co)S.money[k]=(+S.money[k]||0)+(inn?-co[k]:co[k]);save();flushSave();render();$('#modal').innerHTML=poolHTML(false)}),inn?'Putting in':'Taking');return true}
+        .then(()=>{invAllow();for(const k in co)S.money[k]=(+S.money[k]||0)+(inn?-co[k]:co[k]);save();flushSave();render();$('#modal').innerHTML=poolHTML(false)}),inn?'Putting in':'Taking');return true}
     case 'plGive':{const c=dmVal('#plTo-'+d.id);let got=null;if(!c)return true;syBusy(poolTx(D.g,p=>{const it=p.items.find(x=>x.id===d.id);if(!it)return false;got=Object.assign({},it);p.items=p.items.filter(x=>x!==it);poolLog(p,'DM','gave '+it.name+' ×'+it.qty+' to '+(((D.cards||{})[c]||{}).name||'?'))})
       .then(()=>dmApply(c,st=>stAddTpl(st,got.tpl||got.name,got.qty,got.note||''),null)).then(()=>{$('#modal').innerHTML=poolHTML(true)}),'Giving');return true}
     /* DM party tools */
@@ -9049,7 +9244,11 @@ function act21(el){const a=el.dataset.act,d=el.dataset,D=SY.dm;
     case 'tmPreset':{const p=CALP[d.v];if(!p)return true;const c=D.cal;c.months=JSON.parse(JSON.stringify(p.months));c.era=p.era;c.year=p.year;dmData('cal',c);calPub();render();return true}
     case 'tmCal':{const c=D.cal,ms=dmVal('#tcM').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const m=l.match(/^(.+?)\s*[:,]\s*(\d+)$/);return m?[m[1].trim(),Math.max(1,+m[2])]:[l,30]});if(ms.length)c.months=ms;c.era=dmVal('#tcE');c.year=+dmVal('#tcY')||c.year;dmData('cal',c);calPub();render();return true}
     case 'teAdd':{const c=D.cal,t=dmVal('#teT').trim();if(!t)return true;c.ev.push({id:mid('e'),t:c.t+Math.max(0,+dmVal('#teD')||0)*1440,text:t,shown:!!($('#teS')||{}).checked});dmData('cal',c);calPub();render();return true}
-    case 'teDel':{const c=D.cal;c.ev=c.ev.filter(e=>e.id!==d.id);dmData('cal',c);calPub();render();return true}
+    case 'teDel':{const c=D.cal;c.ev=c.ev.filter(e=>e.id!==d.id);dmData('cal',c);calPub();if(M&&M.kind==='teEdit')closeModal();render();return true}
+    case 'teEdit':{const e=(D.cal.ev||[]).find(x=>x.id===d.id);if(e)openPanel('teEdit',teEditHTML(e));return true}
+    case 'teSave':{const c=D.cal,e=(c.ev||[]).find(x=>x.id===d.id);if(!e)return true;const t=dmVal('#teeT').trim();if(!t){const i=$('#teeT');if(i)i.focus();return true}
+      e.text=t.slice(0,200);e.t=calFrom(c,+dmVal('#teeY')||c.year,+dmVal('#teeM')||0,Math.max(1,+dmVal('#teeD')||1),Math.min(23,+dmVal('#teeH')||0),Math.min(59,+dmVal('#teeN')||0));e.shown=!!($('#teeS')||{}).checked;
+      dmData('cal',c);calPub();closeModal();render();toast({label:'Event saved',sub:calText(c,e.t,true)+' · '+e.text,total:'📅',parts:[]});return true}
     /* library guard and history */
     case 'libReset':if(d.ok||!libTarget())return false;openPanel('libreset',`<div class="mbox"><h2>Restore defaults for everyone in the game?</h2><p>This library is shared by every character in this game. Restoring the defaults replaces it for <b>everyone in the game</b>, and homebrew entries in this section are removed for them too. Other games aren't touched.</p><p class="hint">If it goes wrong, the DM can put things back from Library history.</p><div class="mfoot"><button class="btn ghost" data-ma="cancel">Cancel</button><button class="btn danger" data-act="libResetGo" data-v="${esc(d.v)}">Restore defaults for everyone</button></div></div>`);return true;
     case 'libResetGo':closeModal();act({dataset:{act:'libReset',v:d.v,ok:'1',sure:'1'},closest:()=>null,textContent:''});return true;
@@ -9150,7 +9349,7 @@ function startBattle(){
 }
 function act(el){const U=undoOpen(el);try{return act0(el)}finally{undoClose(U)}}
 function act0(el){
-  if(act33(el)||act31(el)||act30(el)||act29(el)||act28(el)||act27(el)||act26(el)||act25(el)||act24(el)||act23(el)||act22(el)||act21(el)||act20(el)||act19(el)||act18(el)||act17(el)||act16(el)||act15(el)||act14(el)||act13(el)||act12(el)||act11(el)||act10(el)||act9(el)||act8(el)||act7(el)||act6(el)||act5(el)||act2(el))return;
+  if(act35(el)||act34(el)||act33(el)||act31(el)||act30(el)||act29(el)||act28(el)||act27(el)||act26(el)||act25(el)||act24(el)||act23(el)||act22(el)||act21(el)||act20(el)||act19(el)||act18(el)||act17(el)||act16(el)||act15(el)||act14(el)||act13(el)||act12(el)||act11(el)||act10(el)||act9(el)||act8(el)||act7(el)||act6(el)||act5(el)||act2(el))return;
   const a=el.dataset.act,d=el.dataset;
   switch(a){
     case 'tab':S.ui.tab=d.v;break;
@@ -9161,10 +9360,10 @@ function act0(el){
     case 'drawer':S.ui.drawer=!S.ui.drawer;break;
     case 'dtab':S.ui.dtab=d.v;break;
     case 'insp':S.inspiration=!S.inspiration;break;
-    case 'flip':setPath(S,d.p,!getPath(S,d.p));break;
+    case 'flip':if(offTurn()&&/^turn\.(action|bonus)$/.test(d.p)){toast({label:OFFT,sub:'your DM runs this fight',total:'⏳',parts:[]});return true}setPath(S,d.p,!getPath(S,d.p));break;
     case 'rollCheck':return d20Roll(ABN[d.ab]+' check',C.check[d.ab],{event:'check',ctx:{ab:d.ab}});
     case 'rollSave':return d20Roll(ABN[d.ab]+' save',C.save[d.ab],{event:'save',ctx:{ab:d.ab}});
-    case 'rollSkill':{const k=C.skills[d.id];return d20Roll(k.name+' check',k,{event:'check',ctx:{ab:k.ab}})}
+    case 'rollSkill':{const k=C.skills[d.id];return d20Roll(k.name+' check',k,{event:'check',ctx:{ab:k.ab,sk:d.id}})}
     case 'rollInit':return d20Roll('Initiative',C.init,{event:'init',ctx:{ab:'dex'},after:e=>{if(S.battle.on)setSelfInit(e.total)}});
     case 'saveProf':S.saveProf[d.ab]=!S.saveProf[d.ab];break;
     case 'cycleSkill':{
