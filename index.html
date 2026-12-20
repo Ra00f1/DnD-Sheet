@@ -2011,6 +2011,15 @@ html.sky .m-nav{background:color-mix(in srgb,var(--panel) 88%,transparent);borde
 /* v40: rain and snow are drawn on a canvas; the old patterns stay only as a fallback */
 #sky .sk-cv{inset:0;pointer-events:none}
 #sky.pxon .sk-pr,#sky.pxon .sk-fl{display:none}
+
+/* v41: clouds made of soft puffs in a few shapes; each layer drifts exactly one tile, so nothing is cut and the loop never jumps */
+#sky .sk-cl{top:3%;height:260px;background-image:radial-gradient(ellipse 64px 30px at 128px 96px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 78px 40px at 170px 78px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 72px 38px at 224px 82px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 56px 28px at 268px 96px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 96px 30px at 190px 102px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 40px 20px at 86px 102px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 36px 18px at 308px 102px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 72px 32px at 552px 158px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 88px 42px at 602px 148px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 82px 50px at 662px 135px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 88px 40px at 720px 152px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 138px 32px at 645px 168px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 50px 22px at 775px 165px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 42px 20px at 500px 168px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 81px 27px at 974px 66px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 63px 31px at 1019px 57px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 54px 23px at 1060px 67px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 36px 16px at 929px 73px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 36px 16px at 1100px 73px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 108px 22px at 1010px 75px,var(--cl-c) 38%,transparent 70%);background-size:1200px 260px;background-repeat:repeat-x;animation:skCl1 320s linear infinite}
+#sky .sk-cl2{top:20%;height:180px;opacity:calc(var(--cl-o,0)*.75);background-image:radial-gradient(ellipse 41px 18px at 121px 94px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 49px 24px at 149px 89px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 46px 28px at 183px 82px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 49px 22px at 215px 91px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 77px 18px at 173px 100px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 28px 13px at 246px 98px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 24px 11px at 92px 100px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 54px 26px at 507px 60px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 66px 34px at 543px 45px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 61px 32px at 589px 49px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 48px 24px at 626px 60px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 82px 26px at 560px 66px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 34px 17px at 472px 66px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 31px 15px at 660px 66px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 50px 16px at 758px 122px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 38px 19px at 786px 117px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 33px 14px at 811px 123px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 22px 10px at 730px 127px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 22px 10px at 835px 127px,var(--cl-c) 38%,transparent 70%),radial-gradient(ellipse 66px 13px at 780px 128px,var(--cl-c) 38%,transparent 70%);background-size:880px 180px;background-repeat:repeat-x;animation:skCl2 470s linear infinite reverse;filter:blur(1.5px)}
+@keyframes skCl1{to{background-position:1200px 0}}@keyframes skCl2{to{background-position:880px 0}}
+#sky[data-pr=wind] .sk-cl{animation-duration:90s}#sky[data-pr=wind] .sk-cl2{animation-duration:130s}
+/* a cloud deck for overcast skies, rain and storms */
+#sky .sk-ov{left:0;right:0;top:0;height:62%;opacity:var(--ov-o,0);transition:opacity 2s;background:linear-gradient(180deg,var(--cl-c) 0%,color-mix(in srgb,var(--cl-c) 70%,transparent) 38%,transparent 100%)}
+#sky[data-scn=cave] .sk-ov{display:none}
 </style>
 </head>
 <body>
@@ -2138,7 +2147,7 @@ npcs:'Mathew Russ (Şeytan)\nMadam Flora (Madam Coco)\nThomas (Fancy Cloth Shop 
 letters:'Letter (ethedel family attack order to light shield and they have gidted 500 gold in return)\n\nLetter assasians (our names, our road, the dagger, and they should get it back and do not give them to the etedal family.)',
 places:'',general:''},
 d20:Array(21).fill(0),log:[],
-ui:{tab:'actions',actFilter:'all',featFilter:'all',mode:'normal',drawer:false,dtab:'roll',hideZero:false,invSearch:'',bag:{20:1},bagMod:0,expr:'',custSides:'',hpAmt:'',condIn:'',theme:'auto',skin:'classic',anim:true,speed:'normal',sound:false,battleFx:true,autoInit:true,sky:true,skyK:'soft',scm:'color',noteSel:'',noteQ:'',noteCat:'all',mtab:'overview',hpTab:'',cf:{name:'',side:'enemy',init:'',mod:'',count:1,hp:'',ac:''},coinWt:true,encumb:false,libTab:'cond',craftN:{},addCls:'tpl_fighter'},
+ui:{tab:'actions',actFilter:'all',featFilter:'all',mode:'normal',drawer:false,dtab:'roll',hideZero:false,invSearch:'',bag:{20:1},bagMod:0,expr:'',custSides:'',hpAmt:'',condIn:'',theme:'auto',skin:'classic',anim:true,speed:'normal',sound:false,battleFx:true,autoInit:true,sky:true,skyK:'soft',scf:'dm',noteSel:'',noteQ:'',noteCat:'all',mtab:'overview',hpTab:'',cf:{name:'',side:'enemy',init:'',mod:'',count:1,hp:'',ac:''},coinWt:true,encumb:false,libTab:'cond',craftN:{},addCls:'tpl_fighter'},
 conc:'',concDC:0,concQ:[],hitReady:{},fight:{counts:{},turn:{}},battle:blankBattle()};
 if(typeof CHAR_PRE==='function')CHAR_PRE(D);
 D.noteEntries=notesFromOld(D.notes);
@@ -2753,7 +2762,7 @@ const FSTYLE_LV={fighter:1,paladin:2,ranger:2};
 
 /* ---------- state ---------- */
 let S=null,C={},saveT=null;
-const BUILD='v41';
+const BUILD='v42';
 /* objects keyed by ids or dice: take the saved one as it is, never fill it in from the defaults */
 const MAPS=new Set(['skillProf','hitReady','fight','ui.bag','ui.craftN','ui.miVar','ui.open','ui.mif','ui.spf','slots.used','slots.ov']);
 function mergeDefaults(d,s,p){
@@ -4647,14 +4656,14 @@ async function tabPut(t){t=tabNorm(t);await SY.F.set(rf('dmlib/tab/'+t.id),{d:JS
 const CALP={harptos:{name:'Harptos (Forgotten Realms)',era:'DR',year:1492,months:[['Hammer',30],['Alturiak',30],['Ches',30],['Tarsakh',30],['Mirtul',30],['Kythorn',30],['Flamerule',30],['Eleasis',30],['Eleint',30],['Marpenoth',30],['Uktar',30],['Nightal',30]]},
   greg:{name:'Gregorian months',era:'',year:1,months:[['January',31],['February',28],['March',31],['April',30],['May',31],['June',30],['July',31],['August',31],['September',30],['October',31],['November',30],['December',31]]},
   simple:{name:'12 months of 30 days',era:'',year:1,months:Array.from({length:12},(x,i)=>['Month '+(i+1),30])}};
-function calNorm(c){c=isObj(c)?c:{};const p=CALP.harptos;return {t:+c.t||480,era:c.era!=null?c.era:p.era,year:+c.year||p.year,months:Array.isArray(c.months)&&c.months.length?c.months:p.months,ev:Array.isArray(c.ev)?c.ev.filter(isObj):[],w:wxNorm(c.w),run:runNorm(c.run),sc:scnKey(c.sc)}}
+function calNorm(c){c=isObj(c)?c:{};const p=CALP.harptos;return {t:+c.t||480,era:c.era!=null?c.era:p.era,year:+c.year||p.year,months:Array.isArray(c.months)&&c.months.length?c.months:p.months,ev:Array.isArray(c.ev)?c.ev.filter(isObj):[],w:wxNorm(c.w),run:runNorm(c.run),sc:scnKey(c.sc),sm:c.sm==='sil'?'sil':'color'}}
 function calParts(c,t){const yd=c.months.reduce((a,m)=>a+(+m[1]||30),0);let day=Math.floor(t/1440),min=t-day*1440;const y=Math.floor(day/yd);day-=y*yd;let mi=0;
   while(mi<c.months.length&&day>=(+c.months[mi][1]||30)){day-=+c.months[mi][1]||30;mi++}return {y:c.year+y,m:mi,d:day+1,h:Math.floor(min/60),mn:min%60}}
 function calText(c,t,short){const p=calParts(c,t),mo=(c.months[p.m]||['?'])[0];return `${p.d} ${mo} ${p.y}${c.era?' '+c.era:''}${short?'':', '+String(p.h).padStart(2,'0')+':'+String(p.mn).padStart(2,'0')}`}
 function calFrom(c,y,m,d,h,mn){const yd=c.months.reduce((a,x)=>a+(+x[1]||30),0);let days=(y-c.year)*yd;for(let i=0;i<m;i++)days+=+c.months[i][1]||30;return Math.max(0,(days+d-1)*1440+h*60+mn)}
 function calPub(){const D=SY.dm,c=D.cal;pubSave('cal',calPubObj(c))}
 /* player side: time moved on, count down timers */
-function calTick(pub){if(SY.tb&&pub&&pub.d!==SY.tb.calD){SY.tb.calD=pub.d;SY.tb.calRecv=Date.now()}const e=activeLink();if(!e||!pub)return;let c;try{c=JSON.parse(pub.d)}catch(x){return}const t=+c.t||0,flow=isObj(c.run)&&c.run.on,rate=flow?(+c.run.r||1):0;
+function calTick(pub){if(SY.tb&&pub&&pub.d!==SY.tb.calD){SY.tb.calD=pub.d;SY.tb.calRecv=Date.now();setTimeout(()=>{try{skyApply()}catch(e){}},0)}const e=activeLink();if(!e||!pub)return;let c;try{c=JSON.parse(pub.d)}catch(x){return}const t=+c.t||0,flow=isObj(c.run)&&c.run.on,rate=flow?(+c.run.r||1):0;
   if(S.calT==null){S.calT=t;save();return}if(t<=+S.calT){if(t<+S.calT){S.calT=t;save()}return}
   const dm=t-(+S.calT);S.calT=t;const ended=tickTimers(dm*10);save();const small=flow&&dm<=rate*.75+2;if(small&&!ended.length)return;
   if(small){toast({label:'⏱ Time ran out: '+ended.join(', '),sub:calText(calNorm(c),t),total:'🕰',parts:[]});return}
@@ -7107,7 +7116,7 @@ function clkOnClose(){const D=SY.dm;if(!D||D.ro||!D.cal||!D.cal.run||!D.cal.run.
   try{SY.F.set(rf(`games/${D.g}/dm/cal`),{d:D.calS,at:ts()}).catch(()=>{});SY.F.set(rf(`games/${D.g}/pub/cal`),{d:JSON.stringify(calPubObj(c)),at:ts()}).catch(()=>{})}catch(e){}}
 window.addEventListener('pagehide',()=>{try{clkOnClose()}catch(e){}});
 function calPubObj(c){const o={t:c.t,era:c.era,year:c.year,months:c.months,ev:c.ev.filter(e=>e.shown).map(e=>({t:e.t,text:e.text}))};
-  const w=c.w;if(w&&w.k&&!w.hid)o.w={k:w.k,temp:w.temp,note:w.note};if(c.run&&c.run.on)o.run={on:true,r:c.run.r};o.sc=scnKey(c.sc);return o}
+  const w=c.w;if(w&&w.k&&!w.hid)o.w={k:w.k,temp:w.temp,note:w.note};if(c.run&&c.run.on)o.run={on:true,r:c.run.r};o.sc=scnKey(c.sc);o.sm=c.sm==='sil'?'sil':'color';return o}
 /* players: the date the DM published, moved on by the clock if it's running */
 function calPubLive(){const T=SY.tb;if(!T||!T.pub||!T.pub.cal||!activeLink())return null;let c=null;try{c=JSON.parse(T.pub.cal.d)}catch(x){}if(!isObj(c))return null;
   const C2=calNorm(c);let t=+c.t||0;const r=isObj(c.run)&&c.run.on?c.run:null;if(r){const el=Math.max(0,Math.min(CLK_CAP,Date.now()-(T.calRecv||Date.now())));t+=el/60000*(+r.r||1)}
@@ -7142,13 +7151,13 @@ function skyHF(src){if(src){const m=((src.t%1440)+1440)%1440;return {h:m/60,f:ca
   const d=new Date(),y0=new Date(d.getFullYear(),0,1);return {h:d.getHours()+d.getMinutes()/60,f:Math.min(.999,(d-y0)/(365.25*864e5)),wk:''}}
 function skyOn(){if(document.documentElement.classList.contains('hc'))return false;return VIEW==='dm'?dmUI().sky!==false:!!(typeof S!=='undefined'&&S&&S.ui&&S.ui.sky!==false)}
 function skyEl(){let el=document.getElementById('sky');if(el)return el;el=document.createElement('div');el.id='sky';el.setAttribute('aria-hidden','true');
-  el.innerHTML='<div class="sk-g"></div><div class="sk-st"></div><div class="sk-sun"></div><div class="sk-moon"><i></i></div><div class="sk-cl"></div><div class="sk-cl sk-cl2"></div><div class="sk-heat"></div><div class="sk-land"></div><div class="sk-fog"></div><div class="sk-pr"></div><div class="sk-fl"></div>'+
+  el.innerHTML='<div class="sk-g"></div><div class="sk-st"></div><div class="sk-sun"></div><div class="sk-moon"><i></i></div><div class="sk-ov"></div><div class="sk-cl"></div><div class="sk-cl sk-cl2"></div><div class="sk-heat"></div><div class="sk-land"></div><div class="sk-fog"></div><div class="sk-pr"></div><div class="sk-fl"></div>'+
    '<div class="sk-scrim"></div>';
   document.body.prepend(el);return el}
 let SKY_K='';
 function skyApply(){const R0=document.documentElement,on=skyOn();R0.classList.toggle('sky',on);if(!on){SKY_K='';try{pxSet('')}catch(e){}return}
   const src=skySrc(),q=skyHF(src),st=skyState(q.h,q.f),full=(VIEW==='dm'?dmUI().skyK:(S.ui.skyK||'soft'))==='full';R0.classList.toggle('sky-full',full);
-  const scn=scnKey(src&&src.c?src.c.sc:'hills'),mode=(VIEW==='dm'?dmUI().scm:S.ui.scm)==='sil'?'sil':'color';R0.classList.toggle('sky-sil',mode==='sil');
+  const scn=scnKey(src&&src.c?src.c.sc:'hills'),mode=scnModeNow();R0.classList.toggle('sky-sil',mode==='sil');
   const lw=innerWidth,lh=scn==='cave'?SKY_WH[1]:Math.max(260,SKY_WH[1]*.6),LW=Math.round(lw/lh*500/40)*40;
   const key=[Math.round(q.h*60),Math.round(q.f*200),q.wk,full,VIEW,scn,mode,LW].join('|');if(key===SKY_K&&document.getElementById('sky'))return;SKY_K=key;
   const el=skyEl(),[top,bot]=skyCols(st.e),wx=WXF[q.wk]||WXF.clear,lit=Math.max(0,Math.min(1,(st.e+.15)/.5)),gl=wx[1];
@@ -7158,7 +7167,7 @@ function skyApply(){const R0=document.documentElement,on=skyOn();R0.classList.to
   const days=src?Math.floor(src.t/1440):(Date.now()-947182440000)/864e5,ph=src?((days%30)+30)%30/30:((days%29.53)+29.53)%29.53/29.53;
   const P={'--sk-t':rgb3(top),'--sk-m':rgb3(mid),'--sk-b':rgb3(bot),'--sun-x':X(st.day?st.p:0),'--sun-y':Y(st.day?st.e:-.2),'--sun-o':(st.day?1-gl*.85:0).toFixed(2),'--sun-c':rgb3(sunC),
     '--moon-x':X(st.day?0:st.p),'--moon-y':Y(st.day?-.2:-st.e),'--moon-o':(st.day?0:(1-gl*.8)*Math.min(1,-st.e*4)*Math.min(1,.08+1.3*(1-Math.abs(1-2*ph)))).toFixed(2),'--moon-c':rgb3(nightC),'--moon-s':((ph<.5?-ph*2:2-ph*2)*100).toFixed(1)+'%',
-    '--st-o':Math.max(0,Math.min(1,(-st.e-.05)*3)*(1-gl)).toFixed(2),'--cl-o':wx[0].toFixed(2),'--cl-c':rgb3(lerp3(lerp3([28,32,48],[226,232,240],lit),[110,116,128],gl*.6)),
+    '--st-o':Math.max(0,Math.min(1,(-st.e-.05)*3)*(1-gl)).toFixed(2),'--cl-o':wx[0].toFixed(2),'--ov-o':Math.max(0,(wx[0]-.4)*1.15).toFixed(2),'--cl-c':rgb3(lerp3(lerp3([28,32,48],[226,232,240],lit),[110,116,128],gl*.6)),
     '--gl':(1-gl*.45).toFixed(2),'--gs':(1-gl*.7).toFixed(2),'--fog-o':wx[3].toFixed(2),'--heat-o':wx[4].toFixed(2)};
   for(const k in P)el.style.setProperty(k,P[k]);el.dataset.pr=wx[2];el.dataset.tod=st.tod;el.dataset.scn=scn;
   /* the land: drawn once per scene and width, lit by colors that follow the time and weather */
@@ -7195,13 +7204,13 @@ function dmSetHTML(){const u=dmUI(),D=SY.dm;
   const r=(k,l,opts,hint)=>`<div class="fld set"><label>${l}</label><div class="seg">${opts.map(([v,t])=>`<button class="${String(u[k])===String(v)?'on':''}" data-act="dmUISet" data-k="${k}" data-v="${v}">${t}</button>`).join('')}</div>${hint?`<div class="hint">${hint}</div>`:''}</div>`;
   return `<div class="mbox dm-set"><h2>⚙ DM screen settings</h2><div class="h">On this device</div>
   ${r('sky','Day and night background',[['true','On'],['false','Off']],'The page behind everything shows the time in your game: the sun and moon move, stars come out at night, and the weather shows too.')}
-  ${u.sky!==false?r('skyK','Background strength',[['soft','Soft'],['full','Strong']])+r('scm','Scenery',[['color','Colored'],['sil','Silhouette']],'You pick the scenery for the game on the Time tab; this only changes how it looks on this device.'):''}
+  ${u.sky!==false?r('skyK','Background strength',[['soft','Soft'],['full','Strong']]):''}
   ${r('zoom','Text size',[['1','Normal'],['1.1','Large'],['1.2','Larger']],'Bigger text is easier to read across the table.')}
   ${r('open','Open the DM screen on',[['home','Overview'],['last','The tab I used last']])}
   ${r('anim','Dice animation for public rolls',[['true','On'],['false','Off']])}
   ${r('rq','A pop-up for every roll a player sends',[['true','On'],['false','Off']],'Off: answers still show on the Combat tab and under Rolls.')}
   ${r('fp','Pause the game clock during fights',[['true','Yes'],['false','No']],'When a fight starts the clock stops, and it starts again when the fight ends.')}
-  ${D&&!D.ro?`<div class="h">For everyone in this game</div>${permHTML()}<div class="cb-opt"><span class="hint">Players level up</span><span class="seg"><button class="${(D.perm||{}).lvl!=='dm'?'on':''}" data-act="permLvl" data-v="">Any time</button><button class="${(D.perm||{}).lvl==='dm'?'on':''}" data-act="permLvl" data-v="dm">Only when I allow it</button></span></div><div class="cb-opt"><span class="hint">Action and bonus action in fights</span><span class="seg"><button class="${!D.combat||D.combat.ot!==false?'on':''}" data-act="cbOt" data-v="1">Only on their turn</button><button class="${D.combat&&D.combat.ot===false?'on':''}" data-act="cbOt" data-v="">Any time</button></span></div>`:''}
+  ${D&&!D.ro?`<div class="h">For everyone in this game</div><div class="cb-opt"><span class="hint">Scenery look</span>${scnLookSeg(D.cal)}</div>${permHTML()}<div class="cb-opt"><span class="hint">Players level up</span><span class="seg"><button class="${(D.perm||{}).lvl!=='dm'?'on':''}" data-act="permLvl" data-v="">Any time</button><button class="${(D.perm||{}).lvl==='dm'?'on':''}" data-act="permLvl" data-v="dm">Only when I allow it</button></span></div><div class="cb-opt"><span class="hint">Action and bonus action in fights</span><span class="seg"><button class="${!D.combat||D.combat.ot!==false?'on':''}" data-act="cbOt" data-v="1">Only on their turn</button><button class="${D.combat&&D.combat.ot===false?'on':''}" data-act="cbOt" data-v="">Any time</button></span></div>`:''}
   <div class="mfoot"><span></span><button class="btn primary" data-ma="cancel">Done</button></div></div>`}
 
 /* ----- the DM overview ----- */
@@ -7619,20 +7628,27 @@ function scnPal(st,wk,top,bot,ph,mode,cave){const lit=Math.max(0,Math.min(1,(st.
 function scnVars(P){let s='';for(const k in P)s+=(k.endsWith('-o')||k.endsWith('-n')?`--${k}:`:`--c-${k}:`)+P[k]+';';return s}
 /* the scene picker: every scene in the light of this moment */
 let SCN_LAST={st:{e:.6,p:.5,day:true},wk:'',top:[59,130,210],bot:[180,215,245],ph:.5};
-function scnPickHTML(cur){const L=SCN_LAST,mode=VIEW==='dm'?dmUI().scm:(S.ui.scm||'color');
-  return `<div class="mbox scn-pick"><h2>🏞 Scenery</h2><p class="hint">What lies under the sky for everyone in this game. Each player chooses colored or silhouette in their own settings.</p>
+function scnPickHTML(cur){const L=SCN_LAST,mode=scnModeNow();
+  return `<div class="mbox scn-pick"><h2>🏞 Scenery</h2><p class="hint">What lies under the sky for everyone in this game.</p>${VIEW==='dm'&&SY.dm&&!SY.dm.ro?`<div class="cb-opt"><span class="hint">Look for everyone</span>${scnLookSeg(SY.dm.cal)}</div>`:''}
    <div class="scn-grid ${mode==='sil'?'sil':''}">${SCN.map(([k,i,l])=>{const P=scnPal(L.st,L.wk,L.top,L.bot,L.ph,mode,k==='cave');return `<button class="scn-card ${k===cur?'on':''}" data-act="scnSet" data-v="${k}"><span class="scn-pv ${k==='cave'?'cave':''}" style="${scnVars(P)}--sk-t:${rgb3(L.top)};--sk-b:${rgb3(L.bot)}">${scnSVG(k,1000,500,'p'+k)}</span><span class="scn-n">${i} ${l}</span></button>`}).join('')}</div>
    <div class="mfoot"><span></span><button class="btn" data-ma="cancel">Close</button></div></div>`}
+/* colored or silhouette: the DM sets it for the game; a player can keep their own */
+function scnModeNow(){if(VIEW==='dm')return SY.dm&&SY.dm.cal&&SY.dm.cal.sm==='sil'?'sil':'color';const f=S&&S.ui?S.ui.scf:'';if(f==='color'||f==='sil')return f;
+  const L=VIEW==='sheet'?calPubLive():null;return L&&L.c&&L.c.sm==='sil'?'sil':'color'}
+function scnLookSeg(c){const sm=c&&c.sm==='sil'?'sil':'color';return `<span class="seg"><button class="${sm==='color'?'on':''}" data-act="scnLook" data-v="color">Colored</button><button class="${sm==='sil'?'on':''}" data-act="scnLook" data-v="sil">Silhouette</button></span>`}
 function scnRowHTML(c,ro){const k=scnKey(c.sc),s=SCNK[k];return `<div class="scn-row"><span>🏞 Scenery: <b>${s[1]} ${esc(s[2])}</b></span>${ro?'':'<button class="btn xs ghost" data-act="scnOpen">Change</button>'}</div>`}
 function act40(el){if(act41(el))return true;const a=el.dataset.act,d=el.dataset;
   if(a==='scnOpen'){const D=SY.dm;openPanel('scnpick',scnPickHTML(D&&D.cal?scnKey(D.cal.sc):'hills'));return true}
+  if(a==='scnLook'){const c=clkCal();if(!c)return true;c.sm=d.v==='sil'?'sil':'color';dmData('cal',c);calPub();SKY_K='';render();
+    if(M&&M.kind==='dmset')$('#modal').innerHTML=dmSetHTML();else if(M&&M.kind==='scnpick')$('#modal').innerHTML=scnPickHTML(scnKey(c.sc));return true}
   if(a==='scnSet'){const c=clkCal();if(!c)return true;c.sc=scnKey(d.v);dmData('cal',c);calPub();SKY_K='';closeModal();render();toast({label:'🏞 Scenery: '+SCNK[c.sc][2],sub:'everyone in the game sees it',total:SCNK[c.sc][1],parts:[]});return true}
   return false}
 
-function scnPreview(k,id){const L=SCN_LAST,mode=VIEW==='dm'?dmUI().scm:(S.ui.scm||'color'),P=scnPal(L.st,L.wk,L.top,L.bot,L.ph,mode,k==='cave');
+function scnPreview(k,id){const L=SCN_LAST,mode=scnModeNow(),P=scnPal(L.st,L.wk,L.top,L.bot,L.ph,mode,k==='cave');
   return `<span class="scn-pv big ${k==='cave'?'cave':''} ${mode==='sil'?'sil':''}" style="${scnVars(P)}--sk-t:${rgb3(L.top)};--sk-b:${rgb3(L.bot)}">${scnSVG(k,1400,500,id)}</span>`}
 function scnPanelHTML(c,ro){const k=scnKey(c.sc);return `<section class="dm-quick scn-p"><h3>Scenery</h3>${scnPreview(k,'tt')}<div class="chips"><b>${SCNK[k][1]} ${esc(SCNK[k][2])}</b>${ro?'':'<button class="btn sm" data-act="scnOpen">Choose scenery…</button>'}</div>
-  <p class="hint">What lies under the sky behind everyone's page. Players see the scenery you pick; each of them chooses colored or silhouette in their own settings.</p></section>`}
+  ${ro?'':`<div class="cb-opt"><span class="hint">Look</span>${scnLookSeg(c)}</div>`}
+  <p class="hint">What lies under the sky behind everyone's page, and how it looks. Players see what you pick; any of them can keep their own look in their settings.</p></section>`}
 /* ---------- v38: level ups the DM allows, taken by each player when they're ready ---------- */
 function luWaiting(st){return Math.max(0,(+st.lvlReady||0)-(+st.level||1))}
 /* the DM can say players only level up when allowed */
@@ -7683,7 +7699,7 @@ function pxSize(){const cv=pxEl();if(!cv)return false;const W=innerWidth,H=inner
 /* a drop or flake: z is its depth (0 far, 1 near): near ones are bigger, faster, brighter */
 function pxSpawn(p,c,top){const z=Math.random(),W=PX.W,H=PX.H;p.z=z;p.b=z<.4?0:z<.75?1:2;
   if(c.len){p.len=prnd(c.len[0],c.len[1])*(.4+.6*z);p.v=prnd(c.sp[0],c.sp[1])*(.5+.5*z);p.gy=p.b===2?prnd(H*.8,H*1.03):p.b===1?prnd(H*.68,H*.92):prnd(H*.6,H*.8)}
-  else{p.r=prnd(c.r[0],c.r[1])*(.45+.55*z);p.v=prnd(c.sp[0],c.sp[1])*(.45+.55*z);p.ph=Math.random()*6.283;p.fq=prnd(.5,1.5);p.am=prnd(8,32)*(.4+.6*z);p.gy=H+8}
+  else{p.tr=p.b>0&&Math.random()<.5;p.r=prnd(c.r[0],c.r[1])*(.45+.55*z);p.v=prnd(c.sp[0],c.sp[1])*(.45+.55*z);p.ph=Math.random()*6.283;p.fq=prnd(.5,1.5);p.am=prnd(8,32)*(.4+.6*z);p.gy=H+8}
   const lead=c.len?c.w*H*.6:c.w*(H/Math.max(20,c.sp[0]))*.5;p.x=prnd(-Math.min(lead,W*.9),W+10);
   if(top){p.y=prnd(-H*.2,-6);if(!c.len&&c.w>200&&Math.random()<.45){p.x=prnd(-40,-6);p.y=prnd(-20,H*.8)}}else p.y=prnd(-H*.05,p.gy);return p}
 function pxInit(k,keepQ){const c=PXC[k];if(!keepQ)PX.q=1;PX.acc=0;PX.nf=0;PX.P=[];PX.S=[];PX.bolt=null;PX.fl=0;PX.f2=0;PX.nb=performance.now()+prnd(2500,7000);if(!c)return;
@@ -7716,7 +7732,8 @@ function pxDraw(now){const c=PXC[PX.k],ctx=PX.ctx,W=PX.W,H=PX.H,lit=pxLit();ctx.
     for(let b=0;b<3;b++){if(b>0&&lit>.3){ctx.fillStyle=`rgba(70,82,108,${(.22*lit).toFixed(3)})`;ctx.beginPath();for(const p of PX.P)if(p.b===b){const r=p.r*1.25;ctx.moveTo(p.x+.7+r,p.y+.9);ctx.arc(p.x+.7,p.y+.9,r,0,6.283)}ctx.fill()}
       if(b===2){ctx.fillStyle=`rgba(${col},.18)`;ctx.beginPath();for(const p of PX.P)if(p.b===2){ctx.moveTo(p.x+p.r*2.3,p.y);ctx.arc(p.x,p.y,p.r*2.3,0,6.283)}ctx.fill()}
       ctx.fillStyle=`rgba(${col},${A[b].toFixed(3)})`;ctx.beginPath();for(const p of PX.P)if(p.b===b){ctx.moveTo(p.x+p.r,p.y);ctx.arc(p.x,p.y,p.r,0,6.283)}ctx.fill()}
-    if(c.streak){ctx.strokeStyle=`rgba(${col},.42)`;ctx.lineWidth=1.2;ctx.beginPath();let n=0;for(const p of PX.P){if(p.b===0||(n++)%2)continue;ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-c.w*.09,p.y-p.v*.09)}ctx.stroke()}}}
+    if(c.streak){ctx.lineCap='round';[[0,.34,.5],[.34,.67,.26],[.67,1,.09]].forEach(([f0,f1,al])=>{ctx.strokeStyle=`rgba(${col},${al})`;ctx.lineWidth=Math.max(.6,1.5-f0);ctx.beginPath();
+      for(const p of PX.P){if(!p.tr)continue;const vx=c.w*(.35+.65*p.z)*.075,vy=p.v*.075;ctx.moveTo(p.x-vx*f0,p.y-vy*f0);ctx.lineTo(p.x-vx*f1,p.y-vy*f1)}ctx.stroke()})}}}
 function pxFrame(now){PX.raf=0;if(!PX.k||document.hidden)return;let dt=(now-(PX.t0||now))/1000;PX.t0=now;if(dt>.1)dt=.1;
   /* a device that stays slow gets fewer drops (never below 60%), and gets them back when it speeds up; single hiccups don't count */
   if(dt<.1){PX.acc+=dt;PX.nf++}if(PX.acc>2.5){const avg=PX.acc/PX.nf,c=PXC[PX.k];PX.acc=0;PX.nf=0;
@@ -8091,7 +8108,7 @@ function settingsHTML(){
   ${r('ui.theme','Theme',[['auto','Auto'],['light','Light'],['dark','Dark']],'Auto follows your device setting.')}
   <div class="fld set"><label>Day and night background</label><div class="seg"><button class="${S.ui.sky!==false?'on':''}" data-act="setOpt" data-p="ui.sky" data-v="true">On</button><button class="${S.ui.sky===false?'on':''}" data-act="setOpt" data-p="ui.sky" data-v="false">Off</button></div><div class="hint">The sky behind the sheet shows the time in your game: the sun and moon move, stars come out at night, and the weather shows. Without a game it follows your own clock.</div></div>
   ${S.ui.sky!==false?`<div class="fld set"><label>Background strength</label><div class="seg"><button class="${S.ui.skyK!=='full'?'on':''}" data-act="setOpt" data-p="ui.skyK" data-v="soft">Soft</button><button class="${S.ui.skyK==='full'?'on':''}" data-act="setOpt" data-p="ui.skyK" data-v="full">Strong</button></div></div>
-  <div class="fld set"><label>Scenery</label><div class="seg"><button class="${S.ui.scm!=='sil'?'on':''}" data-act="setOpt" data-p="ui.scm" data-v="color">Colored</button><button class="${S.ui.scm==='sil'?'on':''}" data-act="setOpt" data-p="ui.scm" data-v="sil">Silhouette</button></div><div class="hint">Your DM picks what's under the sky (hills, a city, the sea…); this only changes how it looks for you.</div></div>`:''}
+  <div class="fld set"><label>Scenery look</label><div class="seg"><button class="${S.ui.scf!=='color'&&S.ui.scf!=='sil'?'on':''}" data-act="setOpt" data-p="ui.scf" data-v="dm">Same as my DM</button><button class="${S.ui.scf==='color'?'on':''}" data-act="setOpt" data-p="ui.scf" data-v="color">Colored</button><button class="${S.ui.scf==='sil'?'on':''}" data-act="setOpt" data-p="ui.scf" data-v="sil">Silhouette</button></div><div class="hint">Your DM picks what's under the sky (hills, a city, the sea…) and how it looks; you can keep your own look here.</div></div>`:''}
   ${r('ui.anim','Dice animation',[['true','On'],['false','Off']])}
   ${r('ui.speed','Animation speed',[['normal','Normal'],['fast','Fast']])}
   ${r('ui.sound','Dice sound',[['true','On'],['false','Off']])}
