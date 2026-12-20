@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
 <title>Character Sheet</title>
 <style>
 :root{--bg:#15121a;--panel:#1e1a25;--panel2:#282230;--line:#3b3343;--text:#eee9f2;--muted:#a197ac;--accent:#d8362e;--accent2:#f2b84b;--good:#58c27d;--bad:#ff6b5e;color-scheme:dark}
 :root[data-theme=light]{--bg:#f3f0f6;--panel:#fff;--panel2:#efeaf3;--line:#d5cbdc;--text:#241d2b;--muted:#6f6578;--accent:#b92820;--accent2:#a86a00;--good:#1f8a4c;--bad:#c4281c;color-scheme:light}
-@media (prefers-color-scheme:light){:root[data-theme=auto]{--bg:#f3f0f6;--panel:#fff;--panel2:#efeaf3;--line:#d5cbdc;--text:#241d2b;--muted:#6f6578;--accent:#b92820;--accent2:#a86a00;--good:#1f8a4c;--bad:#c4281c;color-scheme:light}}
+@media (prefers-color-scheme:light){:root[data-theme=auto]{--bg:#f3f0f6;--panel:#fff;--panel2:#efeaf3;--line:#d5cbdc;--text:#241d2b;--muted:#6f6578;--accent:#b92820;--accent2:#a86a00;--good:#1f8a4c;--bad:#c4281c;color-scheme:light dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -284,7 +285,7 @@ html.battle .stat.ac,html.battle .hp{box-shadow:0 0 0 1px #c9372c,0 0 18px rgba(
 /* ===== Modern skin ===== */
 :root[data-skin=modern]{--bg:#15171d;--panel:#1c1f27;--panel2:#242834;--line:#2e3341;--text:#e5e7ed;--muted:#8e96a7;--accent:#c9a45c;--accent2:#d8b36c;--good:#5bb98c;--bad:#e2766b;--on-accent:#1b1408;--shadow:0 1px 2px rgba(0,0,0,.25),0 4px 14px rgba(0,0,0,.18);color-scheme:dark}
 :root[data-skin=modern][data-theme=light]{--bg:#f4f2ed;--panel:#fffefb;--panel2:#f2efe8;--line:#e4ded2;--text:#2a2620;--muted:#7a7265;--accent:#9b6b18;--accent2:#a8741c;--good:#2f8a5f;--bad:#c2473c;--on-accent:#fff;--shadow:0 1px 2px rgba(60,40,10,.06),0 4px 14px rgba(60,40,10,.05);color-scheme:light}
-@media (prefers-color-scheme:light){:root[data-skin=modern][data-theme=auto]{--bg:#f4f2ed;--panel:#fffefb;--panel2:#f2efe8;--line:#e4ded2;--text:#2a2620;--muted:#7a7265;--accent:#9b6b18;--accent2:#a8741c;--good:#2f8a5f;--bad:#c2473c;--on-accent:#fff;--shadow:0 1px 2px rgba(60,40,10,.06),0 4px 14px rgba(60,40,10,.05);color-scheme:light}}
+@media (prefers-color-scheme:light){:root[data-skin=modern][data-theme=auto]{--bg:#f4f2ed;--panel:#fffefb;--panel2:#f2efe8;--line:#e4ded2;--text:#2a2620;--muted:#7a7265;--accent:#9b6b18;--accent2:#a8741c;--good:#2f8a5f;--bad:#c2473c;--on-accent:#fff;--shadow:0 1px 2px rgba(60,40,10,.06),0 4px 14px rgba(60,40,10,.05);color-scheme:light dark}}
 [data-skin=modern] body{font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 [data-skin=modern] .wrap{max-width:1280px;padding:20px 22px 110px}
 [data-skin=modern] input,[data-skin=modern] select,[data-skin=modern] textarea{border-radius:9px;background:var(--field,var(--panel2));border:1px solid var(--line);padding:5px 9px}
@@ -1368,7 +1369,7 @@ html.hc{--field:var(--panel2)!important}
 /* ======== Classic (refreshed): classic layout and red/gold colours, calmer and easier to read ======== */
 :root[data-skin=classic2]{--bg:#09080b;--panel:#1f1a26;--panel2:#302a39;--line:rgba(255,255,255,.12);--field:#141119;--text:#f1ecf5;--muted:#b4aabd;--accent:#d9463b;--accent2:#ecb85a;--good:#5cc488;--bad:#ff7466;--on-accent:#fff;--shadow:0 1px 2px rgba(0,0,0,.25),0 6px 18px rgba(0,0,0,.18);color-scheme:dark}
 :root[data-skin=classic2][data-theme=light]{--field:var(--panel2);--bg:#f4f1f6;--panel:#fff;--panel2:#f1ecf4;--line:#e3dbe8;--text:#201927;--muted:#5d5467;--accent:#b5271f;--accent2:#9a6300;--good:#1d7f47;--bad:#bf261b;--on-accent:#fff;--shadow:0 1px 2px rgba(40,20,50,.06),0 6px 18px rgba(40,20,50,.06);color-scheme:light}
-@media (prefers-color-scheme:light){:root[data-skin=classic2][data-theme=auto]{--field:var(--panel2);--bg:#f4f1f6;--panel:#fff;--panel2:#f1ecf4;--line:#e3dbe8;--text:#201927;--muted:#5d5467;--accent:#b5271f;--accent2:#9a6300;--good:#1d7f47;--bad:#bf261b;--on-accent:#fff;--shadow:0 1px 2px rgba(40,20,50,.06),0 6px 18px rgba(40,20,50,.06);color-scheme:light}}
+@media (prefers-color-scheme:light){:root[data-skin=classic2][data-theme=auto]{--field:var(--panel2);--bg:#f4f1f6;--panel:#fff;--panel2:#f1ecf4;--line:#e3dbe8;--text:#201927;--muted:#5d5467;--accent:#b5271f;--accent2:#9a6300;--good:#1d7f47;--bad:#bf261b;--on-accent:#fff;--shadow:0 1px 2px rgba(40,20,50,.06),0 6px 18px rgba(40,20,50,.06);color-scheme:light dark}}
 [data-skin=classic2] .wrap{max-width:1440px;padding:20px 22px 110px}
 [data-skin=classic2] .card{border-radius:var(--r-lg);padding:14px 16px;border-color:var(--line);box-shadow:var(--shadow)}
 [data-skin=classic2] .col{gap:14px}
@@ -1842,7 +1843,7 @@ html.sky-full #sky .sk-scrim{opacity:.2}
 @media (prefers-reduced-motion:reduce){#sky,#sky *{animation:none!important;transition:none!important}}
 @media print{#sky{display:none!important}html.sky body{background:#fff!important}}
 /* things that sit straight on the page stay readable over the sky */
-html.sky .dm2 .dm-tabs,html.sky .dm2 .dm-dice{background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+html.sky .dm2 .dm-tabs,html.sky .dm2 .dm-dice{background:color-mix(in srgb,var(--bg) 90%,transparent)}
 
 /* ---------- v37: the DM screen, refined ---------- */
 .dm2{zoom:var(--dmz,1)}
@@ -1934,7 +1935,7 @@ html.sky .dm2 .dm-tabs,html.sky .dm2 .dm-dice{background:color-mix(in srgb,var(-
 
 /* v37b: buttons that sit straight on the sky get a backing, so they show in daylight */
 html.sky .btn.ghost:not(:hover),html.sky .insp-chip:not(:hover){background:color-mix(in srgb,var(--panel) 84%,transparent)}
-html.sky .m-nav{background:color-mix(in srgb,var(--panel) 72%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:14px;padding:6px}
+html.sky .m-nav{background:color-mix(in srgb,var(--panel) 88%,transparent);border-radius:14px;padding:6px}
 /* the in-game date, big, in the sheet's header */
 .n-head.has-date{grid-template-areas:"id date date" "id acts tools";row-gap:6px}
 .n-head.has-date .n-id{align-self:center}
@@ -2752,7 +2753,7 @@ const FSTYLE_LV={fighter:1,paladin:2,ranger:2};
 
 /* ---------- state ---------- */
 let S=null,C={},saveT=null;
-const BUILD='v40';
+const BUILD='v41';
 /* objects keyed by ids or dice: take the saved one as it is, never fill it in from the defaults */
 const MAPS=new Set(['skillProf','hitReady','fight','ui.bag','ui.craftN','ui.miVar','ui.open','ui.mif','ui.spf','slots.used','slots.ov']);
 function mergeDefaults(d,s,p){
@@ -7148,7 +7149,7 @@ let SKY_K='';
 function skyApply(){const R0=document.documentElement,on=skyOn();R0.classList.toggle('sky',on);if(!on){SKY_K='';try{pxSet('')}catch(e){}return}
   const src=skySrc(),q=skyHF(src),st=skyState(q.h,q.f),full=(VIEW==='dm'?dmUI().skyK:(S.ui.skyK||'soft'))==='full';R0.classList.toggle('sky-full',full);
   const scn=scnKey(src&&src.c?src.c.sc:'hills'),mode=(VIEW==='dm'?dmUI().scm:S.ui.scm)==='sil'?'sil':'color';R0.classList.toggle('sky-sil',mode==='sil');
-  const lw=innerWidth,lh=scn==='cave'?innerHeight:Math.max(260,innerHeight*.6),LW=Math.round(lw/lh*500/40)*40;
+  const lw=innerWidth,lh=scn==='cave'?SKY_WH[1]:Math.max(260,SKY_WH[1]*.6),LW=Math.round(lw/lh*500/40)*40;
   const key=[Math.round(q.h*60),Math.round(q.f*200),q.wk,full,VIEW,scn,mode,LW].join('|');if(key===SKY_K&&document.getElementById('sky'))return;SKY_K=key;
   const el=skyEl(),[top,bot]=skyCols(st.e),wx=WXF[q.wk]||WXF.clear,lit=Math.max(0,Math.min(1,(st.e+.15)/.5)),gl=wx[1];
   const mid=lerp3(top,bot,.6),X=v=>(4+v*92).toFixed(2),Y=e=>(73-Math.max(-.25,e)*60).toFixed(2);
@@ -7165,7 +7166,7 @@ function skyApply(){const R0=document.documentElement,on=skyOn();R0.classList.to
   SCN_LAST={st,wk:q.wk,top,bot,ph};const SP=scnPal(st,q.wk,top,bot,ph,mode,scn==='cave');el.style.setProperty('--fog2',String(wx[3]));
   for(const k in SP)el.style.setProperty(k.endsWith('-o')||k.endsWith('-n')?'--'+k:'--c-'+k,SP[k]);
   try{pxSet(scn==='cave'?'':wx[2])}catch(e){}}
-let SKY_RZ=0;window.addEventListener('resize',()=>{clearTimeout(SKY_RZ);SKY_RZ=setTimeout(()=>{SKY_K='';try{skyApply()}catch(e){}},250)});
+let SKY_RZ=0,SKY_WH=[innerWidth,innerHeight];window.addEventListener('resize',()=>{clearTimeout(SKY_RZ);SKY_RZ=setTimeout(()=>{if(innerWidth===SKY_WH[0]&&Math.abs(innerHeight-SKY_WH[1])<150)return;SKY_WH=[innerWidth,innerHeight];SKY_K='';try{skyApply()}catch(e){}},250)});
 /* the clock and the sky keep moving between renders */
 let CLK_LAST=0;
 function clkTick(){const now=Date.now(),D=SY.dm;
@@ -7671,20 +7672,21 @@ document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.datas
 const PXC={drizzle:{n:240,len:[8,15],sp:[380,560],w:.1,a:.5,lw:1},rain:{n:430,len:[13,27],sp:[760,1120],w:.16,a:.48,lw:1.25,spl:.45},
   storm:{n:740,len:[18,38],sp:[1050,1550],w:.36,a:.56,lw:1.5,spl:.65,bolt:1},snow:{n:420,r:[1.2,4.4],sp:[32,92],w:16,a:.95},
   blizzard:{n:900,r:[1.2,3.8],sp:[120,230],w:400,a:.95,streak:1}};
-const PX={k:'',cv:null,ctx:null,W:0,H:0,d:1,P:[],S:[],raf:0,t0:0,fl:0,f2:0,bolt:null,bt:0,nb:0,slow:0,q:1};
+const PX={k:'',cv:null,ctx:null,W:0,H:0,d:1,P:[],S:[],raf:0,t0:0,fl:0,f2:0,bolt:null,bt:0,nb:0,slow:0,q:1,acc:0,nf:0};
 const prnd=(a,b)=>a+Math.random()*(b-a);
 const PX_RM=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
 function pxEl(){if(PX.cv&&PX.cv.isConnected)return PX.cv;const sky=document.getElementById('sky');if(!sky)return null;let cv=sky.querySelector('.sk-cv');
-  if(!cv){cv=document.createElement('canvas');cv.className='sk-cv';sky.insertBefore(cv,sky.querySelector('.sk-scrim'))}PX.cv=cv;PX.ctx=cv.getContext('2d');return cv}
-function pxSize(){const cv=pxEl();if(!cv)return false;const d=Math.min(1.5,window.devicePixelRatio||1),W=innerWidth,H=innerHeight;if(W===PX.W&&H===PX.H&&d===PX.d)return false;
-  PX.W=W;PX.H=H;PX.d=d;cv.width=Math.round(W*d);cv.height=Math.round(H*d);cv.style.width=W+'px';cv.style.height=H+'px';return true}
+  if(!cv){cv=document.createElement('canvas');cv.className='sk-cv';sky.appendChild(cv)}PX.cv=cv;PX.ctx=cv.getContext('2d');return cv}
+/* returns true when the size changed enough to scatter the drops again (not for a phone's address bar sliding) */
+function pxSize(){const cv=pxEl();if(!cv)return false;const W=innerWidth,H=innerHeight,d=Math.min(Math.min(W,H)<700?1:1.5,window.devicePixelRatio||1);if(W===PX.W&&H===PX.H&&d===PX.d)return false;
+  const big=W!==PX.W||Math.abs(H-PX.H)>150||d!==PX.d;PX.W=W;PX.H=H;PX.d=d;cv.width=Math.round(W*d);cv.height=Math.round(H*d);cv.style.width=W+'px';cv.style.height=H+'px';return big}
 /* a drop or flake: z is its depth (0 far, 1 near): near ones are bigger, faster, brighter */
 function pxSpawn(p,c,top){const z=Math.random(),W=PX.W,H=PX.H;p.z=z;p.b=z<.4?0:z<.75?1:2;
   if(c.len){p.len=prnd(c.len[0],c.len[1])*(.4+.6*z);p.v=prnd(c.sp[0],c.sp[1])*(.5+.5*z);p.gy=p.b===2?prnd(H*.8,H*1.03):p.b===1?prnd(H*.68,H*.92):prnd(H*.6,H*.8)}
   else{p.r=prnd(c.r[0],c.r[1])*(.45+.55*z);p.v=prnd(c.sp[0],c.sp[1])*(.45+.55*z);p.ph=Math.random()*6.283;p.fq=prnd(.5,1.5);p.am=prnd(8,32)*(.4+.6*z);p.gy=H+8}
   const lead=c.len?c.w*H*.6:c.w*(H/Math.max(20,c.sp[0]))*.5;p.x=prnd(-Math.min(lead,W*.9),W+10);
   if(top){p.y=prnd(-H*.2,-6);if(!c.len&&c.w>200&&Math.random()<.45){p.x=prnd(-40,-6);p.y=prnd(-20,H*.8)}}else p.y=prnd(-H*.05,p.gy);return p}
-function pxInit(k){const c=PXC[k];PX.P=[];PX.S=[];PX.bolt=null;PX.fl=0;PX.f2=0;PX.nb=performance.now()+prnd(2500,7000);if(!c)return;
+function pxInit(k,keepQ){const c=PXC[k];if(!keepQ)PX.q=1;PX.acc=0;PX.nf=0;PX.P=[];PX.S=[];PX.bolt=null;PX.fl=0;PX.f2=0;PX.nb=performance.now()+prnd(2500,7000);if(!c)return;
   const n=Math.round(c.n*Math.min(1.7,Math.max(.35,PX.W*PX.H/(1366*800)))*PX.q);for(let i=0;i<n;i++)PX.P.push(pxSpawn({},c,false))}
 function pxLit(){const e=(typeof SCN_LAST!=='undefined'&&SCN_LAST.st)?SCN_LAST.st.e:.5;return Math.max(0,Math.min(1,(e+.15)/.5))}
 /* a forked bolt from the clouds toward the horizon */
@@ -7700,7 +7702,7 @@ function pxUpdate(dt,now){const c=PXC[PX.k],W=PX.W;
   if(c.bolt&&now>PX.nb){PX.bolt=pxBolt(PX.W,PX.H);PX.bt=now;PX.fl=1;PX.f2=now+prnd(90,170);PX.nb=now+prnd(5500,15000)}
   if(PX.fl>0)PX.fl=Math.max(0,PX.fl-dt*2.4);if(PX.f2&&now>PX.f2){PX.fl=Math.max(PX.fl,.75);PX.f2=0}}
 function pxDraw(now){const c=PXC[PX.k],ctx=PX.ctx,W=PX.W,H=PX.H,lit=pxLit();ctx.setTransform(PX.d,0,0,PX.d,0,0);ctx.clearRect(0,0,W,H);
-  if(PX.fl>0){ctx.fillStyle=`rgba(222,230,255,${(PX.fl*.3).toFixed(3)})`;ctx.fillRect(0,0,W,H)}
+  if(PX.fl>0){ctx.fillStyle=`rgba(222,230,255,${(PX.fl*.22).toFixed(3)})`;ctx.fillRect(0,0,W,H)}
   if(PX.bolt&&now-PX.bt<300){const a=1-(now-PX.bt)/300;ctx.save();ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor='rgba(160,196,255,.9)';ctx.shadowBlur=20;
     for(const L of PX.bolt){ctx.strokeStyle=`rgba(246,249,255,${(.95*a).toFixed(3)})`;ctx.lineWidth=L.w;ctx.beginPath();L.p.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.stroke()}ctx.restore()}
   const flash=PX.fl*.5;
@@ -7716,16 +7718,18 @@ function pxDraw(now){const c=PXC[PX.k],ctx=PX.ctx,W=PX.W,H=PX.H,lit=pxLit();ctx.
       ctx.fillStyle=`rgba(${col},${A[b].toFixed(3)})`;ctx.beginPath();for(const p of PX.P)if(p.b===b){ctx.moveTo(p.x+p.r,p.y);ctx.arc(p.x,p.y,p.r,0,6.283)}ctx.fill()}
     if(c.streak){ctx.strokeStyle=`rgba(${col},.42)`;ctx.lineWidth=1.2;ctx.beginPath();let n=0;for(const p of PX.P){if(p.b===0||(n++)%2)continue;ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-c.w*.09,p.y-p.v*.09)}ctx.stroke()}}}
 function pxFrame(now){PX.raf=0;if(!PX.k||document.hidden)return;let dt=(now-(PX.t0||now))/1000;PX.t0=now;if(dt>.1)dt=.1;
-  /* a slow device gets fewer drops */
-  if(dt>.034){if(++PX.slow>45&&PX.q>.35){PX.q*=.7;PX.P.length=Math.round(PX.P.length*.7);PX.slow=0}}else PX.slow=Math.max(0,PX.slow-1);
+  /* a device that stays slow gets fewer drops (never below 60%), and gets them back when it speeds up; single hiccups don't count */
+  if(dt<.1){PX.acc+=dt;PX.nf++}if(PX.acc>2.5){const avg=PX.acc/PX.nf,c=PXC[PX.k];PX.acc=0;PX.nf=0;
+    if(avg>.042&&PX.q>.6){PX.q=Math.max(.6,PX.q*.85);PX.P.length=Math.round(PX.P.length*.85)}
+    else if(avg<.022&&PX.q<1){PX.q=Math.min(1,PX.q*1.15);const want=Math.round(c.n*Math.min(1.7,Math.max(.35,PX.W*PX.H/(1366*800)))*PX.q);while(PX.P.length<want)PX.P.push(pxSpawn({},c,true))}}
   pxUpdate(dt,now);pxDraw(now);PX.raf=requestAnimationFrame(pxFrame)}
 function pxStop(){if(PX.raf)cancelAnimationFrame(PX.raf);PX.raf=0;PX.t0=0;if(PX.ctx){PX.ctx.setTransform(1,0,0,1,0,0);PX.ctx.clearRect(0,0,PX.cv.width,PX.cv.height)}}
 function pxStart(){if(!PX.k||PX.raf||document.hidden)return;if(PX_RM.matches){pxDraw(performance.now());return}PX.t0=0;PX.raf=requestAnimationFrame(pxFrame)}
 /* called by the sky: which precipitation to show (nothing underground, or when the sky is off) */
 function pxSet(k){k=PXC[k]?k:'';const sky=document.getElementById('sky');if(sky)sky.classList.toggle('pxon',!!k);
-  if(k===PX.k){if(k&&pxSize())pxInit(k);if(k)pxStart();return}PX.k=k;pxStop();if(!k)return;pxSize();pxInit(k);pxStart()}
+  if(k===PX.k){if(k&&pxSize())pxInit(k,true);if(k)pxStart();return}PX.k=k;pxStop();if(!k)return;pxSize();pxInit(k);pxStart()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pxStop();else pxStart()});
-window.addEventListener('resize',()=>{if(PX.k&&pxSize()){pxInit(PX.k);pxStart()}});
+window.addEventListener('resize',()=>{if(PX.k&&pxSize()){pxInit(PX.k,true);pxStart()}});
 /* ---------- v26 screens ---------- */
 /* stop edits of locked library entries before the editor opens */
 function lkTarget(el){const a=el.dataset.act,d=el.dataset;
