@@ -1835,8 +1835,6 @@ html.sky body{background:transparent!important;background-image:none!important}
 #sky .sk-fl{inset:0;background:#e8eeff;opacity:0}
 #sky[data-pr=storm] .sk-fl{animation:skFl 11s infinite}
 @keyframes skFl{0%,92%,100%{opacity:0}93%{opacity:.32}94%{opacity:0}95.5%{opacity:.2}96.5%{opacity:0}}
-#sky .sk-hill{left:0;right:0;bottom:0;width:100%;height:16vh;min-height:90px}
-#sky .sk-hill .h1{fill:var(--hill1,#141a17);transition:fill 2s}#sky .sk-hill .h2{fill:var(--hill2,#0b0f0d);transition:fill 2s}
 #sky .sk-scrim{inset:0;background:var(--bg);opacity:.5}
 html.sky-full #sky .sk-scrim{opacity:.2}
 :root[data-theme=light] #sky .sk-scrim{opacity:.62}:root[data-theme=light].sky-full #sky .sk-scrim{opacity:.36}
@@ -1933,6 +1931,71 @@ html.sky .dm2 .dm-tabs,html.sky .dm2 .dm-dice{background:color-mix(in srgb,var(-
 @media(max-width:820px){.dmh-two,.dmh-four{grid-template-columns:1fr}.dmh-now{grid-template-columns:1fr}.dmh-dial{width:100%;max-width:320px}.dmh-clock{font-size:42px}}
 .dm-set .h{margin-top:14px}
 .clk-sp .seg{flex-wrap:wrap}.clk-sp .seg button{white-space:nowrap}
+
+/* v37b: buttons that sit straight on the sky get a backing, so they show in daylight */
+html.sky .btn.ghost:not(:hover),html.sky .insp-chip:not(:hover){background:color-mix(in srgb,var(--panel) 84%,transparent)}
+html.sky .m-nav{background:color-mix(in srgb,var(--panel) 72%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:14px;padding:6px}
+/* the in-game date, big, in the sheet's header */
+.n-head.has-date{grid-template-areas:"id date date" "id acts tools";row-gap:6px}
+.n-head.has-date .n-id{align-self:center}
+@media(max-width:1180px){.n-head.has-date{grid-template-areas:"id date" "id tools" "acts acts"}}
+.n-date{grid-area:date;justify-self:end;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-end;gap:2px 10px;padding:0 2px;margin:0 0 2px;border:0;background:none;color:var(--text);font:inherit;cursor:pointer;text-align:right;
+  text-shadow:0 1px 2px color-mix(in srgb,var(--bg) 90%,transparent),0 0 14px color-mix(in srgb,var(--bg) 70%,transparent)}
+.n-date b{font-size:26px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.1}
+.n-date span{font-size:17px;font-weight:600}
+.n-date small{font-size:14px;color:color-mix(in srgb,var(--text) 78%,var(--muted))}
+.n-date .clk-dot{align-self:center}
+.n-date:hover span,.n-date:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.n-date:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+@media(max-width:760px){.n-date b{font-size:20px}.n-date span{font-size:14px}.n-date small{font-size:12px}}
+/* max HP: the real number big, the base small */
+.hp-mx{display:flex;flex-direction:column;align-items:center}
+.hpn .hp-mxv{font-size:26px;font-weight:800;line-height:1.15;min-width:64px;color:var(--text);cursor:help}
+.hpn .hp-mxb{display:flex;align-items:center;gap:4px;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.hpn .hp-mxb input{width:44px;font-size:13px;font-weight:600;padding:1px 4px}
+.n-hp-mx{font:700 30px/1 var(--f-body);color:var(--text);cursor:help}
+.n-hp-base{display:inline-flex;align-items:baseline;gap:2px;font-size:12px;color:var(--muted);margin-left:4px}
+.n-hp-n .n-hp-base .sm-in{font-size:14px;width:3.6em;border-color:var(--line);text-align:center}
+
+/* ---------- v38: scenery ---------- */
+#sky .sk-land{left:0;right:0;bottom:0;height:60vh;min-height:260px}
+#sky .sk-land svg{display:block;width:100%;height:100%}
+#sky[data-scn=cave] .sk-land{top:0;height:auto}
+#sky[data-scn=cave] :is(.sk-sun,.sk-moon,.sk-st,.sk-cl,.sk-pr,.sk-fl,.sk-heat){display:none}
+#sky[data-scn=cave] .sk-fog{opacity:calc(var(--fog-o,0)*.4)}
+.scn .L1{opacity:.93}
+/* silhouette: every layer one color, darker toward you; lights, fire, water and smoke keep theirs */
+.sky-sil .scn .L1 :not(g):not(.lt):not(.em):not(.wt):not(.sm):not(.wv):not(.bd):not(.ff):not(.st):not(.pl){fill:var(--c-s1)!important}
+.sky-sil .scn .L2 :not(g):not(.lt):not(.em):not(.wt):not(.sm):not(.wv):not(.bd):not(.ff):not(.st):not(.pl){fill:var(--c-s2)!important}
+.sky-sil .scn .L3 :not(g):not(.lt):not(.em):not(.wt):not(.sm):not(.wv):not(.bd):not(.ff):not(.st):not(.pl){fill:var(--c-s3)!important}
+.sky-sil .scn .L1 .st:not(.em){stroke:var(--c-s1)!important}.sky-sil .scn .L2 .st:not(.em){stroke:var(--c-s2)!important}.sky-sil .scn .L3 .st:not(.em){stroke:var(--c-s3)!important}
+.sky-sil .scn .lt{opacity:var(--win-n,0)}
+.sky-sil .scn .flg{fill:var(--c-s2)!important}
+/* little movements */
+.scn .sm{transform-box:fill-box;transform-origin:center;animation:scSmk 6.6s linear infinite}
+@keyframes scSmk{0%{transform:translate(0,0) scale(.5);opacity:0}15%{opacity:.55}100%{transform:translate(16px,-70px) scale(2.3);opacity:0}}
+.scn .pl{transform-box:fill-box;transform-origin:center;animation:scPl 11s linear infinite}
+@keyframes scPl{0%{transform:translate(0,0) scale(.6);opacity:0}12%{opacity:.85}100%{transform:translate(-40px,-170px) scale(2.8);opacity:0}}
+.scn .spin{animation:scSpin 16s linear infinite}@keyframes scSpin{to{transform:rotate(360deg)}}
+.scn .bob{animation:scBob 5.5s ease-in-out infinite}@keyframes scBob{50%{transform:translateY(3px) rotate(1.4deg)}}
+.scn .wv{animation:scWv 10s linear infinite}@keyframes scWv{to{transform:translateX(var(--wl,40px))}}
+.scn .flg{animation:scFlg 2.6s ease-in-out infinite}@keyframes scFlg{50%{transform:scaleX(.82) skewY(6deg)}}
+.scn .fl{animation:scFl .9s ease-in-out infinite alternate}@keyframes scFl{to{transform:scale(.86,1.12)}}
+.scn .ff{transform-box:fill-box;transform-origin:center;animation:scFf 3.6s ease-in-out infinite}@keyframes scFf{0%,100%{transform:translate(0,0) scale(.4)}50%{transform:translate(6px,-8px) scale(1.2)}}
+.scn .lv{animation:scLv 2.8s ease-in-out infinite alternate}@keyframes scLv{from{opacity:.75}to{opacity:1}}
+.scn .bd{animation:scBd 30s linear infinite}@keyframes scBd{to{transform:translateX(120px)}}
+@media (prefers-reduced-motion:reduce){.scn *{animation:none!important}}
+/* the picker */
+.scn-pick{max-width:min(1100px,96vw)}
+.scn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin:10px 0}
+.scn-card{display:flex;flex-direction:column;gap:6px;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);font:inherit;cursor:pointer;text-align:left}
+.scn-card:hover{border-color:var(--accent)}.scn-card.on{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 40%,transparent)}
+.scn-pv{display:block;aspect-ratio:2/1;border-radius:8px;overflow:hidden;background:linear-gradient(180deg,var(--sk-t),var(--sk-b))}
+.scn-pv.cave{background:#1a1820}.scn-pv svg{display:block;width:100%;height:100%}
+.scn-pv.big{aspect-ratio:2.8/1;margin-bottom:8px}
+.scn-n{font-size:13px;font-weight:600;padding:0 2px}
+.scn-grid.sil .scn,.scn-pv.sil .scn{--sil:1}
+.scn-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px}
 </style>
 </head>
 <body>
@@ -2060,7 +2123,7 @@ npcs:'Mathew Russ (Şeytan)\nMadam Flora (Madam Coco)\nThomas (Fancy Cloth Shop 
 letters:'Letter (ethedel family attack order to light shield and they have gidted 500 gold in return)\n\nLetter assasians (our names, our road, the dagger, and they should get it back and do not give them to the etedal family.)',
 places:'',general:''},
 d20:Array(21).fill(0),log:[],
-ui:{tab:'actions',actFilter:'all',featFilter:'all',mode:'normal',drawer:false,dtab:'roll',hideZero:false,invSearch:'',bag:{20:1},bagMod:0,expr:'',custSides:'',hpAmt:'',condIn:'',theme:'auto',skin:'classic',anim:true,speed:'normal',sound:false,battleFx:true,autoInit:true,sky:true,skyK:'soft',noteSel:'',noteQ:'',noteCat:'all',mtab:'overview',hpTab:'',cf:{name:'',side:'enemy',init:'',mod:'',count:1,hp:'',ac:''},coinWt:true,encumb:false,libTab:'cond',craftN:{},addCls:'tpl_fighter'},
+ui:{tab:'actions',actFilter:'all',featFilter:'all',mode:'normal',drawer:false,dtab:'roll',hideZero:false,invSearch:'',bag:{20:1},bagMod:0,expr:'',custSides:'',hpAmt:'',condIn:'',theme:'auto',skin:'classic',anim:true,speed:'normal',sound:false,battleFx:true,autoInit:true,sky:true,skyK:'soft',scm:'color',noteSel:'',noteQ:'',noteCat:'all',mtab:'overview',hpTab:'',cf:{name:'',side:'enemy',init:'',mod:'',count:1,hp:'',ac:''},coinWt:true,encumb:false,libTab:'cond',craftN:{},addCls:'tpl_fighter'},
 conc:'',concDC:0,concQ:[],hitReady:{},fight:{counts:{},turn:{}},battle:blankBattle()};
 if(typeof CHAR_PRE==='function')CHAR_PRE(D);
 D.noteEntries=notesFromOld(D.notes);
@@ -2675,7 +2738,7 @@ const FSTYLE_LV={fighter:1,paladin:2,ranger:2};
 
 /* ---------- state ---------- */
 let S=null,C={},saveT=null;
-const BUILD='v37';
+const BUILD='v38';
 /* objects keyed by ids or dice: take the saved one as it is, never fill it in from the defaults */
 const MAPS=new Set(['skillProf','hitReady','fight','ui.bag','ui.craftN','ui.miVar','ui.open','ui.mif','ui.spf','slots.used','slots.ov']);
 function mergeDefaults(d,s,p){
@@ -4568,7 +4631,7 @@ async function tabPut(t){t=tabNorm(t);await SY.F.set(rf('dmlib/tab/'+t.id),{d:JS
 const CALP={harptos:{name:'Harptos (Forgotten Realms)',era:'DR',year:1492,months:[['Hammer',30],['Alturiak',30],['Ches',30],['Tarsakh',30],['Mirtul',30],['Kythorn',30],['Flamerule',30],['Eleasis',30],['Eleint',30],['Marpenoth',30],['Uktar',30],['Nightal',30]]},
   greg:{name:'Gregorian months',era:'',year:1,months:[['January',31],['February',28],['March',31],['April',30],['May',31],['June',30],['July',31],['August',31],['September',30],['October',31],['November',30],['December',31]]},
   simple:{name:'12 months of 30 days',era:'',year:1,months:Array.from({length:12},(x,i)=>['Month '+(i+1),30])}};
-function calNorm(c){c=isObj(c)?c:{};const p=CALP.harptos;return {t:+c.t||480,era:c.era!=null?c.era:p.era,year:+c.year||p.year,months:Array.isArray(c.months)&&c.months.length?c.months:p.months,ev:Array.isArray(c.ev)?c.ev.filter(isObj):[],w:wxNorm(c.w),run:runNorm(c.run)}}
+function calNorm(c){c=isObj(c)?c:{};const p=CALP.harptos;return {t:+c.t||480,era:c.era!=null?c.era:p.era,year:+c.year||p.year,months:Array.isArray(c.months)&&c.months.length?c.months:p.months,ev:Array.isArray(c.ev)?c.ev.filter(isObj):[],w:wxNorm(c.w),run:runNorm(c.run),sc:scnKey(c.sc)}}
 function calParts(c,t){const yd=c.months.reduce((a,m)=>a+(+m[1]||30),0);let day=Math.floor(t/1440),min=t-day*1440;const y=Math.floor(day/yd);day-=y*yd;let mi=0;
   while(mi<c.months.length&&day>=(+c.months[mi][1]||30)){day-=+c.months[mi][1]||30;mi++}return {y:c.year+y,m:mi,d:day+1,h:Math.floor(min/60),mn:min%60}}
 function calText(c,t,short){const p=calParts(c,t),mo=(c.months[p.m]||['?'])[0];return `${p.d} ${mo} ${p.y}${c.era?' '+c.era:''}${short?'':', '+String(p.h).padStart(2,'0')+':'+String(p.mn).padStart(2,'0')}`}
@@ -4808,7 +4871,7 @@ function rVitals(){
   <div class="stat ac"><div class="lbl">Armor class</div><div class="val" title="${tip(C.ac.parts)}">${C.ac.total}</div></div>
   <div class="stat"><div class="lbl">Inspiration</div><button class="val" data-act="insp">${S.inspiration?'★':'☆'}</button></div>
   <div class="hp"><div class="hpn"><div><div class="lbl">Current</div><input type="number" data-path="hp.cur" data-type="num" value="${esc(S.hp.cur)}"></div>
-  <div><div class="lbl">Max${C.hpMax!==(+S.hp.max||0)?' ('+C.hpMax+')':''}</div><input type="number" data-path="hp.max" data-type="num" value="${esc(S.hp.max)}"></div>
+  <div class="hp-mx">${hpMaxClassic()}</div>
   <div><div class="lbl">Temp</div><input type="number" data-path="hp.temp" data-type="num" value="${esc(S.hp.temp)}"></div></div>
   <div class="hprow"><input type="number" min="0" data-path="ui.hpAmt" data-type="num" value="${esc(S.ui.hpAmt)}" placeholder="amount" aria-label="HP amount" data-nr="1"><button class="btn sm good" data-act="heal">Heal</button><button class="btn sm danger" data-act="dmg">Damage</button>${potBtn('sm')}
   <span class="muted" style="margin-left:auto;font-size:12px">Death saves</span> ${deathRow()}</div>
@@ -5826,7 +5889,8 @@ function inspChip(){return `<button class="insp-chip ${S.inspiration?'on':''}" d
 function nHeader(){
   const inp=p=>{const v=String(getPath(S,p)??'');return `<input data-path="${p}" value="${esc(v)}" style="--w:${Math.max(3,v.length+1)}" aria-label="${p}">`};
   const c2=S.ui.skin!=='modern';   /* both classic layouts show the player field */
-  return `<header class="n-head"><div class="n-id"><button class="n-pf" data-act="picOpen" title="Character picture">${S.portrait?picImg(S.portrait,'','Portrait of '+(S.name||'')):`<span>${esc((S.name||'?').trim().charAt(0).toUpperCase())}</span>`}</button>
+  const hd=hdDate();
+  return `<header class="n-head${hd?' has-date':''}">${hd}<div class="n-id"><button class="n-pf" data-act="picOpen" title="Character picture">${S.portrait?picImg(S.portrait,'','Portrait of '+(S.name||'')):`<span>${esc((S.name||'?').trim().charAt(0).toUpperCase())}</span>`}</button>
   <div class="n-idt"><div class="n-nrow"><input class="n-name" data-path="name" value="${esc(S.name)}" style="--w:${Math.max(4,(S.name||'').length+1)}" aria-label="Name">${NEWSKIN()?inspChip():''}</div>
   <div class="n-sub">${inp('classLine')}<i>·</i>${inp('race')}<i>·</i>${inp('background')}<span class="n-lv">Level ${lvlField(48)}</span>${c2?`<span class="n-pl">Player ${inp('player')}</span>`:''}</div></div></div>
   <div class="n-acts">${modeSeg()}${battleBtn()}${S.battle.on?'':'<button class="btn" data-act="newTurn" title="Resets action, bonus action, reaction and once-per-turn riders">New turn</button>'}<button class="btn" data-act="shortRest">Short rest</button><button class="btn" data-act="longRest">Long rest</button></div>
@@ -5839,7 +5903,7 @@ function nVitals(){
   const st=(k,v,cls,ttl,ks)=>`<div class="n-st ${cls||''}"${ttl?` title="${esc(ttl)}"`:''}><span class="k"><span class="kl">${k}</span><span class="ks">${ks||k}</span></span>${v}</div>`;
   const down=(+S.hp.cur||0)<=0||S.death.s>0||S.death.f>0;
   return `<section class="n-vitals"><div class="card n-hp${down?' down':''}">
-  <div class="n-hp-top"><span class="k">Hit points</span><span class="n-hp-n"><input type="number" data-path="hp.cur" data-type="num" value="${esc(S.hp.cur)}" class="big-in" aria-label="Current hit points"><span class="sl">/</span><input type="number" data-path="hp.max" data-type="num" value="${esc(S.hp.max)}" class="sm-in" aria-label="Maximum hit points">${C.hpMax!==(+S.hp.max||0)?`<span class="muted" title="Maximum after effects">(${C.hpMax})</span>`:''}${tmp?`<span class="tmp-b">+${tmp} temp</span>`:''}</span></div>
+  <div class="n-hp-top"><span class="k">Hit points</span><span class="n-hp-n"><input type="number" data-path="hp.cur" data-type="num" value="${esc(S.hp.cur)}" class="big-in" aria-label="Current hit points"><span class="sl">/</span>${hpMaxModern()}${tmp?`<span class="tmp-b">+${tmp} temp</span>`:''}</span></div>
   <div class="n-bar"><i style="width:${pct}%;background:${hpCol(pct)}"></i>${tmp?`<b style="left:${pct}%;width:${Math.min(100-pct,tmp/mx*100)}%"></b>`:''}</div>
   <div class="n-hp-ctl"><input type="number" min="0" data-path="ui.hpAmt" data-type="num" value="${esc(S.ui.hpAmt)}" placeholder="Amount" aria-label="Amount to heal or damage" data-nr="1"><button class="btn good" data-act="heal">Heal</button><button class="btn danger" data-act="dmg">Damage</button>${potBtn('')}<label class="n-tmp">Temp <input type="number" data-path="hp.temp" data-type="num" value="${esc(S.hp.temp)}" aria-label="Temporary hit points"></label></div>
   <div class="n-hp-foot"><span class="n-hd"><span class="k2" title="Spend these when you finish a short rest to heal">Hit dice</span> ${hdRow()}</span><span class="n-ds"><span class="k2">Death saves</span> ${deathRow()}</span></div></div>
@@ -7027,7 +7091,7 @@ function clkOnClose(){const D=SY.dm;if(!D||D.ro||!D.cal||!D.cal.run||!D.cal.run.
   try{SY.F.set(rf(`games/${D.g}/dm/cal`),{d:D.calS,at:ts()}).catch(()=>{});SY.F.set(rf(`games/${D.g}/pub/cal`),{d:JSON.stringify(calPubObj(c)),at:ts()}).catch(()=>{})}catch(e){}}
 window.addEventListener('pagehide',()=>{try{clkOnClose()}catch(e){}});
 function calPubObj(c){const o={t:c.t,era:c.era,year:c.year,months:c.months,ev:c.ev.filter(e=>e.shown).map(e=>({t:e.t,text:e.text}))};
-  const w=c.w;if(w&&w.k&&!w.hid)o.w={k:w.k,temp:w.temp,note:w.note};if(c.run&&c.run.on)o.run={on:true,r:c.run.r};return o}
+  const w=c.w;if(w&&w.k&&!w.hid)o.w={k:w.k,temp:w.temp,note:w.note};if(c.run&&c.run.on)o.run={on:true,r:c.run.r};o.sc=scnKey(c.sc);return o}
 /* players: the date the DM published, moved on by the clock if it's running */
 function calPubLive(){const T=SY.tb;if(!T||!T.pub||!T.pub.cal||!activeLink())return null;let c=null;try{c=JSON.parse(T.pub.cal.d)}catch(x){}if(!isObj(c))return null;
   const C2=calNorm(c);let t=+c.t||0;const r=isObj(c.run)&&c.run.on?c.run:null;if(r){const el=Math.max(0,Math.min(CLK_CAP,Date.now()-(T.calRecv||Date.now())));t+=el/60000*(+r.r||1)}
@@ -7062,23 +7126,30 @@ function skyHF(src){if(src){const m=((src.t%1440)+1440)%1440;return {h:m/60,f:ca
   const d=new Date(),y0=new Date(d.getFullYear(),0,1);return {h:d.getHours()+d.getMinutes()/60,f:Math.min(.999,(d-y0)/(365.25*864e5)),wk:''}}
 function skyOn(){if(document.documentElement.classList.contains('hc'))return false;return VIEW==='dm'?dmUI().sky!==false:!!(typeof S!=='undefined'&&S&&S.ui&&S.ui.sky!==false)}
 function skyEl(){let el=document.getElementById('sky');if(el)return el;el=document.createElement('div');el.id='sky';el.setAttribute('aria-hidden','true');
-  el.innerHTML='<div class="sk-g"></div><div class="sk-st"></div><div class="sk-sun"></div><div class="sk-moon"><i></i></div><div class="sk-cl"></div><div class="sk-cl sk-cl2"></div><div class="sk-heat"></div><div class="sk-fog"></div><div class="sk-pr"></div><div class="sk-fl"></div>'+
-   '<svg class="sk-hill" viewBox="0 0 1200 140" preserveAspectRatio="none"><path class="h1" d="M0 140V78C90 60 170 52 260 64S420 92 520 74 700 30 820 44 1010 86 1100 70 1180 52 1200 56V140Z"/><path class="h2" d="M0 140V104C120 92 240 86 360 98S600 122 760 106 1020 84 1200 96V140Z"/></svg><div class="sk-scrim"></div>';
+  el.innerHTML='<div class="sk-g"></div><div class="sk-st"></div><div class="sk-sun"></div><div class="sk-moon"><i></i></div><div class="sk-cl"></div><div class="sk-cl sk-cl2"></div><div class="sk-heat"></div><div class="sk-land"></div><div class="sk-fog"></div><div class="sk-pr"></div><div class="sk-fl"></div>'+
+   '<div class="sk-scrim"></div>';
   document.body.prepend(el);return el}
 let SKY_K='';
 function skyApply(){const R0=document.documentElement,on=skyOn();R0.classList.toggle('sky',on);if(!on){SKY_K='';return}
   const src=skySrc(),q=skyHF(src),st=skyState(q.h,q.f),full=(VIEW==='dm'?dmUI().skyK:(S.ui.skyK||'soft'))==='full';R0.classList.toggle('sky-full',full);
-  const key=[Math.round(q.h*60),Math.round(q.f*200),q.wk,full,VIEW].join('|');if(key===SKY_K&&document.getElementById('sky'))return;SKY_K=key;
+  const scn=scnKey(src&&src.c?src.c.sc:'hills'),mode=(VIEW==='dm'?dmUI().scm:S.ui.scm)==='sil'?'sil':'color';R0.classList.toggle('sky-sil',mode==='sil');
+  const lw=innerWidth,lh=scn==='cave'?innerHeight:Math.max(260,innerHeight*.6),LW=Math.round(lw/lh*500/40)*40;
+  const key=[Math.round(q.h*60),Math.round(q.f*200),q.wk,full,VIEW,scn,mode,LW].join('|');if(key===SKY_K&&document.getElementById('sky'))return;SKY_K=key;
   const el=skyEl(),[top,bot]=skyCols(st.e),wx=WXF[q.wk]||WXF.clear,lit=Math.max(0,Math.min(1,(st.e+.15)/.5)),gl=wx[1];
-  const mid=lerp3(top,bot,.6),X=v=>(4+v*92).toFixed(2),Y=e=>(88-Math.max(-.2,e)*70).toFixed(2);
+  const mid=lerp3(top,bot,.6),X=v=>(4+v*92).toFixed(2),Y=e=>(73-Math.max(-.25,e)*60).toFixed(2);
   const sunC=lerp3([255,150,80],[255,244,214],Math.max(0,Math.min(1,st.e*2.2))),nightC=lerp3([233,237,247],[200,206,224],gl);
   /* moon phase: game days on a 30-day cycle, or the real moon on this device */
   const days=src?Math.floor(src.t/1440):(Date.now()-947182440000)/864e5,ph=src?((days%30)+30)%30/30:((days%29.53)+29.53)%29.53/29.53;
   const P={'--sk-t':rgb3(top),'--sk-m':rgb3(mid),'--sk-b':rgb3(bot),'--sun-x':X(st.day?st.p:0),'--sun-y':Y(st.day?st.e:-.2),'--sun-o':(st.day?1-gl*.85:0).toFixed(2),'--sun-c':rgb3(sunC),
     '--moon-x':X(st.day?0:st.p),'--moon-y':Y(st.day?-.2:-st.e),'--moon-o':(st.day?0:(1-gl*.8)*Math.min(1,-st.e*4)*Math.min(1,.08+1.3*(1-Math.abs(1-2*ph)))).toFixed(2),'--moon-c':rgb3(nightC),'--moon-s':((ph<.5?-ph*2:2-ph*2)*100).toFixed(1)+'%',
     '--st-o':Math.max(0,Math.min(1,(-st.e-.05)*3)*(1-gl)).toFixed(2),'--cl-o':wx[0].toFixed(2),'--cl-c':rgb3(lerp3(lerp3([28,32,48],[226,232,240],lit),[110,116,128],gl*.6)),
-    '--gl':(1-gl*.45).toFixed(2),'--gs':(1-gl*.7).toFixed(2),'--fog-o':wx[3].toFixed(2),'--heat-o':wx[4].toFixed(2),'--hill1':rgb3(lerp3([6,8,13],[24,32,28],lit*(1-gl*.5))),'--hill2':rgb3(lerp3([3,4,8],[14,20,17],lit*(1-gl*.5)))};
-  for(const k in P)el.style.setProperty(k,P[k]);el.dataset.pr=wx[2];el.dataset.tod=st.tod}
+    '--gl':(1-gl*.45).toFixed(2),'--gs':(1-gl*.7).toFixed(2),'--fog-o':wx[3].toFixed(2),'--heat-o':wx[4].toFixed(2)};
+  for(const k in P)el.style.setProperty(k,P[k]);el.dataset.pr=wx[2];el.dataset.tod=st.tod;el.dataset.scn=scn;
+  /* the land: drawn once per scene and width, lit by colors that follow the time and weather */
+  const land=el.querySelector('.sk-land'),lk=scn+'|'+LW;if(land&&land.dataset.k!==lk){land.dataset.k=lk;land.innerHTML=scnSVG(scn,LW,500,'m')}
+  SCN_LAST={st,wk:q.wk,top,bot,ph};const SP=scnPal(st,q.wk,top,bot,ph,mode,scn==='cave');el.style.setProperty('--fog2',String(wx[3]));
+  for(const k in SP)el.style.setProperty(k.endsWith('-o')||k.endsWith('-n')?'--'+k:'--c-'+k,SP[k])}
+let SKY_RZ=0;window.addEventListener('resize',()=>{clearTimeout(SKY_RZ);SKY_RZ=setTimeout(()=>{SKY_K='';try{skyApply()}catch(e){}},250)});
 /* the clock and the sky keep moving between renders */
 let CLK_LAST=0;
 function clkTick(){const now=Date.now(),D=SY.dm;
@@ -7094,20 +7165,20 @@ function clkTick(){const now=Date.now(),D=SY.dm;
     els.forEach(el=>{const k=el.dataset.clk;let v=null;
       if(k.charAt(0)==='d'){if(!D||!D.cal)return;if(!dc){const c=D.cal,t=clkLive(c,now),r=runNorm(c.run),q=skyHF({c,t,w:null});dc={c,t,r,st:skyState(q.h,q.f)}}
         const {c,t,r}=dc;v=k==='dfull'?calText(c,Math.floor(t)):k==='dhm'?hmText(t):k==='ddate'?calText(c,Math.floor(t),true):k==='dtod'?dc.st.tod:k==='dsw'?(r.st==null?'—':swText(t-r.st)):k==='dswr'?(r.st==null?'press Start to count':realText(r.rr+(r.on?now-r.ra:0))+' real time'):null}
-      else if(k==='pfull'){if(!pc)pc=calPubLive()||{};if(pc.c)v=calText(pc.c,Math.floor(pc.t))}
+      else if(k.charAt(0)==='p'){if(!pc)pc=calPubLive()||{};if(pc.c)v=k==='pfull'?calText(pc.c,Math.floor(pc.t)):k==='phm'?hmText(pc.t):k==='pdate'?calText(pc.c,Math.floor(pc.t),true):null}
       if(v!=null&&el.textContent!==v)el.textContent=v})}
   if(now-CLK_LAST>4000||(D&&D.cal&&D.cal.run&&D.cal.run.on)){CLK_LAST=now;try{skyApply()}catch(e){}}}
 setInterval(()=>{try{clkTick()}catch(e){}},1000);
 
 /* ----- DM screen settings (this device) ----- */
 const DMUI_KEY='dnd-dmui';
-function dmUI(){if(SY._dmui)return SY._dmui;let o={};try{o=JSON.parse(lsGet(DMUI_KEY)||'{}')||{}}catch(e){}return SY._dmui=Object.assign({sky:true,skyK:'soft',zoom:'1',open:'home',anim:true,rq:true,fp:true},o)}
+function dmUI(){if(SY._dmui)return SY._dmui;let o={};try{o=JSON.parse(lsGet(DMUI_KEY)||'{}')||{}}catch(e){}return SY._dmui=Object.assign({sky:true,skyK:'soft',scm:'color',zoom:'1',open:'home',anim:true,rq:true,fp:true},o)}
 function dmUISet(k,v){const o=dmUI();o[k]=v;try{lsSet(DMUI_KEY,JSON.stringify(o))}catch(e){}}
 function dmSetHTML(){const u=dmUI(),D=SY.dm;
   const r=(k,l,opts,hint)=>`<div class="fld set"><label>${l}</label><div class="seg">${opts.map(([v,t])=>`<button class="${String(u[k])===String(v)?'on':''}" data-act="dmUISet" data-k="${k}" data-v="${v}">${t}</button>`).join('')}</div>${hint?`<div class="hint">${hint}</div>`:''}</div>`;
   return `<div class="mbox dm-set"><h2>⚙ DM screen settings</h2><div class="h">On this device</div>
   ${r('sky','Day and night background',[['true','On'],['false','Off']],'The page behind everything shows the time in your game: the sun and moon move, stars come out at night, and the weather shows too.')}
-  ${u.sky!==false?r('skyK','Background strength',[['soft','Soft'],['full','Strong']]):''}
+  ${u.sky!==false?r('skyK','Background strength',[['soft','Soft'],['full','Strong']])+r('scm','Scenery',[['color','Colored'],['sil','Silhouette']],'You pick the scenery for the game on the Time tab; this only changes how it looks on this device.'):''}
   ${r('zoom','Text size',[['1','Normal'],['1.1','Large'],['1.2','Larger']],'Bigger text is easier to read across the table.')}
   ${r('open','Open the DM screen on',[['home','Overview'],['last','The tab I used last']])}
   ${r('anim','Dice animation for public rolls',[['true','On'],['false','Off']])}
@@ -7152,6 +7223,7 @@ function dmHome(){const D=SY.dm,ro=D.ro,c=D.cal||calNorm(null),now=Date.now(),t=
     <div class="dmh-time"><span class="hint">In the game</span><div class="dmh-clock" data-clk="dhm">${hmText(t)}</div><div class="dmh-date" data-clk="ddate">${esc(calText(c,Math.floor(t),true))}</div>
      <div class="dmh-tod"><span data-clk="dtod">${esc(st.tod)}</span> · ${season.charAt(0).toUpperCase()+season.slice(1)}</div>
      <div class="dmh-wx">${w.k?`<b>${esc(wxText(w,night))}</b>${w.hid?' <span class="tag">only you</span>':''}${w.note?` <span class="hint">${esc(w.note)}</span>`:''}`:'<span class="hint">No weather set.</span>'} ${ro?'':'<button class="btn xs ghost" data-act="dmGo" data-v="time">Change</button>'}</div>
+     ${scnRowHTML(c,ro)}
      ${up.length?`<div class="dmh-ev">${up.map(e=>`<span>📅 ${esc(e.text)} <span class="hint">in ${esc(durText(e.t-Math.floor(t)))}</span></span>`).join('')}</div>`:''}
      ${ro?'':`<div class="chips">${[[10,'+10 min'],[60,'+1 hour'],[480,'+8 hours'],[1440,'+1 day']].map(([m,l])=>`<button class="btn xs" data-act="clGo" data-v="${m}">${l}</button>`).join('')}</div>`}</div>
     <div class="dmh-run">${clkHTML(c,ro)}</div></section>
@@ -7170,7 +7242,7 @@ function wxPanelHTML(c,ro){const w=wxNorm(c.w),t=clkLive(c),q=skyHF({c,t,w}),st=
 document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.wx)return;const c=clkCal();if(!c)return;const k=t.dataset.wx;
   if(k==='show')c.w.hid=!t.checked;else c.w[k]=String(t.value||'').slice(0,k==='temp'?30:200);dmData('cal',c);calPub();SKY_K='';setTimeout(render,0)});
 
-function act39(el){const a=el.dataset.act,d=el.dataset,D=SY.dm;
+function act39(el){if(act40(el))return true;const a=el.dataset.act,d=el.dataset,D=SY.dm;
   if((a==='permInv'||a==='cbOt')&&M&&M.kind==='dmset')setTimeout(()=>{if(M&&M.kind==='dmset')$('#modal').innerHTML=dmSetHTML()},0);
   switch(a){
     case 'dmSet':openPanel('dmset',dmSetHTML());return true;
@@ -7185,6 +7257,307 @@ function act39(el){const a=el.dataset.act,d=el.dataset,D=SY.dm;
     case 'wxSet':{const c=clkCal();if(!c)return true;c.w.k=WXK[d.v]?d.v:'';if(!c.w.k){c.w.temp='';c.w.note=''}dmData('cal',c);calPub();SKY_K='';render();return true}
     case 'wxRoll':{const c=clkCal();if(!c)return true;const x=wxRoll(calYF(c,clkLive(c)));c.w.k=x.k;c.w.temp=x.temp;c.w.note='';dmData('cal',c);calPub();SKY_K='';render();toast({label:'🎲 Weather: '+wxText(c.w,false),total:WXK[x.k][1],parts:[]});return true}
     default:return false}}
+
+/* ----- v37b: the date sits big in the sheet's header ----- */
+function hdDate(){const e=activeLink();if(!e||e.link.dme||!SY.user)return '';const L=calPubLive();if(!L)return '';const w=L.w&&L.w.k?L.w:null,q=skyHF(L),st=skyState(q.h,q.f);
+  return `<button class="n-date" data-act="tbCal" title="In-game date and time">${L.run?'<i class="clk-dot" title="Time is flowing"></i>':''}<b data-clk="phm">${hmText(L.t)}</b><span data-clk="pdate">${esc(calText(L.c,Math.floor(L.t),true))}</span><small>${w?esc(wxText(w,!st.day)):esc(st.tod)}</small></button>`}
+/* max HP: the real maximum big, the number you typed (before feats, items, effects) small */
+function hpMaxInfo(){const base=+S.hp.max||0,eff=C.hpMax,E=(C.E||[]).filter(e=>e&&e.target==='hp');
+  const parts=E.filter(e=>(e.mode||'add')==='add'&&!e.dice).map(e=>e.src+' '+(e.value>=0?'+':'')+e.value).concat(E.filter(e=>e.mode==='mult').map(e=>e.src+' ×'+e.value));
+  return {base,eff,diff:eff!==base,tip:'Max hit points '+eff+': '+base+' base'+(parts.length?', '+parts.join(', '):'')}}
+function hpMaxClassic(){const h=hpMaxInfo();if(!h.diff)return `<div class="lbl">Max</div><input type="number" data-path="hp.max" data-type="num" value="${esc(S.hp.max)}">`;
+  return `<div class="lbl">Max</div><div class="hp-mxv" title="${esc(h.tip)}">${h.eff}</div><label class="hp-mxb" title="${esc(h.tip)}">base<input type="number" data-path="hp.max" data-type="num" value="${esc(S.hp.max)}" aria-label="Max hit points before bonuses"></label>`}
+function hpMaxModern(){const h=hpMaxInfo();if(!h.diff)return `<input type="number" data-path="hp.max" data-type="num" value="${esc(S.hp.max)}" class="sm-in" aria-label="Maximum hit points">`;
+  return `<b class="n-hp-mx" title="${esc(h.tip)}">${h.eff}</b><label class="n-hp-base" title="${esc(h.tip)}">base<input type="number" data-path="hp.max" data-type="num" value="${esc(S.hp.max)}" class="sm-in" aria-label="Max hit points before bonuses"></label>`}
+/* ---------- v38: scenery under the sky. The DM picks it, everyone sees it; colored or silhouette is each person's choice ---------- */
+const SCN=[['hills','⛰️','Rolling hills'],['forest','🌲','Pine forest'],['jungle','🌴','Jungle'],['desert','🏜️','Desert'],['tundra','❄️','Snowfield'],['lake','🛖','Lake and hut'],
+  ['plains','🌾','Plains'],['village','🏘️','Village'],['city','🏙️','City'],['castle','🏰','Castle'],['ruins','🏛️','Ruins'],['mountains','🏔️','Mountains'],
+  ['marsh','🐸','Marsh'],['beach','🏖️','Beach'],['sea','⛵','At sea'],['volcano','🌋','Volcano'],['cave','🕳️','Underground']];
+const SCNK={};SCN.forEach(s=>SCNK[s[0]]=s);
+function scnKey(k){return SCNK[k]?k:'hills'}
+function srng(s){let h=2166136261;s=String(s);for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}let a=h>>>0;
+  return ()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
+const r1=v=>Math.round(v*10)/10;
+/* the sheet sits in the middle of the page: put the big things to one side, where they show (centred on narrow screens) */
+const edgeX=(W,h,side)=>W<h*5?W/2:side==='l'?Math.max(h+16,W*.1):Math.min(W-h-16,W*.9);
+const sf=k=>`style="fill:var(--c-${k})"`;
+const cl=c=>c?` class="${c}"`:'';
+function sP(d,k,c){return `<path d="${d}" ${sf(k)}${cl(c)}/>`}
+function sC(x,y,r,k,c){return `<circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(Math.max(.3,r))}" ${sf(k)}${cl(c)}/>`}
+function sE(x,y,rx,ry,k,c){return `<ellipse cx="${r1(x)}" cy="${r1(y)}" rx="${r1(rx)}" ry="${r1(ry)}" ${sf(k)}${cl(c)}/>`}
+function sR(x,y,w,h,k,c,rx){return `<rect x="${r1(x)}" y="${r1(y)}" width="${r1(Math.max(.3,w))}" height="${r1(Math.max(.3,h))}"${rx?` rx="${rx}"`:''} ${sf(k)}${cl(c)}/>`}
+function sPoly(p,k,c){return sP('M'+p.map(q=>r1(q[0])+' '+r1(q[1])).join('L')+'Z',k,c)}
+function sLine(d,k,w,c){return `<path d="${d}" class="st${c?' '+c:''}" style="fill:none;stroke:var(--c-${k});stroke-width:${w};stroke-linecap:round;stroke-linejoin:round"/>`}
+/* a smooth line through points, and points along it (to stand things on the ground) */
+function crPath(p){let d='';const s=[];for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;
+  const c1=[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6],c2=[c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6];d+=`C${r1(c1[0])} ${r1(c1[1])} ${r1(c2[0])} ${r1(c2[1])} ${r1(c[0])} ${r1(c[1])}`;
+  for(let j=0;j<8;j++){const t=j/8,u=1-t;s.push([u*u*u*b[0]+3*u*u*t*c1[0]+3*u*t*t*c2[0]+t*t*t*c[0],u*u*u*b[1]+3*u*u*t*c1[1]+3*u*t*t*c2[1]+t*t*t*c[1]])}}
+  s.push(p[p.length-1]);return {d,s}}
+function ridge(R,W,H,y,amp,n,k,c,fixed){const p=[];for(let i=0;i<=n;i++)p.push([i*W/n+(i&&i<n?(R()-.5)*W/n*.5:0),fixed&&fixed[i]!=null?fixed[i]:y-amp*R()]);const q=crPath(p);
+  const yAt=x=>{const s=q.s;if(x<=s[0][0])return s[0][1];for(let i=1;i<s.length;i++)if(s[i][0]>=x){const a=s[i-1],b=s[i],t=(x-a[0])/((b[0]-a[0])||1);return a[1]+(b[1]-a[1])*t}return s[s.length-1][1]};
+  return {svg:sP(`M0 ${H}L0 ${r1(p[0][1])}${q.d}L${W} ${H}Z`,k,c),yAt,p}}
+/* spread n things across the width, a little uneven */
+function spread(R,W,n,m){const o=[];m=m==null?0:m;for(let i=0;i<n;i++)o.push(m+(i+.15+R()*.7)*(W-2*m)/n);return o}
+const sm=(R,x,y,s)=>{s=s||1;let o='<g class="smk">';for(let i=0;i<3;i++)o+=`<circle class="sm" cx="${r1(x)}" cy="${r1(y)}" r="${r1(5*s)}" style="fill:var(--c-smoke);animation-delay:${-i*2.2}s"/>`;return o+'</g>'};
+
+/* ----- things ----- */
+function tPine(x,y,h,k,kd,snowy){const w=h*.44;let o=sR(x-h*.03,y-h*.15,h*.06,h*.17,'trunkD');
+  for(let i=0;i<4;i++){const ty=y-h*.1-i*h*.19,tw=w*(1-i*.21),top=ty-h*.34;
+    o+=sPoly([[x-tw/2,ty],[x-tw*.2,ty-h*.05],[x-tw*.12,ty-h*.12],[x,top],[x+tw*.12,ty-h*.12],[x+tw*.2,ty-h*.05],[x+tw/2,ty]],k)+sPoly([[x,top],[x+tw*.12,ty-h*.12],[x+tw*.2,ty-h*.05],[x+tw/2,ty],[x+tw*.05,ty-h*.02]],kd);
+    if(snowy)o+=sPoly([[x-tw*.26,ty-h*.13],[x,top],[x+tw*.26,ty-h*.13],[x+tw*.1,ty-h*.1],[x,ty-h*.15],[x-tw*.12,ty-h*.1]],'snow')}
+  return o}
+function tTree(R,x,y,h,k,kd,kl){const tw=h*.06;let o=sP(`M${r1(x-tw)} ${r1(y)}Q${r1(x-tw*.4)} ${r1(y-h*.3)} ${r1(x-tw*.5)} ${r1(y-h*.6)}L${r1(x+tw*.5)} ${r1(y-h*.6)}Q${r1(x+tw*.4)} ${r1(y-h*.3)} ${r1(x+tw)} ${r1(y)}Z`,'trunk')+
+    sP(`M${r1(x)} ${r1(y-h*.42)}L${r1(x-h*.18)} ${r1(y-h*.62)}L${r1(x-h*.16)} ${r1(y-h*.65)}L${r1(x+tw*.3)} ${r1(y-h*.5)}Z`,'trunkD');
+  const cy=y-h*.66,r=h*.3,B=[[-.62,.18,.55],[.58,.2,.55],[0,-.42,.6],[-.34,-.14,.62],[.36,-.12,.6],[0,.2,.55],[-.12,-.05,.5]];
+  B.forEach(([dx,dy,s])=>o+=sC(x+dx*r,cy+dy*r,r*s*(.9+R()*.2),kd));B.slice(2).forEach(([dx,dy,s])=>o+=sC(x+dx*r-r*.1,cy+dy*r-r*.12,r*s*.78,k));
+  o+=sC(x-r*.32,cy-r*.42,r*.32,kl)+sC(x+r*.06,cy-r*.58,r*.24,kl)+sC(x-r*.6,cy+r*.02,r*.2,kl);return o}
+function tBush(R,x,y,w,k,kd,kl){let o='';const n=4;for(let i=0;i<n;i++)o+=sC(x+(i-(n-1)/2)*w*.24,y-w*.16-R()*w*.08,w*(.2+R()*.06),kd);
+  for(let i=0;i<3;i++)o+=sC(x+(i-1)*w*.22-w*.04,y-w*.26,w*.16,k);if(kl)o+=sC(x-w*.14,y-w*.34,w*.09,kl);return o}
+function tRock(R,x,y,w,h,k,kd,kl,snowy){const j=()=>(R()-.5)*.12;const a=[[x-w/2,y],[x-w*(.44+j()),y-h*(.52+j())],[x-w*(.18+j()),y-h],[x+w*(.16+j()),y-h*(.94+j())],[x+w*(.44+j()),y-h*(.46+j())],[x+w/2,y]];
+  let o=sPoly(a,k)+sPoly([a[3],a[4],a[5],[x+w*.06,y],[x+w*.02,y-h*.55]],kd)+sPoly([a[1],a[2],[x-w*.02,y-h*.74],[x-w*.26,y-h*.42]],kl);
+  if(snowy)o+=sPoly([a[1],a[2],a[3],a[4],[x+w*.2,y-h*.62],[x,y-h*.7],[x-w*.22,y-h*.6]],'snow');return o}
+function tGrass(R,x,y,n,h,k){let d='';for(let i=0;i<n;i++){const b=x+(i-n/2)*h*.09,l=(R()-.5)*h*.7,hh=h*(.55+R()*.45);d+=`M${r1(b-1.3)} ${r1(y)}Q${r1(b+l*.3)} ${r1(y-hh*.6)} ${r1(b+l)} ${r1(y-hh)}Q${r1(b+l*.3+1)} ${r1(y-hh*.55)} ${r1(b+1.3)} ${r1(y)}Z`}return sP(d,k)}
+function tFlowers(R,x,y,w,n){let o='';for(let i=0;i<n;i++){const fx=x+(R()-.5)*w,fy=y-R()*6;o+=sC(fx,fy,1.6+R(),R()<.5?'flowA':R()<.5?'flowB':'flowC')}return o}
+function taper(x0,y0,cx,cy,x1,y1,w0,w1,k){const L=[],Rt=[];for(let i=0;i<=10;i++){const t=i/10,u=1-t,x=u*u*x0+2*u*t*cx+t*t*x1,y=u*u*y0+2*u*t*cy+t*t*y1,dx=2*u*(cx-x0)+2*t*(x1-cx),dy=2*u*(cy-y0)+2*t*(y1-cy),l=Math.hypot(dx,dy)||1,w=(w0+(w1-w0)*t)/2;
+  L.push([x-dy/l*w,y+dx/l*w]);Rt.push([x+dy/l*w,y-dx/l*w])}return sPoly(L.concat(Rt.reverse()),k)}
+function tPalm(x,y,h,lean){const tx=x+lean,ty=y-h;let o=taper(x,y,x+lean*.15,y-h*.55,tx,ty,h*.07,h*.035,'trunk');
+  for(let i=1;i<6;i++){const t=i/6.5,u=1-t,px=u*u*x+2*u*t*(x+lean*.15)+t*t*tx,py=u*u*y+2*u*t*(y-h*.55)+t*t*ty;o+=sR(px-h*.03,py,h*.06,1.4,'trunkD')}
+  [-172,-145,-115,-62,-35,-8,-90].forEach((a,i)=>{const L=h*(.42+((i*37)%10)/40),rad=a*Math.PI/180,ex=tx+Math.cos(rad)*L,ey=ty+Math.sin(rad)*L*.55+L*.35,mx=tx+Math.cos(rad)*L*.5,my=ty+Math.sin(rad)*L*.5-L*.1,nx=-Math.sin(rad)*h*.05,ny=Math.cos(rad)*h*.05;
+    o+=sP(`M${r1(tx)} ${r1(ty)}Q${r1(mx+nx)} ${r1(my+ny)} ${r1(ex)} ${r1(ey)}Q${r1(mx-nx)} ${r1(my-ny)} ${r1(tx)} ${r1(ty)}Z`,i%2?'palm':'leafD')});
+  return o+sC(tx-3,ty+4,3.4,'trunkD')+sC(tx+3,ty+5,3.2,'trunkD')}
+function tCactus(x,y,h){const w=h*.16;return `<g>${sLine(`M${r1(x)} ${r1(y)}V${r1(y-h)}`,'cactus',w)}${sLine(`M${r1(x)} ${r1(y-h*.42)}H${r1(x-w*1.5)}V${r1(y-h*.7)}`,'cactus',w*.7)}${sLine(`M${r1(x)} ${r1(y-h*.58)}H${r1(x+w*1.3)}V${r1(y-h*.82)}`,'cactus',w*.7)}${sLine(`M${r1(x+w*.22)} ${r1(y-2)}V${r1(y-h+w*.3)}`,'cactusD',w*.3)}</g>`}
+function tHouse(R,x,y,w,h,o){o=o||{};const rh=o.rh||h*.75,ov=w*.08,rf=o.roof||'roof',rd=o.roofD||'roofD';let s='';
+  if(o.chim){const cx=x+w*.2;s+=sR(cx,y-h-rh*.8,w*.1,rh*.6,'stoneD');if(o.smoke!==false)s+=sm(R,cx+w*.05,y-h-rh*.85,w/60)}
+  s+=sR(x-w/2,y-h,w,h,o.wall||'wall')+sR(x+w*.2,y-h,w*.3,h,o.wallD||'wallD');
+  if(o.timber)s+=sR(x-w/2,y-h*.55,w,1.6,'woodD')+sR(x-w*.25,y-h,1.6,h,'woodD')+sR(x+w*.25,y-h,1.6,h,'woodD')+sLine(`M${r1(x-w/2)} ${r1(y-h*.55)}L${r1(x-w*.25)} ${r1(y-h)}`,'woodD',1.4);
+  s+=sPoly([[x-w/2-ov,y-h+1],[x,y-h-rh],[x+w/2+ov,y-h+1]],rf)+sPoly([[x,y-h-rh],[x+w/2+ov,y-h+1],[x+w*.06,y-h+1]],rd);
+  s+=sR(x-w*.09,y-h*.58,w*.18,h*.58,'door');const ww=w*.15,wh=h*.24;s+=sR(x-w*.4,y-h*.78,ww,wh,'win',R()<.85?'lt':'lt0')+sR(x+w*.25,y-h*.78,ww,wh,'win',R()<.7?'lt':'lt0');return s}
+function tWindmill(x,y,h){const cy=y-h*.92;let o=sPoly([[x-h*.16,y],[x-h*.09,y-h*.85],[x+h*.09,y-h*.85],[x+h*.16,y]],'wall')+sPoly([[x+h*.02,y-h*.85],[x+h*.09,y-h*.85],[x+h*.16,y],[x+h*.04,y]],'wallD')+
+    sPoly([[x-h*.13,y-h*.84],[x,y-h*1.02],[x+h*.13,y-h*.84]],'roofD')+sR(x-h*.04,y-h*.22,h*.08,h*.22,'door')+sR(x-h*.03,y-h*.55,h*.06,h*.08,'win','lt');
+  let b='';for(let i=0;i<4;i++){const a=i*90;b+=`<g transform="rotate(${a} ${r1(x)} ${r1(cy)})">${sR(x-1.5,cy-h*.62,3,h*.62,'woodD')}${sPoly([[x+1.5,cy-h*.6],[x+h*.12,cy-h*.6],[x+h*.12,cy-h*.12],[x+1.5,cy-h*.12]],'sail')}</g>`}
+  return o+`<g class="spin" style="transform-origin:${r1(x)}px ${r1(cy)}px">${b}</g>`+sC(x,cy,h*.035,'woodD')}
+function tChurch(R,x,y,w,h){let o=tHouse(R,x,y,w,h,{roof:'slate',roofD:'slateD',rh:h*.6});const tw=w*.34,th=h*1.9;
+  o+=sR(x-w/2-tw*.2,y-th,tw,th,'stone')+sR(x-w/2+tw*.45,y-th,tw*.35,th,'stoneD')+sPoly([[x-w/2-tw*.32,y-th],[x-w/2-tw*.2+tw/2,y-th-h*1.1],[x-w/2+tw*.92,y-th]],'slate')+sPoly([[x-w/2-tw*.2+tw/2,y-th-h*1.1],[x-w/2+tw*.92,y-th],[x-w/2+tw*.32,y-th]],'slateD');
+  return o+sR(x-w/2-tw*.2+tw*.3,y-th*.8,tw*.4,h*.32,'win','lt')+sR(x-w/2-tw*.2+tw/2-.8,y-th-h*1.1-12,1.6,12,'woodD')+sR(x-w/2-tw*.2+tw/2-5,y-th-h*1.1-8,10,1.6,'woodD')}
+function tFence(W,y,yAt,k){let o='';for(let x=6;x<W;x+=34){const yy=yAt?yAt(x)+6:y;o+=sR(x-2,yy-26,4,28,k)}
+  let d1='',d2='';for(let x=0;x<W;x+=12){const yy=yAt?yAt(x)+6:y;d1+=(x?'L':'M')+r1(x)+' '+r1(yy-21);d2+=(x?'L':'M')+r1(x)+' '+r1(yy-11)}return o+sLine(d1,k,3)+sLine(d2,k,3)}
+function tWaves(W,y,n,gap,amp,k,op,cls){let o='';for(let i=0;i<n;i++){const yy=y+i*gap,L=40+i*12;let d=`M${-L*2} ${r1(yy)}`;for(let x=-L*2;x<W+L*2;x+=L)d+=`q${r1(L/4)} ${r1(-amp)} ${r1(L/2)} 0t${r1(L/2)} 0`;
+  o+=`<path class="wv${cls?' '+cls:''}" d="${d}" style="fill:none;stroke:var(--c-${k});stroke-width:${1.4+i*.5};opacity:${op};--wl:${L}px;animation-duration:${9+i*3}s"/>`}return o}
+function tReeds(R,x,y,n,h){let o='';for(let i=0;i<n;i++){const bx=x+(i-n/2)*5+(R()-.5)*4,hh=h*(.6+R()*.4),l=(R()-.5)*10;o+=sLine(`M${r1(bx)} ${r1(y)}Q${r1(bx+l*.3)} ${r1(y-hh*.5)} ${r1(bx+l)} ${r1(y-hh)}`,'reed',1.6);if(R()<.45)o+=sE(bx+l*.92,y-hh*.88,2.4,7,'trunk')}return o}
+function tDead(R,x,y,h,k){let o=taper(x,y,x+(R()-.5)*h*.1,y-h*.5,x+(R()-.5)*h*.15,y-h,h*.08,h*.02,k);
+  for(let i=0;i<5;i++){const t=.35+i*.12,bx=x,by=y-h*t,dir=i%2?1:-1,L=h*(.35-i*.04);o+=sLine(`M${r1(bx)} ${r1(by)}Q${r1(bx+dir*L*.5)} ${r1(by-L*.2)} ${r1(bx+dir*L)} ${r1(by-L*.55)}`,k,Math.max(1.2,h*.025*(1-i*.12)));
+    o+=sLine(`M${r1(bx+dir*L*.6)} ${r1(by-L*.3)}l${r1(dir*L*.2)} ${r1(-L*.3)}`,k,1.2)}return o}
+function tFern(R,x,y,h,k){let o='';for(let i=0;i<7;i++){const a=(-160+i*23)*Math.PI/180,ex=x+Math.cos(a)*h,ey=y+Math.sin(a)*h*.8,mx=x+Math.cos(a)*h*.55,my=y+Math.sin(a)*h*.8*.55-h*.2,nx=-Math.sin(a)*h*.09,ny=Math.cos(a)*h*.09;
+  o+=sP(`M${r1(x)} ${r1(y)}Q${r1(mx+nx)} ${r1(my+ny)} ${r1(ex)} ${r1(ey)}Q${r1(mx-nx)} ${r1(my-ny)} ${r1(x)} ${r1(y)}Z`,i%2?k:'jungD')}return o}
+function tLeaf(x,y,L,a,k,kd){const rad=a*Math.PI/180,ex=x+Math.cos(rad)*L,ey=y+Math.sin(rad)*L,nx=-Math.sin(rad)*L*.32,ny=Math.cos(rad)*L*.32,mx=(x+ex)/2,my=(y+ey)/2;
+  return sP(`M${r1(x)} ${r1(y)}Q${r1(mx+nx)} ${r1(my+ny)} ${r1(ex)} ${r1(ey)}Q${r1(mx-nx)} ${r1(my-ny)} ${r1(x)} ${r1(y)}Z`,k)+sLine(`M${r1(x)} ${r1(y)}L${r1(ex)} ${r1(ey)}`,kd,1.5)}
+function tRange(R,W,H,base,hMin,hMax,n,k,kd,cap,jag){const pk=[],pts=[[0,base-hMin*.4]];for(let i=0;i<n;i++){const x=(i+.5)*W/n+(R()-.5)*W/n*.5,h=hMin+(hMax-hMin)*R();pk.push([x,base-h]);
+    if(i<n-1){const vx=(i+1)*W/n+(R()-.5)*W/n*.3;pts.push([x,base-h]);pts.push([vx,base-h*(.35+R()*.25)])}else pts.push([x,base-h])}
+  pts.push([W,base-hMin*.5]);const J=[];for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1];J.push(a);const m=2+Math.floor(R()*2);for(let j=1;j<m;j++){const t=j/m;J.push([a[0]+(b[0]-a[0])*t+(R()-.5)*(jag||8),a[1]+(b[1]-a[1])*t+(R()-.5)*(jag||8)])}}J.push(pts[pts.length-1]);
+  let o=sPoly([[0,H]].concat(J).concat([[W,H]]),k);
+  for(let i=1;i<pts.length-1;i+=2){const p=pts[i],v=pts[i+1]||[W,base],m=[p[0]+(v[0]-p[0])*.42,base+20];o+=sPoly([p,[v[0],v[1]],[v[0],H],[m[0],H],m,[p[0]+(m[0]-p[0])*.5+(R()-.5)*6,p[1]+(m[1]-p[1])*.5]],kd)}
+  if(cap)for(let i=1;i<pts.length-1;i+=2){const p=pts[i],l=pts[i-1],r=pts[i+1]||[W,base],f=cap*(.8+R()*.4),ax=p[0]+(l[0]-p[0])*f,ay=p[1]+(l[1]-p[1])*f,bx=p[0]+(r[0]-p[0])*f,by=p[1]+(r[1]-p[1])*f;
+    o+=sPoly([p,[bx,by],[(bx*2+ax)/3,(by*2+ay)/3+8],[(bx+ax)/2,(by+ay)/2-6],[(bx+2*ax)/3,(by+2*ay)/3+10],[ax,ay]],'snow')+sPoly([p,[bx,by],[(bx*2+ax)/3,(by*2+ay)/3+8],[p[0]+2,(p[1]+by)/2+4]],'snowD')}
+  return o}
+function tShip(x,y,s){const L=150*s,hh=26*s;let o=`<g class="bob" style="transform-origin:${r1(x)}px ${r1(y)}px">`;
+  o+=sP(`M${r1(x-L/2)} ${r1(y-hh)}L${r1(x+L/2+10*s)} ${r1(y-hh-6*s)}Q${r1(x+L/2-4*s)} ${r1(y-hh*.2)} ${r1(x+L*.36)} ${r1(y)}L${r1(x-L*.4)} ${r1(y)}Q${r1(x-L/2-4*s)} ${r1(y-hh*.4)} ${r1(x-L/2)} ${r1(y-hh)}Z`,'hull')+
+    sP(`M${r1(x-L*.42)} ${r1(y-hh*.45)}L${r1(x+L*.4)} ${r1(y-hh*.5)}L${r1(x+L*.38)} ${r1(y-hh*.32)}L${r1(x-L*.4)} ${r1(y-hh*.28)}Z`,'hullD');
+  for(let i=0;i<5;i++)o+=sR(x-L*.3+i*L*.14,y-hh*.75,5*s,4*s,'win','lt');
+  o+=sR(x-L/2-2*s,y-hh-14*s,26*s,14*s,'hullD')+sR(x-L/2+4*s,y-hh-10*s,4*s,4*s,'win','lt');
+  [[-.18,1],[.12,1.2],[.36,.85]].forEach(([dx,m])=>{const mx=x+dx*L,top=y-hh-120*s*m;o+=sR(mx-1.6*s,top,3.2*s,120*s*m+2,'woodD');
+    o+=sP(`M${r1(mx-30*s*m)} ${r1(top+12*s)}Q${r1(mx)} ${r1(top+20*s)} ${r1(mx+30*s*m)} ${r1(top+12*s)}L${r1(mx+34*s*m)} ${r1(top+52*s*m)}Q${r1(mx)} ${r1(top+62*s*m)} ${r1(mx-34*s*m)} ${r1(top+52*s*m)}Z`,'sail')+
+      sP(`M${r1(mx-36*s*m)} ${r1(top+60*s*m)}Q${r1(mx)} ${r1(top+68*s*m)} ${r1(mx+36*s*m)} ${r1(top+60*s*m)}L${r1(mx+38*s*m)} ${r1(top+100*s*m)}Q${r1(mx)} ${r1(top+110*s*m)} ${r1(mx-38*s*m)} ${r1(top+100*s*m)}Z`,'sail')+
+      sP(`M${r1(mx+2)} ${r1(top+60*s*m)}L${r1(mx+36*s*m)} ${r1(top+60*s*m)}L${r1(mx+38*s*m)} ${r1(top+100*s*m)}L${r1(mx+2)} ${r1(top+106*s*m)}Z`,'sailD')+
+      `<path class="flg" d="M${r1(mx)} ${r1(top)}l${r1(16*s)} ${r1(4*s)}l${r1(-16*s)} ${r1(4*s)}Z" style="fill:var(--c-flag);transform-origin:${r1(mx)}px ${r1(top)}px"/>`});
+  o+=sLine(`M${r1(x+L/2+10*s)} ${r1(y-hh-6*s)}L${r1(x+.36*L)} ${r1(y-hh-120*s*.85)}M${r1(x-L*.18)} ${r1(y-hh-120*s)}L${r1(x+L*.12)} ${r1(y-hh-144*s)}`,'woodD',1);return o+'</g>'}
+function tTower(x,y,w,h,o){o=o||{};let s=sR(x-w/2,y-h,w,h,o.k||'stone')+sR(x+w*.15,y-h,w*.35,h,o.kd||'stoneD');
+  if(o.cone){s+=sPoly([[x-w*.62,y-h],[x,y-h-w*1.3],[x+w*.62,y-h]],'slate')+sPoly([[x,y-h-w*1.3],[x+w*.62,y-h],[x+w*.1,y-h]],'slateD');if(o.flag)s+=sR(x-.8,y-h-w*1.3-16,1.6,16,'woodD')+`<path class="flg" d="M${r1(x+.8)} ${r1(y-h-w*1.3-16)}l13 3l-13 4Z" style="fill:var(--c-banner);transform-origin:${r1(x)}px ${r1(y-h-w*1.3-16)}px"/>`}
+  else{const n=Math.max(2,Math.round(w/9));for(let i=0;i<n;i++)if(i%2===0)s+=sR(x-w/2+i*w/n,y-h-6,w/n,6,o.k||'stone')}
+  for(let i=0;i<(o.win||2);i++)s+=sR(x-2,y-h+12+i*h/((o.win||2)+.5),4,9,'win',i%2?'lt0':'lt');return s}
+function tCrenWall(W,y,h,k,kd){let o=sR(0,y-h,W,h+200,k);for(let x=0;x<W;x+=18)o+=sR(x,y-h-8,10,8,k);for(let x=8;x<W;x+=26)o+=sR(x,y-h+8,1.2,h-10,kd);for(let r=y-h+16;r<y+40;r+=16)o+=sR(0,r,W,1,kd);return o}
+function tTorch(x,y){return sR(x-1.5,y,3,12,'woodD')+`<g class="fl" style="transform-origin:${r1(x)}px ${r1(y)}px">${sP(`M${r1(x-4)} ${r1(y)}Q${r1(x-4)} ${r1(y-8)} ${r1(x)} ${r1(y-14)}Q${r1(x+4)} ${r1(y-8)} ${r1(x+4)} ${r1(y)}Z`,'fire','em')}</g>`+`<circle cx="${r1(x)}" cy="${r1(y-6)}" r="22" class="em glow" style="fill:url(#gw__ID__);opacity:var(--win-n,0)"/>`}
+function tColumn(x,y,w,h,broken){let o=sR(x-w/2,y-h,w,h,'stoneL')+sR(x+w*.15,y-h,w*.35,h,'stone');for(let i=1;i<4;i++)o+=sR(x-w/2+i*w/4-.6,y-h+4,1.2,h-8,'stoneD');
+  if(broken)o+=sPoly([[x-w/2,y-h],[x-w*.2,y-h-6],[x+w*.1,y-h+3],[x+w/2,y-h-4],[x+w/2,y-h+2],[x-w/2,y-h+2]],'stoneL');else o+=sR(x-w*.7,y-h-8,w*1.4,8,'stoneL')+sR(x-w*.6,y-h-2,w*1.2,3,'stoneD');
+  return o+sR(x-w*.65,y-6,w*1.3,6,'stone')}
+function tBird(x,y,s){return `<path class="bd" d="M${r1(x-6*s)} ${r1(y-2*s)}Q${r1(x-3*s)} ${r1(y-5*s)} ${r1(x)} ${r1(y)}Q${r1(x+3*s)} ${r1(y-5*s)} ${r1(x+6*s)} ${r1(y-2*s)}" style="fill:none;stroke:var(--c-bird);stroke-width:1.4;opacity:var(--bird-o,0)"/>`}
+function tCrystal(R,x,y,s){let o=`<circle cx="${r1(x)}" cy="${r1(y-20*s)}" r="${r1(70*s)}" class="em glow" style="fill:url(#gc__ID__)"/>`;for(let i=0;i<5;i++){const a=(-60+i*30+(R()-.5)*10)*Math.PI/180,L=(28+R()*30)*s,w=6*s,ex=x+Math.sin(a)*L,ey=y-Math.cos(a)*L,nx=Math.cos(a)*w,ny=Math.sin(a)*w;
+  o+=sPoly([[x-nx,y-ny],[ex-nx,ey-ny],[ex+Math.sin(a)*w,ey-Math.cos(a)*w],[ex+nx,ey+ny],[x+nx,y+ny]],i%2?'crystal':'crystalL','em')}return o}
+function tMush(x,y,s,glow){return sR(x-2*s,y-12*s,4*s,12*s,'caveL')+sP(`M${r1(x-9*s)} ${r1(y-11*s)}Q${r1(x)} ${r1(y-24*s)} ${r1(x+9*s)} ${r1(y-11*s)}Z`,glow?'fung':'mush',glow?'em':'')+(glow?`<circle cx="${r1(x)}" cy="${r1(y-14*s)}" r="${r1(26*s)}" class="em glow" style="fill:url(#gf__ID__)"/>`:'')}
+function tFireflies(R,W,y0,y1,n){let o='';for(let i=0;i<n;i++)o+=`<circle class="ff" cx="${r1(R()*W)}" cy="${r1(y0+R()*(y1-y0))}" r="1.8" style="fill:var(--c-ffly);opacity:var(--ff-o,0);animation-delay:${r1(-R()*4)}s"/>`;return o}
+
+/* ----- the scenes: three layers (far, middle, near), plus where fog settles ----- */
+const SCNF={
+hills(W,H,R){const a=ridge(R,W,H,270,60,6,'grass1'),b=ridge(R,W,H,335,50,5,'grass2'),c=ridge(R,W,H,425,38,4,'grass3');let l1=a.svg,l2=b.svg,l3=c.svg;
+  spread(R,W,Math.round(W/70)).forEach(x=>{const y=a.yAt(x)+3;l1+=R()<.5?sC(x,y-7,7+R()*4,'leafD')+sC(x+5,y-9,5,'leaf'):tPine(x,y,26+R()*12,'pine','pineD')});
+  spread(R,W,Math.round(W/170)).forEach(x=>{const y=b.yAt(x)+3,r=R();l2+=r<.55?tTree(R,x,y,70+R()*36,'leaf','leafD','leafL'):r<.8?tBush(R,x,y,32,'leaf','leafD','leafL'):tRock(R,x,y,26,16,'rock','rockD','rockL')});
+  spread(R,W,Math.round(W/130)).forEach(x=>l2+=tGrass(R,x,b.yAt(x)+2,5,10,'grass3'));
+  const big=[W*.08+R()*40,W*.86+R()*30];big.forEach(x=>l3+=tTree(R,x,c.yAt(x)+5,140+R()*40,'leaf','leafD','leafL'));
+  spread(R,W,Math.round(W/240),W*.15).forEach(x=>{const y=c.yAt(x)+5;l3+=R()<.5?tRock(R,x,y,60+R()*30,36+R()*16,'rock','rockD','rockL'):tBush(R,x,y,58,'leaf','leafD','leafL')});
+  spread(R,W,Math.round(W/45)).forEach(x=>{const y=c.yAt(x)+4;l3+=tGrass(R,x,y,7,16+R()*10,R()<.5?'grassL':'grass2');if(R()<.35)l3+=tFlowers(R,x,y,24,4)});
+  return {l1,l2,l3,fog:[285,355]}},
+forest(W,H,R){const a=ridge(R,W,H,262,40,6,'grass1'),b=ridge(R,W,H,330,34,5,'grass2'),c=ridge(R,W,H,438,26,4,'grass3');let l1=a.svg,l2=b.svg,l3=c.svg;
+  for(let x=4;x<W;x+=14+R()*8)l1+=tPine(x,a.yAt(x)+4,40+R()*24,'pine','pineD');
+  for(let x=10;x<W;x+=34+R()*22)l2+=tPine(x,b.yAt(x)+4,88+R()*50,'pine','pineD');
+  spread(R,W,Math.round(W/260)).forEach(x=>l3+=tPine(x,c.yAt(x)+8,220+R()*80,'pine','pineD'));
+  const lx=W*(.35+R()*.3),ly=c.yAt(lx)+2;l3+=sR(lx-70,ly-16,140,18,'trunk','',8)+sE(lx+70,ly-7,6,9,'trunkD')+sE(lx+70,ly-7,3,5,'wood');
+  spread(R,W,Math.round(W/110)).forEach(x=>{const y=c.yAt(x)+5,r=R();l3+=r<.45?tFern(R,x,y,30+R()*14,'leaf'):r<.7?tMush(x,y,1):tRock(R,x,y,34,20,'rock','rockD','rockL')});
+  spread(R,W,Math.round(W/40)).forEach(x=>l3+=tGrass(R,x,c.yAt(x)+4,6,14,'grass2'));return {l1,l2,l3,fog:[280,352]}},
+jungle(W,H,R){let l1='';for(let x=-20;x<W+40;x+=28+R()*22){const y=280+R()*26,r=26+R()*20;l1+=sC(x,y,r,'jungD')+sC(x-r*.3,y-r*.3,r*.6,'jung')}l1+=sR(0,290,W,H,'jungD');
+  const px=edgeX(W,110,'l'),pb=290;for(let i=0;i<7;i++){const w=210-i*26,y=pb-(i+1)*18;l1+=sR(px-w/2,y,w,19,'stone')+sR(px+w*.18,y,w*.32,19,'stoneD')+sR(px-w/2,y,w,2,'stoneL')}
+  l1+=sR(px-14,pb-7*18-30,28,30,'stoneD')+sR(px-6,pb-7*18-20,12,20,'door')+sR(px-6,pb-7*18,12,7*18,'stoneD');for(let x=px-110;x<px+110;x+=24+R()*14)l1+=sC(x,pb-8+R()*6,14+R()*10,'jungD');
+  const b=ridge(R,W,H,370,30,5,'jungD');let l2=b.svg;
+  spread(R,W,Math.round(W/200)).forEach(x=>{const y=b.yAt(x)+6,h=150+R()*130,tw=h*.07;l2+=taper(x,y,x+(R()-.5)*20,y-h*.5,x+(R()-.5)*16,y-h*.82,tw*2.6,tw,'trunk')+sP(`M${r1(x-tw*3.5)} ${r1(y)}Q${r1(x-tw)} ${r1(y-h*.12)} ${r1(x)} ${r1(y-h*.2)}Q${r1(x+tw)} ${r1(y-h*.12)} ${r1(x+tw*3.5)} ${r1(y)}Z`,'trunkD');
+    const cy=y-h*.85;for(let i=0;i<7;i++)l2+=sC(x+(i-3)*h*.09,cy+(R()-.5)*h*.14,h*(.13+R()*.05),i%2?'jung':'jungD');l2+=sC(x-h*.08,cy-h*.08,h*.09,'jungL');
+    for(let i=0;i<3;i++){const vx=x+(i-1)*h*.16;l2+=sLine(`M${r1(vx)} ${r1(cy+h*.05)}Q${r1(vx+8)} ${r1(cy+h*.3)} ${r1(vx-4)} ${r1(cy+h*(.35+R()*.2))}`,'jungD',1.6)}});
+  spread(R,W,Math.round(W/170),W*.04).forEach(x=>l2+=tPalm(x,b.yAt(x)+4,110+R()*70,(R()-.5)*60));
+  const c=ridge(R,W,H,452,22,4,'jungD');let l3=c.svg;
+  spread(R,W,Math.round(W/90)).forEach(x=>{const y=c.yAt(x)+6,r=R();if(r<.5){for(let i=0;i<3;i++)l3+=tLeaf(x,y,46+R()*30,-150+i*55+(R()-.5)*20,i%2?'jungL':'jung','jungD')}else if(r<.8)l3+=tFern(R,x,y,40,'jung');else l3+=tFlowers(R,x,y-8,30,6)});
+  return {l1,l2,l3,fog:[300,380]}},
+desert(W,H,R){let l1='';spread(R,W,Math.max(2,Math.round(W/420))).forEach(x=>{const w=120+R()*140,h=50+R()*60,b=300;l1+=sPoly([[x-w/2-20,b],[x-w/2,b-h],[x+w/2,b-h],[x+w/2+24,b]],'mesa')+sPoly([[x+w*.15,b-h],[x+w/2,b-h],[x+w/2+24,b],[x+w*.25,b]],'mesaD')+sR(x-w/2,b-h,w,4,'mesaD')});
+  const pyx=edgeX(W,110,'r')-20;l1+=sPoly([[pyx-60,300],[pyx,240],[pyx+60,300]],'sandD')+sPoly([[pyx,240],[pyx+60,300],[pyx+8,300]],'duneD')+sPoly([[pyx+50,302],[pyx+82,270],[pyx+114,302]],'sandD');l1+=sR(0,298,W,H,'sandL');
+  const b=ridge(R,W,H,355,46,5,'dune');const l2='<g transform="translate(28 4)">'+b.svg.replace('--c-dune)','--c-duneD)')+'</g>'+b.svg;
+  const c=ridge(R,W,H,442,30,4,'sand');let l3='<g transform="translate(22 3)">'+c.svg.replace('--c-sand)','--c-sandD)')+'</g>'+c.svg;
+  spread(R,W,Math.max(2,Math.round(W/320)),W*.08).forEach(x=>l3+=tCactus(x,c.yAt(x)+6,70+R()*50));
+  spread(R,W,Math.round(W/200)).forEach(x=>{const y=c.yAt(x)+5;l3+=R()<.5?tRock(R,x,y,40,22,'mesa','mesaD','sandL'):`<circle cx="${r1(x)}" cy="${r1(y-9)}" r="9" class="st" style="fill:none;stroke:var(--c-trunk);stroke-width:1.4;stroke-dasharray:3 2"/>`});
+  return {l1,l2,l3,fog:[310,380]}},
+tundra(W,H,R){let l1=tRange(R,W,H,300,70,150,Math.max(3,Math.round(W/300)),'mountF','mountD',.6,10);const b=ridge(R,W,H,345,36,5,'snowD');let l2=b.svg;
+  const lx=W*(.35+R()*.3);l2+=sE(lx,b.yAt(lx)+22,W*.16,14,'ice','wt')+sLine(`M${r1(lx-W*.1)} ${r1(b.yAt(lx)+20)}h${r1(W*.08)}M${r1(lx+W*.02)} ${r1(b.yAt(lx)+26)}h${r1(W*.06)}`,'shine',1.4,'wv0');
+  spread(R,W,Math.round(W/70)).forEach(x=>{if(Math.abs(x-lx)<W*.17)return;l2+=tPine(x,b.yAt(x)+4,60+R()*40,'pine','pineD',true)});
+  const c=ridge(R,W,H,438,30,4,'snow');let l3=c.svg;spread(R,W,Math.round(W/260)).forEach(x=>{const y=c.yAt(x)+6;l3+=R()<.5?tRock(R,x,y,60,36,'rock','rockD','rockL',true):tPine(x,y,170+R()*60,'pine','pineD',true)});
+  spread(R,W,Math.round(W/90)).forEach(x=>l3+=sLine(`M${r1(x)} ${r1(c.yAt(x)+4)}l-4 -16m4 16l5 -14m-5 14l1 -20`,'trunkD',1.4));return {l1,l2,l3,fog:[290,360]}},
+lake(W,H,R){let l1=tRange(R,W,H,300,60,130,Math.max(3,Math.round(W/320)),'mountF','mountD',.35,10);const b=ridge(R,W,H,318,16,6,'grass2');let l2=b.svg;
+  for(let x=6;x<W;x+=22+R()*14)l2+=tPine(x,b.yAt(x)+4,40+R()*28,'pine','pineD');
+  l2+=sR(0,328,W,H,'water','wt')+sR(0,328,W,14,'waterD','wt');l2+=tWaves(W,350,5,16,2.2,'shine',.35);
+  const c=ridge(R,W,H,448,14,4,'grass3');const hx=edgeX(W,110,'r'),hy=c.yAt(hx)+6;let l3=c.svg;
+  l3+=sR(hx-180,hy-20,150,6,'wood')+[0,1,2,3].map(i=>sR(hx-176+i*44,hy-20,4,26,'woodD')).join('');
+  l3+=`<g class="bob" style="transform-origin:${r1(hx-210)}px ${r1(hy-6)}px">`+sP(`M${r1(hx-250)} ${r1(hy-14)}L${r1(hx-170)} ${r1(hy-14)}Q${r1(hx-178)} ${r1(hy)} ${r1(hx-196)} ${r1(hy)}L${r1(hx-236)} ${r1(hy)}Q${r1(hx-246)} ${r1(hy-4)} ${r1(hx-250)} ${r1(hy-14)}Z`,'hull')+sR(hx-240,hy-12,60,2,'hullD')+'</g>';
+  const w=150,h=76;l3+=sR(hx-w/2,hy-h,w,h,'wood');for(let i=1;i<6;i++)l3+=sR(hx-w/2,hy-h+i*h/6,w,1.4,'woodD');for(let i=0;i<6;i++)l3+=sC(hx-w/2-2,hy-h+i*h/6+5,4.5,'trunk')+sC(hx+w/2+2,hy-h+i*h/6+5,4.5,'trunk');
+  l3+=sR(hx+w*.18,hy-h-54,14,40,'stoneD')+sm(R,hx+w*.18+7,hy-h-56,1.6)+sPoly([[hx-w/2-14,hy-h+2],[hx,hy-h-56],[hx+w/2+14,hy-h+2]],'thatch')+sPoly([[hx,hy-h-56],[hx+w/2+14,hy-h+2],[hx+6,hy-h+2]],'thatchD');
+  l3+=sR(hx-12,hy-38,24,38,'door')+sR(hx-46,hy-44,20,16,'win','lt')+sR(hx+26,hy-44,20,16,'win','lt')+sR(hx-w/2-20,hy-30,6,30,'woodD')+sR(hx+w/2+18,hy-24,26,24,'woodD');
+  l3+=tTree(R,W*.08,c.yAt(W*.08)+6,150,'leaf','leafD','leafL')+tReeds(R,W*.25,c.yAt(W*.25)+4,14,44)+tReeds(R,W*.42,c.yAt(W*.42)+4,8,36);
+  spread(R,W,Math.round(W/60)).forEach(x=>{if(Math.abs(x-hx)<90)return;l3+=tGrass(R,x,c.yAt(x)+4,6,14,'grass2')});return {l1,l2,l3,fog:[300,345]}},
+plains(W,H,R){const a=ridge(R,W,H,300,26,6,'grass1');let l1=a.svg;spread(R,W,Math.round(W/60)).forEach(x=>l1+=sC(x,a.yAt(x)-3,5+R()*3,'leafD'));
+  const b=ridge(R,W,H,352,16,5,'fieldG');let l2=b.svg;for(let i=0;i<4;i++){const fx=R()*W,fw=120+R()*200,y=b.yAt(fx)+10+i*6;l2+=sPoly([[fx,y],[fx+fw,y-4],[fx+fw+30,y+10],[fx+20,y+14]],i%2?'field':'fieldD')}
+  const tx=W*(.66+R()*.1);l2+=tTree(R,tx,b.yAt(tx)+8,170,'leaf','leafD','leafL');spread(R,W,3).forEach(x=>{const y=b.yAt(x)+10;l2+=sP(`M${r1(x-18)} ${r1(y)}Q${r1(x-18)} ${r1(y-30)} ${r1(x)} ${r1(y-32)}Q${r1(x+18)} ${r1(y-30)} ${r1(x+18)} ${r1(y)}Z`,'hay')+sLine(`M${r1(x-12)} ${r1(y-10)}h24`,'fieldD',1.2)});
+  spread(R,W,Math.round(W/260)).forEach(x=>{if(Math.abs(x-tx)<120)return;l2+=R()<.5?tTree(R,x,b.yAt(x)+6,70+R()*30,'leaf','leafD','leafL'):tBush(R,x,b.yAt(x)+4,30,'leaf','leafD','leafL')});
+  const c=ridge(R,W,H,452,16,4,'grass3');let l3=c.svg;const rx=W*.4,hy=b.yAt(rx+40)+2;
+  l3+=sP(`M${r1(rx-110)} ${H}C${r1(rx-60)} 470 ${r1(rx+70)} 440 ${r1(rx+30)} 410S${r1(rx+30)} ${r1(hy+12)} ${r1(rx+40)} ${r1(hy)}L${r1(rx+46)} ${r1(hy)}C${r1(rx+60)} ${r1(hy+14)} ${r1(rx+90)} 395 ${r1(rx+76)} 415S${r1(rx+40)} 470 ${r1(rx+70)} ${H}Z`,'path');for(let x=0;x<W;x+=16+R()*10){const y=c.yAt(x)+5;l3+=tGrass(R,x,y,8,26+R()*20,R()<.4?'field':'grass2');if(R()<.3)l3+=tFlowers(R,x,y-6,20,3)}
+  for(let i=0;i<3;i++)l3+=tBird(W*(.2+R()*.6),120+R()*60,1);return {l1,l2,l3,fog:[310,370]}},
+village(W,H,R){const a=ridge(R,W,H,285,40,6,'grass1');let l1=a.svg;for(let i=0;i<Math.round(W/150);i++){const fx=R()*W,y=a.yAt(fx)+14;l1+=sPoly([[fx-50,y],[fx+40,y-6],[fx+70,y+10],[fx-20,y+16]],i%2?'field':'fieldG')}
+  spread(R,W,Math.round(W/60)).forEach(x=>l1+=sC(x,a.yAt(x)-2,6+R()*3,'leafD'));
+  const b=ridge(R,W,H,350,34,5,'grass2');let l2=b.svg;const mx=W*(.14+R()*.08);l2+=tWindmill(mx,b.yAt(mx)+6,140);const chx=W*(.5+R()*.06);l2+=tChurch(R,chx,b.yAt(chx)+8,80,54);
+  spread(R,W,Math.round(W/150),W*.05).forEach(x=>{if(Math.abs(x-mx)<80||Math.abs(x-chx)<100)return;const y=b.yAt(x)+8;l2+=R()<.7?tHouse(R,x,y,74+R()*24,44+R()*12,{roof:'thatch',roofD:'thatchD',timber:true,chim:R()<.6}):tTree(R,x,y,80,'leaf','leafD','leafL')});
+  const c=ridge(R,W,H,448,16,4,'grass3');let l3=c.svg+tFence(W,0,c.yAt,'wood');const wx=W*(.78+R()*.1),wy=c.yAt(wx)+4;
+  l3+=sR(wx-20,wy-22,40,22,'stone')+sR(wx+4,wy-22,16,22,'stoneD')+sR(wx-22,wy-24,44,5,'stoneD')+sR(wx-18,wy-60,3,38,'woodD')+sR(wx+15,wy-60,3,38,'woodD')+sPoly([[wx-26,wy-58],[wx,wy-76],[wx+26,wy-58]],'roofD');
+  for(let x=0;x<W;x+=40+R()*20){const y=c.yAt(x)+5;l3+=tGrass(R,x,y,6,16,'grass2');if(R()<.3)l3+=tFlowers(R,x,y-4,20,3)}return {l1,l2,l3,fog:[300,365]}},
+city(W,H,R){let l1='';for(let x=-10;x<W;){const w=24+R()*40,h=40+R()*120,b=345;l1+=sR(x,b-h,w,h+10,'stoneD');if(R()<.25)l1+=sPoly([[x,b-h],[x+w/2,b-h-30-R()*30],[x+w,b-h]],'slateD');else if(R()<.2)l1+=sP(`M${r1(x+w*.05)} ${r1(b-h)}A${r1(w*.45)} ${r1(w*.45)} 0 0 1 ${r1(x+w*.95)} ${r1(b-h)}Z`,'slateD');
+    for(let i=0;i<4;i++)if(R()<.5)l1+=sR(x+4+R()*(w-10),b-h+8+R()*(h-14),3,4,'win',R()<.6?'lt':'lt0');x+=w+R()*6}l1+=sR(0,340,W,H,'stoneD');
+  let l2='';const cx=W*(.5+(R()-.5)*.1);for(let x=-20;x<W;){const w=40+R()*36,h=60+R()*70,b=420;if(Math.abs(x+w/2-cx)<110){x+=12;continue}
+    l2+=sR(x,b-h,w,h+40,R()<.5?'wall':'wallD')+sR(x+w*.65,b-h,w*.35,h+40,'wallD')+sPoly([[x-4,b-h+1],[x+w/2,b-h-w*.5],[x+w+4,b-h+1]],R()<.5?'slate':'roof');
+    for(let r=0;r<Math.floor(h/26);r++)for(let k=0;k<Math.floor(w/16);k++)l2+=sR(x+6+k*16,b-h+10+r*26,7,10,'win',R()<.55?'lt':'lt0');x+=w+2}
+  l2+=sR(cx-60,250,120,170,'stone')+sR(cx+20,250,40,170,'stoneD')+sPoly([[cx-66,252],[cx,200],[cx+66,252]],'slate');[[-88,0],[88,1]].forEach(([dx])=>{const tx=cx+dx;l2+=tTower(tx,420,40,230,{cone:true,flag:true,win:4})});
+  l2+=sC(cx,300,20,'win','lt')+sLine(`M${r1(cx-20)} 300h40M${r1(cx)} 280v40M${r1(cx-14)} 286l28 28M${r1(cx+14)} 286l-28 28`,'stoneD',2.4)+`<circle cx="${r1(cx)}" cy="300" r="20" class="st" style="fill:none;stroke:var(--c-stoneD);stroke-width:3"/>`+sR(cx-14,360,28,60,'door','',14);
+  let l3=tCrenWall(W,455,48,'stone','stoneD');const gx=W*(.3+R()*.1);l3+=sP(`M${r1(gx-34)} ${H}V445Q${r1(gx)} 400 ${r1(gx+34)} 445V${H}Z`,'door');for(let i=0;i<6;i++)l3+=sR(gx-30+i*12,420,2,80,'woodD');
+  [gx-70,gx+70].forEach(x=>l3+=tTower(x,470,54,110,{cone:true,flag:true,win:2}));[gx-48,gx+48,W*.8].forEach(x=>l3+=tTorch(x,430));
+  return {l1,l2,l3,fog:[330,400],defs:'gw'}},
+castle(W,H,R){let l1=tRange(R,W,H,310,60,140,Math.max(3,Math.round(W/320)),'mountF','mountD',.3,10);
+  const cx=edgeX(W,175,'l'),top=265;let l2=sP(`M0 ${H}L0 380C${r1(cx-W*.35)} 370 ${r1(cx-180)} ${top+10} ${r1(cx-120)} ${top}L${r1(cx+130)} ${top}C${r1(cx+200)} ${top+10} ${r1(cx+W*.35)} 370 ${W} 390L${W} ${H}Z`,'grass2');
+l2+=sR(cx-130,top-60,260,64,'stone')+sR(cx+40,top-60,90,64,'stoneD');for(let x=cx-130;x<cx+130;x+=16)l2+=sR(x,top-68,9,8,'stone');
+  l2+=tTower(cx,top,70,150,{cone:true,flag:true,win:4})+tTower(cx-130,top+4,42,110,{cone:true,flag:true,win:2})+tTower(cx+130,top+4,42,110,{cone:true,flag:true,win:2})+tTower(cx-62,top,30,88,{cone:true,win:2})+tTower(cx+66,top,30,92,{cone:true,win:2});
+  l2+=sP(`M${r1(cx-16)} ${top+4}V${top-22}Q${r1(cx)} ${top-38} ${r1(cx+16)} ${top-22}V${top+4}Z`,'door')+sP(`M${r1(cx-8)} ${H}L${r1(cx-8)} ${top+4}L${r1(cx+8)} ${top+4}Q${r1(cx+60)} 380 ${r1(cx+150)} ${H}Z`,'path');
+  const c=ridge(R,W,H,452,20,4,'grass3');let l3=c.svg;(W<875?[W*.06,W*.94]:[cx+250,W*.7,W*.86,W*.95]).forEach(x=>l3+=R()<.5?tPine(x,c.yAt(x)+8,180+R()*50,'pine','pineD'):tTree(R,x,c.yAt(x)+8,150,'leaf','leafD','leafL'));
+  spread(R,W,Math.round(W/200),W*.2).forEach(x=>{if(Math.abs(x-cx)<120)return;l3+=tRock(R,x,c.yAt(x)+5,40,24,'rock','rockD','rockL')});spread(R,W,Math.round(W/50)).forEach(x=>l3+=tGrass(R,x,c.yAt(x)+4,6,16,'grass2'));
+  return {l1,l2,l3,fog:[300,380]}},
+ruins(W,H,R){const a=ridge(R,W,H,285,40,6,'grass1');let l1=a.svg;const b=ridge(R,W,H,372,20,5,'grass2');let l2=b.svg;
+  const n=Math.max(4,Math.round(W/150)),x0=W*.2,dx=(W*.6)/(n-1);for(let i=0;i<n;i++){const x=x0+i*dx,y=b.yAt(x)+8,full=i===1||i===2||i===n-2,h=full?170:50+R()*90;l2+=tColumn(x,y,26,h,!full);
+    if(R()<.6)l2+=sLine(`M${r1(x-8)} ${r1(y-4)}Q${r1(x+14)} ${r1(y-h*.4)} ${r1(x-6)} ${r1(y-h*.7)}`,'leafD',2.2)+sC(x-4,y-h*.5,4,'leaf')+sC(x+8,y-h*.3,3.5,'leaf')}
+  l2+=sR(x0+dx-20,b.yAt(x0+dx)-178,dx+40,16,'stoneL')+sR(x0+dx-20,b.yAt(x0+dx)-164,dx+40,4,'stoneD');
+  const ax=W*.85;l2+=sP(`M${r1(ax-60)} ${r1(b.yAt(ax)+6)}V${r1(b.yAt(ax)-90)}Q${r1(ax)} ${r1(b.yAt(ax)-150)} ${r1(ax+60)} ${r1(b.yAt(ax)-90)}V${r1(b.yAt(ax)+6)}H${r1(ax+40)}V${r1(b.yAt(ax)-80)}Q${r1(ax)} ${r1(b.yAt(ax)-122)} ${r1(ax-40)} ${r1(b.yAt(ax)-80)}V${r1(b.yAt(ax)+6)}Z`,'stone');
+  const c=ridge(R,W,H,450,18,4,'grass3');let l3=c.svg;spread(R,W,Math.round(W/260),W*.1).forEach(x=>{const y=c.yAt(x)+4;l3+=sR(x-40,y-22,80,22,'stoneL','',3)+sE(x+40,y-11,5,11,'stoneD')+tRock(R,x+70,y+2,26,14,'stone','stoneD','stoneL')});
+  for(let x=0;x<W;x+=34+R()*20){const y=c.yAt(x)+5;l3+=tGrass(R,x,y,7,18,'grass2');if(R()<.25)l3+=tFlowers(R,x,y-4,20,3)}return {l1,l2,l3,fog:[300,390]}},
+mountains(W,H,R){let l1=tRange(R,W,H,290,120,230,Math.max(3,Math.round(W/300)),'mountF','mountD',.38,12);let l2=tRange(R,W,H,370,90,170,Math.max(3,Math.round(W/380)),'mount','mountD',.3,14);
+  const c=ridge(R,W,H,440,30,4,'grass3');let l3=c.svg;for(let x=0;x<W;x+=40+R()*60)l3+=R()<.8?tPine(x,c.yAt(x)+8,130+R()*70,'pine','pineD'):tRock(R,x,c.yAt(x)+6,60,40,'rock','rockD','rockL');
+  return {l1,l2,l3,fog:[270,350]}},
+marsh(W,H,R){let l1='';for(let x=-20;x<W+20;x+=20+R()*18)l1+=sC(x,300+R()*10,14+R()*12,'bog');for(let i=0;i<Math.round(W/260);i++)l1+=tDead(R,R()*W,300,60+R()*30,'trunkD');l1+=sR(0,300,W,H,'bog');
+  let l2=sR(0,330,W,H,'water','wt')+tWaves(W,350,4,22,1.6,'shine',.25);for(let i=0;i<Math.round(W/240)+2;i++){const x=R()*W,y=345+R()*60,w=80+R()*120;l2+=sE(x,y,w,10+R()*6,'bog')+sE(x,y-3,w*.8,6,'mud')+tReeds(R,x,y,8,30)}
+  spread(R,W,Math.round(W/320)).forEach(x=>l2+=tDead(R,x,360+R()*30,90+R()*50,'trunkD'));for(let i=0;i<Math.round(W/90);i++)l2+=sE(R()*W,400+R()*40,10,3,'leaf');
+  const c=ridge(R,W,H,458,14,4,'bog');let l3=c.svg;for(let x=0;x<W;x+=30+R()*30)l3+=tReeds(R,x,c.yAt(x)+5,10,50+R()*30);l3+=tFireflies(R,W,300,440,Math.round(W/50));return {l1,l2,l3,fog:[305,380],mist:.35}},
+beach(W,H,R){let l1=sR(0,272,W,H,'water','wt')+sR(0,272,W,3,'shine','wt');const ix=W*(.72+R()*.1);l1+=sP(`M${r1(ix-90)} 274Q${r1(ix-50)} 250 ${r1(ix)} 252Q${r1(ix+50)} 248 ${r1(ix+100)} 274Z`,'grass1')+tPalm(ix-10,262,26,4);
+  l1+=sPoly([[W*.25,268],[W*.25+10,250],[W*.25+16,268]],'sail')+sR(W*.25-2,268,22,3,'hullD')+tWaves(W,292,4,18,2,'shine',.45);for(let i=0;i<4;i++)l1+=tBird(W*(.15+R()*.7),130+R()*70,1.1);
+  let l2=sP(`M0 ${H}L0 378Q${r1(W*.3)} 362 ${r1(W*.6)} 372T${W} 366L${W} ${H}Z`,'sandD')+sP(`M0 ${H}L0 392Q${r1(W*.3)} 376 ${r1(W*.6)} 386T${W} 380L${W} ${H}Z`,'sand')+tWaves(W,372,2,6,1.4,'foam',.7);
+  const c=ridge(R,W,H,448,16,4,'sandL');let l3=c.svg;[W*.12,W*.2,W*.9].forEach((x,i)=>l3+=tPalm(x,c.yAt(x)+8,190+R()*60,(i===2?-1:1)*(40+R()*40)));
+  spread(R,W,Math.round(W/220),W*.25).forEach(x=>{const y=c.yAt(x)+5;l3+=R()<.5?tRock(R,x,y,46,26,'rock','rockD','rockL'):tGrass(R,x,y,9,22,'reed')});
+  for(let i=0;i<Math.round(W/260);i++){const x=W*(.3+R()*.5),y=c.yAt(x)+14;l3+=sPoly([0,1,2,3,4,5,6,7,8,9].map(j=>{const a=j*Math.PI/5-Math.PI/2,r=j%2?3:8;return [x+Math.cos(a)*r,y+Math.sin(a)*r]}),'flowB')+sE(x+40,y+4,5,3.4,'flowC')}
+  return {l1,l2,l3,fog:[285,350]}},
+sea(W,H,R){let l1=sR(0,282,W,H,'water','wt')+sR(0,282,W,3,'shine','wt');const ix=W<600?W*.15:W*(.12+R()*.1);l1+=sP(`M${r1(ix-80)} 284Q${r1(ix-30)} 254 ${r1(ix+10)} 258Q${r1(ix+60)} 262 ${r1(ix+90)} 284Z`,'grass1')+tTower(ix+30,262,10,34,{k:'wallD',kd:'stoneD',win:1});
+  l1+=`<circle cx="${r1(ix+30)}" cy="227" r="16" class="em glow" style="fill:url(#gw__ID__);opacity:var(--win-n,0)"/>`+tWaves(W,300,5,14,1.8,'shine',.4);for(let i=0;i<5;i++)l1+=tBird(W*(.3+R()*.6),110+R()*90,1.1);
+  let l2=sR(0,330,W,H,'waterD','wt')+tWaves(W,340,4,18,2.6,'shine',.35)+tShip(edgeX(W,120,'r'),410,1.15);let l3=sR(0,440,W,H,'waterD','wt')+tWaves(W,446,4,14,4,'foam',.55,'wf');return {l1,l2,l3,fog:[290,350]}},
+volcano(W,H,R){let l1=tRange(R,W,H,310,40,110,Math.max(3,Math.round(W/300)),'ash','basaltD',0,10);const vx=edgeX(W,120,'r'),top=190;
+  let l2=`<ellipse cx="${r1(vx)}" cy="${top}" rx="200" ry="150" class="em glow" style="fill:url(#gl__ID__)"/>`+sP(`M${r1(vx-W*.45)} ${H}L${r1(vx-W*.45)} 400Q${r1(vx-160)} 360 ${r1(vx-40)} ${top}L${r1(vx+40)} ${top}Q${r1(vx+160)} 360 ${r1(vx+W*.45)} 410L${r1(vx+W*.45)} ${H}Z`,'basalt')+
+    sP(`M${r1(vx+20)} ${top}L${r1(vx+40)} ${top}Q${r1(vx+160)} 360 ${r1(vx+W*.45)} 410L${r1(vx+W*.45)} ${H}L${r1(vx+60)} ${H}Q${r1(vx+90)} 330 ${r1(vx+20)} ${top}Z`,'basaltD')+sE(vx,top+2,40,6,'lavaL','em');
+  l2+=`<path class="em lv" d="M${r1(vx-10)} ${top+4}Q${r1(vx-30)} 260 ${r1(vx-60)} 300T${r1(vx-120)} 400" style="fill:none;stroke:var(--c-lava);stroke-width:6;stroke-linecap:round"/><path class="em lv" d="M${r1(vx+14)} ${top+4}Q${r1(vx+20)} 250 ${r1(vx+50)} 290T${r1(vx+70)} 380" style="fill:none;stroke:var(--c-lavaL);stroke-width:4;stroke-linecap:round"/>`;
+  l2+='<g class="plume">';for(let i=0;i<7;i++)l2+=`<circle class="pl" cx="${r1(vx+(R()-.5)*30)}" cy="${top-10}" r="${r1(22+R()*14)}" style="fill:var(--c-ashS);animation-delay:${r1(-i*1.6)}s"/>`;l2+='</g>';
+  const c=ridge(R,W,H,448,26,5,'basaltD');let l3=c.svg;spread(R,W,Math.round(W/200)).forEach(x=>{const y=c.yAt(x)+5;l3+=R()<.6?tRock(R,x,y,50,34,'basalt','basaltD','ash'):tDead(R,x,y,90,'basaltD')});
+  for(let i=0;i<Math.round(W/300)+1;i++){const x=R()*W,y=c.yAt(x)+20;l3+=`<path class="em lv" d="M${r1(x)} ${r1(y)}l${r1(20+R()*20)} ${r1(8)}l${r1(14)} ${r1(-6)}l${r1(22)} ${r1(10)}" style="fill:none;stroke:var(--c-lava);stroke-width:2.4;stroke-linecap:round"/>`}
+  return {l1,l2,l3,fog:[300,380],defs:'gl'}},
+cave(W,H,R){let l1=sR(0,0,W,H,'caveD');for(let x=-20;x<W;x+=40+R()*70){const w=30+R()*60,t=H*(.1+R()*.2),b=H*(.75+R()*.1);l1+=sP(`M${r1(x)} ${r1(b)}Q${r1(x-8)} ${r1((t+b)/2)} ${r1(x+w*.2)} ${r1(t)}L${r1(x+w*.8)} ${r1(t)}Q${r1(x+w+8)} ${r1((t+b)/2)} ${r1(x+w)} ${r1(b)}Z`,R()<.5?'caveR':'caveF')}
+  l1+=sR(0,H*.6,W,H*.4,'caveD');
+  let top=`M0 0L0 ${r1(H*.12)}`;for(let x=0;x<=W;x+=30+R()*40){const y=H*(.1+R()*.06);top+=`L${r1(x)} ${r1(y)}`;if(R()<.5){const L=H*(.08+R()*.22);top+=`L${r1(x+8)} ${r1(y+L)}L${r1(x+16)} ${r1(y)}`}}top+=`L${W} 0Z`;
+  let l2=sP(top,'caveR');let flo=`M0 ${H}L0 ${r1(H*.84)}`;for(let x=0;x<=W;x+=26+R()*40){const y=H*(.82+R()*.05);flo+=`L${r1(x)} ${r1(y)}`;if(R()<.4){const L=H*(.06+R()*.14);flo+=`L${r1(x+9)} ${r1(y-L)}L${r1(x+18)} ${r1(y)}`}}flo+=`L${W} ${H}Z`;
+  const px=W*(.4+R()*.2);l2+=sP(flo,'caveF')+sE(px,H*.9,W*.16,H*.035,'cavew','em')+sE(px,H*.9,W*.1,H*.012,'crystal','em');
+  let l3='';const sp=spread(R,W,Math.max(3,Math.round(W/260)),W*.05);sp.forEach((x,i)=>{const y=H*(.84+R()*.03);l3+=i%2?tCrystal(R,x,y,.9+R()*.5):tMush(x,y,1.4,true)+tMush(x+16,y+2,1,true)+tMush(x-14,y+1,.8,true)});
+  return {l1,l2,l3,full:true,defs:'gc gf'}}
+};
+/* one scene as an SVG, W wide (500 high): the same drawing for the page and the little previews */
+const SCN_CACHE={};
+function scnSVG(k,W,H,id){k=scnKey(k);W=Math.round(W);const ck=k+'|'+W+'|'+H;let body=SCN_CACHE[ck];
+  if(!body){const R=srng(k+'*'+W),S=SCNF[k](W,H,R),f=S.fog||[300,380],fb=y=>`<rect x="0" y="${y-40}" width="${W}" height="80" style="fill:url(#fg__ID__);opacity:${S.mist?`max(var(--fog2,0),${S.mist})`:'var(--fog2,0)'}"/>`;
+    body=`<g class="L1">${S.l1}</g>${fb(f[0])}<g class="L2">${S.l2}</g>${fb(f[1])}<g class="L3">${S.l3}</g>`;SCN_CACHE[ck]=body}
+  const g=(n,c1,c2)=>`<radialGradient id="${n}${id}"><stop offset="0" style="stop-color:var(--c-${c1});stop-opacity:.7"/><stop offset=".45" style="stop-color:var(--c-${c2});stop-opacity:.25"/><stop offset="1" style="stop-color:var(--c-${c2});stop-opacity:0"/></radialGradient>`;
+  const defs=`<defs><linearGradient id="fg${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c-fog);stop-opacity:0"/><stop offset=".5" style="stop-color:var(--c-fog);stop-opacity:.9"/><stop offset="1" style="stop-color:var(--c-fog);stop-opacity:0"/></linearGradient>${g('gl','lavaL','lava')}${g('gc','crystalL','crystal')}${g('gf','fung','fung')}${g('gw','fire','fire')}</defs>`;
+  return `<svg class="scn" data-scn="${k}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${defs}${body.replace(/__ID__/g,id)}</svg>`}
+
+/* ----- colors: each part of the land under the light of this moment, the weather on top ----- */
+const PAL={grass1:['#7fa35f','g'],grass2:['#5e9244','g'],grass3:['#46772f','g'],grassL:['#8cbf5a','g'],leaf:['#4a8a3a','l'],leafD:['#2f6128','l'],leafL:['#6fae4c','l'],
+  pine:['#2f5d3c','l'],pineD:['#20442c','l'],jung:['#2c7d3c','l'],jungD:['#1b5a2a','l'],jungL:['#4fa04a','l'],palm:['#4f9a3e','l'],trunk:['#6b4a30',''],trunkD:['#4a321f',''],
+  rock:['#8d8a83','r'],rockD:['#666359','r'],rockL:['#b0ada5','r'],sand:['#e6cc8e','g'],sandD:['#c8a465','g'],sandL:['#f0dcaa','g'],dune:['#e2b56e','g'],duneD:['#bf8c4a','g'],mesa:['#b5683e','r'],mesaD:['#8a4a2a','r'],
+  snow:['#eef3f9','s'],snowD:['#c6d4e4','s'],ice:['#b9dcef','s'],mount:['#7c8698','r'],mountD:['#59627a','r'],mountF:['#9fa9bd','r'],
+  wall:['#d8c7a6',''],wallD:['#b19f80',''],stone:['#a39d92','r'],stoneD:['#7d776c','r'],stoneL:['#c4beb2','r'],roof:['#a4532f','f'],roofD:['#7a3b20','f'],slate:['#56657c','f'],slateD:['#3e4a5e','f'],thatch:['#c7a35a','f'],thatchD:['#9c7c3e','f'],
+  wood:['#8c6440',''],woodD:['#5e4129',''],door:['#4a3220',''],reed:['#8f9c4c','l'],mud:['#5b5039','g'],bog:['#4c6248','g'],cactus:['#5d8f4a','l'],cactusD:['#43703a','l'],
+  field:['#d2b864','g'],fieldD:['#b39a48','g'],fieldG:['#8eae4c','g'],path:['#bca57d','g'],hay:['#d9b85a','g'],basalt:['#4a4545','r'],basaltD:['#2f2b2b','r'],ash:['#6a6262','r'],
+  sail:['#efe7d4',''],sailD:['#cfc4aa',''],hull:['#6e4529',''],hullD:['#4a2d19',''],flag:['#c0392b',''],banner:['#b03030',''],flowA:['#f0d34a',''],flowB:['#e46a8c',''],flowC:['#f4f1ea',''],mush:['#c9483a',''],bird:['#2a2a30','']};
+const PALC={caveR:'#3d3a48',caveD:'#24212c',caveF:'#4d4858',caveL:'#7a7488',cavew:'#1f4a5a',crystal:'#5fc8ff',crystalL:'#c4f0ff',fung:'#9dff7a',lava:'#ff5a14',lavaL:'#ffb02e',fire:'#ffb347',ffly:'#e9ff8a'};
+function scnPal(st,wk,top,bot,ph,mode,cave){const lit=Math.max(0,Math.min(1,(st.e+.15)/.5)),gl=(WXF[wk]||WXF.clear)[1],snowA={snow:.75,blizzard:.92}[wk]||0,wet={drizzle:.08,rain:.15,storm:.2}[wk]||0;
+  const warm=Math.max(0,1-Math.abs(st.e-.03)/.22)*(1-gl),moon=.15+.09*Math.max(0,1-Math.abs(1-2*ph)),out={};
+  const light=(c,kind)=>{if(snowA&&kind!=='s')c=lerp3(c,[236,242,249],snowA*({g:1,l:.45,f:.8,r:.55,'':.12}[kind]||0));if(wet&&kind!=='s')c=c.map(v=>v*(1-wet));
+    const day=c.map((v,i)=>v*(1-warm*[0,.16,.34][i])+warm*[22,6,0][i]),night=lerp3(c.map(v=>v*moon),[16,22,42],.5);let x=lerp3(night,day,lit);
+    if(gl){const L=x[0]*.3+x[1]*.59+x[2]*.11;x=lerp3(x,[L,L,L],gl*.45).map(v=>v*(1-gl*.2))}return x};
+  for(const k in PAL)out[k]=rgb3(light(hex3(PAL[k][0]),PAL[k][1]));
+  for(const k in PALC)out[k]=PALC[k];
+  const wt=lerp3(lerp3(bot,top,.45).map(v=>v*.85),hex3('#3a7fb2').map(v=>v*(.2+.8*lit)),.35).map(v=>v*(1-gl*.15));out.water=rgb3(wt);out.waterD=rgb3(wt.map(v=>v*.78));
+  out.shine=rgb3(lerp3(lerp3(bot,[255,255,255],.45),[200,210,235],1-lit));out.foam=rgb3(lerp3([40,48,70],[245,248,252],lit*.9+.1));
+  const nn=Math.max(0,Math.min(1,(.12-st.e)/.3));out.win=rgb3(lerp3(light(hex3('#3a4656'),''),[255,198,96],nn));out['win-n']=nn.toFixed(2);
+  out.smoke=rgb3(lerp3([60,64,76],[208,208,212],lit));out.ashS=rgb3(lerp3([30,26,28],[96,88,88],lit));out.fog=rgb3(lerp3([40,46,64],[226,231,238],lit));
+  out['bird-o']=(lit*(1-gl)).toFixed(2);out['ff-o']=(nn*(1-gl*.6)).toFixed(2);
+  const S=cave?[[34,31,42],[24,22,30],[14,13,18]]:[lerp3(bot,[8,10,16],.55),lerp3(bot,[6,8,12],.76),lerp3(bot,[4,5,8],.9)];out.s1=rgb3(S[0]);out.s2=rgb3(S[1]);out.s3=rgb3(S[2]);
+  return out}
+function scnVars(P){let s='';for(const k in P)s+=(k.endsWith('-o')||k.endsWith('-n')?`--${k}:`:`--c-${k}:`)+P[k]+';';return s}
+/* the scene picker: every scene in the light of this moment */
+let SCN_LAST={st:{e:.6,p:.5,day:true},wk:'',top:[59,130,210],bot:[180,215,245],ph:.5};
+function scnPickHTML(cur){const L=SCN_LAST,mode=VIEW==='dm'?dmUI().scm:(S.ui.scm||'color');
+  return `<div class="mbox scn-pick"><h2>🏞 Scenery</h2><p class="hint">What lies under the sky for everyone in this game. Each player chooses colored or silhouette in their own settings.</p>
+   <div class="scn-grid ${mode==='sil'?'sil':''}">${SCN.map(([k,i,l])=>{const P=scnPal(L.st,L.wk,L.top,L.bot,L.ph,mode,k==='cave');return `<button class="scn-card ${k===cur?'on':''}" data-act="scnSet" data-v="${k}"><span class="scn-pv ${k==='cave'?'cave':''}" style="${scnVars(P)}--sk-t:${rgb3(L.top)};--sk-b:${rgb3(L.bot)}">${scnSVG(k,1000,500,'p'+k)}</span><span class="scn-n">${i} ${l}</span></button>`}).join('')}</div>
+   <div class="mfoot"><span></span><button class="btn" data-ma="cancel">Close</button></div></div>`}
+function scnRowHTML(c,ro){const k=scnKey(c.sc),s=SCNK[k];return `<div class="scn-row"><span>🏞 Scenery: <b>${s[1]} ${esc(s[2])}</b></span>${ro?'':'<button class="btn xs ghost" data-act="scnOpen">Change</button>'}</div>`}
+function act40(el){const a=el.dataset.act,d=el.dataset;
+  if(a==='scnOpen'){const D=SY.dm;openPanel('scnpick',scnPickHTML(D&&D.cal?scnKey(D.cal.sc):'hills'));return true}
+  if(a==='scnSet'){const c=clkCal();if(!c)return true;c.sc=scnKey(d.v);dmData('cal',c);calPub();SKY_K='';closeModal();render();toast({label:'🏞 Scenery: '+SCNK[c.sc][2],sub:'everyone in the game sees it',total:SCNK[c.sc][1],parts:[]});return true}
+  return false}
+
+function scnPreview(k,id){const L=SCN_LAST,mode=VIEW==='dm'?dmUI().scm:(S.ui.scm||'color'),P=scnPal(L.st,L.wk,L.top,L.bot,L.ph,mode,k==='cave');
+  return `<span class="scn-pv big ${k==='cave'?'cave':''} ${mode==='sil'?'sil':''}" style="${scnVars(P)}--sk-t:${rgb3(L.top)};--sk-b:${rgb3(L.bot)}">${scnSVG(k,1400,500,id)}</span>`}
+function scnPanelHTML(c,ro){const k=scnKey(c.sc);return `<section class="dm-quick scn-p"><h3>Scenery</h3>${scnPreview(k,'tt')}<div class="chips"><b>${SCNK[k][1]} ${esc(SCNK[k][2])}</b>${ro?'':'<button class="btn sm" data-act="scnOpen">Choose scenery…</button>'}</div>
+  <p class="hint">What lies under the sky behind everyone's page. Players see the scenery you pick; each of them chooses colored or silhouette in their own settings.</p></section>`}
 /* ---------- v26 screens ---------- */
 /* stop edits of locked library entries before the editor opens */
 function lkTarget(el){const a=el.dataset.act,d=el.dataset;
@@ -7545,7 +7918,8 @@ function settingsHTML(){
   ${syncSettingsHTML()}
   ${r('ui.theme','Theme',[['auto','Auto'],['light','Light'],['dark','Dark']],'Auto follows your device setting.')}
   <div class="fld set"><label>Day and night background</label><div class="seg"><button class="${S.ui.sky!==false?'on':''}" data-act="setOpt" data-p="ui.sky" data-v="true">On</button><button class="${S.ui.sky===false?'on':''}" data-act="setOpt" data-p="ui.sky" data-v="false">Off</button></div><div class="hint">The sky behind the sheet shows the time in your game: the sun and moon move, stars come out at night, and the weather shows. Without a game it follows your own clock.</div></div>
-  ${S.ui.sky!==false?`<div class="fld set"><label>Background strength</label><div class="seg"><button class="${S.ui.skyK!=='full'?'on':''}" data-act="setOpt" data-p="ui.skyK" data-v="soft">Soft</button><button class="${S.ui.skyK==='full'?'on':''}" data-act="setOpt" data-p="ui.skyK" data-v="full">Strong</button></div></div>`:''}
+  ${S.ui.sky!==false?`<div class="fld set"><label>Background strength</label><div class="seg"><button class="${S.ui.skyK!=='full'?'on':''}" data-act="setOpt" data-p="ui.skyK" data-v="soft">Soft</button><button class="${S.ui.skyK==='full'?'on':''}" data-act="setOpt" data-p="ui.skyK" data-v="full">Strong</button></div></div>
+  <div class="fld set"><label>Scenery</label><div class="seg"><button class="${S.ui.scm!=='sil'?'on':''}" data-act="setOpt" data-p="ui.scm" data-v="color">Colored</button><button class="${S.ui.scm==='sil'?'on':''}" data-act="setOpt" data-p="ui.scm" data-v="sil">Silhouette</button></div><div class="hint">Your DM picks what's under the sky (hills, a city, the sea…); this only changes how it looks for you.</div></div>`:''}
   ${r('ui.anim','Dice animation',[['true','On'],['false','Off']])}
   ${r('ui.speed','Animation speed',[['normal','Normal'],['fast','Fast']])}
   ${r('ui.sound','Dice sound',[['true','On'],['false','Off']])}
@@ -9512,8 +9886,7 @@ const coinTxt=c=>coinsLong(c||{})||'no coins';
 function tableHTML2(){const e=activeLink();if(!e||e.link.dme||!SY.user)return '';const T=SY.tb,c=e.link.c;let shops=[],cal=null;
   try{shops=JSON.parse(((T.pub||{}).shops||{}).d||'[]')}catch(x){}try{cal=(T.pub||{}).cal?JSON.parse(T.pub.cal.d):null}catch(x){}
   const ml=msgList(T.msg),mn=ml.filter(m=>m.fr==='dm'&&!m.seen).length,pool=T.pool?poolNorm(T.pool):null,mine=Object.entries(T.buy||{}).filter(([,b])=>b&&b.c===c&&!b.st);
-  const pl=cal?calPubLive():null,pw=pl&&pl.w&&pl.w.k?pl.w:null,pq=pl?skyHF(pl):null,pst=pq?skyState(pq.h,pq.f):null;
-  const chips=[pl?`<button class="btn sm ghost tb-cal" data-act="tbCal">${pl.run?'⏵':'🕰'} <span data-clk="pfull">${esc(calText(pl.c,Math.floor(pl.t)))}</span>${pw?' · '+esc(wxText(pw,!pst.day)):''}</button>`:'',
+  const chips=[
     ml.length||true?`<button class="btn sm ${mn?'primary':''}" data-act="tbMsg">✉ ${mn?mn+' new from your DM':'Whisper to the DM'}</button>`:'',
     pool&&(pool.items.length||curKeys().some(k=>+pool.coins[k]))?`<button class="btn sm" data-act="tbPool">💰 Party treasure</button>`:'<button class="btn sm ghost" data-act="tbPool">💰 Party treasure</button>',
     shops.length?`<button class="btn sm" data-act="tbShops">🛒 ${shops.length===1?esc(shops[0].name):shops.length+' shops'}${mine.length?' · '+mine.length+' order waiting':''}</button>`:''].filter(Boolean);
@@ -9611,7 +9984,7 @@ function dmTime(){const D=SY.dm,ro=D.ro,c=D.cal||(D.cal=calNorm(null)),p=calPart
    <div class="chips"><input id="tmN" type="number" min="1" value="3" style="width:70px"><select id="tmU"><option value="1">minutes</option><option value="60" selected>hours</option><option value="1440">days</option></select><button class="btn sm" data-act="tmAdd">Move time forward</button></div>`}
    <p class="hint">Players see the date on their sheet. When time moves forward, their timers (spells, effects) count down by themselves.</p></div>
    <section class="dm-quick tm-clk"><h3>Game clock</h3>${clkHTML(c,ro)}<p class="hint">Start the clock and in-game time moves by itself at the speed you pick: slower so nobody feels rushed, 1:1, or faster. The stopwatch counts how much game time has passed since you started it. The clock runs while your DM screen is open.</p></section>
-   ${wxPanelHTML(c,ro)}
+   ${wxPanelHTML(c,ro)}${scnPanelHTML(c,ro)}
    ${ro?'':`<details class="me-sec"><summary>Set the date</summary><div class="me-g"><label class="fl">Day<input id="tsD" type="number" min="1" value="${p.d}"></label><label class="fl">Month<select id="tsM">${c.months.map((m,i)=>`<option value="${i}" ${i===p.m?'selected':''}>${esc(m[0])}</option>`).join('')}</select></label><label class="fl">Year<input id="tsY" type="number" value="${p.y}"></label><label class="fl">Hour<input id="tsH" type="number" min="0" max="23" value="${p.h}"></label><label class="fl">Minute<input id="tsN" type="number" min="0" max="59" value="${p.mn}"></label></div><button class="btn sm" data-act="tmSet">Set</button></details>
    <details class="me-sec"><summary>Calendar</summary><div class="chips">${Object.entries(CALP).map(([k,v])=>`<button class="btn xs" data-act="tmPreset" data-v="${k}">${esc(v.name)}</button>`).join('')}</div>
     <div class="me-g"><label class="fl">Era<input id="tcE" value="${esc(c.era)}" placeholder="DR"></label><label class="fl">First year<input id="tcY" type="number" value="${c.year}"></label><label class="fl wide">Months (name: days, one per line)<textarea id="tcM" rows="6">${esc(c.months.map(m=>m[0]+': '+m[1]).join('\n'))}</textarea></label></div><button class="btn sm" data-act="tmCal">Save calendar</button></details>`}
