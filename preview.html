@@ -2020,6 +2020,15 @@ html.sky .m-nav{background:color-mix(in srgb,var(--panel) 88%,transparent);borde
 /* a cloud deck for overcast skies, rain and storms */
 #sky .sk-ov{left:0;right:0;top:0;height:62%;opacity:var(--ov-o,0);transition:opacity 2s;background:linear-gradient(180deg,var(--cl-c) 0%,color-mix(in srgb,var(--cl-c) 70%,transparent) 38%,transparent 100%)}
 #sky[data-scn=cave] .sk-ov{display:none}
+/* v42: every block that sat straight on the sky gets the page color behind it (spread a little past its edges, so nothing moves) */
+html.sky :is(.wz-top,.wz-body,.wz-foot,.st-hero,.st-sec,.st-meter,.st-page>.hint,.dm-top,.dm-plist,.dm-cb,.mon-side,.ho-wrap,.dm-lib,.dn-wrap,.n-head,.legal){
+  background:color-mix(in srgb,var(--bg) 84%,transparent);box-shadow:0 0 0 10px color-mix(in srgb,var(--bg) 84%,transparent);border-radius:12px}
+html.sky .mon-empty{background:color-mix(in srgb,var(--panel) 88%,transparent)}
+/* v44: database storage meter in the admin panel */
+.ad-meter{height:12px;border-radius:7px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin:4px 0 6px}
+.ad-meter i{display:block;height:100%;background:var(--good);border-radius:6px;transition:width .6s}
+.ad-meter.mid i{background:#d99a2b}.ad-meter.high i{background:var(--bad)}
+.ad-dbn{margin:0 0 2px}
 </style>
 </head>
 <body>
@@ -2762,7 +2771,7 @@ const FSTYLE_LV={fighter:1,paladin:2,ranger:2};
 
 /* ---------- state ---------- */
 let S=null,C={},saveT=null;
-const BUILD='v42';
+const BUILD='v44';
 /* objects keyed by ids or dice: take the saved one as it is, never fill it in from the defaults */
 const MAPS=new Set(['skillProf','hitReady','fight','ui.bag','ui.craftN','ui.miVar','ui.open','ui.mif','ui.spf','slots.used','slots.ov']);
 function mergeDefaults(d,s,p){
@@ -7670,7 +7679,7 @@ function luGrant(ids,n,note){return Promise.all(ids.map(c=>dmApply(c,st=>{const 
 /* a toast for the DM when someone actually levels up */
 function luCardsIn(old,now){if(!old||!SY.dm||SY.dm.ro)return;for(const c in now){const a=old[c],b=now[c];if(!a||!b||b.dmb)continue;if((+b.level||0)>(+a.level||0)&&(+a.level||0)>0)toast({label:'⬆ '+(b.name||'A character')+' reached level '+b.level,sub:luCardWait(b)?'they can still go up to '+(+b.lr):'',total:'⬆',parts:[]})}}
 function luPermSave(){const D=SY.dm;dmBusy(SY.F.set(rf(`games/${D.g}/pub/perm`),{d:JSON.stringify(D.perm),at:ts()}),'Saving')}
-function act41(el){const a=el.dataset.act,d=el.dataset,D=SY.dm;
+function act41(el){if(act42(el))return true;const a=el.dataset.act,d=el.dataset,D=SY.dm;
   if(a==='levelUp'&&VIEW==='sheet'&&lvlLocked()){toast({label:'Your DM opens level ups',sub:'you can level up as soon as they allow it',total:'⬆',parts:[]});return true}
   if(a==='luLater'){SY.luLater=ACTIVE+':'+S.lvlReady;render();return true}
   if(!D||D.ro)return false;
@@ -7747,6 +7756,28 @@ function pxSet(k){k=PXC[k]?k:'';const sky=document.getElementById('sky');if(sky)
   if(k===PX.k){if(k&&pxSize())pxInit(k,true);if(k)pxStart();return}PX.k=k;pxStop();if(!k)return;pxSize();pxInit(k);pxStart()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pxStop();else pxStart()});
 window.addEventListener('resize',()=>{if(PX.k&&pxSize()){pxInit(PX.k,true);pxStart()}});
+/* ---------- v44: how full the database is, for the admin (one meter) ---------- */
+/* Firebase has no way to ask for the size from the page, so the admin's browser reads each part once and adds up the bytes. */
+const ADB_KEY='dnd-dbsize',ADB_LIM=1024*1024*1024,ADB_DAY=864e5;
+const ADB_PARTS=[['users','characters'],['games','games'],['pics','pictures'],['lib','rules library'],['dmlib','DM libraries'],['libhist','library history'],
+  ['people','other'],['pending','other'],['allowed','other'],['admins','other'],['codes','other'],['config','other'],['dms','other'],['liblk','other']];
+function adbGet(){try{const r=JSON.parse(lsGet(ADB_KEY)||'null');return r&&+r.at?r:null}catch(e){return null}}
+function adbFmt(b){return b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':b<1073741824?(b/1048576).toFixed(1)+' MB':(b/1073741824).toFixed(2)+' GB'}
+async function adbCheck(){if(ADM.dbBusy||!SY.adminReal||!SY.F)return;ADM.dbBusy=true;ADM.dirty=true;admDraw();const parts={},enc=new TextEncoder();let tot=0,ok=0;
+  for(const [k,label] of ADB_PARTS){try{const s=await SY.F.get(rf(k)),v=s.val();ok++;if(v==null)continue;const b=enc.encode(JSON.stringify(v)).length;parts[label]=(parts[label]||0)+b;tot+=b}catch(e){}}
+  ADM.dbBusy=false;if(ok){const r={b:tot,at:Date.now(),parts};try{lsSet(ADB_KEY,JSON.stringify(r))}catch(e){}
+    if(tot/ADB_LIM>=.8)toast({label:'⚠ The database is '+Math.round(tot/ADB_LIM*100)+'% full',sub:adbFmt(tot)+' of 1 GB on the free plan',total:'💾',parts:[]})}
+  ADM.dirty=true;admDraw()}
+function adbHTML(){const r=adbGet(),busy=!!ADM.dbBusy;
+  if(!busy&&(!r||Date.now()-r.at>ADB_DAY))setTimeout(adbCheck,400);
+  const pct=r?r.b/ADB_LIM*100:0,lvl=pct>=90?'high':pct>=70?'mid':'',top=r?Object.entries(r.parts||{}).filter(([k])=>k!=='other').sort((a,b)=>b[1]-a[1]).slice(0,3):[];
+  return `<section class="ad-s ad-db"><h3>Database storage</h3>
+   <div class="ad-meter ${lvl}" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct.toFixed(1)}" aria-label="Database storage used"><i style="width:${r?Math.max(1,Math.min(100,pct)).toFixed(1):0}%"></i></div>
+   <p class="ad-dbn">${r?`<b>${adbFmt(r.b)}</b> of 1 GB used <span class="hint">(${pct<1?pct.toFixed(2):pct.toFixed(1)}%)</span>`:busy?'Measuring…':'Not measured yet'}</p>
+   ${top.length?`<p class="hint">Biggest: ${top.map(([k,b])=>esc(k)+' '+adbFmt(b)).join(' · ')}</p>`:''}
+   <p class="hint">${busy?'Checking…':r?'Checked '+esc(agoS(r.at)):''} <button class="btn xs" data-act="adDb" ${busy?'disabled':''}>Check now</button></p>
+   <p class="hint">The free Firebase plan holds 1 GB. Checking reads the whole database once, so it runs by itself at most once a day when you open this panel.</p></section>`}
+function act42(el){if(el.dataset.act==='adDb'&&SY.adminReal){adbCheck();return true}return false}
 /* ---------- v26 screens ---------- */
 /* stop edits of locked library entries before the editor opens */
 function lkTarget(el){const a=el.dataset.act,d=el.dataset;
@@ -7928,6 +7959,7 @@ function admPanelHTML(){const me=SY.user.uid,pend=Object.entries(ADM.pend||{}).s
   <div class="ad-body">
    <section class="ad-s ad-mode"><div class="seg" role="group" aria-label="How the app treats you"><button class="${full?'on':''}" data-act="adMode" data-v="full" aria-pressed="${full}">Full admin</button><button class="${full?'':'on'}" data-act="adMode" data-v="player" aria-pressed="${!full}">See it as a player</button></div>
     <p class="hint">${full?'You can change anything, including every game\'s library, and see every game.':'The app treats you like any player: locked things stay locked and admin views are hidden. Approving people below still works.'}</p></section>
+   ${adbHTML()}
    <section class="ad-s"><h3>Waiting for approval <span class="ad-n">${pend.length}</span></h3>
     ${pend.map(([u,x])=>row(u,{name:x.name,email:x.email,at:+x.at||0},`<button class="btn sm primary" data-act="adOk" data-u="${esc(u)}">Approve</button><button class="btn sm ghost" data-act="adNo" data-u="${esc(u)}" title="Removes the request; it comes back if they sign in again">Not now</button>`)).join('')||'<p class="hint">Nobody is waiting.</p>'}
     ${others.length?`<p class="hint">${others.length} more signed in before without asking. <button class="btn xs" data-act="adAll">Approve everyone who has signed in</button></p>`:''}</section>
