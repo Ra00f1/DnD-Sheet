@@ -2309,6 +2309,17 @@ button.lnk{background:none;border:0;padding:0;color:var(--accent);text-decoratio
 .chg-l{max-height:55vh;overflow:auto;margin-top:8px}.chg-n{color:var(--accent);font-weight:600}.tag.new{color:var(--accent)}
 /* v59 */
 .dm-old{margin:10px 0 0;padding:6px 10px;border:1px dashed var(--line);border-radius:8px}
+/* v60: coins and inventory on the DM card */
+.dm-coin{font-weight:600}
+.dm-inv summary{cursor:pointer;list-style:revert}.dm-inv summary{font-size:13px}
+.dm-il{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2px 14px}
+.dm-il li{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:2px 0;border-bottom:1px dashed var(--line);font-size:13px}
+.dm-il li.st{opacity:.75}.dm-in{flex:1;min-width:0}.dm-il .tag{font-size:10px;padding:0 5px}.dm-il .tag.empty{opacity:.5}
+.dm-ih{margin-top:8px}
+/* v61: the player's coin boxes on the DM side */
+.dm-mny{margin:4px 0 2px}.dm-mny input:disabled{opacity:1;color:var(--text);-webkit-text-fill-color:var(--text);cursor:default}
+.dm-mny-t{margin-bottom:4px}.dq .dm-mny{margin-top:6px}
+.dq-in .tag.empty{opacity:.5}
 </style>
 </head>
 <body>
@@ -3051,7 +3062,7 @@ const FSTYLE_LV={fighter:1,paladin:2,ranger:2};
 
 /* ---------- state ---------- */
 let S=null,C={},saveT=null;
-const BUILD='v59';
+const BUILD='v61';
 /* objects keyed by ids or dice: take the saved one as it is, never fill it in from the defaults */
 const MAPS=new Set(['skillProf','hitReady','fight','ui.bag','ui.craftN','ui.miVar','ui.open','ui.mif','ui.spf','slots.used','slots.ov']);
 function mergeDefaults(d,s,p){
@@ -8464,7 +8475,7 @@ function atkGrant(f){if(!grantsAtk(f))return false;S.turn.paidAtk=paidAtkLeft()+
 /* ---------- v49: "new version" notice, class numbers that grow on level up, timed buffs, the DM's session recap ---------- */
 
 /* ===== what's new (old versions read this block from the new page, so keep it plain JSON) ===== */
-const WHATSNEW=/*WHATSNEW:*/{"v": "v59", "items": ["DM: a character's card (resources, what they wear, buffs, this turn) now fills in as soon as the player opens their sheet on the new version. Before, it waited until they changed something.", "A card that was saved by an older version says so, instead of just looking empty."]};
+const WHATSNEW=/*WHATSNEW:*/{"v": "v61", "items": ["DM, Party tab: coins now look like the player's own coin boxes. Type a new amount to change it on their sheet; they get a note.", "DM, Party tab → Change their sheet → Their things: ✎ on any item to change its name, how many, weight, charges, note, description, whether they carry it, and attunement. + / − and ✕ still add and remove.", "DM, Combat: a character's Card shows what they wear, not their whole inventory. Coins and inventory stay in the Party tab.", "Charges left now show next to items in Their things, and the carried weight next to the item count."]};
 const VER_KEY='dnd-seenBuild';
 var VER={tag:null,newB:'',news:null,hid:'',busy:false};
 function verNum(b){const m=String(b||'').match(/v(\d+)/);return m?+m[1]:0}
@@ -8662,7 +8673,7 @@ function accExempt(a){return /^lu/.test(a||'')||a==='levelUp'||/^imp/.test(a||''
 const _act0_51=act0;
 act0=function(el){const d=(el&&el.dataset)||{},a=d.act;
   if(VIEW==='sheet'&&S&&a&&!accExempt(a)){const k=accActSec(el);if(k){accToast(k);return true}}
-  if(a&&(act51(el)||act52(el)||act53(el)||act54(el)||act55(el)||act56(el)||act57(el)))return true;
+  if(a&&(act51(el)||act52(el)||act53(el)||act54(el)||act55(el)||act56(el)||act57(el)||act58(el)))return true;
   if(VIEW!=='sheet'||!S||accExempt(a)||!accList().length||accOwners(el).length)return _act0_51.apply(this,arguments);
   try{lvlCheck()}catch(e){}
   const snap=accSnap(),S0=S,A0=ACTIVE;const r=_act0_51.apply(this,arguments);
@@ -9518,6 +9529,75 @@ const _dmCard59=dmCard;
 dmCard=function(c,v,mem,on){const h=_dmCard59.apply(this,arguments);if(!cardOld(v))return h;const who=((mem||{})[v.owner]||{}).name||v.player||'the player';
   const tip=`<p class="hint dm-old">⏳ No resources, gear, buffs or turn info yet: this card was saved by an older version of the sheet. It fills in by itself as soon as ${esc(who)} opens the sheet on the new version (reloading the page is enough).</p>`;
   const i=h.lastIndexOf('<div class="dm-f">');return i<0?h:h.slice(0,i)+tip+h.slice(i)};
+/* ===== v60–v61: coins and the inventory on the DM side.
+   The card carries coins, items, ammo and carried weight. In the Party tab the DM sees coins as the same coin boxes the player has
+   (the DM can type new amounts) and can change any item; Combat's Card keeps to what they wear. ===== */
+function invOf(st){const items=(st.items||[]).filter(i=>i&&String(i.name||'').trim()),mo={};
+  for(const k in (st.money||{})){const n=+st.money[k]||0;if(n&&/^[a-z0-9_]{1,12}$/i.test(k))mo[k]=n}
+  return {money:mo,
+   inv:items.slice(0,120).map(i=>{const u=i.uses||{},mx=+u.max||0,f=(i.equipped?'e':'')+(i.attune&&i.attuned?'b':'')+(i.carried===false?'x':'');return [String(i.name).slice(0,60),parseInt(i.qty)||0,f].concat(mx?[Math.max(0,mx-(+u.used||0)),mx]:[])}),
+   ammo:(st.ammo||[]).filter(a=>a&&String(a.name||'').trim()).slice(0,20).map(a=>[String(a.name).slice(0,40),parseInt(a.qty)||0]),
+   gear:items.filter(it=>it.equipped).slice(0,24).map(it=>[String(it.name).slice(0,60),String(it.slot||'').slice(0,20),it.attune&&it.attuned?1:0,String(it.kind||'').slice(0,40)])}}
+const _syCard60=syCard;
+syCard=function(P){const c=_syCard60.apply(this,arguments);try{Object.assign(c,invOf(S));try{const w=carryWeight();c.wt=[Math.round(w.total*10)/10,w.cap]}catch(e){}c.cv=60}catch(e){console.warn('card inv',e)}return c};
+/* the player's own coin boxes, for the DM: typing a new amount changes their sheet (they get a note) */
+function dmMoneyHTML(c,money,edit){const m=money||{},L=curList(),extra=curExtra(m),gold=L.reduce((a,x)=>a+(+m[x.k]||0)*x.v,0),id=k=>`dmm-${esc(c)}-${esc(k)}`;
+  return `<div class="money dm-mny">${L.map(x=>`<div class="${curCls(x.k)}"${curDot(x.k)}><label for="${id(x.k)}"><i class="coin-d" aria-hidden="true"></i>${esc(x.n)} (${esc(x.a)})</label><input id="${id(x.k)}" type="number" min="0" ${edit?`data-dmmny="${esc(x.k)}" data-c="${esc(c)}"`:'disabled'} value="${esc(m[x.k]==null?0:m[x.k])}"></div>`).join('')}${extra.map(k=>`<div class="mny-old" title="Not used in this game any more"><label for="${id(k)}">${esc(curName(k))} · not used in this game</label><input id="${id(k)}" type="number" min="0" ${edit?`data-dmmny="${esc(k)}" data-c="${esc(c)}"`:'disabled'} value="${esc(m[k])}"></div>`).join('')}</div>
+   <div class="hint dm-mny-t">Total: ${gold.toLocaleString(undefined,{maximumFractionDigits:2})} gp${edit?' · type a new amount and they get a note':''}</div>`}
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||t.dataset.dmmny===undefined||!SY.dm||SY.dm.ro||VIEW!=='dm')return;const k=t.dataset.dmmny,c=t.dataset.c,v=Math.max(0,Math.round(+t.value||0));
+  dq(c,st=>{st.money=isObj(st.money)?st.money:{};st.money[k]=v},st=>({money:invOf(st).money}),curName(k)+' set to '+v.toLocaleString())});
+const INVO={};
+/* the card: coins and the whole inventory in the Party tab when the "Change their sheet" panel isn't there (the admin's read-only view) */
+function dmInvHTML(c,v){const D=SY.dm;if(!D||D.tab!=='party'||!D.ro)return '';const who=((D.members||{})[v.owner]||{}).name||v.player||'the player';
+  if((+v.cv||0)<60)return cardOld(v)?'':`<div class="dm-sec dm-inv"><h4>Coins & inventory</h4><p class="hint">Shows up once ${esc(who)} opens the sheet on the new version (reloading the page is enough).</p></div>`;
+  const L=arr(v.inv).map(arr),am=arr(v.ammo).map(arr).filter(a=>+a[1]>0),wt=arr(v.wt);
+  const row=x=>{const f=String(x[2]||''),q=+x[1]||0;return `<li class="${f.includes('x')?'st':''}"><span class="dm-in">${esc(x[0])}${q>1?` <b>×${q}</b>`:''}</span>${f.includes('e')?'<small class="tag">worn</small>':''}${f.includes('b')?'<small class="tag" title="Attuned">★</small>':''}${x[4]?`<small class="tag ${+x[3]<=0?'empty':''}">${+x[3]}/${+x[4]} charges</small>`:''}</li>`};
+  const car=L.filter(x=>!String(x[2]||'').includes('x')),sto=L.filter(x=>String(x[2]||'').includes('x')),n=L.reduce((a,x)=>a+Math.max(1,+x[1]||0),0);
+  return `<div class="dm-sec dm-money"><h4>Coins</h4>${dmMoneyHTML(c,v.money,false)}</div>
+   <div class="dm-sec dm-inv"><h4>Inventory</h4><details data-dminv="${esc(c)}" ${INVO[c]?'open':''}><summary>${n} item${n===1?'':'s'} (${L.length} kind${L.length===1?'':'s'})${wt.length?` · carrying ${+wt[0]} / ${+wt[1]} lb`:''} <span class="hint">${INVO[c]?'':'click to see them'}</span></summary>
+    ${car.length?`<ul class="dm-il">${car.map(row).join('')}</ul>`:'<p class="hint">Not carrying anything.</p>'}
+    ${am.length?`<div class="hint dm-ih">Ammo</div><ul class="dm-il">${am.map(a=>`<li><span class="dm-in">${esc(a[0])} <b>×${+a[1]||0}</b></span></li>`).join('')}</ul>`:''}
+    ${sto.length?`<div class="hint dm-ih">Stored elsewhere</div><ul class="dm-il">${sto.map(row).join('')}</ul>`:''}</details></div>`}
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.tagName==='DETAILS'&&d.dataset&&d.dataset.dminv!==undefined){if(d.open)INVO[d.dataset.dminv]=1;else delete INVO[d.dataset.dminv]}},true);
+const _dmCard60=dmCard;
+dmCard=function(c,v,mem,on){const h=_dmCard60.apply(this,arguments);let x='';try{x=dmInvHTML(c,v)}catch(e){console.warn(e)}if(!x)return h;
+  const at=['<div class="hint dm-insp">','<div class="dm-sec chg-sec">','<p class="hint dm-old">','<div class="dm-f">'].map(m=>h.indexOf(m)).filter(i=>i>=0);const i=at.length?Math.min(...at):-1;
+  return i<0?h:h.slice(0,i)+x+h.slice(i)};
+/* "Change their sheet": the same coin boxes, the carried weight, charges, and ✎ on every item */
+const _dqHTML61=dqHTML;
+dqHTML=function(c,v){let h=_dqHTML61.apply(this,arguments);const D=SY.dm,st=D&&D.qsC===c?D.qs:null;if(!st)return h;
+  h=h.replace(/<div class="dq-coins">[\s\S]*?<\/div>/,()=>dmMoneyHTML(c,st.money,!D.ro));
+  const by={};(st.items||[]).forEach(i=>{if(i&&i.id!=null)by[String(i.id)]=i});
+  h=h.replace(/<button class="btn xs (?:danger|ghost)" data-act="dqRm" data-c="([^"]*)" data-id="([^"]*)">/g,(m,cc,id)=>`<button class="btn xs ghost" data-act="dqEd" data-c="${cc}" data-id="${id}" title="Change this item" aria-label="Change this item">✎</button>${m}`);
+  h=h.replace(/<div class="dq-it"><span class="dq-in">([\s\S]*?)<\/span>\s*<span class="dq-q2"><button class="btn xs ghost" data-act="dqQty" data-c="[^"]*" data-id="([^"]*)"/g,(m,inner,id)=>{const it=by[id],u=it&&it.uses||{},mx=+u.max||0;
+    return mx?m.replace(inner,inner+`<span class="tag ${mx-(+u.used||0)<=0?'empty':''}">${Math.max(0,mx-(+u.used||0))}/${mx} charges</span>`):m});
+  if(v&&arr(v.wt).length)h=h.replace(/(<b>Their things<\/b><span class="hint">[^<]*)<\/span>/,`$1 · carrying ${+arr(v.wt)[0]} / ${+arr(v.wt)[1]} lb</span>`);
+  return h};
+/* the DM's item window */
+function dqEdHTML(c,id){const D=SY.dm,st=D&&D.qsC===c?D.qs:null,it=st&&(st.items||[]).find(i=>String(i.id)===String(id));
+  if(!it)return `<div class="mbox"><h2>Item</h2><p>${st?'That item isn\'t on their sheet any more.':'Their sheet is still loading. Try again in a moment.'}</p><div class="mfoot"><span></span><button class="btn primary" data-ma="cancel">Close</button></div></div>`;
+  const u=it.uses||{},hasU=String(u.max==null?'':u.max).trim()!=='';
+  return `<div class="mbox dqed"><h2>✎ ${esc(it.name||'Item')} <span class="hint">· on ${esc(dqName(c))}'s sheet</span></h2>
+   <div class="me-g"><label class="fl wide">Name<input id="dqeN" value="${esc(it.name||'')}"></label>
+    <label class="fl">How many<input id="dqeQ" value="${esc(it.qty==null?'':it.qty)}"></label>
+    <label class="fl">Weight each (lb)<input id="dqeW" type="number" min="0" step="0.1" value="${esc(it.wt==null?'':it.wt)}"></label>
+    <label class="fl">Charges / uses (most)<input id="dqeUM" type="number" min="0" value="${esc(hasU?u.max:'')}" placeholder="none"></label>
+    <label class="fl">Used so far<input id="dqeUU" type="number" min="0" value="${esc(+u.used||0)}"></label>
+    <label class="fl wide">Short note (shows in their inventory)<input id="dqeT" value="${esc(it.note||'')}"></label>
+    <label class="fl wide">Description<textarea id="dqeD" rows="4">${esc(it.desc||'')}</textarea></label></div>
+   <div class="chips"><label class="chk"><input type="checkbox" id="dqeC" ${it.carried!==false?'checked':''}> They carry it (off: stored elsewhere)</label>${it.attune?`<label class="chk"><input type="checkbox" id="dqeA" ${it.attuned?'checked':''}> Attuned</label>`:''}</div>
+   <p class="hint">Saved straight to their sheet. They get a note of what changed.</p>
+   <div class="mfoot"><button class="btn ghost" data-ma="cancel">Cancel</button><button class="btn primary" data-act="dqEdGo" data-c="${esc(c)}" data-id="${esc(it.id)}">Save</button></div></div>`}
+function act58(el){const a=el.dataset.act,d=el.dataset,D=SY.dm;if(!D||VIEW!=='dm'||!/^dqEd/.test(a||''))return false;if(D.ro)return true;
+  if(a==='dqEd'){openPanel('dqed',dqEdHTML(d.c,d.id));return true}
+  if(a==='dqEdGo'){const val=s=>(($(s)||{}).value??'');const N=String(val('#dqeN')).trim().slice(0,80),Q=String(val('#dqeQ')).trim().slice(0,30),W=String(val('#dqeW')).trim(),UM=String(val('#dqeUM')).trim(),UU=Math.max(0,Math.round(+val('#dqeUU')||0)),
+      T=String(val('#dqeT')).slice(0,300),Dsc=String(val('#dqeD')).slice(0,6000),car=!!($('#dqeC')||{}).checked,at=$('#dqeA')?!!$('#dqeA').checked:null;
+    if(!N){toast({label:'Give it a name',sub:'',total:'!',parts:[]});return true}
+    closeModal();dq(d.c,st=>{const it=(st.items||[]).find(i=>String(i.id)===d.id);if(!it)throw new Error('That item isn\'t on their sheet any more');
+      it.name=N;it.qty=/^\d+$/.test(Q)?+Q:Q;it.wt=W===''?'':Math.max(0,+W||0);it.note=T;it.desc=Dsc;it.carried=car;if(at!==null)it.attuned=at;
+      it.uses=Object.assign({max:'',per:'none',used:0},it.uses||{});if(UM===''){it.uses.max='';it.uses.used=0}else{it.uses.max=Math.max(0,Math.round(+UM)||0);it.uses.used=Math.min(UU,it.uses.max)}},
+      st=>{const o=invOf(st);return {inv:o.inv,gear:o.gear}},N+' changed');return true}
+  return false}
 /* ---------- v26 screens ---------- */
 /* stop edits of locked library entries before the editor opens */
 function lkTarget(el){const a=el.dataset.act,d=el.dataset;
