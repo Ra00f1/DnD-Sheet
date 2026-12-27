@@ -1009,6 +1009,14 @@ html.hc .score input{width:52px}
 .cb-cond{gap:4px}.cb-cond select{max-width:130px;font-size:12px}.cb-cond .x{border:0;background:none;color:inherit;cursor:pointer;padding:0 0 0 2px}
 .cb-x{display:flex;gap:4px;justify-content:flex-end}
 .cb-stat{margin:-2px 0 6px 20px}
+/* combat: turn order left, stat block, attack and rolls right */
+.cb-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,440px);gap:14px;align-items:start}.cb-split>*{min-width:0}
+@media(min-width:761px){.cb-split .cb-row{grid-template-columns:58px minmax(0,1fr) 120px 136px;grid-template-areas:"i n h d" "c c x x"}
+.cb-split .cb-init{grid-area:i}.cb-split .cb-n{grid-area:n}.cb-split .cb-hp{grid-area:h}.cb-split .cb-dmg{grid-area:d}.cb-split .cb-cond{grid-area:c}.cb-split .cb-x{grid-area:x}}
+.cb-side{position:sticky;top:56px;max-height:calc(100vh - 68px);overflow:auto;display:flex;flex-direction:column;gap:12px}
+.cb-side .cb-stat,.cb-side .cb-pend{margin:0;flex:none}
+.cb-side .cbp-r{grid-template-columns:1fr auto}.cb-side .cbp-res{grid-column:1/-1;order:3}
+@media(max-width:1100px){.cb-split{grid-template-columns:minmax(0,1fr)}.cb-side{position:static;max-height:none}}
 /* loot */
 .lt-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:7px 0}.lt-row.given{opacity:.6}
 /* monsters */
@@ -1861,6 +1869,10 @@ html.sky .dm2 .dm-tabs,html.sky .dm2 .dm-dice{background:color-mix(in srgb,var(-
 .dm2 .dm-tabs button{position:relative;padding:10px 13px;border-radius:8px 8px 0 0;transition:color .15s,background .15s}
 .dm2 .dm-tabs button:hover{background:color-mix(in srgb,var(--panel) 70%,transparent)}
 .dm2 .dm-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.dm-ct.al{background:var(--accent)!important;color:#fff!important}
+.dm-sub{padding:8px 10px;background:var(--panel);border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px}
+.dm-live{position:sticky;top:44px;z-index:19;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:8px 0;padding:8px 12px;border-radius:12px;background:var(--panel);border:2px solid var(--accent)}
+@media(max-width:760px){.dm2 .dm-tabs{flex-wrap:nowrap!important;overflow-x:auto}.dm2 .dm-tabs button{flex:none;min-height:44px}}
 .dm-ct{font-style:normal;font-size:11px;font-weight:700;margin-left:6px;padding:1px 6px;border-radius:999px;background:var(--panel2);color:var(--muted);vertical-align:1px}
 .dm2 .dm-tabs button.on .dm-ct{background:color-mix(in srgb,var(--accent) 22%,var(--panel2));color:var(--text)}
 .dm2 .dm-dice{margin:10px 0 16px;padding:6px 8px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
@@ -2201,6 +2213,8 @@ html.sky .mon-empty{background:color-mix(in srgb,var(--panel) 88%,transparent)}
 .lg-row.emp{opacity:.55;cursor:default}
 .lg-sz{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted)}
 .lg-tot{margin:10px 0 4px}
+/* v53: how game time moves */
+.clk-man{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:6px 0}
 </style>
 </head>
 <body>
@@ -2943,7 +2957,7 @@ const FSTYLE_LV={fighter:1,paladin:2,ranger:2};
 
 /* ---------- state ---------- */
 let S=null,C={},saveT=null;
-const BUILD='v52';
+const BUILD='v54';
 /* objects keyed by ids or dice: take the saved one as it is, never fill it in from the defaults */
 const MAPS=new Set(['skillProf','hitReady','fight','ui.bag','ui.craftN','ui.miVar','ui.open','ui.mif','ui.spf','slots.used','slots.ov']);
 function mergeDefaults(d,s,p){
@@ -4029,7 +4043,7 @@ function syAfterSignIn(){const u=SY.user.uid;SY.meLoaded=false;SY.admin=false;SY
   SY.F.get(rf('admins/'+u)).then(s=>{SY.adminReal=s.val()===true;admApplyMode(true);invCheck();dmbUnlinkOld();if(SY.adminReal){syRefresh();admWatch()}}).catch(()=>{invCheck()});
 
   syListen('me',`users/${u}`,v=>{SY.games=(v&&v.games)||{};SY.myChars=(v&&v.chars)||{};SY.meLoaded=true;
-    let ch=false;R.chars.forEach(e=>{const L=e.link,g=L&&SY.games[L.g];if(g&&g.name&&L.gname!==g.name){L.gname=g.name;ch=true}});if(ch)rosterSave();syRefresh()});
+    let ch=false;R.chars.forEach(e=>{const L=e.link,g=L&&SY.games[L.g];if(g&&g.name&&L.gname!==g.name){L.gname=g.name;ch=true}});if(ch)rosterSave();if(!NAV.ready){NAV.ready=true;if(/^#dm\//.test(location.hash))navApply()}syRefresh()});
   syListen('conn','.info/connected',v=>{SY.conn=!!v;if(SY.conn){SY.connN=(SY.connN||0)+1;syPresence();const e=activeLink();if(e&&e.link.dirty&&!SY.pushing)sySchedule()}syChipNow()});
   syWatchActive();}
 function syListen(key,path,cb,err){syUnlisten(key);SY.unsub[key]=SY.F.onValue(rf(path),s=>cb(s.val(),s),e=>{delete SY.unsub[key];if(err)err(e)})}
@@ -4435,7 +4449,8 @@ async function dmEdit(c){const D=SY.dm;if(!D)return;const g=D.g;let e=R.chars.fi
     const h=dataHash(st);e.hash=h;e.dmc=true;e.pic=card.pic||'';e.exported=Date.now();e.exportedHash=h;
     e.link={g,c,gname:(D.meta&&D.meta.name)||(SY.games[g]||{}).name||'',rev:+v.rev||1,dirty:false,owner:v.owner,dme:true,at:Date.now(),hash:syHash(st)};baseSet(id,st)}
   e.link.pn=((D.members||{})[e.link.owner]||{}).name||card.player||e.link.pn||'the player';e.link.sess='';rosterSave();
-  dmStop();openChar(e.id,true)}
+  dmStop();openChar(e.id,true);
+  if(S.battle&&S.battle.on){S.battle=blankBattle();S.fight={counts:{},turn:{}};save();render()}}
 function dmcForget(g){const gone=R.chars.filter(e=>e.dmc&&e.link&&e.link.g===g);if(!gone.length)return;
   gone.forEach(e=>{lsDel(CPRE+e.id);lsDel(BPRE+e.id);lsDel('dnd-sheet-lib-'+e.id)});R.chars=R.chars.filter(e=>!gone.includes(e));
   if(gone.some(e=>e.id===ACTIVE)){ACTIVE='';R.active=''}rosterSave()}
@@ -4532,7 +4547,7 @@ function dmData(k,v){if(!SY.dm)return;const D=SY.dm,s=JSON.stringify(v);if(k==='
 function dmDataWatch(k,norm){const D=SY.dm;syListen('dm_'+k,`games/${D.g}/dm/${k}`,v=>{if(!SY.dm||SY.dm!==D)return;const s=v&&typeof v.d==='string'?v.d:'null';if(s===D[k+'S']||D[k+'T'])return;
   let x=null;try{x=JSON.parse(s)}catch(e){}D[k]=norm(x);D[k+'S']=s;if(VIEW==='dm')dmSoon()},()=>{})}
 function cbNorm(c){c=isObj(c)?c:{};return {round:+c.round||1,turn:+c.turn||0,on:!!c.on,show:!!c.show,hpv:['words','num','hide'].includes(c.hpv)?c.hpv:'words',autoPd:!!c.autoPd,ot:c.ot!==false,fk:c.fk||mid('f'),list:(Array.isArray(c.list)?c.list:[]).filter(isObj).map(x=>Object.assign({id:mid('c'),k:'npc',name:'?',init:'',bonus:0,hp:0,max:0,temp:0,ac:'',conds:[],note:''},x,{conds:Array.isArray(x.conds)?x.conds:[]})),
-  tm:(Array.isArray(c.tm)?c.tm:[]).filter(t=>isObj(t)&&t.row&&t.cond),chk:(Array.isArray(c.chk)?c.chk:[]).filter(k=>isObj(k)&&k.row)}}
+  tm:(Array.isArray(c.tm)?c.tm:[]).filter(t=>isObj(t)&&t.row&&t.cond),chk:(Array.isArray(c.chk)?c.chk:[]).filter(k=>isObj(k)&&k.row),rqd:Array.isArray(c.rqd)?c.rqd:[],xpDone:+c.xpDone||0}}
 function notesNorm(n){return (Array.isArray(n)?n:[]).filter(isObj).map(x=>Object.assign({id:mid('n'),title:'',text:'',at:0},x))}
 function dmSoon(){if(syTyping()){SY_RPEND=true;return}render()}
 
@@ -4634,7 +4649,7 @@ SY.tb={req:{},fight:null,hand:{},pub:{},seenTurn:''};
 function tableWatch(){['tReq','tFight','tHand','tPub','tPool','tBuy','tMsg','tActs','tCur','tParty','tAid'].forEach(syUnlisten);SY.tb={req:{},fight:null,hand:{},pub:{},seenTurn:'',pool:null,buy:{},msg:{},cur:null};
   ANN.q=[];annDraw();const e=activeLink();if(!e||!SY.user||e.link.gone||e.link.dme||!(+e.link.rev>0))return;const g=e.link.g,c=e.link.c;SY.tb.g=g;SY.tb.c=c;let first=true,firstH=true;
   if(syMine(e.link))partyPub(e.link,SY.user.uid);   /* v31: on the party list as soon as the sheet is open in the game, not only after the next change */
-  syListen('tReq',`games/${g}/req`,v=>{const old=SY.tb.req;SY.tb.req=v||{};if(!first)Object.keys(SY.tb.req).forEach(k=>{if(!old[k]&&reqFor(SY.tb.req[k],c))toast({label:'🎲 Your DM asks for a roll',sub:reqText(reqD(SY.tb.req[k])),total:'?',parts:[]})});first=false;syRenderSoon()},()=>{});
+  syListen('tReq',`games/${g}/req`,v=>{const old=SY.tb.req;SY.tb.req=v||{};if(!first)Object.keys(SY.tb.req).forEach(k=>{if(!old[k]&&reqFor(SY.tb.req[k],c)){const q=reqD(SY.tb.req[k]),rs=q.kind==='rest';toast({label:rs?'🛌 Your DM calls a '+reqText(q).toLowerCase():'🎲 Your DM asks for a roll',sub:rs?'take it from the bar at the top':reqText(q),total:rs?'🛌':'?',parts:[]})}});first=false;syRenderSoon()},()=>{});
   syListen('tFight',`games/${g}/fight`,v=>{SY.tb.fight=v&&v.on?v:null;fightTurnPing(c);try{fightSync()}catch(e){console.warn(e)}syRenderSoon()},()=>{});
   syListen('tHand',`games/${g}/hand/${c}`,v=>{const old=SY.tb.hand;SY.tb.hand=v||{};if(!firstH)Object.keys(SY.tb.hand).forEach(k=>{if(!old[k])toast({label:'📜 New handout',sub:SY.tb.hand[k].t||'',total:'📜',parts:[]})});firstH=false;syRenderSoon()},()=>{});
   syListen('tPub',`games/${g}/pub`,v=>{const wasLk=invLocked();SY.tb.pub=v||{};if(SY.tb.pub.cal)calTick(SY.tb.pub.cal);if(SY.tb.pub.roll)prIn(SY.tb.pub.roll);if(invLocked()&&!wasLk)invBase();syRenderSoon()},()=>{});
@@ -4721,8 +4736,9 @@ function monParse(txt){const m=monBlank();const T=String(txt||'').replace(/\r/g,
   if(x=all.match(/Speed\s*([^\n]+)/i)){const s=x[1];const w=s.match(/^(\d+)\s*ft/);if(w)m.speed.walk=+w[1];['fly','swim','climb','burrow'].forEach(k=>{const y=s.match(new RegExp(k+'\\s*(\\d+)','i'));m.speed[k]=y?+y[1]:0});m.speed.hover=/hover/i.test(s)}
   if(x=all.match(/Initiative\s*([+-]\d+)/i))m.init=+x[1];
   /* ability scores: "STR 18 (+4)" (2014) or "Str 18 +4 +4" (2024), in a row or in a column */
-  AB.forEach(a=>{const y=all.match(new RegExp('\\b'+a+'\\b\\s*\\n?\\s*(\\d{1,2})\\s*(?:\\(\\s*[+-]?\\d+\\s*\\))?(?:\\s*([+-]\\d+)\\s*([+-]\\d+))?','i'));if(y){m.ab[a]=+y[1];if(y[3]!=null){const sv=+y[3],md=amod(+y[1]);if(sv!==md){m.saves[a]=true}}}});
-  if(!AB.some(a=>m.ab[a]!==10)){const row=all.match(/STR\s+DEX\s+CON\s+INT\s+WIS\s+CHA\s*\n?\s*((?:\d{1,2}\s*\([+-]?\d+\)\s*){6})/i);if(row){const n=row[1].match(/\d{1,2}(?=\s*\()/g);if(n&&n.length===6)AB.forEach((a,i)=>m.ab[a]=+n[i])}}
+  const abRow=all.match(/STR\s+DEX\s+CON\s+INT\s+WIS\s+CHA\s*\n?\s*((?:\d{1,2}\s*\([+-]?\d+\)\s*){6})/i);
+  if(abRow){const n=abRow[1].match(/\d{1,2}(?=\s*\()/g);AB.forEach((a,i)=>m.ab[a]=+n[i])}
+  else AB.forEach(a=>{const y=all.match(new RegExp('\\b'+a+'\\b\\s*\\n?\\s*(\\d{1,2})\\s*(?:\\(\\s*[+-]?\\d+\\s*\\))?(?:\\s*([+-]\\d+)\\s*([+-]\\d+))?','i'));if(y){m.ab[a]=+y[1];if(y[3]!=null){const sv=+y[3],md=amod(+y[1]);if(sv!==md){m.saves[a]=true}}}});
   if(x=all.match(/Saving Throws\s*([^\n]+)/i))x[1].split(',').forEach(p=>{const y=p.trim().match(/^(\w{3})\w*\s*([+-]\d+)/i);if(y){const a=y[1].toLowerCase();if(AB.includes(a)){m.saves[a]=true;if(+y[2]!==amod(m.ab[a])+monPB(m))m.saveOv[a]=+y[2]}}});
   if(x=all.match(/\bSkills\s*([^\n]+)/i))x[1].split(',').forEach(p=>{const y=p.trim().match(/^([A-Za-z ]+?)\s*([+-]\d+)/);if(y){const n=MSKILLS.find(s=>nk(s[0])===nk(y[1]));if(n)m.skills.push({id:mid('k'),n:n[0],p:1,v:+y[2]})}});
   const line=re=>{const y=all.match(re);return y?y[1].trim():''};
@@ -5262,7 +5278,18 @@ function rStats(){
   ${recent.length?`<div class="h">Recent kept d20 results</div><div>${recent.map(v=>`<span class="${v===20?'nat20':v===1?'nat1':''}" style="margin-right:6px">${v}</span>`).join('')}</div>`:''}
   <div style="margin-top:14px"><button class="btn sm danger" data-act="resetStats">Reset d20 stats</button></div>`;
 }
-function render(){try{admDraw()}catch(e){}try{setTimeout(skyApply,0)}catch(e){}
+/* the DM's place in the address: #dm/<game>/<tab>. Reload and the browser's Back button use it */
+const NAV={ready:false};
+function navHash(){return VIEW==='dm'&&SY.dm?'#dm/'+SY.dm.g+'/'+(SY.dm.tab||'home'):''}
+function navSync(){if(!NAV.ready)return;const h=navHash();if(location.hash!==h)history.pushState(null,'',location.pathname+location.search+h)}
+function navApply(){const m=/^#dm\/([^/]+)\/(\w+)$/.exec(location.hash);
+  if(m&&(SY.games[m[1]]||{}).role==='dm'){
+    if(VIEW==='sheet'){const e=activeLink();clearTimeout(saveT);saveNow();if(e&&e.link.dirty)syPush()}
+    if(VIEW!=='dm'||!SY.dm||SY.dm.g!==m[1])dmOpen(m[1]);
+    SY.dm.tab=DMTABS.some(x=>x[0]===m[2])?m[2]:'home';if(SY.dm.tab==='lib')dmLibUse();if(M)closeModal();render()}
+  else if(VIEW==='dm')dmLeave()}
+window.addEventListener('popstate',()=>{if(NAV.ready)navApply()});
+function render(){setTimeout(navSync,0);try{admDraw()}catch(e){}try{setTimeout(skyApply,0)}catch(e){}
   const ae=document.activeElement;let fk=null,ss=null,se=null,all=false;
   if(ae&&ae.dataset&&ae.dataset.path&&!ae.closest('#modal')){fk=ae.dataset.path;try{ss=ae.selectionStart;se=ae.selectionEnd}catch(e){}if(ss==null&&ae.value!==undefined&&ae.dataset.fresh)all=true}
   document.body.classList.toggle('noview',VIEW!=='sheet');applyView();if(VIEW!=='sheet')document.documentElement.classList.remove('battle');
@@ -5755,7 +5782,7 @@ function rLibMagic(){
 /* ---------- v11: character creation wizard ---------- */
 const WSTEPS=[['basics','Start'],['class','Class'],['species','Species'],['bg','Background'],['abil','Ability scores'],['skills','Skills'],['feats','Feats'],['gear','Gear'],['spells','Spells'],['review','Review']];
 function wizNew(){const o={};AB.forEach(a=>o[a]='');return{step:'basics',rules:'2024',name:'',player:'',level:1,cls:'',sub:'',subCustom:'',cf14:false,sp:'',spCustom:'',spOpt:'',spSkills:[],spAsi:[],bg:'',bgc:{name:'',abil:['str','dex','con'],skills:['',''],tool:'',feat:''},bgEquip:'',asiMode:'21',asiP2:'',asiP1:'',abilMode:'pb',assign:o,rolls:[],arr:STD_ARRAY.slice(),pbBudget:27,pbMin:8,pbMax:15,rollRule:'4d6',adj:{str:0,dex:0,con:0,int:0,wis:0,cha:0},noCap:false,pb:{str:8,dex:8,con:8,int:8,wis:8,cha:8},manual:{str:10,dex:10,con:10,int:10,wis:10,cha:10},skills:[],fs:{},equipCls:'A',equipBg:'A',spells:[],spQ:''}}
-function wizStart(){W=wizNew();VIEW='wizard';try{closeModal()}catch(e){}render();window.scrollTo(0,0);return true}
+function wizStart(g){W=wizNew();W.g=g||'';VIEW='wizard';try{closeModal()}catch(e){}render();window.scrollTo(0,0);return true}
 const abId=t=>{const k=String(t||'').trim().slice(0,3).toLowerCase();return AB.includes(k)?k:''};
 const skId=t=>{const s=SKILLS.find(x=>x[1].toLowerCase()===String(t||'').trim().toLowerCase()||x[0]===String(t||'').trim().toLowerCase());return s?s[0]:''};
 const skName=id=>(SKILLS.find(x=>x[0]===id)||['',id])[1];
@@ -6041,7 +6068,8 @@ function act13(el){
     case 'spell':{const s=W.spells||(W.spells=[]);const k=s.indexOf(d.v);if(k>=0)s.splice(k,1);else s.push(d.v);break}
     case 'create':{const P=wProblems();if(P.length){const hard=P.filter(p=>['basics','class'].includes(p[0]));if(hard.length){toast({label:'Not yet',sub:hard[0][1],total:'!',parts:[]});return go(hard[0][0])}}
       let st2;try{st2=wizBuild()}catch(e){toast({label:'Could not create',sub:String(e&&e.message||e),total:'!',parts:[]});return true}
-      const id=addChar(st2,false);if(!id)return true;W=null;openChar(id,true);toast({label:'Welcome, '+st2.name,sub:(st2.classLine||'')+(P.length?' · '+P.length+' thing'+(P.length===1?'':'s')+' left to fill in on the sheet':''),total:'✓',parts:[]});return true}
+      const id=addChar(st2,false);if(!id)return true;const pg=Object.keys(SY.games||{}).filter(k=>SY.games[k].role==='player'),wg=W.g;W=null;openChar(id,true);
+      if(wg)syBusy(syLink(id,wg).then(ok=>{if(ok){syToast('Online now',st2.name+' is in '+((SY.games[wg]||{}).name||'the game'));render()}}),'Adding');else if(SY.user&&pg.length===1)openPanel('sync',syPanelHTML());toast({label:'Welcome, '+st2.name,sub:(st2.classLine||'')+(P.length?' · '+P.length+' thing'+(P.length===1?'':'s')+' left to fill in on the sheet':''),total:'✓',parts:[]});return true}
     default:return true;
   }
   render();return true;
@@ -7291,7 +7319,7 @@ function wxRoll(f){const s=seasonOf(f),w=WXW[s];let tot=0;for(const k in w)tot+=
 
 /* ----- the game clock: the DM starts it, time flows at a chosen speed ----- */
 /* run: on, at (real ms where the flow is measured from), ra (last real save), r (game minutes per real minute), st (stopwatch start, game minutes), rr (real ms counted), fr (part of a minute kept while paused) */
-function runNorm(r){r=isObj(r)?r:{};const v=+r.r;return {on:!!r.on,at:+r.at||0,ra:+r.ra||0,r:v>0?Math.min(600,Math.max(.1,v)):1,st:r.st==null||r.st===''||isNaN(+r.st)?null:+r.st,rr:+r.rr||0,fr:+r.fr||0,auto:!!r.auto,fp:!!r.fp}}
+function runNorm(r){r=isObj(r)?r:{};const v=+r.r;return {on:!!r.on,at:+r.at||0,ra:+r.ra||0,r:v>0?Math.min(600,Math.max(.1,v)):1,st:r.st==null||r.st===''||isNaN(+r.st)?null:+r.st,rr:+r.rr||0,fr:+r.fr||0,auto:!!r.auto,fp:!!r.fp,man:!!r.man}}
 const CLK_CAP=150e3;
 function clkLive(c,now){if(!c)return 0;const r=c.run;if(!r||!r.on)return c.t+(r?Math.min(.999,r.fr||0):0);now=now||Date.now();
   const el=Math.max(0,Math.min(now-r.at,(r.ra||r.at)-r.at+CLK_CAP));return c.t+el/60000*r.r}
@@ -7324,7 +7352,7 @@ function speedText(r){if(Math.abs(r-1)<1e-9)return 'real time (1:1)';const g=r*6
 const CLKP=[[.25,'¼×'],[.5,'½×'],[1,'1:1'],[2,'2×'],[5,'5×'],[10,'10×'],[60,'1 min → 1 h']];
 function clkHTML(c,ro){const r=runNorm(c.run),now=Date.now(),live=clkLive(c,now);
   const st=r.on?'⏵ Time is flowing':r.fp?'⏸ Paused for the fight':r.auto?'⏸ Paused when you left':'⏸ Stopped';
-  return `<div class="clk ${r.on?'on':''}"><div class="clk-h"><b>${st}</b><span class="hint">${esc(speedText(r.r))}</span></div>
+  return `<div class="clk ${r.on?'on':''}"><div class="clk-h"><b>${st}</b><span class="hint">${esc(speedText(r.r))}</span></div>${ro?'':clkManSeg(r)}
    <div class="clk-sw"><span class="hint">Stopwatch</span><b data-clk="dsw">${r.st==null?'—':esc(swText(live-r.st))}</b><small class="hint" data-clk="dswr">${r.st==null?'press Start to count':esc(realText(r.rr+(r.on?now-r.ra:0)))+' real time'}</small></div>
    ${ro?'':`<div class="chips">${r.on?'<button class="btn" data-act="clkPause">⏸ Pause</button>':'<button class="btn primary" data-act="clkStart">▶ '+(r.st==null?'Start':'Continue')+'</button>'}${r.st!=null?'<button class="btn sm ghost" data-act="clkReset">Reset stopwatch</button>':''}</div>
    <div class="clk-sp"><span class="hint">Speed</span><div class="seg">${CLKP.map(([v,l])=>`<button class="${Math.abs(r.r-v)<1e-9?'on':''}" data-act="clkR" data-v="${v}">${l}</button>`).join('')}</div>
@@ -7380,7 +7408,7 @@ function clkTick(){const now=Date.now(),D=SY.dm;
       if(r.auto&&!r.on)toast({label:'⏸ The game clock is paused',sub:'it stops when you close the DM screen. Start it again from the Overview.',total:'⏱',parts:[]})}
     const fight=!!(D.combat&&D.combat.on);
     if(r.on&&fight&&dmUI().fp!==false){clkPause('fight');toast({label:'⏸ Game clock paused for the fight',sub:'it starts again when the fight ends',total:'⏱',parts:[]});render()}
-    else if(!r.on&&r.fp&&!fight){clkStart();toast({label:'⏵ Game clock running again',total:'⏱',parts:[]});render()}
+    else if(!r.on&&r.fp&&!fight){if(r.man){r.fp=false;dmData('cal',c);calPub();toast({label:'The fight is over',sub:'the game clock stays stopped until you press Start',total:'⏱',parts:[]})}else{clkStart();toast({label:'⏵ Game clock running again',total:'⏱',parts:[]})}render()}
     else if(r.on&&now-(r.ra||0)>=30e3)clkCommit()}
   const els=document.querySelectorAll('[data-clk]');
   if(els.length){let dc=null,pc=null;
@@ -7407,7 +7435,7 @@ function dmSetHTML(){const u=dmUI(),D=SY.dm;
   ${r('rq','A pop-up for every roll a player sends',[['true','On'],['false','Off']],'Off: answers still show on the Combat tab and under Rolls.')}
   ${r('rf','A card for every roll players make on their sheets',[['true','On'],['false','Off']],'Each card shows who rolled, what, every bonus and the total. It closes after 15 seconds (it waits while your mouse is on it), and every roll stays in 🎲 Player rolls.')}
   ${r('fp','Pause the game clock during fights',[['true','Yes'],['false','No']],'When a fight starts the clock stops, and it starts again when the fight ends.')}
-  ${D&&!D.ro?`<div class="h">For everyone in this game</div><div class="cb-opt"><span class="hint">Scenery look</span>${scnLookSeg(D.cal)}</div>${permHTML()}<div class="cb-opt"><span class="hint">Players level up</span><span class="seg"><button class="${(D.perm||{}).lvl!=='dm'?'on':''}" data-act="permLvl" data-v="">Any time</button><button class="${(D.perm||{}).lvl==='dm'?'on':''}" data-act="permLvl" data-v="dm">Only when I allow it</button></span></div><div class="cb-opt"><span class="hint">Action and bonus action in fights</span><span class="seg"><button class="${!D.combat||D.combat.ot!==false?'on':''}" data-act="cbOt" data-v="1">Only on their turn</button><button class="${D.combat&&D.combat.ot===false?'on':''}" data-act="cbOt" data-v="">Any time</button></span></div>`:''}
+  ${D&&!D.ro?`<div class="h">For everyone in this game</div><div class="cb-opt"><span class="hint">Scenery look</span>${scnLookSeg(D.cal)}</div>${clkManRow(D.cal)}${permHTML()}<div class="cb-opt"><span class="hint">Players level up</span><span class="seg"><button class="${(D.perm||{}).lvl!=='dm'?'on':''}" data-act="permLvl" data-v="">Any time</button><button class="${(D.perm||{}).lvl==='dm'?'on':''}" data-act="permLvl" data-v="dm">Only when I allow it</button></span></div><div class="cb-opt"><span class="hint">Action and bonus action in fights</span><span class="seg"><button class="${!D.combat||D.combat.ot!==false?'on':''}" data-act="cbOt" data-v="1">Only on their turn</button><button class="${D.combat&&D.combat.ot===false?'on':''}" data-act="cbOt" data-v="">Any time</button></span></div>`:''}
   <div class="mfoot"><span></span><button class="btn primary" data-ma="cancel">Done</button></div></div>`}
 
 /* ----- the DM overview ----- */
@@ -7442,6 +7470,10 @@ function dmHome(){const D=SY.dm,ro=D.ro,c=D.cal||calNorm(null),now=Date.now(),t=
   const mons=N.mons.slice(0,6).map(({x,at})=>{const b=(D.bst||{})[x.id];return `<button class="dmh-r" data-act="dmGo" data-v="mon" data-k="monSel" data-id="${esc(x.id)}"><span class="dmh-i">🐾</span><span class="dmh-n">${esc(x.name)} <small>CR ${esc(x.cr)}${x.type?' · '+esc(x.type):''}</small>${b&&b.on?' <span class="tag">players know</span>':''}</span>${ago(at)}</button>`});
   const qs=N.quests.slice(0,6).map(({x,at})=>`<button class="dmh-r" data-act="dmGo" data-v="quests" data-k="quSel" data-id="${esc(x.id)}"><span class="dmh-i">📜</span><span class="dmh-n">${esc(x.title||'Untitled quest')} <small>${esc(x.status)}</small></span>${ago(at)}</button>`);
   return `<div class="dmh">
+   <div class="dmh-two"><section class="dmh-card dmh-party"><header><h3>The party</h3><span class="hint">${cards.length} character${cards.length===1?'':'s'}</span>${ro||!cards.length?'':'<button class="btn xs" data-act="ptRest" data-v="short" title="Each player gets a note to take it on their sheet">🛌 Short rest</button><button class="btn xs" data-act="ptRest" data-v="long" title="Each player gets a note to take it on their sheet">🛌 Long rest</button>'}<button class="btn xs ghost" data-act="dmGo" data-v="party">Party tab</button></header>
+     ${cards.length?`<div class="dmh-pcs">${cards.map(pc).join('')}</div><p class="hint">Click a character to open it.</p>`:`<p class="hint">${(p=>p.length?esc(p.map(x=>x.name).join(', '))+' joined, no characters added yet.':'Nobody has joined yet.')(Object.values(mem).filter(x=>x&&x.role==='player'))}</p>${ro?'':'<button class="btn sm" data-act="dmInvite">Invite players</button>'}`}</section>
+    <section class="dmh-card dmh-quests"><header><h3>Active quests</h3><span class="hint">${actQ.length}</span>${ro?'':'<button class="btn xs" data-act="dmNew" data-v="quests" data-n="quNew">+ New</button>'}<button class="btn xs ghost" data-act="dmGo" data-v="quests">All quests</button></header>
+     ${actQ.length?`<div class="dmh-ql">${actQ.map(quest).join('')}</div>`:'<p class="hint">No active quests.</p>'}</section></div>
    <section class="dmh-now"><div class="dmh-sky">${skyDial(st,c,t)}</div>
     <div class="dmh-time"><span class="hint">In the game</span><div class="dmh-clock" data-clk="dhm">${hmText(t)}</div><div class="dmh-date" data-clk="ddate">${esc(calText(c,Math.floor(t),true))}</div>
      <div class="dmh-tod"><span data-clk="dtod">${esc(st.tod)}</span> · ${season.charAt(0).toUpperCase()+season.slice(1)}</div>
@@ -7450,10 +7482,6 @@ function dmHome(){const D=SY.dm,ro=D.ro,c=D.cal||calNorm(null),now=Date.now(),t=
      ${up.length?`<div class="dmh-ev">${up.map(x=>`<span>📅 ${esc(x.e.text)}${evRepText(x.e)?' 🔁':''} <span class="hint">${x.now?'happening now':'in '+esc(durText(x.n-Math.floor(t)))}</span></span>`).join('')}</div>`:''}
      ${ro?'':`<div class="chips">${[[10,'+10 min'],[60,'+1 hour'],[480,'+8 hours'],[1440,'+1 day']].map(([m,l])=>`<button class="btn xs" data-act="clGo" data-v="${m}">${l}</button>`).join('')}</div>`}</div>
     <div class="dmh-run">${clkHTML(c,ro)}</div></section>
-   <div class="dmh-two"><section class="dmh-card dmh-party"><header><h3>The party</h3><span class="hint">${cards.length} character${cards.length===1?'':'s'}</span>${ro||!cards.length?'':'<button class="btn xs" data-act="ptRest" data-v="short" title="Each player gets a note to take it on their sheet">🛌 Short rest</button><button class="btn xs" data-act="ptRest" data-v="long" title="Each player gets a note to take it on their sheet">🛌 Long rest</button>'}<button class="btn xs ghost" data-act="dmGo" data-v="party">Party tab</button></header>
-     ${cards.length?`<div class="dmh-pcs">${cards.map(pc).join('')}</div><p class="hint">Click a character to open it.</p>`:`<p class="hint">Nobody has joined yet.</p>${ro?'':'<button class="btn sm" data-act="dmInvite">Invite players</button>'}`}</section>
-    <section class="dmh-card dmh-quests"><header><h3>Active quests</h3><span class="hint">${actQ.length}</span>${ro?'':'<button class="btn xs" data-act="dmNew" data-v="quests" data-n="quNew">+ New</button>'}<button class="btn xs ghost" data-act="dmGo" data-v="quests">All quests</button></header>
-     ${actQ.length?`<div class="dmh-ql">${actQ.map(quest).join('')}</div>`:'<p class="hint">No active quests.</p>'}</section></div>
    ${rfHomeHTML()}<div class="dmh-four">${list('Newest items',items,'No items in this game\'s library yet.','lib')}${list('Newest NPCs',npcs,'No NPCs yet.','npcs',['npcs','npNew'])}${list('Newest monsters',mons,'No monsters yet.','mon',['mon','monNew'])}${list('Newest quests',qs,'No quests yet.','quests',['quests','quNew'])}</div></div>`}
 
 /* ----- the Time tab's weather panel ----- */
@@ -7470,7 +7498,7 @@ function act39(el){if(act40(el))return true;const a=el.dataset.act,d=el.dataset,
   switch(a){
     case 'dmSet':openPanel('dmset',dmSetHTML());return true;
     case 'dmUISet':{let v=d.v;if(v==='true')v=true;else if(v==='false')v=false;dmUISet(d.k,v);SKY_K='';render();if(M&&M.kind==='dmset')$('#modal').innerHTML=dmSetHTML();return true}
-    case 'dmGo':{if(!D)return true;D.tab=d.v;R.sync=Object.assign({},R.sync||{},{dmTab:d.v});rosterSave();if(d.k)D[d.k]=d.id||'';if(d.v==='lib')dmLibUse();if(M)closeModal();render();window.scrollTo(0,0);return true}
+    case 'dmGo':{if(!D)return true;D.tab=d.v;if(d.v==='combat')rollCardsClear();R.sync=Object.assign({},R.sync||{},{dmTab:d.v});rosterSave();if(d.k)D[d.k]=d.id||'';if(d.v==='lib')dmLibUse();if(M)closeModal();render();window.scrollTo(0,0);return true}
     case 'dmNew':{if(!D||D.ro)return true;D.tab=d.v;R.sync=Object.assign({},R.sync||{},{dmTab:d.v});rosterSave();act0({dataset:{act:d.n},closest:()=>null});render();window.scrollTo(0,0);return true}
     case 'clkStart':clkStart();render();return true;
     case 'clkPause':clkPause();render();return true;
@@ -8089,7 +8117,7 @@ function rollsWatch(){const D=SY.dm;if(!D)return;let first=true;
   syListen('dmRolls',`games/${D.g}/rolls`,v=>{const D2=SY.dm;if(!D2)return;const L=[];for(const c in (v||{}))for(const k in ((v||{})[c]||{})){const r=v[c][k];if(isObj(r)&&+r.at)L.push(Object.assign({c,k},r))}
     L.sort((a,b)=>(+b.at||0)-(+a.at||0));const seen=+D2.rollSeen||0;D2.rolls=L.slice(0,80);
     if(first){first=false;D2.rollSeen=L.length?+L[0].at:0}
-    else{const nw=L.filter(r=>+r.at>seen).reverse();if(nw.length){if(!D2.ro)nw.forEach(r=>{try{sessRoll(r)}catch(e){}});D2.rollSeen=+L[0].at;D2.rollNew=(D2.rollNew||0)+nw.length;if(dmUI().rf!==false&&VIEW==='dm')nw.slice(-4).forEach(rollCard)}}
+    else{const nw=L.filter(r=>+r.at>seen).reverse();if(nw.length){if(!D2.ro)nw.forEach(r=>{try{sessRoll(r)}catch(e){}});D2.rollSeen=+L[0].at;D2.rollNew=(D2.rollNew||0)+nw.length;if(dmUI().rf!==false&&VIEW==='dm'&&D2.tab!=='combat')nw.slice(-4).forEach(rollCard)}}
     if(!D2.ro&&L.length>150)L.slice(120).forEach(r=>SY.F.remove(rf(`games/${D2.g}/rolls/${r.c}/${r.k}`)).catch(()=>{}));
     if(M&&M.kind==='rfeed')$('#modal').innerHTML=rollFeedHTML();if(VIEW==='dm')dmSoon()},()=>{})}
 function rollParts(r){try{const p=JSON.parse(r.x||'[]');return Array.isArray(p)?p:[]}catch(e){return []}}
@@ -8342,7 +8370,7 @@ function atkGrant(f){if(!grantsAtk(f))return false;S.turn.paidAtk=paidAtkLeft()+
 /* ---------- v49: "new version" notice, class numbers that grow on level up, timed buffs, the DM's session recap ---------- */
 
 /* ===== what's new (old versions read this block from the new page, so keep it plain JSON) ===== */
-const WHATSNEW=/*WHATSNEW:*/{"v": "v52", "items": ["Short rest opens a window: it picks hit dice for the HP you're missing, rolls them (adding CON and things like a Ring of Recovery) and heals you and your companions. Then your short-rest features, superiority dice and pact slots come back, and your turn resets.", "If you roll your own dice, type what the hit dice showed in the same window.", "The Resources strip now sits under proficiency, speed and HP.", "Admin: 🧹 Clear logs in the admin panel removes the roll feed, old requests, finished shop orders, library history, old sheet backups and old whispers. DM screens also tidy old requests by themselves."], "before": ["v51: the DM's Player access tab (choose what players can change); ⇅ Arrange on the Actions tab.", "v50: power-card attacks (Snare, Called Shot) use your attack; bonus-action and reaction attacks don't cost your action.", "v49: this \"new version\" note; numbers grow when you level up; buffs end by themselves; the DM's session recap."]}/*:WHATSNEW*/;
+const WHATSNEW=/*WHATSNEW:*/{"v": "v54", "items": ["DM screen: the 13 tabs are now 7 groups (Overview, Combat, Party, World, Library, Notes, Settings), with the group's pages and tools on a second row. The header keeps only Message everyone, Public roll and Leave DM screen.", "DM: a live bar on every page while a fight runs or whispers are waiting (round, whose turn, damage waiting, Next turn), and badges on Combat and Party.", "Combat: the turn order on the left and the stat block, damage inbox and rolls on the right. Starting a fight opens a short window (who is missing initiative, show players the order), and the setup buttons fold away while the fight runs.", "Fixes: new quests start hidden from players; old initiative rolls no longer land in a new fight; pasted stat blocks get the right ability scores; XP can't be awarded twice; the DM's copy of a sheet leaves battle mode after the fight.", "Reload and the browser's Back button keep the DM on the same page. Party rests and +1 day ask for a second click. Players who join a game can create a character straight into it."], "before": ["v53: \"Game time moves only when I move it\" for the DM's clock.", "v52: a short rest window that rolls your hit dice and heals you; Resources under proficiency, speed and HP; Clear logs for the admin.", "v51: the DM's Player access tab; ⇅ Arrange on the Actions tab."]}/*:WHATSNEW*/;
 const VER_KEY='dnd-seenBuild';
 var VER={tag:null,newB:'',news:null,hid:'',busy:false};
 function verNum(b){const m=String(b||'').match(/v(\d+)/);return m?+m[1]:0}
@@ -8540,7 +8568,7 @@ function accExempt(a){return /^lu/.test(a||'')||a==='levelUp'||/^imp/.test(a||''
 const _act0_51=act0;
 act0=function(el){const d=(el&&el.dataset)||{},a=d.act;
   if(VIEW==='sheet'&&S&&a&&!accExempt(a)){const k=accActSec(el);if(k){accToast(k);return true}}
-  if(a&&(act51(el)||act52(el)||act53(el)))return true;
+  if(a&&(act51(el)||act52(el)||act53(el)||act54(el)))return true;
   if(VIEW!=='sheet'||!S||accExempt(a)||!accList().length||accOwners(el).length)return _act0_51.apply(this,arguments);
   try{lvlCheck()}catch(e){}
   const snap=accSnap(),S0=S,A0=ACTIVE;const r=_act0_51.apply(this,arguments);
@@ -8780,6 +8808,19 @@ function dmTidy(){const D=SY.dm;if(!D||D.ro||!D.g||!SY.F)return;const g=D.g;dmTi
 const _dmOpenMore52=dmOpenMore;
 dmOpenMore=function(){const r=_dmOpenMore52.apply(this,arguments);setTimeout(()=>{try{dmTidy()}catch(e){}},8000);return r};
 window.__dmTidy=()=>{dmTidy.done={};dmTidy()};
+
+/* ===== v53: "Game time moves only when I move it". With this on, the date changes only with the DM's time buttons, Set date, or ▶ Start;
+   a running clock stops as soon as the DM screen is in the background, left for a sheet, closed or asleep, and it never starts again by itself.
+   Condition and buff timers keep counting by rounds and turns either way. ===== */
+function clkManSeg(r){return `<div class="clk-man"><span class="hint">Time moves</span><span class="seg"><button class="${r.man?'':'on'}" data-act="clkMan" data-v="" title="Once started, the clock keeps running while the DM screen is open (even in the background) and starts again after fights">While the clock runs</button><button class="${r.man?'on':''}" data-act="clkMan" data-v="1" title="The clock stops whenever you are not looking at the DM screen, and never starts by itself">Only when I move it</button></span></div>`}
+function clkManRow(c){const r=runNorm((c||{}).run);return `<div class="cb-opt"><span class="hint">Game time moves</span><span class="seg"><button class="${r.man?'':'on'}" data-act="clkMan" data-v="">While the clock runs</button><button class="${r.man?'on':''}" data-act="clkMan" data-v="1">Only when I move it</button></span></div>
+  <p class="hint">${r.man?'The date only changes with your time buttons, Set date, or ▶ Start. A running clock stops when the DM screen is in the background, closed or asleep, and never starts by itself after a fight.':'Once you press ▶ Start, the clock keeps running while the DM screen is open, even in a background tab, and starts again by itself after a fight.'} Turns, rounds, fights and rests never move the date. Condition and buff timers count down by rounds and turns either way.</p>`}
+function clkManStop(why){const D=SY.dm;if(!D||D.ro||!D.cal||!SY.F)return;const r=runNorm(D.cal.run);if(!r.man||!r.on)return;clkPause('close');D.clkAway=why;try{render()}catch(e){}}
+function act54(el){const d=el.dataset||{},a=d.act;
+  if(a==='clkMan'){const c=clkCal();if(!c)return true;c.run.man=!!d.v;clkSave();toast({label:c.run.man?'Game time moves only when you move it':'Game time moves while the clock runs',sub:c.run.man?'the clock stops whenever you leave the DM screen':'',total:'⏱',parts:[]});render();return true}
+  return false}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clkManStop('hidden');else{const D=SY.dm;if(D&&D.clkAway&&VIEW==='dm'){D.clkAway=null;toast({label:'⏸ The game clock stopped while you were away',sub:'press ▶ Continue on the Overview to let time flow again',total:'⏱',parts:[]})}}});
+setInterval(()=>{try{if(VIEW!=='dm')clkManStop('left')}catch(e){}},2000);
 /* ---------- v26 screens ---------- */
 /* stop edits of locked library entries before the editor opens */
 function lkTarget(el){const a=el.dataset.act,d=el.dataset;
@@ -10005,7 +10046,7 @@ function act11(el){
     case 'roster':return openPanel('roster',rosterHTML());
     case 'charOpen':return openChar(d.id);
     case 'charNew':closeModal();return wizStart();
-    case 'wizStart':return wizStart();
+    case 'wizStart':return wizStart(el.dataset.g);
     case 'stBack':if(ACTIVE){VIEW='sheet';render()}return true;
     case 'charDup':dupChar(d.id);break;
     case 'charExport':exportChar(d.id||ACTIVE);break;
@@ -10157,6 +10198,7 @@ function syOnlineHTML(inPanel){
     return `<div class="gm-c"><div class="gm-t"><b>${esc(x.name||'Game')}</b> <span class="tag ${dm?'c-home':''}">${dm?'DM':own?'No DM':'Player'}</span>${own?'<div class="hint">Only you: keeps your characters online and in step on your devices.</div>':''}
       <div class="hint">${here.length?'On this device: '+here.map(e=>esc(e.name||'Unnamed')).join(', '):'No characters of yours on this device yet'}</div></div>
       <div class="chips">${dm?`<button class="btn sm primary" data-act="dmOpen" data-g="${g}">DM screen</button>`:''}
+      ${!dm&&!here.length&&!miss.length?`<button class="btn sm primary" data-act="wizStart" data-g="${g}">Create a character for this game</button>`:''}
       ${unl.length?`<select class="sm" id="syAdd-${g}"><option value="">Add a character…</option>${unl.map(e=>`<option value="${e.id}">${esc(e.name||'Unnamed')}</option>`).join('')}</select><button class="btn sm" data-act="syAddGo" data-g="${g}">Add</button>`:''}
       ${miss.length?`<button class="btn sm" data-act="syGet" data-g="${g}">Get ${miss.length} of my characters here</button>`:''}
       ${own?`<button class="btn sm ghost danger" data-act="syDelGame" data-g="${g}" title="Takes these characters offline; your copies here stay">Delete</button>`:dm?`<button class="btn sm ghost danger" data-act="syDelGame" data-g="${g}" title="Deletes the game and every character in it online (each player keeps their own copy)">Delete game</button>`:`<button class="btn sm ghost danger" data-act="syLeave" data-g="${g}" title="Takes your characters out of this game online; your copies here stay">Leave</button>`}</div></div>`};
@@ -10494,13 +10536,22 @@ function syCardLine(e){const L=e.link;if(!L)return '';
 function act18(el){const a=el.dataset.act,d=el.dataset;
   switch(a){
     case 'dmEdit':syBusy(dmEdit(d.c),'Opening the sheet');return true;
-    case 'dmBack':{const e=activeLink();if(e){clearTimeout(saveT);saveNow();if(e.link.dirty)syPush();dmOpen(e.link.g)}return true}
+    case 'dmBack':{const e=activeLink();if(e){clearTimeout(saveT);saveNow();if(e.link.dirty)syPush();const c=e.link.c;dmOpen(e.link.g);SY.dm.tab='party';SY.dm.sel=c;render()}return true}
     case 'dmcDrop':if(!armed(el))return true;{const e=activeLink();if(e&&e.link.dirty){toast({label:'Not saved online yet',sub:'wait until it says Saved, then remove it',total:'!',parts:[]});return true}}closeModal();dmcDrop();return true;
     case 'dmnOk':syNoteOk();return true;
     default:return false}}
 
 /* ---------- v21: the DM workspace (screens) ---------- */
 const DMTABS=[['home','Overview'],['party','Party'],['combat','Combat'],['mon','Monsters'],['npcs','NPCs'],['quests','Quests'],['hand','Handouts'],['shops','Shops'],['tables','Tables'],['time','Time'],['lib','Library'],['notes','Notes'],['access','Player access']];
+const DMGROUPS=[['home','Overview',['home']],['combat','Combat',['combat']],['party','Party',['party']],['world','World',['npcs','quests','hand','shops','time']],['lib','Library',['mon','lib','tables']],['notes','Notes',['notes']],['set','Settings',['access']]];
+const DMTOOLS={notes:[['ssOpen','📝 Session recap']],set:[['dmSet','⚙ Screen settings'],['curOpen','🪙 Currencies'],['dmInvite','Invite players'],['dmBackup','Download all'],['acctOpen','👤 Account']]};
+function dmWait(){const D=SY.dm;return{dmg:(D.pdIn||[]).length,msg:dmCardsList().reduce((n,[c])=>n+msgUnread(c),0)}}
+function dmNavHTML(){const D=SY.dm,t=D.tab||'home',g=DMGROUPS.find(x=>x[2].includes(t))||DMGROUPS[0],w=dmWait(),lab=k=>DMTABS.find(x=>x[0]===k)[1];(D.gl=D.gl||{})[g[0]]=t;
+  const al={combat:w.dmg||(D.combat&&D.combat.on?'on':''),party:w.msg};
+  return `<nav class="dm-tabs">${DMGROUPS.map(x=>`<button class="${x===g?'on':''}" data-act="dmTab" data-v="${(D.gl||{})[x[0]]||x[2][0]}">${x[1]}${al[x[0]]?`<i class="dm-ct al">${al[x[0]]}</i>`:''}</button>`).join('')}</nav>
+   ${g[2].length>1||DMTOOLS[g[0]]?`<div class="dm-sub chips">${g[2].map(k=>`<button class="chip ${k===t?'on':''}" data-act="dmTab" data-v="${k}">${lab(k)}</button>`).join('')}${D.ro?'':(DMTOOLS[g[0]]||[]).map(([a,l])=>`<button class="btn sm" data-act="${a}">${l}</button>`).join('')}</div>`:''}`}
+function dmLiveHTML(){const D=SY.dm,cb=D.combat,w=dmWait(),t=D.tab||'home',on=cb&&cb.on&&t!=='combat';if(!on&&!w.msg)return '';const x=on&&cb.list[cb.turn];
+  return `<div class="dm-live">${on?`<b>⚔ Round ${cb.round}</b>${x?`<span>${esc(x.name)}'s turn</span>`:''}${w.dmg?`<span class="tag">${w.dmg} damage waiting</span>`:''}<button class="btn sm primary" data-act="dmGo" data-v="combat">Open the fight</button>${D.ro?'':'<button class="btn sm" data-act="cbNext">Next turn ▶</button>'}`:''}${w.msg&&t!=='party'?`<button class="btn sm" data-act="dmGo" data-v="party">✉ ${w.msg} unread</button>`:''}</div>`}
 const MAKT={mw:'Melee Attack Roll',rw:'Ranged Attack Roll',mrw:'Melee or Ranged Attack Roll',ms:'Melee Spell Attack Roll',rs:'Ranged Spell Attack Roll'};
 const capF=s=>String(s||'').charAt(0).toUpperCase()+String(s||'').slice(1);
 const txtB=s=>esc(String(s||'')).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
@@ -10532,8 +10583,8 @@ function rDM(){const D=SY.dm;document.title='DM screen';
   const cnt={npcs:(D.npcs||[]).length,quests:(D.quests||[]).filter(q=>q.status==='active').length,party:dmCardsList().length};
   return `<div class="dm-page dm2" style="--dmz:${+u.zoom||1}"><header class="dm-top"><div class="dm-id"><div class="hint">DM screen${D.ro?' · <span class="tag">admin view · read-only</span>':''}</div>
     <h1>${esc(m.name||'Game')}</h1>${cc?`<button class="dm-nowc ${crun?'run':''}" data-act="dmGo" data-v="home" title="${crun?'The game clock is running':'In-game date and time'}">${crun?'<i class="clk-dot"></i>':'🕰'} <span data-clk="dfull">${esc(calText(cc,Math.floor(ct)))}</span>${cw&&cw.k?' <span class="dm-nowx">'+esc(wxText(cw,!cst.day))+'</span>':''}</button>`:''}${mine.length>1&&!D.ro?`<select class="dm-sw" data-dmchg="game" aria-label="Switch game">${mine.map(([g,x])=>`<option value="${g}" ${g===D.g?'selected':''}>${esc(x.name||'Game')}</option>`).join('')}</select>`:''}</div>
-    <div class="chips">${D.ro?'':'<button class="btn" data-act="annOpen" title="One line that pops up on every player\'s screen">📣 Message everyone</button><button class="btn" data-act="curOpen" title="Add, remove or rename the coins used in this game">🪙 Currencies</button><button class="btn" data-act="ptPool" title="What the party has put in the shared treasure">💰 Party treasure</button><button class="btn" data-act="prOpen" title="Roll something everyone sees, with a title">🎲 Public roll</button><button class="btn" data-act="ssOpen" title="What happened this session, ready to paste into your group chat">📝 Session recap</button><button class="btn" data-act="dmInvite">Invite players</button>'}<button class="btn" data-act="dmBackup" title="One file with every character, for Import">Download all</button>${SY.user?`<button class="btn" data-act="acctOpen" title="Sign out or switch to another Google account">👤 ${esc(SY.user.name)}</button>`:''}<button class="btn" data-act="dmSet" title="Settings for the DM screen">⚙ Settings</button><button class="btn ghost" data-act="dmClose">Back</button></div></header>
-  <nav class="dm-tabs">${DMTABS.map(([k,l])=>`<button class="${t===k?'on':''}" data-act="dmTab" data-v="${k}">${l}${cnt[k]?`<i class="dm-ct">${cnt[k]}</i>`:''}</button>`).join('')}</nav>
+    <div class="chips">${D.ro?'':'<button class="btn" data-act="annOpen" title="One line that pops up on every player\'s screen">📣 Message everyone</button><button class="btn" data-act="prOpen" title="Roll something everyone sees, with a title">🎲 Public roll</button>'}<button class="btn ghost" data-act="dmClose">Leave DM screen</button></div></header>
+  ${dmNavHTML()}${dmLiveHTML()}
   <div class="dm-dice"><div class="seg">${[['dis','Disadvantage'],['normal','Normal'],['adv','Advantage']].map(([v,l])=>`<button class="${(D.mode||'normal')===v?'on':''}" data-act="dmMode" data-v="${v}">${l}</button>`).join('')}</div>
     <input id="dmExpr" placeholder="Roll anything: 1d20+5, 8d6, 4d6kh3" value="${esc(D.expr||'')}" aria-label="Dice to roll"><button class="btn sm" data-act="dmRollFree">Roll</button>${rfBtn()}
     ${(D.log||[]).length?`<span class="dm-last hint" title="${esc((D.log||[]).slice(0,8).map(x=>x.l+': '+x.t+' ('+x.s+')').join('\n'))}">Last: ${esc(D.log[0].l)} <b>${esc(D.log[0].t)}</b></span>`:''}</div>
@@ -10579,9 +10630,9 @@ function dmCombat(){const D=SY.dm,cb=D.combat||(D.combat=cbNorm(null)),ro=D.ro,c
   const xp=cb.list.filter(x=>x.k==='mon').reduce((a,x)=>a+(+x.xp||0),0),ed=encDiff(xp,cbLevels());
   const head=`<div class="cb-head"><div><b class="cb-round">${cb.on?'Round '+cb.round:'Not started'}</b>${cb.on&&cb.list[cb.turn]?` <span class="hint">· ${esc(cb.list[cb.turn].name)}'s turn</span>`:''}</div>
    ${ro?'':`<div class="chips"><button class="btn sm" data-act="cbPrev" ${cb.on?'':'disabled'}>◀ Back</button><button class="btn sm primary" data-act="cbNext">${cb.on?'Next turn ▶':'Start combat ▶'}</button>
-   <button class="btn sm" data-act="cbRoll" data-v="mon">Roll initiative</button><button class="btn sm ghost" data-act="cbRoll" data-v="all" title="Also rolls for the characters, using their initiative bonus">Roll for everyone</button><button class="btn sm ghost" data-act="cbSort">Sort</button></div>`}</div>
-   ${ro?'':`<div class="chips cb-show"><label class="chk"><input type="checkbox" data-cbshow ${cb.show?'checked':''}> Players can see this fight</label><span class="hint">${cb.show?'They see the order, whose turn it is and how hurt the monsters look (choose below). Use 👁 to hide a row.':'Off: only you see the tracker.'}</span></div>`}
-   ${ro?'':`<div class="chips cb-add"><button class="btn sm" data-act="cbParty">+ Party</button><button class="btn sm" data-act="rqAsk" data-v="init">🎲 Ask for initiative</button><button class="btn sm" data-act="cbMonAsk">+ Monsters…</button><button class="btn sm" data-act="cbOther">+ Someone else…</button><span class="sp"></span>${cb.list.length?'<button class="btn sm" data-act="cbEnd">End combat…</button><button class="btn sm ghost danger" data-act="cbClear">Clear</button>':''}</div>`}
+   ${cb.on?`<button class="btn sm ${D.cbSet?'primary':''}" data-act="cbSetup" aria-expanded="${!!D.cbSet}">Fight setup</button><button class="btn sm" data-act="cbEnd">End combat…</button>`:''}${cb.on&&!D.cbSet?'':`<button class="btn sm" data-act="cbRoll" data-v="mon">Roll initiative</button><button class="btn sm ghost" data-act="cbRoll" data-v="all" title="Also rolls for the characters, using their initiative bonus">Roll for everyone</button><button class="btn sm ghost" data-act="cbSort">Sort</button>`}</div>`}</div>
+   ${ro||cb.on&&!D.cbSet?'':`<div class="chips cb-show"><label class="chk"><input type="checkbox" data-cbshow ${cb.show?'checked':''}> Players can see this fight</label><span class="hint">${cb.show?'They see the order, whose turn it is and how hurt the monsters look (choose below). Use 👁 to hide a row.':'Off: only you see the tracker.'}</span></div>`}
+   ${ro||cb.on&&!D.cbSet?'':`<div class="chips cb-add"><button class="btn sm" data-act="cbParty">+ Party</button><button class="btn sm" data-act="rqAsk" data-v="init">🎲 Ask for initiative</button><button class="btn sm" data-act="cbMonAsk">+ Monsters…</button><button class="btn sm" data-act="cbOther">+ Someone else…</button><span class="sp"></span>${cb.list.length?'<button class="btn sm ghost danger" data-act="cbClear" title="Empties the tracker without XP or loot">Clear without XP or loot</button>':''}</div>`}
    ${xp?`<div class="cb-xp hint">Monsters: <b>${xp.toLocaleString()} XP</b>${ed?` · this party's budget: low ${ed.b[0].toLocaleString()}, moderate ${ed.b[1].toLocaleString()}, high ${ed.b[2].toLocaleString()} → <b class="cb-d ${ed.label.replace(/\s/g,'')}">${ed.label}</b>`:''}</div>`:''}`;
   const row=(x,i)=>{const pc=x.k==='pc',v=pc?cards[x.c]||{}:null,h=pc?(v.hp||{}):{cur:x.hp,max:x.max,temp:x.temp},cur=+h.cur||0,max=+h.max||0,pct=max?Math.max(0,Math.min(100,cur/max*100)):0,lvl=pct>50?'ok':pct>25?'mid':'low';
     const dead=!pc&&max&&cur<=0,m=x.k==='mon'?mons[x.m]:null,conds=pc?arr(v.conds):x.conds,now=cb.on&&i===cb.turn;
@@ -10591,11 +10642,11 @@ function dmCombat(){const D=SY.dm,cb=D.combat||(D.combat=cbNorm(null)),ro=D.ro,c
      <div class="cb-hp ${lvl}"><span class="bar"><i style="width:${pct}%"></i></span><em>${cur}/${max}${+h.temp?' +'+(+h.temp):''}</em></div>
      ${ro?'':`<div class="cb-dmg"><input type="number" min="0" placeholder="0" id="cba-${x.id}" aria-label="Amount"><button class="btn sm danger" data-act="cbHurt" data-id="${x.id}" title="Damage">−</button><button class="btn sm" data-act="cbHeal" data-id="${x.id}" title="Heal">+</button></div>`}
      <div class="cb-cond chips">${conds.map(c=>cbCondChip(x,c,ro)).join('')}${ro?'':cbCondSel(x)}${pc&&v.conc?`<span class="chip concc" title="Concentrating (from their sheet)">◎ ${esc(v.conc)}${arr(v.cq).length?` <small>· check DC ${arr(v.cq).join(', ')} waiting</small>`:''}</span>`:''}</div>
-     <div class="cb-x">${cbHpvSel(x)}${cb.show&&!ro?`<button class="btn sm ghost ${x.hide?'off':''}" data-act="cbHide" data-id="${x.id}" title="${x.hide?'Hidden from the players':'The players see this row'}">${x.hide?'🚫':'👁'}</button>`:''}${m?`<button class="btn sm ghost" data-act="cbStat" data-id="${x.id}">${D.cbOpen===x.id?'Hide':'Stats'}</button>`:''}${pc?`<button class="btn sm ghost" data-act="dmSelGo" data-c="${x.c}">Sheet</button>`:''}${ro?'':`<button class="btn sm ghost" data-act="cbRm" data-id="${x.id}" aria-label="Remove from combat">✕</button>`}</div></div>
-     ${m&&D.cbOpen===x.id?`<div class="cb-stat">${monBlock(m,{who:x.name})}</div>${D.pend?pendHTML():''}`:''}`};
-  const pendTop=D.pend&&!cb.list.some(x=>x.id===D.cbOpen&&x.k==='mon'&&mons[x.m]);
+     <div class="cb-x">${cbHpvSel(x)}${!ro?`<button class="btn sm ghost ${x.hide?'off':''}" data-act="cbHide" data-id="${x.id}" title="${x.hide?'Hidden from the players':'The players see this row'}">${x.hide?'🚫':'👁'}</button>`:''}${m?`<button class="btn sm ghost" data-act="cbStat" data-id="${x.id}">${D.cbOpen===x.id?'Hide':'Stats'}</button>`:''}${pc?`<button class="btn sm ghost" data-act="dmSelGo" data-c="${x.c}">Sheet</button>`:''}${ro?'':`<button class="btn sm ghost" data-act="cbRm" data-id="${x.id}" aria-label="Remove from combat">✕</button>`}</div></div>`};
+  const side=()=>{const o=cb.list.find(x=>x.id===D.cbOpen&&x.k==='mon'&&mons[x.m]),cur=cb.on?cb.list[cb.turn]:null,v=cur&&cur.k==='pc'?cards[cur.c]:null;
+    return `<aside class="cb-side">${D.pend?pendHTML():''}${o?`<div class="cb-stat">${monBlock(mons[o.m],{who:o.name})}</div>`:v?dmCard(cur.c,v,D.members||{},dmOpenSet().has(cur.c)):''}${rfHomeHTML()}</aside>`};
   const noPc=!cb.list.some(x=>x.k==='pc');
-  return `<div class="dm-cb">${head}${!ro&&noPc&&cb.list.length?'<p class="note5 cb-nopc">Add the party with <b>+ Party</b>: when you start, their sheets switch to battle mode and follow this order.</p>':''}${undoHTML()}${cbOptsHTML()}${chkHTML()}${dmReqMini()}${pdInboxHTML()}${cbTgBar()}${pendTop?pendHTML():''}${cb.list.length?`<div class="cb-list">${cb.list.map(row).join('')}</div>`:'<div class="note5">Nobody in the fight yet. Add the party and some monsters, roll initiative, then press Start.</div>'}
+  return `<div class="dm-cb">${head}${!ro&&noPc&&cb.list.length?'<p class="note5 cb-nopc">Add the party with <b>+ Party</b>: when you start, their sheets switch to battle mode and follow this order.</p>':''}${undoHTML()}${cb.on&&!D.cbSet?'':cbOptsHTML()}${chkHTML()}${dmReqMini()}${pdInboxHTML()}${cb.list.length?`<div class="cb-split"><div class="cb-main">${cbTgBar()}<div class="cb-list">${cb.list.map(row).join('')}</div></div>${side()}</div>`:'<div class="note5">Nobody in the fight yet. Add the party and some monsters, roll initiative, then press Start.</div>'}
    <p class="hint">Damage to a character goes straight to their sheet (temporary hit points first) and they get a note. Monsters' hit points stay here. When you start, everyone in the fight switches to battle mode and sees this order${cb.show?'':' (turn on "Players can see this fight" to show them the whole order)'}.</p></div>`}
 function cbMonAskHTML(pre){const ms=Object.values(monCache()).sort((a,b)=>a.name.localeCompare(b.name));
   if(!ms.length)return `<div class="mbox"><h2>Add monsters</h2><p>You don't have any monsters yet. Make some in the Monsters tab first.</p><div class="mfoot"><button class="btn ghost" data-ma="cancel">Close</button><button class="btn primary" data-act="dmTab" data-v="mon">Go to Monsters</button></div></div>`;
@@ -10603,6 +10654,11 @@ function cbMonAskHTML(pre){const ms=Object.values(monCache()).sort((a,b)=>a.name
    <div class="row2"><label class="fl">How many<input id="cbN" type="number" min="1" max="40" value="1"></label><label class="fl">Hit points<select id="cbHp"><option value="avg">Average</option><option value="roll">Roll each one</option></select></label></div>
    <label class="chk"><input type="checkbox" id="cbRollI" checked> Roll their initiative now</label>
    <div class="mfoot"><button class="btn ghost" data-ma="cancel">Cancel</button><button class="btn primary" data-act="cbMonGo">Add</button></div></div>`}
+function cbBlank(){return SY.dm.combat.list.filter(x=>x.init===''||x.init==null)}
+function cbStartHTML(){const b=cbBlank(),pc=b.some(x=>x.k==='pc');
+  return `<div class="mbox"><h2>Start the fight</h2>${b.length?`<p>No initiative yet: <b>${b.map(x=>esc(x.name)).join(', ')}</b></p>`:'<p>Everyone has initiative.</p>'}
+   <label class="chk"><input type="checkbox" id="csShow" checked> Show players the turn order</label><p class="hint">They can then target monsters, and their attacks and damage come to you. Rows you hid with 👁 stay hidden.</p>
+   <div class="mfoot"><button class="btn ghost" data-ma="cancel">Cancel</button><span class="chips">${pc?'<button class="btn" data-act="cbStartAsk">Ask the players</button>':''}${b.length?'<button class="btn" data-act="cbStartGo">Start anyway</button><button class="btn primary" data-act="cbStartGo" data-v="roll">Roll the missing ones and start</button>':'<button class="btn primary" data-act="cbStartGo">Start</button>'}</span></div></div>`}
 function cbOtherHTML(){return `<div class="mbox"><h2>Add someone to the fight</h2><p class="hint">An NPC, an ally, a summon, a trap: anything with a turn.</p>
   <div class="row2"><label class="fl">Name<input id="coN" placeholder="Captain Vex"></label><label class="fl">Initiative bonus<input id="coB" type="number" value="0"></label></div>
   <div class="row2"><label class="fl">Hit points<input id="coH" type="number" min="0" value="10"></label><label class="fl">Armor class<input id="coA" type="number" value="12"></label></div>
@@ -10612,7 +10668,7 @@ function cbEndHTML(){const D=SY.dm,cb=D.combat,mons=monCache(),dead=cb.list.filt
   const xp=dead.reduce((a,x)=>a+(+x.xp||0),0),pcs=dmCardsList().length,lootable=dead.filter(x=>mons[x.m]&&monHasLoot(mons[x.m]));
   return `<div class="mbox"><h2>End of the fight</h2>${all.length?`<p>${dead.length} of ${all.length} monster${all.length===1?'':'s'} defeated: <b>${xp.toLocaleString()} XP</b>${pcs?`, about <b>${Math.floor(xp/pcs).toLocaleString()} XP</b> each for ${pcs} character${pcs===1?'':'s'}`:''}.</p>`:'<p>No monsters in this fight.</p>'}
    ${dead.length?`<p class="hint">${dead.map(x=>esc(x.name)).join(', ')}</p>`:''}
-   <div class="mfoot"><button class="btn ghost" data-ma="cancel">Keep fighting</button><span class="chips">${xp&&pcs?`<button class="btn" data-act="ptXp" data-v="${xp}">Award ${xp.toLocaleString()} XP…</button>`:''}${lootable.length?`<button class="btn" data-act="cbLoot">Roll loot (${lootable.length})</button>`:''}<button class="btn primary" data-act="cbClearGo">Clear the tracker</button></span></div></div>`}
+   <div class="mfoot"><button class="btn ghost" data-ma="cancel">Keep fighting</button><span class="chips">${cb.xpDone?`<span class="tag">✓ ${cb.xpDone.toLocaleString()} XP each awarded</span>`:xp&&pcs?`<button class="btn" data-act="ptXp" data-v="${xp}" data-end="1">Award ${xp.toLocaleString()} XP…</button>`:''}${lootable.length?`<button class="btn" data-act="cbLoot">Roll loot (${lootable.length})</button>`:''}<button class="btn primary" data-act="cbClearGo">Clear the tracker</button></span></div></div>`}
 
 /* ----- loot ----- */
 function monHasLoot(m){const L=m.loot||{};return curKeys().some(k=>String(((L.coins||{})[k]||{}).d||'').trim())||(L.items||[]).some(r=>String(r.name||'').trim())||(String(L.rolls||'').trim()&&(L.rows||[]).length>0)}
@@ -10773,14 +10829,14 @@ function cbSaveR(){dmData('combat',SY.dm.combat);render()}
 function cbAmt(id){const el=$('#cba-'+id);const n=Math.abs(Math.round(+(el&&el.value)||0));if(el)el.value='';return n}
 function cbAdd(x){SY.dm.combat.list.push(x)}
 function cbSortList(){const cb=SY.dm.combat,cur=cb.list[cb.turn];cb.list.sort((a,b)=>(+b.init||-99)-(+a.init||-99)||(+b.bonus||0)-(+a.bonus||0));if(cur)cb.turn=Math.max(0,cb.list.indexOf(cur))}
-function cbStep(dir){const cb=SY.dm.combat,was=cb.on,prev=was&&cb.list[cb.turn]?cb.list[cb.turn].id:null;cbStep0(dir);const x=cb.list[cb.turn];if(cb.on&&x&&x.k==='mon')SY.dm.cbOpen=x.id;if(dir>0&&was)try{tmTurnPassed(prev)}catch(e){console.warn(e)}}   /* a monster's stats open on its turn */
+function cbStep(dir){const cb=SY.dm.combat,was=cb.on,prev=was&&cb.list[cb.turn]?cb.list[cb.turn].id:null;cbStep0(dir);const x=cb.list[cb.turn];if(cb.on&&x)SY.dm.cbOpen=x.k==='mon'?x.id:'';if(dir>0&&was)try{tmTurnPassed(prev)}catch(e){console.warn(e)}}   /* a monster's stats open on its turn */
 function cbStep0(dir){const cb=SY.dm.combat,n=cb.list.length;if(!n)return;if(!cb.on){cb.on=true;cb.round=1;cb.turn=0;try{sessFight(cb)}catch(e){}return}
   for(let k=0;k<n;k++){cb.turn+=dir;if(cb.turn>=n){cb.turn=0;cb.round++}if(cb.turn<0){cb.turn=n-1;cb.round=Math.max(1,cb.round-1)}const x=cb.list[cb.turn];if(!(x.k!=='pc'&&+x.max&&+x.hp<=0))break}}
 async function giveTo(c,fn,cardOf,label){try{sessLoot(label,c)}catch(e){}const v=(SY.dm.cards||{})[c]||{};await dmApply(c,fn,cardOf);toast({label:label,sub:'to '+(v.name||'them')+' · they get a note',total:'✓',parts:[]})}
 function act19(el){const a=el.dataset.act,d=el.dataset,D=SY.dm;
   switch(a){
     case 'dmClose':dmFlush(D);dmLeave();return true;
-    case 'dmTab':if(!D)return true;D.tab=d.v;R.sync=Object.assign({},R.sync||{},{dmTab:d.v});rosterSave();if(d.v==='lib')dmLibUse();if(M)closeModal();render();return true;
+    case 'dmTab':if(!D)return true;D.tab=d.v;if(d.v==='combat')rollCardsClear();R.sync=Object.assign({},R.sync||{},{dmTab:d.v});rosterSave();if(d.v==='lib')dmLibUse();if(M)closeModal();render();return true;
     case 'dmMode':D.mode=d.v;render();return true;
     case 'dmRollFree':{const v=($('#dmExpr')||{}).value||'';D.expr=v;if(!v.trim())return true;let e=v.trim();if(/^[+-]?\d+$/.test(e))e=d20Expr(+e);else if(/^d20/i.test(e)&&D.mode!=='normal')e=d20Expr(0)+e.slice(3);dmRoll('Roll',e,v.trim());render();return true}
     case 'dmSel':D.sel=d.c&&!(d.tog&&d.c===D.sel)?d.c:'';render();window.scrollTo(0,0);return true;
@@ -10798,7 +10854,11 @@ function act19(el){const a=el.dataset.act,d=el.dataset,D=SY.dm;
       const ab={};for(const k in co)ab[k]=Math.abs(co[k]);
       dmBusy(giveTo(d.c,st=>stAddCoins(st,co),null,(tk?'Took ':'Gave ')+coinsLong(ab)));return true}
     /* combat */
-    case 'cbNext':cbStep(1);cbSaveR();return true;
+    case 'cbNext':if(!D.combat.on){if(!D.combat.list.length)toast({label:'Nobody in the fight yet',sub:'add the party and some monsters first',total:'⚔',parts:[]});else openPanel('cbstart',cbStartHTML());return true}
+      cbStep(1);cbSaveR();return true;
+    case 'cbSetup':D.cbSet=!D.cbSet;render();return true;
+    case 'cbStartGo':{D.cbSet=false;const cb=D.combat;cb.show=!!($('#csShow')||{}).checked;if(d.v==='roll')cbBlank().forEach(x=>{x.init=rollDie(20)+(+x.bonus||0)});closeModal();cbSortList();cbStep(1);cbSaveR();return true}
+    case 'cbStartAsk':{const to=cbBlank().filter(x=>x.k==='pc').map(x=>x.c);closeModal();dmData('combat',D.combat);dmBusy(SY.F.set(rf(`games/${D.g}/req/${mid('r')}`),{by:SY.user.uid,bn:syMe(),at:ts(),d:JSON.stringify({kind:'init',mode:'normal',note:'',to,fk:D.combat.fk})}).then(()=>toast({label:'Asked for initiative',sub:'press Start combat when they are in',total:'🎲',parts:[]})),'Sending');return true}
     case 'cbPrev':cbStep(-1);cbSaveR();return true;
     case 'cbSort':cbSortList();cbSaveR();return true;
     case 'cbRoll':{const cards=D.cards||{};D.combat.list.forEach(x=>{if(x.k==='pc'&&d.v!=='all')return;const b=x.k==='pc'?parseInt((cards[x.c]||{}).init)||0:+x.bonus||0;x.bonus=b;x.init=rollDie(20)+b});cbSortList();cbSaveR();
@@ -10948,6 +11008,7 @@ function rqAskHTML(pre){const D=SY.dm,pcs=dmCardsList(),k=(M&&M.rq&&M.rq.kind)||
    <div class="mfoot"><button class="btn ghost" data-ma="cancel">Cancel</button><button class="btn primary" data-act="rqSend">${pcs.length?'Ask':'Close'}</button></div></div>`}
 function rqSend(){const D=SY.dm,k=(M&&M.rq&&M.rq.kind)||'save',to=[...document.querySelectorAll('.rqTo')].filter(x=>x.checked).map(x=>x.value);if(!to.length){closeModal();return}
   const d={kind:k,ab:dmVal('#rqAb'),sk:dmVal('#rqSk'),skn:SKN[dmVal('#rqSk')]||'',expr:dmVal('#rqEx').trim(),label:dmVal('#rqLb').trim(),dc:+dmVal('#rqDc')||0,mode:dmVal('#rqMd')||'normal',note:dmVal('#rqNt').trim(),to:to.length===dmCardsList().length?'*':to};
+  if(k==='init')d.fk=(D.combat||{}).fk||'';
   if(k==='dice'&&!d.expr){toast({label:'Write the dice first',sub:'',total:'!',parts:[]});return}
   if(($('#rqSecret')||{}).checked){const cards=D.cards||{},res=to.map(c=>{const v=cards[c]||{},b=v.bon||{};let bn=0;
       if(k==='save')bn=+(b.sv||{})[d.ab]||0;else if(k==='check')bn=+(b.ab||{})[d.ab]||0;else if(k==='skill')bn=+((b.sk||{})[d.sk]||[0,0])[1]||0;else if(k==='init')bn=parseInt(v.init)||0;
@@ -10958,7 +11019,7 @@ function dmReqIn(v){const D=SY.dm;if(!D)return;const old=D.req,first=!D.reqSeen;
   /* v35: every answer pops up, whatever tab the DM is on */
   if(!first&&dmUI().rq!==false)Object.entries(D.req).forEach(([k,r])=>{const d=reqD(r);if(!r||d.kind==='rest')return;Object.entries(r.r||{}).forEach(([c,x])=>{if(!x||x.skip||x.t==null)return;const o=((old||{})[k]||{}).r||{};if(o[c]&&o[c].t!=null)return;
     toast({label:'🎲 '+(((D.cards||{})[c]||{}).name||x.nm||'A player')+': '+x.t,sub:reqText(d)+(x.ok===true?' · pass':x.ok===false?' · fail':'')+(x.n===20?' · nat 20':x.n===1?' · nat 1':''),total:String(x.t),parts:[]})})});
-  Object.values(D.req).forEach(r=>{const d=reqD(r);if(d.kind!=='init')return;Object.entries(r.r||{}).forEach(([c,x])=>{if(x.skip||x.t==null)return;const row=cb.list.find(y=>y.k==='pc'&&y.c===c);const key=r.at+':'+c;D.initDone=D.initDone||{};if(row&&!D.initDone[key]){D.initDone[key]=1;if(row.init!==x.t){row.init=x.t;ch=true}}})});
+  Object.values(D.req).forEach(r=>{const d=reqD(r);if(d.kind!=='init'||!d.fk||d.fk!==cb.fk)return;Object.entries(r.r||{}).forEach(([c,x])=>{if(x.skip||x.t==null)return;const row=cb.list.find(y=>y.k==='pc'&&y.c===c);const key=r.at+':'+c;if(row&&!cb.rqd.includes(key)){cb.rqd.push(key);row.init=x.t;ch=true}})});
   if(ch&&!D.ro){cbSortList();dmData('combat',cb)}let pc=false;try{pc=pendReqIn()}catch(e){}try{pc=chkReqIn()||pc}catch(e){}if(VIEW==='dm'||pc)dmSoon()}
 
 /* ===== DM: handouts ===== */
@@ -11066,7 +11127,7 @@ function act20(el){const a=el.dataset.act,d=el.dataset,D=SY.dm;
     case 'npPicRm':{const n=(D.npcs||[]).find(x=>x.id===D.npSel);if(n){n.pic='';dmData('npcs',D.npcs);npcPub();render()}return true}
     case 'npMon':{const m=monCache()[d.id];if(m){openPanel('npmon',`<div class="mbox wide">${monBlock(m,{})}<div class="mfoot"><span></span><button class="btn primary" data-ma="cancel">Close</button></div></div>`)}return true}
     /* DM: quests */
-    case 'quNew':{const q=questNorm([{title:'New quest',at:Date.now()}])[0];D.quests=[q].concat(D.quests||[]);D.quSel=q.id;dmData('quests',D.quests);questPub();render();return true}
+    case 'quNew':{const q=questNorm([{title:'New quest',shared:false,at:Date.now()}])[0];D.quests=[q].concat(D.quests||[]);D.quSel=q.id;dmData('quests',D.quests);questPub();render();return true}
     case 'quSel':D.quSel=d.id||'';render();window.scrollTo(0,0);return true;
     case 'quDel':if(!armed(el))return true;D.quests=(D.quests||[]).filter(q=>q.id!==d.id);D.quSel='';dmData('quests',D.quests);questPub();render();return true;
     case 'quStep':{const q=(D.quests||[]).find(x=>x.id===D.quSel);if(q){q.steps.push({id:mid('s'),text:'',done:false,hide:false});dmData('quests',D.quests);questPub();render()}return true}
@@ -11269,10 +11330,10 @@ function act21(el){const a=el.dataset.act,d=el.dataset,D=SY.dm;
       .then(()=>dmApply(c,st=>stAddTpl(st,got.tpl||got.name,got.qty,got.note||''),null)).then(()=>{$('#modal').innerHTML=poolHTML(true)}),'Giving');return true}
     /* DM party tools */
     case 'ptPool':openPanel('pool',poolHTML(true));return true;
-    case 'ptRest':{const to='*';dmBusy(SY.F.set(rf(`games/${D.g}/req/${mid('r')}`),{by:SY.user.uid,bn:syMe(),at:ts(),d:JSON.stringify({kind:'rest',rest:d.v,to,note:''})}).then(()=>toast({label:(d.v==='long'?'Long':'Short')+' rest called',sub:'each player takes it on their sheet',total:'🛌',parts:[]})),'Sending');return true}
-    case 'ptXp':openPanel('xp',xpAwardHTML(d.v||''));return true;
+    case 'ptRest':{if(!armed(el))return true;const to='*';dmBusy(SY.F.set(rf(`games/${D.g}/req/${mid('r')}`),{by:SY.user.uid,bn:syMe(),at:ts(),d:JSON.stringify({kind:'rest',rest:d.v,to,note:''})}).then(()=>toast({label:(d.v==='long'?'Long':'Short')+' rest called',sub:'each player takes it on their sheet',total:'🛌',parts:[]})),'Sending');return true}
+    case 'ptXp':openPanel('xp',xpAwardHTML(d.v||''));M.end=!!d.end;return true;
     case 'xpGo':{const n=Math.max(0,Math.round(+dmVal('#xpN')||0)),how=dmVal('#xpHow'),why=dmVal('#xpWhy').trim(),to=[...document.querySelectorAll('.xpTo')].filter(x=>x.checked).map(x=>x.value);if(!n||!to.length){closeModal();return true}
-      const each=how==='each'?n:Math.floor(n/to.length);try{sessXp(each,to,why)}catch(e){}closeModal();dmBusy(Promise.all(to.map(c=>dmApply(c,st=>{st.xp=(+st.xp||0)+each;st.xpOn=true},st=>({xp:+st.xp||0})))).then(()=>toast({label:'XP awarded',sub:each+' XP each'+(why?' · '+why:''),total:'✦',parts:[]})),'Awarding');return true}
+      const each=how==='each'?n:Math.floor(n/to.length);const end=!!(M&&M.end);try{sessXp(each,to,why)}catch(e){}closeModal();if(end){D.combat.xpDone=each;dmData('combat',D.combat);openPanel('cbend',cbEndHTML())}dmBusy(Promise.all(to.map(c=>dmApply(c,st=>{st.xp=(+st.xp||0)+each;st.xpOn=true},st=>({xp:+st.xp||0})))).then(()=>toast({label:'XP awarded',sub:each+' XP each'+(why?' · '+why:''),total:'✦',parts:[]})),'Awarding');return true}
     case 'ptMile':{if(!armed(el))return true;dmBusy(Promise.all(dmCardsList().map(([c,v])=>dmApply(c,st=>{st.lvlReady=(+st.level||1)+1},null))).then(()=>toast({label:'Level up!',sub:'everyone sees a level-up prompt',total:'⬆',parts:[]})),'Sending');return true}
     case 'dwSend':{const t=dmVal('#dwT');if(!t.trim())return true;dmBusy(msgSend(D.g,d.c,'dm',t).then(()=>{const x=$('#dwT');if(x)x.value=''}),'Sending');return true}
     case 'dmHist':syBusy(histList(D.g,d.c).then(L=>openPanel('hist',histHTML(L,true,d.c))),'Loading');return true;
@@ -11301,7 +11362,7 @@ function act21(el){const a=el.dataset.act,d=el.dataset,D=SY.dm;
     case 'tbPasteGo':{const t=SY.tabs[D.tbSel],rows=tabParse(dmVal('#tpT'));if(t&&rows.length){t.rows=t.rows.filter(r=>String(r.text).trim()).concat(rows);tabPut(t)}closeModal();render();return true}
     case 'tbRoll':{const t=SY.tabs[d.id];if(!t)return true;const r=tabRoll(t)||'(nothing)';(D.tabLog=D.tabLog||[]).unshift({n:t.name,t:r});toast({label:t.name,sub:r,total:'🎲',parts:[]});render();return true}
     /* calendar */
-    case 'clGo':tmMove(+d.v);return true;
+    case 'clGo':if(+d.v>=1440&&!armed(el))return true;tmMove(+d.v);return true;
     case 'tmAdd':tmMove(Math.max(1,+dmVal('#tmN')||1)*(+dmVal('#tmU')||60));return true;
     case 'tmSet':{const c=D.cal;if(c.run&&c.run.on)clkAnchor(c);const t=calFrom(c,+dmVal('#tsY')||c.year,+dmVal('#tsM')||0,Math.max(1,+dmVal('#tsD')||1),Math.min(23,+dmVal('#tsH')||0),Math.min(59,+dmVal('#tsN')||0));c.t=t;dmData('cal',c);calPub();render();return true}
     case 'tmPreset':{const p=CALP[d.v];if(!p)return true;const c=D.cal;c.months=JSON.parse(JSON.stringify(p.months));c.era=p.era;c.year=p.year;dmData('cal',c);calPub();render();return true}
