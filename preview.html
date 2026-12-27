@@ -2307,6 +2307,8 @@ button.lnk{background:none;border:0;padding:0;color:var(--accent);text-decoratio
 .chg-m{display:flex;gap:8px;align-items:center;font-size:12px}.chg-t{font-size:13px;margin-top:2px}
 .chg-e.lock .chg-t{color:#b8860b}.chg-e.new{background:linear-gradient(90deg,var(--accent) 0 3px,transparent 3px);padding-left:8px}
 .chg-l{max-height:55vh;overflow:auto;margin-top:8px}.chg-n{color:var(--accent);font-weight:600}.tag.new{color:var(--accent)}
+/* v59 */
+.dm-old{margin:10px 0 0;padding:6px 10px;border:1px dashed var(--line);border-radius:8px}
 </style>
 </head>
 <body>
@@ -3049,7 +3051,7 @@ const FSTYLE_LV={fighter:1,paladin:2,ranger:2};
 
 /* ---------- state ---------- */
 let S=null,C={},saveT=null;
-const BUILD='v58';
+const BUILD='v59';
 /* objects keyed by ids or dice: take the saved one as it is, never fill it in from the defaults */
 const MAPS=new Set(['skillProf','hitReady','fight','ui.bag','ui.craftN','ui.miVar','ui.open','ui.mif','ui.spf','slots.used','slots.ov']);
 function mergeDefaults(d,s,p){
@@ -8462,7 +8464,7 @@ function atkGrant(f){if(!grantsAtk(f))return false;S.turn.paidAtk=paidAtkLeft()+
 /* ---------- v49: "new version" notice, class numbers that grow on level up, timed buffs, the DM's session recap ---------- */
 
 /* ===== what's new (old versions read this block from the new page, so keep it plain JSON) ===== */
-const WHATSNEW=/*WHATSNEW:*/{"v": "v58", "items": ["DM: a new Tonight page under Overview. Pin quests, people, shops and creatures, set up encounters, write read-aloud text, prepare handouts and jot a plan. The Overview shows it too.", "Encounters: pick monsters and how many, as one group or not, with or without the party and lair actions. ▶ Run puts them all in Combat at once.", "Read-aloud: one click shows the text on every player's screen until they close it. You see how many have read it.", "Handouts can be kept for later: “Keep for tonight” saves one without sending it, and “Give…” sends it when the moment comes.", "One “Players can see this” switch on quests, NPCs, shops and creatures: Nobody, Everyone, or Only some. A secret for one or two players says so beside it on your side, and players see “🔒 Secret: only you know this”.", "Links: a quest lists its people and places. Click a person to open them, or a place to see everyone, every shop and every quest there (and your note on it). People show the quests they're in. Players see the links too.", "Players: your DM can now see what you add or change by hand on your own sheet (typed numbers, new items, spells, features and so on). Rolling, spending and using things in play isn't listed.", "DM: those changes show on each character's card in the Party tab, as “✎ new changes” on their row, and under Party → ✎ Player changes. Admins can clear them with the other logs."]};
+const WHATSNEW=/*WHATSNEW:*/{"v": "v59", "items": ["DM: a character's card (resources, what they wear, buffs, this turn) now fills in as soon as the player opens their sheet on the new version. Before, it waited until they changed something.", "A card that was saved by an older version says so, instead of just looking empty."]};
 const VER_KEY='dnd-seenBuild';
 var VER={tag:null,newB:'',news:null,hid:'',busy:false};
 function verNum(b){const m=String(b||'').match(/v(\d+)/);return m?+m[1]:0}
@@ -9495,6 +9497,27 @@ function act57(el){const a=el.dataset.act,d=el.dataset;if(!a)return false;
   if(a==='tnHoGive'){const h=T.ho.find(x=>x.id===d.id);if(!h)return true;openPanel('honew','');M.ho={t:h.t,k:h.k,x:h.x,p:h.p,u:h.u,fn:'',fd:'',fsz:0};M.hoDraft=h.id;M.sticky=true;$('#modal').innerHTML=hoNewHTML();return true}
   if(a==='tnHoDel'){if(!armed(el))return true;T.ho=T.ho.filter(h=>h.id!==d.id);tnSave();render();return true}
   return false}
+/* ===== v59: the DM's character card fills in as soon as a sheet opens on a new version, not only after the player changes something,
+   and a card saved by an older version says so instead of looking empty ===== */
+const _syCard59=syCard;
+syCard=function(P){const c=_syCard59.apply(this,arguments);c.cv=59;return c};
+const CRD={sig:'',t:0,done:{}};
+function cardOld(v){return !!v&&v.cv==null&&v.hd==null&&v.res==null&&v.gear==null}
+/* writes only the small card (not the whole sheet), and only when something on it changed */
+function cardSync(force){try{const e=activeLink();if(!e||!e.link||e.link.gone||e.link.dme||!SY.user||!SY.F||!S||VIEW!=='sheet'||SY.pushing||!(+e.link.rev>0)||!syMine(e.link))return;
+  const L=e.link,c=JSON.parse(JSON.stringify(syCard(makeSnap({notes:false})))),s=JSON.stringify(c);if(!force&&s===CRD.sig)return;CRD.sig=s;
+  SY.F.update(rf(`games/${L.g}/cards/${L.c}`),Object.assign(c,{owner:SY.user.uid,at:ts()})).catch(()=>{})}catch(x){}}
+/* once per page load for each game sheet: right after it connects */
+const _tableWatch59=tableWatch;
+tableWatch=function(){const r=_tableWatch59.apply(this,arguments);const T=SY.tb;if(T&&T.g&&T.c){const k=T.g+'/'+T.c;if(!CRD.done[k]){CRD.done[k]=1;setTimeout(()=>cardSync(true),2500)}}return r};
+/* when the sheet only saves online now and then (not "live"), the card still follows within a few seconds */
+const _saveNow59=saveNow;
+saveNow=function(){const r=_saveNow59.apply(this,arguments);try{if(syMode()!=='live'){clearTimeout(CRD.t);CRD.t=setTimeout(()=>cardSync(false),4000)}}catch(e){}return r};
+/* DM side: say why a card looks bare */
+const _dmCard59=dmCard;
+dmCard=function(c,v,mem,on){const h=_dmCard59.apply(this,arguments);if(!cardOld(v))return h;const who=((mem||{})[v.owner]||{}).name||v.player||'the player';
+  const tip=`<p class="hint dm-old">⏳ No resources, gear, buffs or turn info yet: this card was saved by an older version of the sheet. It fills in by itself as soon as ${esc(who)} opens the sheet on the new version (reloading the page is enough).</p>`;
+  const i=h.lastIndexOf('<div class="dm-f">');return i<0?h:h.slice(0,i)+tip+h.slice(i)};
 /* ---------- v26 screens ---------- */
 /* stop edits of locked library entries before the editor opens */
 function lkTarget(el){const a=el.dataset.act,d=el.dataset;
