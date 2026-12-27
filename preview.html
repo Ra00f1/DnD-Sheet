@@ -2116,6 +2116,29 @@ html.sky .mon-empty{background:color-mix(in srgb,var(--panel) 88%,transparent)}
 .own-d{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
 .own-d input{width:84px;font-size:18px;font-weight:700;text-align:center;padding:6px}
 .own-t{margin-top:8px;font-size:14px}.own-t b{font-size:22px;margin-left:6px}
+/* ---------- v47: what each thing costs ---------- */
+.abdg{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;letter-spacing:.02em;padding:1px 7px;border-radius:999px;border:1px solid;margin-left:6px;vertical-align:middle;white-space:nowrap;line-height:1.5;text-transform:none}
+.abdg small{font-weight:500;opacity:.85;font-size:10.5px}
+.ab-a{color:#d9473a;border-color:rgba(217,71,58,.55);background:rgba(217,71,58,.12)}
+.ab-b{color:#d18a12;border-color:rgba(209,138,18,.6);background:rgba(209,138,18,.13)}
+.ab-r{color:#9b67d8;border-color:rgba(155,103,216,.6);background:rgba(155,103,216,.13)}
+.ab-f{color:var(--muted);border-color:var(--line);background:transparent}
+.abdg.used{opacity:.5;text-decoration:line-through}
+/* the same colors on the Action / Bonus action / Reaction boxes */
+:is(.statusbar label:has(input[data-path="turn.action"]),.pill2[data-p="turn.action"],.pill[data-p="turn.action"],.xa-action)::before,
+:is(.statusbar label:has(input[data-path="turn.bonus"]),.pill2[data-p="turn.bonus"],.pill[data-p="turn.bonus"],.xa-bonus)::before,
+:is(.statusbar label:has(input[data-path="turn.reaction"]),.pill2[data-p="turn.reaction"],.pill[data-p="turn.reaction"],.xa-reaction)::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle;flex:none}
+:is(.statusbar label:has(input[data-path="turn.action"]),.pill2[data-p="turn.action"],.pill[data-p="turn.action"],.xa-action)::before{background:#d9473a}
+:is(.statusbar label:has(input[data-path="turn.bonus"]),.pill2[data-p="turn.bonus"],.pill[data-p="turn.bonus"],.xa-bonus)::before{background:#d18a12}
+:is(.statusbar label:has(input[data-path="turn.reaction"]),.pill2[data-p="turn.reaction"],.pill[data-p="turn.reaction"],.xa-reaction)::before{background:#9b67d8}
+.atk-left{display:inline-flex;align-items:center;font-size:12px;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,currentColor 10%,transparent);border:1px solid color-mix(in srgb,currentColor 30%,transparent);color:inherit;white-space:nowrap;font-weight:600}
+:is(.rb,.m-roll,.chip,.btn):disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.4)}
+/* ---------- v49 ---------- */
+#verbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:75;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 24px);
+  background:var(--panel);color:var(--text);border:1px solid var(--accent);border-radius:14px;padding:10px 14px;box-shadow:0 12px 30px rgba(0,0,0,.3);font-size:14px;animation:rfIn .3s ease-out}
+.news-l{margin:6px 0 10px;padding-left:20px}.news-l li{margin:5px 0}
+.news-b summary{cursor:pointer;color:var(--muted);margin-top:6px}
+.ss-txt{white-space:pre-wrap;font:inherit;font-size:14px;line-height:1.55;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;max-height:55vh;overflow:auto;margin:10px 0}
 </style>
 </head>
 <body>
@@ -2431,7 +2454,7 @@ function moreConds(){return [
   B_('Aid','Buff','HP maximum and current HP +5 for 8 hours.',[E_('hp',5)]),
   B_('Heroism','Buff','Immune to Frightened; gain temporary HP equal to the caster\'s modifier at the start of each turn.',[]),
   B_('Enlarge','Buff','Size grows; advantage on STR checks and saves, weapon damage +1d4.',[E_('check:str','','adv'),E_('save:str','','adv'),E_('damage','1d4')]),
-  B_('Rage','Buff','Barbarian rage: advantage on STR checks and saves, extra melee damage, resistance to bludgeoning, piercing and slashing.',[E_('check:str','','adv'),E_('save:str','','adv'),E_('damage:melee',2)]),
+  B_('Rage','Buff','Barbarian rage: advantage on STR checks and saves, extra melee damage, resistance to bludgeoning, piercing and slashing.',[E_('check:str','','adv'),E_('save:str','','adv'),E_('damage:melee','@rage')]),
   B_('Bardic Inspiration','Buff','Add the inspiration die (d6 and up) to one roll of your choice, then remove this.',[]),
   B_('Pass without Trace','Buff','+10 to Stealth checks.',[E_('skill:stealth',10)]),
   B_('Dodging','Buff','Took the Dodge action: attacks against you have disadvantage and you have advantage on DEX saves until your next turn.',[E_('save:dex','','adv')]),
@@ -2858,7 +2881,7 @@ const FSTYLE_LV={fighter:1,paladin:2,ranger:2};
 
 /* ---------- state ---------- */
 let S=null,C={},saveT=null;
-const BUILD='v46';
+const BUILD='v49';
 /* objects keyed by ids or dice: take the saved one as it is, never fill it in from the defaults */
 const MAPS=new Set(['skillProf','hitReady','fight','ui.bag','ui.craftN','ui.miVar','ui.open','ui.mif','ui.spf','slots.used','slots.ov']);
 function mergeDefaults(d,s,p){
@@ -3250,7 +3273,8 @@ function syncClasses(){
 
 /* ---------- v4 engine ---------- */
 function fvars(){const lvl=Math.max(1,+S.level||1),po=S.profOverride;const prof=(po!==''&&po!=null&&!isNaN(+po))?+po:Math.ceil(lvl/4)+1;
-  const v={prof,lvl,level:lvl,halflvl:Math.floor(lvl/2)};AB.forEach(a=>v[a]=Math.floor(((+S.abilities[a]||0)-10)/2));return v}
+  const bb=(S.classes||[]).find(c=>/barbarian/i.test(c.name||'')),bl=bb?+bb.level||0:lvl;
+  const v={prof,lvl,level:lvl,halflvl:Math.floor(lvl/2),rage:bl>=16?4:bl>=9?3:2};AB.forEach(a=>v[a]=Math.floor(((+S.abilities[a]||0)-10)/2));return v}
 function fval(raw){
   const s=String(raw==null?'':raw).trim().replace(/\s+/g,'');
   if(!s)return{num:0};
@@ -4082,7 +4106,7 @@ function dmOpen(g){dmStop();SY.dm={g,meta:null,members:{},presence:{},cards:{},e
   syListen('dmMeta',`games/${g}/meta`,v=>{if(!SY.dm)return;SY.dm.meta=v;if(v&&SY.user&&v.dm===SY.user.uid&&v.own!==true)SY.dm.ro=false;render()},e=>{SY.dm.err=syErr(e);render()});
   syListen('dmMem',`games/${g}/members`,v=>{if(SY.dm){SY.dm.members=v||{};dmSoon()}});
   syListen('dmPres',`games/${g}/presence`,v=>{if(SY.dm){SY.dm.presence=v||{};dmSoon()}});
-  syListen('dmCards',`games/${g}/cards`,v=>{if(SY.dm){const old=SY.dm.cards;SY.dm.cards=v||{};try{luCardsIn(old,SY.dm.cards)}catch(e){}try{cbTurnDone()}catch(e){}try{cbInitIn()}catch(e){}dmSoon()}},e=>{if(SY.dm){SY.dm.err=syErr(e);render()}});
+  syListen('dmCards',`games/${g}/cards`,v=>{if(SY.dm){const old=SY.dm.cards;SY.dm.cards=v||{};try{luCardsIn(old,SY.dm.cards)}catch(e){}try{sessCards(old,SY.dm.cards)}catch(e){}try{cbTurnDone()}catch(e){}try{cbInitIn()}catch(e){}dmSoon()}},e=>{if(SY.dm){SY.dm.err=syErr(e);render()}});
   syListen('dmLib',`games/${g}/lib`,v=>{if(SY.dm&&SY.dm.g===g){SY.dm.lib=v||{};dmSoon()}});
   syListen('dmSec',`games/${g}/dm/sec`,v=>{if(SY.dm&&SY.dm.g===g){SY.dm.sec=secRead(v);dmSoon()}},()=>{});
   syListen('dmPerm',`games/${g}/pub/perm`,v=>{if(SY.dm&&SY.dm.g===g){SY.dm.perm=permOf(v);dmSoon()}},()=>{});
@@ -5022,9 +5046,9 @@ function rSkills(){
 
 function featHead(f,i){
   const mx=usesMax(f.uses);
-  return `<summary><span class="fname">${esc(f.name)}</span><span class="tag">${esc(f.source)}</span>${f.activation!=='passive'?`<span class="tag act">${esc({action:'Action',bonus:'Bonus action',reaction:'Reaction',free:'Free',other:'Other'}[f.activation]||f.activation)}</span>`:''}${f.conc?'<span class="tag conc" title="Concentration">◎ conc.</span>':''}
+  return `<summary><span class="fname">${esc(f.name)}</span><span class="tag">${esc(f.source)}</span>${f.activation!=='passive'?actBadge(f.activation):''}${f.conc?'<span class="tag conc" title="Concentration">◎ conc.</span>':''}
   ${mx?pips(mx,Math.min(mx,+f.uses.used||0),'usePip','data-k="feature" data-id="'+f.id+'"')+`<span class="tag">${esc({short:'short rest',long:'long rest',dawn:'dawn',turn:'turn'}[f.uses.per]||'')}</span>`:''}
-  ${f.roll?`<button class="rb" data-act="rollEnt" data-k="feature" data-id="${f.id}">${esc(f.rollLabel||'Roll')}</button>`:''}${!f.roll&&!(f.pw&&f.pw.on)&&featXa(f)&&featXa(f).when==='use'?`<button class="rb" data-act="xaUse" data-id="${f.id}" title="Gives you one more ${XAL[featXa(f).k].toLowerCase()} this turn">Use</button>`:''}
+  ${f.roll?`<button class="rb" data-act="rollEnt" data-k="feature" data-id="${f.id}"${actDis(f.activation)}>${esc(f.rollLabel||'Roll')}</button>`:''}${featUseBtn(f)}
   ${f.toggle&&f.toggle.label?`<button class="chip sw ${f.toggle.on?'on':''}" data-act="tog" data-k="feature" data-id="${f.id}">${f.toggle.on?'●':'○'} ${esc(f.toggle.label)}</button>`:''}
   ${f.conc&&!(f.rider&&f.rider.enabled)?`<button class="chip ${S.conc===f.name?'on':''}" data-act="concOn" data-id="${f.id}">${S.conc===f.name?'Concentrating':'Concentrate'}</button>`:''}
   ${f.effects&&f.effects.length?`<label class="tag" title="Effects apply while enabled"><input type="checkbox" data-path="features.${i}.active" ${f.active!==false?'checked':''}> on</label>`:''}
@@ -5037,14 +5061,14 @@ function featBlock(f,i){
 
 function rRiders(){
   const rid=S.features.filter(f=>f.active!==false&&f.rider&&f.rider.enabled&&f.rider.dice);
-  return `<div class="h">Damage riders <span class="hh">(click to arm; added to your next damage roll${rid.some(f=>rdGrp(f))?'; ones that share dice are one at a time':''})</span></div><div class="chips">${nextAdvChip()}${rid.map(f=>{const r=f.rider;return `<button class="chip ${r.on&&!r.spent?'on':''} ${r.spent?'spent':''}" data-act="rider" data-id="${f.id}" title="${r.spent?'Already used this turn - New turn resets':''}">${f.conc?'◎ ':''}${esc(f.name)} +${esc(r.dice)}${r.type?' '+esc(r.type):''}${rdLbl(f)}</button>`}).join('')||'<span class="muted">None. Add one in a feature\'s editor.</span>'}</div>`;
+  return `<div class="h">Damage riders <span class="hh">(click to arm; added to your next damage roll${rid.some(f=>rdGrp(f))?'; ones that share dice are one at a time':''})</span></div><div class="chips">${nextAdvChip()}${rid.map(f=>{const r=f.rider;return `<button class="chip ${r.on&&!r.spent?'on':''} ${r.spent?'spent':''}" data-act="rider" data-id="${f.id}" title="${!r.on&&actBlock(f.activation)?esc(actBlock(f.activation)):r.spent?'Already used this turn - New turn resets':''}"${!r.on&&actBlock(f.activation)?' disabled':''}>${f.conc?'◎ ':''}${esc(f.name)} +${esc(r.dice)}${r.type?' '+esc(r.type):''}${rdLbl(f)}</button>`}).join('')||'<span class="muted">None. Add one in a feature\'s editor.</span>'}</div>`;
 }
 function ammoSel(a,i){return a.useAmmo?`<select data-path="attacks.${i}.ammoId" class="amsel">${S.ammo.map(m=>`<option value="${m.id}" ${m.id===a.ammoId?'selected':''}>${esc(m.name)} (${esc(m.qty)})</option>`).join('')}</select>`:'<span class="muted">-</span>'}
 function rAttackTable(){
-  return `<table class="atk"><tr><th></th><th>Attack</th><th>Range</th><th>Hit</th><th>Damage</th><th>Ammo</th></tr>`+S.attacks.map((a,i)=>{
+  return `<table class="atk"><tr><th></th><th>Attack</th><th>Range</th><th>Hit</th><th>Damage</th><th>Ammo</th></tr>`+S.attacks.map((a,i)=>{if(ATKF&&atkKindOf(a)!==ATKF)return '';
     const n=attackInfo(a);
-    return `<tr><td><button class="rb alt" data-act="edit" data-kind="attack" data-id="${a.id}" title="Edit weapon">✎</button></td><td><b>${esc(a.name)}</b>${a.itemId?' <span class="tag trg" title="Stats come from the item">item</span>':''}<div class="hint">${esc(a.kind)} ${esc(a.notes)}</div>${trigList(a,'attack')}</td><td>${esc(a.range)}</td>
-    <td><button class="rb" data-act="rollHit" data-i="${i}" title="${tip(n.hit)}">${esc(n.hitText)}${advMark({adv:n.adv,dis:n.dis,fail:[]})}</button></td>
+    return `<tr><td><button class="rb alt" data-act="edit" data-kind="attack" data-id="${a.id}" title="Edit weapon">✎</button></td><td><b>${esc(a.name)}</b> ${atkBadge(a)}${a.itemId?' <span class="tag trg" title="Stats come from the item">item</span>':''}<div class="hint">${esc(a.kind)} ${esc(a.notes)}</div>${trigList(a,'attack')}</td><td>${esc(a.range)}</td>
+    <td><button class="rb" data-act="rollHit" data-i="${i}" title="${esc(atkWhy(a))||tip(n.hit)}"${atkWhy(a)?' disabled':''}>${esc(n.hitText)}${advMark({adv:n.adv,dis:n.dis,fail:[]})}</button></td>
     <td>${dmgButtons(a,i)}</td><td>${ammoSel(a,i)}</td></tr>`}).join('')+`</table><div style="margin:6px 0 12px"><button class="btn sm" data-act="add" data-kind="attack">+ Add weapon / attack</button></div>`;
 }
 function rActFeatures(flt){
@@ -5063,6 +5087,7 @@ function rActions(){
   const F=[['all','All'],['attack','Attack'],['action','Action'],['bonus','Bonus action'],['reaction','Reaction'],['other','Other'],['limited','Limited use']];
   let h=`<div class="chips">${F.map(([k,l])=>`<button class="chip ${flt===k?'on':''}" data-act="actF" data-v="${k}">${l}</button>`).join('')}</div>`;
   if(flt==='all'||flt==='attack')h+=rToggles()+rRiders()+rAttackTable()+rAmmo();
+  else if(['action','bonus','reaction'].includes(flt)&&S.attacks.some(a=>atkKindOf(a)===flt))h+=`<div class="h">Attacks <span class="hh">(${flt==='action'?'the Attack action':XAL[flt].toLowerCase()})</span></div>`+rAttackTableF(flt);
   return h+rActFeatures(flt);
 }
 function rAmmo(){
@@ -5193,7 +5218,7 @@ function render(){try{admDraw()}catch(e){}try{setTimeout(skyApply,0)}catch(e){}
 /* ---------- v3 render: powers, crafting, companions ---------- */
 function nextAdvChip(){return S.nextAdv?`<span class="chip on adv-next">▲ Advantage on your next attack (${esc(S.nextAdv)}) <button class="x" data-act="clearNextAdv" title="Cancel">×</button></span>`:''}
 function rPools(){
-  return `<div class="h">Resources <span class="hh">(spell slots, focus points, anything a power can cost)</span></div><div class="pools">${(S.pools||[]).map(p=>{const mx=usesMax(p);return `<div class="pool"><b>${esc(p.name)}</b> ${pips(mx,Math.min(mx,+p.used||0),'poolPip','data-id="'+p.id+'"')}<span class="tag">${esc({short:'short rest',long:'long rest',dawn:'dawn',turn:'turn',none:'manual'}[p.per]||p.per)}</span><button class="btn sm ghost" data-act="edit" data-kind="pool" data-id="${p.id}">Edit</button></div>`}).join('')||'<span class="muted">None. Joanna has no spell slots; add a resource only if a power needs one.</span>'}<button class="btn sm" data-act="add" data-kind="pool">+ Resource</button></div>`;
+  return `<div class="h">Resources <span class="hh">(spell slots, focus points, anything a power can cost)</span></div><div class="pools">${(S.pools||[]).map(p=>{const mx=usesMax(p);return `<div class="pool"><b>${esc(p.name)}</b> ${pips(mx,Math.min(mx,+p.used||0),'poolPip','data-id="'+p.id+'"')}<span class="tag">${esc({short:'short rest',long:'long rest',dawn:'dawn',turn:'turn',none:'manual'}[p.per]||p.per)}</span><button class="btn sm ghost" data-act="edit" data-kind="pool" data-id="${p.id}">Edit</button></div>`}).join('')||'<span class="muted">None. '+esc(S.name||'This character')+' has no spell slots here; add a resource only if a power needs one.</span>'}<button class="btn sm" data-act="add" data-kind="pool">+ Resource</button></div>`;
 }
 function pwAtkB(f){
   const a=f.pw.atk,ab=a.ab||'dex';
@@ -5208,18 +5233,18 @@ function powerCard(f,i){
   const hasSave=opts.some(o=>o.save);
   const meta=[pw.range&&'Range '+pw.range,pw.dur&&'Duration '+pw.dur,ci.label,hasSave?'Save DC '+dc+' ('+(pw.save.dcAb||'dex').toUpperCase()+'-based)':''].filter(Boolean).map(esc).join(' · ');
   let btns='';
-  if(!opts.length)btns+=`<button class="rb" data-act="pwUse" data-id="${f.id}" ${ci.ok?'':'disabled'} title="${ci.ok?'Spend the cost and use it':'Not enough left'}">Use</button>`;
+  if(!opts.length)btns+=`<button class="rb" data-act="pwUse" data-id="${f.id}" ${ci.ok&&!actBlock(f.activation)?'':'disabled'} title="${esc(!ci.ok?'Not enough left':actBlock(f.activation)||'Spend the cost and use it')}">Use</button>`;
   if(pw.atk&&pw.atk.type==='weapon'){
     const wi=S.attacks.findIndex(a=>a.id===pw.atk.weapon),w=S.attacks[wi];
     btns+=`<select class="pw-w" data-path="features.${i}.pw.atk.weapon" title="Weapon">${S.attacks.map(a=>`<option value="${a.id}" ${a.id===pw.atk.weapon?'selected':''}>${esc(a.name)}</option>`).join('')}</select>`;
     if(w){const n=attackInfo(w,pw.atk.ammo);btns+=`<button class="rb" data-act="rollHit" data-i="${wi}" data-ammo="${esc(pw.atk.ammo||'')}" data-lab="${esc(f.name)}" title="${tip(n.hit)}">Attack ${esc(n.hitText)}</button> ${dmgButtons(w,wi)}`}
-  }else if(pw.atk&&pw.atk.type==='spell'){const b=pwAtkB(f);btns+=`<button class="rb" data-act="pwAtk" data-id="${f.id}" title="${tip(b.parts)}">Attack ${sg(b.total)}${diceTxt(b.dice)}</button>`}
+  }else if(pw.atk&&pw.atk.type==='spell'){const b=pwAtkB(f);btns+=`<button class="rb" data-act="pwAtk" data-id="${f.id}" title="${!f.pw.armed&&actBlock(f.activation)?esc(actBlock(f.activation)):tip(b.parts)}"${!f.pw.armed&&actBlock(f.activation)?' disabled':''}>Attack ${sg(b.total)}${diceTxt(b.dice)}</button>`}
   if(pw.dmg&&pw.dmg.dice&&pw.atk.type!=='weapon'){
     const rd=pw.atk.type!=='spell'||S.hitReady['pw_'+f.id],cr=pw.atk.type==='spell'&&S.hitReady['pw_'+f.id]&&S.hitReady['pw_'+f.id].nat===20;
     btns+=`<button class="rb ${cr?'critready':''}" data-act="pwDmg" data-id="${f.id}" ${rd?'':'disabled'} title="${rd?'':'Roll the attack first'}">${esc(pw.dmg.dice)}${pw.dmg.mod?sg(C.mod[pw.atk.ab||'dex']||0):''} ${esc(pw.dmg.type||'')}</button>`;
   }
-  const oh=opts.map((o,j)=>`<div class="pw-o"><button class="rb alt" data-act="pwUse" data-id="${f.id}" data-o="${j}" ${ci.ok?'':'disabled'}>${esc(o.name||'Use')}</button><span>${o.save?`<b>DC ${dc} ${o.save.toUpperCase()}</b> save or `:''}${esc(tokens(String(o.text||'').replace(/\{dc\}/g,dc)))}${o.skill?` <i>(rolls ${esc((SKILLS.find(x=>x[0]===o.skill)||['',''])[1])})</i>`:''}</span></div>`).join('');
-  return `<div class="pw ${ci.ok?'':'spent'} ${S.conc===f.name?'concing':''}"><div class="pw-h"><div><b>${esc(f.name)}</b> <span class="tag">${esc(pw.kind||'Power')}</span>${act?`<span class="tag act">${act}</span>`:''}${pw.tier?`<span class="tag">${esc(pw.tier)}</span>`:''}${f.conc?`<span class="tag conc">${S.conc===f.name?'◎ concentrating':'◎ conc.'}</span>`:''}</div><button class="btn sm ghost" data-act="edit" data-kind="feature" data-id="${f.id}">Edit</button></div>
+  const oh=opts.map((o,j)=>`<div class="pw-o"><button class="rb alt" data-act="pwUse" data-id="${f.id}" data-o="${j}" ${ci.ok&&!actBlock(f.activation)?'':'disabled'} title="${esc(!ci.ok?'Not enough left':actBlock(f.activation))}">${esc(o.name||'Use')}</button><span>${o.save?`<b>DC ${dc} ${o.save.toUpperCase()}</b> save or `:''}${esc(tokens(String(o.text||'').replace(/\{dc\}/g,dc)))}${o.skill?` <i>(rolls ${esc((SKILLS.find(x=>x[0]===o.skill)||['',''])[1])})</i>`:''}</span></div>`).join('');
+  return `<div class="pw ${ci.ok?'':'spent'} ${S.conc===f.name?'concing':''}"><div class="pw-h"><div><b>${esc(f.name)}</b> <span class="tag">${esc(pw.kind||'Power')}</span>${actBadge(f.activation)}${pw.tier?`<span class="tag">${esc(pw.tier)}</span>`:''}${f.conc?`<span class="tag conc">${S.conc===f.name?'◎ concentrating':'◎ conc.'}</span>`:''}</div><button class="btn sm ghost" data-act="edit" data-kind="feature" data-id="${f.id}">Edit</button></div>
   ${meta||mx?`<div class="pw-m">${meta}${mx?` <span class="pw-u">${pips(mx,Math.min(mx,+f.uses.used||0),'usePip','data-k="feature" data-id="'+f.id+'"')}</span>`:''}</div>`:''}
   ${oh?`<div class="pw-os">${oh}</div>`:''}${btns?`<div class="pw-b">${btns}</div>`:''}${f.desc?`<details class="pw-d"${S.ui.open&&S.ui.open['pd_'+f.id]?' open':''} data-id="pd_${f.id}"><summary>Description</summary>${md(String(f.desc).replace(/\{dc\}/g,dc))}</details>`:''}</div>`;
 }
@@ -5546,10 +5571,10 @@ function rSpellcasting(){
 function spRow({e,i,sp}){
   const x=castFor(e),l=+sp.l,open=S.ui.spOpen==='m'+e.id,st=castStats(x),showPrep=l>0&&x.k.prep!=='known';
   const btns=l===0?`${sp.a?`<button class="rb" data-act="spAtk" data-id="${e.id}" title="${esc(tip(spellAtkB(x).parts))}">hit ${sg(spellAtkB(x).total)}${advMark(spellAtkB(x))}</button>`:''}${sp.sv?`<span class="tag">DC ${st.dc} ${sp.sv.toUpperCase()}</span>`:''}${sp.dm?`<button class="rb alt" data-act="spDmg" data-id="${e.id}">${esc(spellDice(sp,0)+(sp.pm&&st.mod?sg(st.mod):''))}</button>`:''}`
-    :`<button class="btn sm primary" data-act="spCast" data-id="${e.id}" ${!e.prep&&showPrep&&!e.always?'title="Not prepared"':''}>Cast</button>`;
+    :`<button class="btn sm primary" data-act="spCast" data-id="${e.id}" ${actBlock(spellAct(sp.t))?actDis(spellAct(sp.t)):!e.prep&&showPrep&&!e.always?'title="Not prepared"':''}>Cast</button>`;
   return `<div class="sp-row ${showPrep&&!e.prep&&!e.always?'unprep':''}">
     ${showPrep?`<label class="sp-pr" title="Prepared"><input type="checkbox" data-path="spells.${i}.prep" ${e.prep||e.always?'checked':''} ${e.always?'disabled':''}></label>`:'<span class="sp-pr"></span>'}
-    <button class="sp-n" data-act="spOpen" data-v="m${e.id}">${esc(sp.n)}</button>${spTags(sp)}
+    <button class="sp-n" data-act="spOpen" data-v="m${e.id}">${esc(sp.n)}</button>${spTags(sp)}${actBadge(spellAct(sp.t))}
     <span class="hint sp-sub">${esc([sp.s,sp.t&&sp.t.split(',')[0],sp.r].filter(Boolean).join(' · '))}${x.c.name&&casters().length>1?' · '+esc(x.c.name):''}${e.always?' · always prepared':''}</span>
     <span class="sp-b">${btns}</span><button class="x" data-act="spDel" data-id="${e.id}" title="Remove from my spells">×</button>
     ${open?`<div class="sp-open">${spDetail(sp)}<div class="sp-own"><label>Cast with <select data-path="spells.${i}.cls">${selO([['','(first casting class)']].concat(casters().map(y=>[y.c.id,y.c.name])).concat([['other','Other (feat, item, species)']]),e.cls||'')}</select></label>
@@ -5993,8 +6018,8 @@ function mRender(){
   return nHeader()+battleHud()+(S.battle.on?`<div class="bwrap"><div class="bmain">${body}</div>${initPanel()}</div>`:body)+miniBar()+botBar();
 }
 function mAttacks(){
-  return `<div class="m-atk">${S.attacks.map((a,i)=>{const n=attackInfo(a);return `<div class="m-at"><div class="m-at-h"><div><div class="m-at-n">${esc(a.name)}</div><div class="hint">${esc(a.kind)} · ${esc(a.range)}${a.dmgType?' · '+esc(a.dmgType):''}</div></div><button class="btn sm ghost" data-act="edit" data-kind="attack" data-id="${a.id}">Edit</button></div>
-  <div class="m-at-b"><button class="m-roll" data-act="rollHit" data-i="${i}" title="${tip(n.hit)}"><small>To hit</small><b>${esc(n.hitText)}${advMark({adv:n.adv,dis:n.dis,fail:[]})}</b></button>${dmgButtons(a,i,true).dmg}</div><div class="m-at-st">${dmgButtons(a,i,true).st}</div>
+  return `<div class="m-atk">${S.attacks.map((a,i)=>{const n=attackInfo(a);return `<div class="m-at"><div class="m-at-h"><div><div class="m-at-n">${esc(a.name)} ${atkBadge(a)}</div><div class="hint">${esc(a.kind)} · ${esc(a.range)}${a.dmgType?' · '+esc(a.dmgType):''}</div></div><button class="btn sm ghost" data-act="edit" data-kind="attack" data-id="${a.id}">Edit</button></div>
+  <div class="m-at-b"><button class="m-roll" data-act="rollHit" data-i="${i}" title="${esc(atkWhy(a))||tip(n.hit)}"${atkWhy(a)?' disabled':''}><small>To hit</small><b>${esc(n.hitText)}${advMark({adv:n.adv,dis:n.dis,fail:[]})}</b></button>${dmgButtons(a,i,true).dmg}</div><div class="m-at-st">${dmgButtons(a,i,true).st}</div>
   ${a.useAmmo?`<div class="m-at-am"><span class="muted">Arrow</span>${ammoSel(a,i)}</div>`:''}${a.notes?`<div class="hint">${esc(a.notes)}</div>`:''}${trigList(a,'attack')}</div>`}).join('')}</div><div style="margin-top:10px"><button class="btn sm" data-act="add" data-kind="attack">+ Add weapon / attack</button></div>`;
 }
 function mPage(t){
@@ -7363,7 +7388,7 @@ function dmHome(){const D=SY.dm,ro=D.ro,c=D.cal||calNorm(null),now=Date.now(),t=
      ${up.length?`<div class="dmh-ev">${up.map(x=>`<span>📅 ${esc(x.e.text)}${evRepText(x.e)?' 🔁':''} <span class="hint">${x.now?'happening now':'in '+esc(durText(x.n-Math.floor(t)))}</span></span>`).join('')}</div>`:''}
      ${ro?'':`<div class="chips">${[[10,'+10 min'],[60,'+1 hour'],[480,'+8 hours'],[1440,'+1 day']].map(([m,l])=>`<button class="btn xs" data-act="clGo" data-v="${m}">${l}</button>`).join('')}</div>`}</div>
     <div class="dmh-run">${clkHTML(c,ro)}</div></section>
-   <div class="dmh-two"><section class="dmh-card dmh-party"><header><h3>The party</h3><span class="hint">${cards.length} character${cards.length===1?'':'s'}</span><button class="btn xs ghost" data-act="dmGo" data-v="party">Party tab</button></header>
+   <div class="dmh-two"><section class="dmh-card dmh-party"><header><h3>The party</h3><span class="hint">${cards.length} character${cards.length===1?'':'s'}</span>${ro||!cards.length?'':'<button class="btn xs" data-act="ptRest" data-v="short" title="Each player gets a note to take it on their sheet">🛌 Short rest</button><button class="btn xs" data-act="ptRest" data-v="long" title="Each player gets a note to take it on their sheet">🛌 Long rest</button>'}<button class="btn xs ghost" data-act="dmGo" data-v="party">Party tab</button></header>
      ${cards.length?`<div class="dmh-pcs">${cards.map(pc).join('')}</div><p class="hint">Click a character to open it.</p>`:`<p class="hint">Nobody has joined yet.</p>${ro?'':'<button class="btn sm" data-act="dmInvite">Invite players</button>'}`}</section>
     <section class="dmh-card dmh-quests"><header><h3>Active quests</h3><span class="hint">${actQ.length}</span>${ro?'':'<button class="btn xs" data-act="dmNew" data-v="quests" data-n="quNew">+ New</button>'}<button class="btn xs ghost" data-act="dmGo" data-v="quests">All quests</button></header>
      ${actQ.length?`<div class="dmh-ql">${actQ.map(quest).join('')}</div>`:'<p class="hint">No active quests.</p>'}</section></div>
@@ -7776,7 +7801,7 @@ function luDMHTML(){const D=SY.dm,cards=dmCardsList().sort((a,b)=>String(a[1].na
    <div class="fld"><label for="luNote">Why (optional, players see it)</label><input id="luNote" maxlength="200" placeholder="You saved the village of Barovia" value="${esc(D.luNote||'')}"></div>
    <div class="cb-opt"><span class="hint">Players level up</span><span class="seg"><button class="${p.lvl!=='dm'?'on':''}" data-act="permLvl" data-v="">Any time</button><button class="${p.lvl==='dm'?'on':''}" data-act="permLvl" data-v="dm">Only when I allow it</button></span></div>
    <div class="mfoot"><button class="btn" data-ma="cancel">Close</button><button class="btn primary" data-act="luGo" ${cards.length?'':'disabled'}>⬆ Allow the level up</button></div></div>`}
-function luGrant(ids,n,note){return Promise.all(ids.map(c=>dmApply(c,st=>{const lv=+st.level||1;st.lvlReady=Math.min(20,Math.max(lv,+st.lvlReady||0)+n);st.lvlNote=String(note||'').slice(0,200)},a=>({lr:+a.lvlReady||0}))))}
+function luGrant(ids,n,note){try{sessLv(ids,n)}catch(e){}return Promise.all(ids.map(c=>dmApply(c,st=>{const lv=+st.level||1;st.lvlReady=Math.min(20,Math.max(lv,+st.lvlReady||0)+n);st.lvlNote=String(note||'').slice(0,200)},a=>({lr:+a.lvlReady||0}))))}
 /* a toast for the DM when someone actually levels up */
 function luCardsIn(old,now){if(!old||!SY.dm||SY.dm.ro)return;for(const c in now){const a=old[c],b=now[c];if(!a||!b||b.dmb)continue;if((+b.level||0)>(+a.level||0)&&(+a.level||0)>0)toast({label:'⬆ '+(b.name||'A character')+' reached level '+b.level,sub:luCardWait(b)?'they can still go up to '+(+b.lr):'',total:'⬆',parts:[]})}}
 function luPermSave(){const D=SY.dm;dmBusy(SY.F.set(rf(`games/${D.g}/pub/perm`),{d:JSON.stringify(D.perm),at:ts()}),'Saving')}
@@ -8002,7 +8027,7 @@ function rollsWatch(){const D=SY.dm;if(!D)return;let first=true;
   syListen('dmRolls',`games/${D.g}/rolls`,v=>{const D2=SY.dm;if(!D2)return;const L=[];for(const c in (v||{}))for(const k in ((v||{})[c]||{})){const r=v[c][k];if(isObj(r)&&+r.at)L.push(Object.assign({c,k},r))}
     L.sort((a,b)=>(+b.at||0)-(+a.at||0));const seen=+D2.rollSeen||0;D2.rolls=L.slice(0,80);
     if(first){first=false;D2.rollSeen=L.length?+L[0].at:0}
-    else{const nw=L.filter(r=>+r.at>seen).reverse();if(nw.length){D2.rollSeen=+L[0].at;D2.rollNew=(D2.rollNew||0)+nw.length;if(dmUI().rf!==false&&VIEW==='dm')nw.slice(-4).forEach(rollCard)}}
+    else{const nw=L.filter(r=>+r.at>seen).reverse();if(nw.length){if(!D2.ro)nw.forEach(r=>{try{sessRoll(r)}catch(e){}});D2.rollSeen=+L[0].at;D2.rollNew=(D2.rollNew||0)+nw.length;if(dmUI().rf!==false&&VIEW==='dm')nw.slice(-4).forEach(rollCard)}}
     if(!D2.ro&&L.length>150)L.slice(120).forEach(r=>SY.F.remove(rf(`games/${D2.g}/rolls/${r.c}/${r.k}`)).catch(()=>{}));
     if(M&&M.kind==='rfeed')$('#modal').innerHTML=rollFeedHTML();if(VIEW==='dm')dmSoon()},()=>{})}
 function rollParts(r){try{const p=JSON.parse(r.x||'[]');return Array.isArray(p)?p:[]}catch(e){return []}}
@@ -8023,7 +8048,7 @@ function rollFeedHTML(){const D=SY.dm,L=(D&&D.rolls)||[],f=D&&D.rfC||'',cards=dm
 function rfBtn(){const D=SY.dm;if(!D)return '';return `<button class="btn sm rf-btn" data-act="rfOpen" title="Every roll your players make, with their bonuses">🎲 Player rolls${D.rollNew?` <i class="dm-ct">${D.rollNew}</i>`:''}</button>`}
 function rfHomeHTML(){const D=SY.dm,L=((D&&D.rolls)||[]).slice(0,5);return `<section class="dmh-card dmh-rolls"><header><h3>Latest player rolls</h3><button class="btn xs ghost" data-act="rfOpen">All</button></header>${L.length?`<div class="dmh-l">${L.map(r=>`<button class="dmh-r" data-act="rfOpen"><span class="dmh-i">🎲</span><span class="dmh-n">${esc(r.n||'?')} <b class="rf-tt">${esc(r.t)}</b> <small>${esc(r.l)}</small></span><span class="hint">${esc(agoS(+r.at))}</span></button>`).join('')}</div>`:'<p class="hint">Nobody has rolled yet.</p>'}</section>`}
 const _dmOpenMore45=dmOpenMore;
-dmOpenMore=function(){_dmOpenMore45();try{rollsWatch()}catch(e){console.warn(e)}};
+dmOpenMore=function(){_dmOpenMore45();try{rollsWatch()}catch(e){console.warn(e)}try{dmDataWatch('sess',sessNorm)}catch(e){console.warn(e)}const D0=SY.dm;setTimeout(()=>{try{if(SY.dm===D0&&!D0.ro){const had=D0.sess&&D0.sess.at;sessCur();if(!had||D0.sess.at!==had)sessSave()}}catch(e){}},3000)};
 
 /* ===== rolls stay until you click ===== */
 var toastStick=0;
@@ -8034,7 +8059,7 @@ function rdPaid(f){const r=f&&f.rider,c=f&&f.pw&&f.pw.on&&f.pw.cost;return !!(r&
 function rdGrp(f){const r=f&&f.rider;if(!r||!r.enabled)return '';if(String(r.grp||'').trim())return 'g:'+String(r.grp).toLowerCase().trim();const c=f.pw&&f.pw.on&&f.pw.cost;
   return rdPaid(f)&&c.src!=='uses'&&!String(c.src).startsWith('ammo:')?'p:'+c.src:''}
 function rdRefund(f){const c=costInfo(f);if(c.kind==='uses')f.uses.used=Math.max(0,(+f.uses.used||0)-c.amt);else if(c.kind==='pool'&&c.p)c.p.used=Math.max(0,(+c.p.used||0)-c.amt);else if(c.kind==='ammo'&&c.a)c.a.qty=(parseInt(c.a.qty)||0)+c.amt}
-function rdOff(f){const r=f.rider;if(r.on&&r.paid&&!r.spent)rdRefund(f);r.on=false;r.paid=false;if(f.conc&&S.conc===f.name){S.conc='';S.concDC=0;S.concQ=[]}}
+function rdOff(f){const r=f.rider;if(r.on&&r.paid&&!r.spent)rdRefund(f);r.on=false;r.paid=false;if(f.conc&&S.conc===f.name){S.conc='';S.concDC=0;S.concQ=[];dropConcTimers(f.name)}}
 function rdOthers(f){const g=rdGrp(f);if(!g)return [];const off=[];S.features.forEach(x=>{if(x!==f&&x.rider&&x.rider.on&&!x.rider.spent&&rdGrp(x)===g){rdOff(x);off.push(x.name)}});return off}
 function rdLeft(f){const c=costInfo(f);if(c.kind==='pool'&&c.p)return Math.max(0,usesMax(c.p)-(+c.p.used||0));if(c.kind==='uses')return Math.max(0,usesMax(f.uses)-(+f.uses.used||0));if(c.kind==='ammo'&&c.a)return parseInt(c.a.qty)||0;return null}
 function rdLbl(f){const r=f.rider;if(rdPaid(f)&&r.on&&!r.paid&&rdConcOn(f))return ' (concentrating'+(r.once?', once/turn':'')+')';if(rdPaid(f)){const c=costInfo(f),left=rdLeft(f),nm=c.kind==='pool'&&c.p?c.p.name:c.kind==='uses'?'uses':'';return ` · ${left==null?'':left+' '}${esc(nm||'left')}${left==null?'':' left'}`+(r.once&&!rdGrp(f)?' (once/turn)':'')}
@@ -8102,15 +8127,15 @@ function xaUngrant(f){if(!Array.isArray(S.turn.x))return;for(let i=S.turn.x.leng
 /* spend an action of this kind: the normal one first, then an extra one */
 function useSlot(k){if(!XAL[k]||!S.turn)return '';if(!S.turn[k]){S.turn[k]=true;return k}const x=xaList().find(o=>o.k===k&&!xaUsed(o.id));if(x){xaSet(x.id,true);return x.id}return k}
 function xaTip(o){return esc(o.src+(o.note?': '+o.note:'')+(xaUsed(o.id)?' · used (click to undo)':' · click when you use it'))}
-function xaChecks(){return xaList().map(o=>`<label class="xa-l ${xaUsed(o.id)?'used':''}" title="${xaTip(o)}"><input type="checkbox" data-act="xaTog" data-id="${esc(o.id)}" ${xaUsed(o.id)?'checked':''}> ${XAL[o.k]} <small>${esc(o.src)}</small></label>`).join('')}
-function xaPills(cls){return xaList().map(o=>`<button class="${cls} xa ${xaUsed(o.id)?'used':''}" data-act="xaTog" data-id="${esc(o.id)}" title="${xaTip(o)}">${XAL[o.k]} <small>${esc(o.src)}</small></button>`).join('')}
+function xaChecks(){return atkLeft()+xaList().map(o=>`<label class="xa-l xa-${o.k} ${xaUsed(o.id)?'used':''}" title="${xaTip(o)}"><input type="checkbox" data-act="xaTog" data-id="${esc(o.id)}" ${xaUsed(o.id)?'checked':''}> ${XAL[o.k]} <small>${esc(o.src)}</small></label>`).join('')}
+function xaPills(cls){return atkLeft()+xaList().map(o=>`<button class="${cls} xa xa-${o.k} ${xaUsed(o.id)?'used':''}" data-act="xaTog" data-id="${esc(o.id)}" title="${xaTip(o)}">${XAL[o.k]} <small>${esc(o.src)}</small></button>`).join('')}
 function xaEd(h,o){if(!isObj(o.xa))o.xa={k:'',when:'use',n:1};
   return `<div class="h">Extra actions</div><div class="two">${h.SEL('xa.k','Gives you an extra',[['','Nothing'],['action','Action'],['bonus','Bonus action'],['reaction','Reaction']])}${h.SEL('xa.when','When',[['use','When you use it (that turn)'],['turn','Every turn (passive)']])}</div>
-   <div class="hint">It shows up next to Action, Bonus action and Reaction so you can tick it off. Action Surge does this by itself.</div>`}
+   <div class="hint">It shows up next to Action, Bonus action and Reaction so you can tick it off. Action Surge does this by itself.</div>${o.special?'':h.T('buff','Turns on a buff or condition when used','e.g. Rage (Rage does this by itself)')}`}
 
 /* ===== rolling your own dice ===== */
 /* the app works out the roll first without showing it (nothing is kept), asks what your dice show, then does the real roll with your numbers */
-const OWN_ACTS=new Set(['rollHit','rollDmg','rollCheck','rollSave','rollSkill','rollInit','rollEnt','rollExpr','rollBag','spendHD','pwAtk','pwDmg','pwUse','iaRoll','rqRoll','fireTrig','useItem','cdRoll']);
+const OWN_ACTS=new Set(['rollHit','rollDmg','rollCheck','rollSave','rollSkill','rollInit','rollEnt','rollExpr','rollBag','spendHD','pwAtk','pwDmg','pwUse','iaRoll','rqRoll','fireTrig','useItem','cdRoll','spAtk','spDmg']);
 function ownOn(){return VIEW==='sheet'&&S&&S.ui&&S.ui.ownDice===true}
 function ownDry(el){const snap=JSON.stringify(S),F=SY.F,net={},st=window.setTimeout,raf=window.requestAnimationFrame,mod=M;
   OWN.dry=true;OWN.req=[];OWN.evs=[];window.setTimeout=()=>0;window.requestAnimationFrame=()=>0;
@@ -8147,7 +8172,7 @@ function ownReplay(force){const P=OWN.pend;OWN.pend=null;closeModal();if(!P)retu
 function rdConcOn(f){return !!(f&&f.conc&&S.conc===f.name)}
 
 /* ===== actions ===== */
-function act44(el){const a=el.dataset.act,d=el.dataset;
+function act44(el){if(act45(el))return true;const a=el.dataset.act,d=el.dataset;
   /* your own dice: ask first */
   if(!OWN.dry&&!OWN.replay&&ownOn()&&OWN_ACTS.has(a)){const R=ownDry(el);if(R.req.length&&R.evs.length){OWN.pend={el:{dataset:Object.assign({},el.dataset),closest:s=>el.closest?el.closest(s):null,textContent:el.textContent||''},R};openPanel('own',ownHTML(R));M.sticky=true;return true}return false}
   if(a==='ownGo'){const P=OWN.pend;if(!P)return true;const f=P.R.req.map((s,i)=>{const e=document.querySelector('[data-own="'+i+'"]');const n=e&&e.value!==''?Math.round(+e.value):null;return n==null||isNaN(n)?null:Math.max(1,Math.min(s,n))});ownReplay(f);return true}
@@ -8168,6 +8193,185 @@ function act44(el){const a=el.dataset.act,d=el.dataset;
     const c=costInfo(f);if(c.kind&&!c.ok){toast({label:'Not enough left',sub:f.name+' · '+c.label,total:'✕',parts:[]});return true}if(c.kind)payCost(f);if(XAL[f.activation])useSlot(f.activation);return false}
   if(a==='pwUse'){const f=S.features.find(x=>x.id===d.id);if(f&&f.pw&&f.pw.atk&&f.pw.atk.type==='spell'&&costInfo(f).ok)f.pw.armed=true;if(f&&featXa(f)&&costInfo(f).ok)setTimeout(()=>{xaGrant(f);save();render()},0);return false}
   return false}
+
+/* ---------- v47: every action shows what it costs (action, bonus action, reaction), and buttons wait when that's used up ---------- */
+const ACTB={action:['Action','ab-a'],bonus:['Bonus action','ab-b'],reaction:['Reaction','ab-r'],free:['Free','ab-f'],other:['No action','ab-f']};
+function enforceOn(){const m=(S&&S.ui&&S.ui.actRule)||'fight';return m==='always'||(m==='fight'&&!!(S.battle&&S.battle.on))}
+function notMyTurn(){try{if(offTurn())return true}catch(e){}const b=S.battle;if(!b||!b.on||!b.turnId||!(b.order||[]).length)return false;const c=b.order.find(x=>x.id===b.turnId);return !!(c&&c.side!=='self')}
+function slotFree(k){if(!S.turn||!S.turn[k])return true;return xaList().some(o=>o.k===k&&!xaUsed(o.id))}
+function actBlock(k){if(!XAL[k]||!enforceOn())return '';if(k!=='reaction'&&notMyTurn())return 'It\'s not your turn: only your reaction can be used.';
+  return slotFree(k)?'':'You\'ve used your '+XAL[k].toLowerCase()+' this turn. Untick it at the top to undo, or press New turn.'}
+function actDis(k){const w=actBlock(k);return w?` disabled title="${esc(w)}"`:''}
+function actBadge(k,extra){const b=ACTB[k];if(!b)return '';const used=XAL[k]&&!slotFree(k);
+  return `<span class="abdg ${b[1]} ${used?'used':''}" title="${esc('Uses: '+b[0]+(extra?' · '+extra:'')+(used?' · already used this turn':''))}">${b[0]}${extra?` <small>${esc(extra)}</small>`:''}</span>`}
+function spellAct(t){const s=String(t||'').trim().toLowerCase();return /^bonus/.test(s)?'bonus':/^reaction/.test(s)?'reaction':/^(1 )?action/.test(s)?'action':''}
+
+/* ----- weapon attacks: the Attack action gives one attack, or more with Extra Attack ----- */
+function attacksPer(){let n=1;S.features.forEach(f=>{if(f.active===false)return;const nm=String(f.name||'');if(/three extra attacks/i.test(nm))n=Math.max(n,4);else if(/two extra attacks/i.test(nm))n=Math.max(n,3);else if(/\bextra attack\b/i.test(nm))n=Math.max(n,2)});
+  const fi=(S.classes||[]).find(c=>/fighter/i.test(c.name||''));if(fi&&n>=2){const L=+fi.level||0;if(L>=20)n=Math.max(n,4);else if(L>=11)n=Math.max(n,3)}return n}
+function atkPlan(a){const k=(a&&a.act)||'attack';
+  if(k==='free')return {ok:true};
+  if(k==='bonus'||k==='reaction')return slotFree(k)?{ok:true,use:k}:{ok:false,why:'You\'ve used your '+XAL[k].toLowerCase()+' this turn.'};
+  if(notMyTurn())return slotFree('reaction')?{ok:true,use:'reaction',opp:true}:{ok:false,why:'It\'s not your turn, and you\'ve used your reaction.'};
+  const T=S.turn||{},at=+T.atk||0,an=+T.atkN||0;if(at<an)return {ok:true,cont:true};
+  return slotFree('action')?{ok:true,newAct:true}:{ok:false,why:an?'No attacks left: you made '+at+' attack'+(at===1?'':'s')+' with your action this turn.':'You\'ve used your action this turn (for something else). Untick it at the top to undo.'}}
+function atkApply(P){if(!P||!P.ok)return;if(P.use){useSlot(P.use);return}if(P.newAct){useSlot('action');S.turn.atkN=(+S.turn.atkN||0)+attacksPer()}if(P.newAct||P.cont)S.turn.atk=(+S.turn.atk||0)+1}
+function atkBadge(a){const k=(a&&a.act)||'attack';if(k==='bonus'||k==='reaction'||k==='free')return actBadge(k);
+  if(notMyTurn()&&(S.battle&&S.battle.on))return actBadge('reaction','opportunity attack');
+  const T=S.turn||{},at=+T.atk||0,an=+T.atkN||0,per=attacksPer();
+  return actBadge('action',an&&at<an?'attack '+(at+1)+' of '+an:per>1?per+' attacks':'')}
+function atkWhy(a){if(!enforceOn())return '';const P=atkPlan(a);return P.ok?'':P.why}
+function atkLeft(){const T=S.turn||{},at=+T.atk||0,an=+T.atkN||0;return an>1?`<span class="atk-left" title="Attacks you can still make with the Attack action this turn">⚔ ${Math.max(0,an-at)} of ${an} attacks left</span>`:''}
+
+/* ----- actions ----- */
+function act45(el){if(act46(el))return true;const a=el.dataset.act,d=el.dataset;if(VIEW!=='sheet'||!S)return false;
+  const pre=typeof ownOn==='function'&&ownOn()&&!OWN.dry&&!OWN.replay&&OWN_ACTS.has(a);   /* the "roll it yourself" question comes first; count it when the roll really happens */
+  const no=w=>{if(!OWN.dry)toast({label:'Can\'t do that now',sub:w,total:'✋',parts:[]});return true};
+  if(a==='rollHit'&&!d.lab){const at=S.attacks[+d.i];if(!at)return false;const P=atkPlan(at);if(enforceOn()&&!P.ok)return no(P.why);if(!pre)atkApply(P);return false}
+  if(a==='pwUse'||a==='pwAtk'){const f=S.features.find(x=>x.id===d.id);if(!f||(a==='pwAtk'&&f.pw&&f.pw.armed))return false;const w=actBlock(f.activation);return w?no(w):false}
+  if(a==='rollEnt'&&d.k==='feature'){const f=S.features.find(x=>x.id===d.id);const w=f&&actBlock(f.activation);return w?no(w):false}
+  if(a==='rider'){const f=S.features.find(x=>x.id===d.id);if(!f||!f.rider||f.rider.on)return false;const w=actBlock(f.activation);return w?no(w):false}
+  if(a==='spCast'||a==='spAtk'){const e=S.spells.find(x=>x.id===d.id),sp=e&&spellData(e);if(!sp)return false;const k=spellAct(sp.t);
+    if(a==='spAtk'&&M&&M.kind==='cast')return false;   /* already paid for when it was cast */
+    const w=actBlock(k);if(w)return no(w);if(a==='spAtk'&&+sp.l===0&&k&&!pre)useSlot(k);return false}
+  return false}
+
+/* ---------- v48: a Use button for every feature that costs something, Rage you can start and end, attacks under the action filters ---------- */
+function featBuff(f){const b=String((f&&f.buff)||'').trim();if(b)return b;return /^rage\b/i.test(String((f&&f.name)||''))?'Rage':''}
+function buffOn(b){return !!b&&(S.conditions||[]).some(c=>parseCond(c).base.toLowerCase()===b.toLowerCase())}
+function featUsable(f){if(!f||f.active===false||f.roll||(f.pw&&f.pw.on))return false;const x=featXa(f);return usesMax(f.uses)>0||!!XAL[f.activation]||!!(x&&x.when==='use')||!!featBuff(f)}
+function featUseTip(f){const mx=usesMax(f.uses),b=featBuff(f),x=featXa(f),bits=[];if(XAL[f.activation])bits.push('uses your '+XAL[f.activation].toLowerCase());if(mx)bits.push('uses 1 of its '+mx+' uses');
+  if(x&&x.when==='use')bits.push('gives you one more '+XAL[x.k].toLowerCase()+' this turn');if(b)bits.push('turns on '+b);return bits.length?bits.join(', '):'Use it'}
+function featUseBtn(f){if(!featUsable(f))return '';const b=featBuff(f);
+  if(b&&buffOn(b))return `<button class="rb alt" data-act="featEnd" data-id="${f.id}" title="Stop ${esc(b)}">End ${esc(b)}</button>`;
+  const mx=usesMax(f.uses),left=mx?mx-(+f.uses.used||0):1,w=actBlock(f.activation)||(mx&&left<=0?'No uses left: they come back on a '+(f.uses.per||'long')+' rest':'');
+  return `<button class="rb" data-act="featUse" data-id="${f.id}" title="${esc(w||featUseTip(f))}"${w?' disabled':''}>${b?'Start '+esc(b):'Use'}</button>`}
+function atkKindOf(a){const k=a&&a.act;return k==='bonus'||k==='reaction'||k==='free'?k:'action'}
+var ATKF='';
+function rAttackTableF(k){ATKF=k;try{return rAttackTable()}finally{ATKF=''}}
+function act46(el){if(act47(el))return true;const a=el.dataset.act,d=el.dataset;if(VIEW!=='sheet'||!S)return false;
+  if(a==='featUse'||a==='xaUse'){const f=S.features.find(x=>x.id===d.id);if(!f)return true;const w=actBlock(f.activation);if(w){toast({label:'Can\'t do that now',sub:w,total:'✋',parts:[]});return true}
+    const mx=usesMax(f.uses);if(mx){const u=+f.uses.used||0;if(u>=mx){toast({label:'No uses left',sub:f.name+' comes back on a '+(f.uses.per||'long')+' rest',total:'0',parts:[]});return true}f.uses.used=u+1}
+    const did=[];if(XAL[f.activation]){useSlot(f.activation);did.push(XAL[f.activation].toLowerCase()+' used')}
+    const n=xaGrant(f),x=featXa(f);if(n)did.push('one more '+XAL[x.k].toLowerCase()+' this turn');
+    if(f.toggle&&f.toggle.label&&!f.toggle.on){f.toggle.on=true;did.push(f.toggle.label+' on')}
+    const b=featBuff(f);if(b&&!buffOn(b)){const def=condDef(b);if(def&&/^rage$/i.test(def.name))(def.effects||[]).forEach(e=>{if(e.target==='damage:melee'&&String(e.value)==='2')e.value='@rage'});S.conditions.push(def?def.name:b);if(!hasTimer(def?def.name:b)){const r=featDur(f)||BUFF_DUR[String(b).toLowerCase()]||0;if(r){addTimer({name:def?def.name:b,rounds:r,kind:'buff',conc:false,cond:def?def.name:b});did.push('ends in '+fmtR(r))}}did.push(b+' on'+(def&&def.desc?': '+def.desc:''))}
+    if(mx)did.push(Math.max(0,mx-(+f.uses.used||0))+' of '+mx+' uses left');
+    save();render();toast({label:f.name,sub:did.join(' · '),total:b?'🔥':'✓',parts:[]});return true}
+  if(a==='featEnd'){const f=S.features.find(x=>x.id===d.id),b=f&&featBuff(f);if(!b)return true;S.conditions=S.conditions.filter(c=>parseCond(c).base.toLowerCase()!==b.toLowerCase());dropTimer(b);if(f.toggle)f.toggle.on=false;save();render();toast({label:b+' ended',sub:'',total:'✓',parts:[]});return true}
+  return false}
+
+/* ---------- v49: "new version" notice, class numbers that grow on level up, timed buffs, the DM's session recap ---------- */
+
+/* ===== what's new (old versions read this block from the new page, so keep it plain JSON) ===== */
+const WHATSNEW=/*WHATSNEW:*/{"v":"v49","items":["A note like this one when a new version is out: reload when it suits you, nothing is lost.","Levelling up now updates the numbers you already have: rages, Second Wind, sorcery points, Sneak Attack dice, superiority dice and more.","Rage, Hunter's Mark, Favored Foe, Bless and other buffs get a timer when you start them, and end by themselves when time runs out.","DM: a session recap with one click (time passed, fights, damage, natural 20s and 1s, XP and loot), ready to paste into your group chat."],"before":["Dice results stay on screen until you click.","Your DM sees every roll you make.","Spell slots, superiority dice, Rage and other uses sit right under your ability scores.","Every action shows if it costs an Action, Bonus action or Reaction, and buttons wait once that is used.","Action Surge and Haste give you an extra action next to the Action box.","Settings → Dice: roll your own dice and type what they show.","Calendar events can repeat and change everyone's numbers; tap the date for the month wheel."]}/*:WHATSNEW*/;
+const VER_KEY='dnd-seenBuild';
+var VER={tag:null,newB:'',news:null,hid:'',busy:false};
+function verNum(b){const m=String(b||'').match(/v(\d+)/);return m?+m[1]:0}
+function verURL(){return location.pathname+(location.search&&!/seed=/.test(location.search)?'':'')}
+async function verCheck(force){if(VER.busy||location.protocol==='file:'||!window.fetch)return;if(document.hidden&&!force)return;VER.busy=true;
+  try{let tag='';try{const h=await fetch(verURL()+'?vc='+Date.now(),{method:'HEAD',cache:'no-store'});tag=h.headers.get('etag')||h.headers.get('last-modified')||''}catch(e){}
+    if(tag&&!force){if(VER.tag===null){VER.tag=tag;return}if(tag===VER.tag)return}
+    const r=await fetch(verURL()+'?vc='+Date.now(),{cache:'no-store'});if(!r.ok)return;const txt=await r.text();VER.tag=tag||VER.tag;
+    const m=txt.match(/const BUILD='(v\d+)'/);if(!m||verNum(m[1])<=verNum(BUILD))return;
+    let w=null;const mm=txt.match(/\/\*WHATSNEW:\*\/([\s\S]*?)\/\*:WHATSNEW\*\//);if(mm)try{w=JSON.parse(mm[1])}catch(e){}
+    VER.newB=m[1];VER.news=w;verBar()}catch(e){}finally{VER.busy=false}}
+function verBar(){let el=document.getElementById('verbar');if(VER.hid===VER.newB||!VER.newB){if(el)el.remove();return}
+  if(!el){el=document.createElement('div');el.id='verbar';el.setAttribute('role','status');document.body.appendChild(el)}
+  el.innerHTML=`<span>✨ <b>${esc(VER.newB)}</b> is ready. Reload when it suits you; nothing is lost.</span><span class="chips">${VER.news?'<button class="btn sm ghost" data-vb="news">What\'s new</button>':''}<button class="btn sm primary" data-vb="reload">Reload</button><button class="btn sm ghost" data-vb="later">Later</button></span>`}
+function newsHTML(w,title){const L=(w&&w.items)||[],B=(w&&w.before)||[];
+  return `<div class="mbox"><h2>${esc(title)}</h2>${L.length?`<ul class="news-l">${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${B.length?`<details class="news-b"><summary>Also new in the last few versions</summary><ul class="news-l">${B.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}<div class="mfoot"><span></span><button class="btn primary" data-ma="cancel">Got it</button></div></div>`}
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-vb]');if(!b)return;const k=b.dataset.vb;
+  if(k==='reload'){try{if(typeof saveNow==='function'&&typeof ACTIVE!=='undefined'&&ACTIVE)saveNow()}catch(e){}setTimeout(()=>location.reload(),150)}
+  else if(k==='later'){VER.hid=VER.newB;verBar()}else if(k==='news'){openPanel('news',newsHTML(VER.news,'New in '+VER.newB))}
+  else if(k==='seen'){try{localStorage.setItem(VER_KEY,BUILD)}catch(e){}const el=document.getElementById('verbar');if(el)el.remove()}
+  else if(k==='seenNews'){try{localStorage.setItem(VER_KEY,BUILD)}catch(e){}const el=document.getElementById('verbar');if(el)el.remove();openPanel('news',newsHTML(WHATSNEW,'New in '+BUILD))}});
+/* after reloading into a new version: say so once */
+function verWelcome(){let seen='';try{seen=localStorage.getItem(VER_KEY)||''}catch(e){}if(seen===BUILD)return;if(!seen){try{localStorage.setItem(VER_KEY,BUILD)}catch(e){}return}
+  if(verNum(seen)>=verNum(BUILD))return;let el=document.getElementById('verbar');if(!el){el=document.createElement('div');el.id='verbar';el.setAttribute('role','status');document.body.appendChild(el)}
+  el.innerHTML=`<span>✨ You're on <b>${esc(BUILD)}</b>.</span><span class="chips"><button class="btn sm primary" data-vb="seenNews">What's new</button><button class="btn sm ghost" data-vb="seen">Close</button></span>`}
+setTimeout(()=>{try{verWelcome()}catch(e){}},1500);
+setTimeout(()=>verCheck(),60000);setInterval(()=>verCheck(),180000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck()});window.addEventListener('online',()=>verCheck());
+
+/* ===== class numbers that grow on level up ===== */
+function clsKey(c){let nm='';try{nm=String(srdBaseName(c,null)||'')}catch(e){}nm=(nm||String(c&&c.name||'')).toLowerCase();return Object.keys(SRD_CF).find(n=>!SRD_SUBOF[n]&&nm.startsWith(n.toLowerCase()))||''}
+function bmScale(c,L0,L1,out){if(!/battle\s*master/i.test(String(c.sub||'')))return;const cnt=L=>L>=15?6:L>=7?5:L>=3?4:0,die=L=>L>=18?12:L>=10?10:8;
+  (S.pools||[]).forEach(p=>{if(!/superiority/i.test(String(p.name||'')))return;const dc=cnt(L1)-cnt(L0);
+    if(dc&&/^\d+$/.test(String(p.max))){const o=p.max;p.max=String(Math.max(0,+p.max+dc));out.push(p.name+' '+o+' → '+p.max)}
+    const d0=die(L0),d1=die(L1);if(d0!==d1){const re=new RegExp('d'+d0+'(?!\\d)','gi'),nm0=p.name;p.name=String(p.name).replace(re,'d'+d1);
+      S.features.forEach(f=>{if(!(f.pw&&f.pw.cost&&f.pw.cost.src===p.id))return;if(f.rider&&f.rider.dice)f.rider.dice=String(f.rider.dice).replace(re,'d'+d1);if(f.pw.dmg&&f.pw.dmg.dice)f.pw.dmg.dice=String(f.pw.dmg.dice).replace(re,'d'+d1)});
+      out.push('superiority dice d'+d0+' → d'+d1)}})}
+function lvlScale(){if(!S||!Array.isArray(S.classes))return [];const cur={};S.classes.forEach(c=>{cur[c.id]=+c.level||0});
+  const old=isObj(S.lvlSeen)?S.lvlSeen:null;const same=old&&Object.keys(cur).length===Object.keys(old).length&&Object.keys(cur).every(k=>+old[k]===cur[k]);if(same)return [];S.lvlSeen=cur;if(!old)return [];
+  const out=[];S.classes.forEach(c=>{const L1=cur[c.id],L0=+old[c.id]||0;if(!L0||!L1||L1===L0)return;const K=clsKey(c);if(!K)return;
+    const names=new Set((SRD_CF[K]||[]).map(f=>String(f[1]).toLowerCase()));
+    S.features.forEach(f=>{if(f.cls?f.cls!==c.id:!names.has(String(f.name||'').toLowerCase()))return;let a={},b={};try{a=featExtras(K,f.name,L0)||{};b=featExtras(K,f.name,L1)||{}}catch(e){return}
+      if(a.uses&&b.uses&&f.uses&&String(f.uses.max)===String(a.uses.max)&&String(a.uses.max)!==String(b.uses.max)){out.push(f.name+' '+a.uses.max+' → '+b.uses.max+' uses');f.uses.max=b.uses.max}
+      if(a.rider&&b.rider&&f.rider&&String(f.rider.dice).toLowerCase()===String(a.rider.dice).toLowerCase()&&String(a.rider.dice)!==String(b.rider.dice)){out.push(f.name+' '+a.rider.dice+' → '+b.rider.dice);f.rider.dice=b.rider.dice}});
+    if(K==='Fighter')bmScale(c,L0,L1,out)});
+  return out}
+function lvlCheck(){const out=lvlScale();if(out.length){save();setTimeout(()=>toast({label:'⬆ Your numbers went up',sub:out.join(' · '),total:'⬆',parts:[]}),60)}}
+
+/* ===== timed buffs ===== */
+const BUFF_DUR={'haste':10,'bless':10,'bane':10,'heroism':10,'rage':10,'blur':10,'mirror image':10,'enlarge':10,'reduce':10,'enlarge/reduce':10,'greater invisibility':10,'shield of faith':100,'fly':100,'protection from evil and good':100,'longstrider':600,'hunter\'s mark':600,'invisibility':600,'pass without trace':600,'barkskin':600,'mage armor':4800,'aid':4800};
+function featDur(f){if(!f)return 0;if(+f.dur)return +f.dur;const a=durRounds(f.pw&&f.pw.on?f.pw.dur:'');if(a)return a;const k=String(f.name||'').toLowerCase().trim();if(BUFF_DUR[k])return BUFF_DUR[k];return durRounds(f.desc)}
+function hasTimer(n){n=String(n||'').toLowerCase();return timers().some(t=>String(t.name).toLowerCase()===n)}
+function featTimer(f){if(!f||hasTimer(f.name))return;const r=featDur(f);if(r)addTimer({name:f.name,rounds:r,kind:'feature',conc:true,cond:''})}
+function buffTimer(name){const def=condDef(name)||condDef(parseCond(name).base);if(!def||!/^(buff)$/i.test(String(def.cat||'')))return;if(hasTimer(def.name))return;
+  const r=durRounds(def.desc)||BUFF_DUR[String(def.name).toLowerCase()]||0;if(r)addTimer({name:def.name,rounds:r,kind:'buff',conc:false,cond:def.name})}
+function dropTimer(n){n=String(n||'').toLowerCase();S.timers=timers().filter(t=>String(t.name).toLowerCase()!==n)}
+const _setConc49=setConc;
+setConc=function(f){const r=_setConc49.apply(this,arguments);try{if(f&&f.id&&S.features.includes(f))featTimer(f)}catch(e){}return r};
+const _render49=render;
+render=function(){try{if(VIEW==='sheet'&&S)lvlCheck()}catch(e){}return _render49.apply(this,arguments)};
+
+/* ===== the DM's session recap ===== */
+const SESS_GAP=10*3600e3;
+function sessNorm(s){return isObj(s)?s:null}
+function sessNew(D,prev){const c=D.cal||calNorm(null),s={id:mid('s'),at:Date.now(),last:Date.now(),t:Math.floor(clkLive(c)),st:{},fights:[],xp:[],loot:[],lv:[]};if(prev&&prev.at)s.prev=sessSum(prev,D);return s}
+function sessCur(){const D=SY.dm;if(!D||D.ro)return null;let s=D.sess;if(!isObj(s)||!s.at)s=D.sess=sessNew(D);else if(Date.now()-(+s.last||+s.at)>SESS_GAP)s=D.sess=sessNew(D,s);return s}
+function sessSave(){const D=SY.dm;if(!D||D.ro||!D.sess)return;D.sess.last=Date.now();clearTimeout(D.sessT);D.sessT=setTimeout(()=>{if(SY.dm===D)dmData('sess',D.sess)},1500)}
+function sessSt(s,c){s.st=isObj(s.st)?s.st:{};return s.st[c]=Object.assign({n:'',r:0,n20:0,n1:0,dealt:0,taken:0,healed:0},s.st[c]||{})}
+function sessRoll(r){const s=sessCur();if(!s||!r||!r.c)return;const x=sessSt(s,r.c);x.n=r.n||x.n;x.r++;if(+r.nat===20)x.n20++;else if(+r.nat===1)x.n1++;
+  const t=+r.t;if(/damage/i.test(String(r.l||''))&&!isNaN(t)&&t>0)x.dealt+=t;sessSave()}
+function sessCards(old,now){if(!old||!now||!Object.keys(old).length)return;const s=sessCur();if(!s)return;let ch=false;
+  for(const c in now){const a=old[c],b=now[c];if(!a||!b||!a.hp||!b.hp)continue;const d=(+b.hp.cur||0)-(+a.hp.cur||0);if(!d)continue;const x=sessSt(s,c);x.n=b.name||x.n;if(d<0)x.taken+=-d;else x.healed+=d;ch=true}if(ch)sessSave()}
+function sessFight(cb){const s=sessCur();if(!s)return;s.fights.push({at:Date.now(),t:Math.floor(clkLive(SY.dm.cal||calNorm(null))),mons:cb.list.filter(x=>x.k==='mon'||x.k==='npc').map(x=>x.name)});sessSave()}
+function sessFightEnd(cb){const s=sessCur();if(!s||!cb)return;let f=s.fights[s.fights.length-1];if(!f||f.end){f={at:Date.now(),mons:cb.list.filter(x=>x.k==='mon'||x.k==='npc').map(x=>x.name)};s.fights.push(f)}
+  f.end=Date.now();f.rounds=+cb.round||1;f.dead=cb.list.filter(x=>x.k==='mon'&&+x.max&&+x.hp<=0).map(x=>x.name);f.xp=cb.list.filter(x=>x.k==='mon'&&+x.max&&+x.hp<=0).reduce((a,x)=>a+(+x.xp||0),0);sessSave()}
+function sessXp(each,to,why){const s=sessCur();if(!s)return;const C=SY.dm.cards||{};s.xp.push({each,to:to.map(c=>(C[c]||{}).name||'?'),why:why||''});sessSave()}
+function sessLoot(what,c){const s=sessCur();if(!s)return;s.loot.push({w:String(what||'').slice(0,120),to:c==='*'?'everyone':(((SY.dm.cards||{})[c]||{}).name||'')});sessSave()}
+function sessLv(ids,n){const s=sessCur();if(!s)return;const C=SY.dm.cards||{};ids.forEach(c=>s.lv.push({n:(C[c]||{}).name||'?',lv:(+(C[c]||{}).level||0)+(+n||1)}));sessSave()}
+function sessSum(s,D){const c=D.cal||calNorm(null),t1=s===D.sess?Math.floor(clkLive(c)):(+s.t1||+s.t);return {at:s.at,last:s.last,t:s.t,t1,st:s.st,fights:s.fights,xp:s.xp,loot:s.loot,lv:s.lv,
+  ev:evHits(c,+s.t,t1).map(x=>x.e.text).filter(Boolean)}}
+function hm(ms){const d=new Date(+ms);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function sessText(S2,D){const c=D.cal||calNorm(null),name=(D.meta&&D.meta.name)||'Our game',L=[];const day=new Date(+S2.at).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+  L.push('📝 Session recap · '+name);L.push(day+', '+hm(S2.at)+'–'+hm(S2.last||Date.now()));
+  if(S2.t1>S2.t)L.push('🕰 In the game: '+calText(c,S2.t)+' → '+calText(c,S2.t1)+' ('+durText(S2.t1-S2.t)+')');
+  const ev=[...new Set(S2.ev||[])];if(ev.length)L.push('📅 '+ev.join(', '));
+  const F=(S2.fights||[]);if(F.length){L.push('⚔ Fights: '+F.length);F.forEach(f=>{const g={};(f.mons||[]).forEach(n=>{const b=String(n).replace(/\s+\d+$/,'');g[b]=(g[b]||0)+1});const who=Object.entries(g).map(([n,k])=>n+(k>1?' ×'+k:'')).join(', ')||'a fight';
+    L.push('  • '+who+(f.rounds?': '+f.rounds+' round'+(f.rounds===1?'':'s'):'')+(f.dead&&f.dead.length?', '+f.dead.length+' defeated':'')+(f.xp?' ('+f.xp.toLocaleString()+' XP)':''))})}
+  Object.values(S2.st||{}).filter(x=>x.r||x.dealt||x.taken||x.healed).sort((a,b)=>String(a.n).localeCompare(String(b.n))).forEach(x=>{const b=[];if(x.dealt)b.push(x.dealt+' damage dealt');if(x.taken)b.push(x.taken+' taken');if(x.healed)b.push(x.healed+' healed');
+    const d=[];if(x.r)d.push(x.r+' roll'+(x.r===1?'':'s'));if(x.n20)d.push('nat 20 ×'+x.n20);if(x.n1)d.push('nat 1 ×'+x.n1);L.push('🎲 '+(x.n||'?')+': '+[b.join(', '),d.join(' · ')].filter(Boolean).join(' · '))});
+  (S2.xp||[]).forEach(x=>L.push('✦ XP: '+x.each.toLocaleString()+' each to '+x.to.join(', ')+(x.why?' ('+x.why+')':'')));
+  if((S2.loot||[]).length)L.push('💰 Loot: '+S2.loot.map(x=>x.w+(x.to?' → '+x.to:'')).join('; '));
+  if((S2.lv||[]).length)L.push('⬆ Level ups: '+S2.lv.map(x=>x.n+(x.lv?' (level '+x.lv+')':'')).join(', '));
+  if(L.length<=3)L.push('(Nothing recorded yet. Rolls, fights, damage, XP and loot are noted while your DM screen is open.)');
+  return L.join('\n')}
+function sessHTML(which){const D=SY.dm,s=sessCur()||D.sess||{};const S2=which==='prev'&&s.prev?s.prev:sessSum(s,D),txt=sessText(S2,D);D.sessTxt=txt;
+  return `<div class="mbox wide ss-m"><h2>📝 Session recap</h2><div class="chips"><button class="btn xs ${which!=='prev'?'primary':'ghost'}" data-act="ssView" data-v="">This session</button>${s.prev?`<button class="btn xs ${which==='prev'?'primary':'ghost'}" data-act="ssView" data-v="prev">Last session</button>`:''}</div>
+   <pre class="ss-txt">${esc(txt)}</pre><p class="hint">A new session starts by itself when the DM screen opens after a long break (10 hours), or press "Start a new session". Everything is noted while your DM screen is open.</p>
+   <div class="mfoot"><button class="btn ghost" data-act="ssNew">Start a new session</button><span class="chips"><button class="btn" data-act="ssCopy">Copy</button><button class="btn primary" data-ma="cancel">Done</button></span></div></div>`}
+function act47(el){const a=el.dataset.act,d=el.dataset,D=SY.dm;
+  if(a==='ssOpen'&&D){openPanel('sess',sessHTML(''));return true}
+  if(a==='ssView'&&D){$('#modal').innerHTML=sessHTML(d.v||'');return true}
+  if(a==='ssCopy'&&D){const t=D.sessTxt||'';(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast({label:'Recap copied',sub:'paste it into your group chat',total:'✓',parts:[]})).catch(()=>{const p=document.querySelector('.ss-txt');if(p){const r=document.createRange();r.selectNodeContents(p);const sl=getSelection();sl.removeAllRanges();sl.addRange(r)}toast({label:'Select and copy',sub:'the text is selected: press Ctrl+C',total:'!',parts:[]})});return true}
+  if(a==='ssNew'&&D&&!D.ro){const old=D.sess;if(old)old.t1=Math.floor(clkLive(D.cal||calNorm(null)));D.sess=sessNew(D,old&&old.at?old:null);dmData('sess',D.sess);$('#modal').innerHTML=sessHTML('');toast({label:'New session started',sub:'the last one is under "Last session"',total:'📝',parts:[]});return true}
+  if(VIEW!=='sheet'||!S)return false;
+  if(a==='condAdd'){const v=String(d.v||'');if(v&&!S.conditions.some(c=>parseCond(c).base.toLowerCase()===v.toLowerCase())){S.conditions.push(v);buffTimer(v);save();render()}return true}
+  return false}
+window.__verCheck=verCheck;
 /* ---------- v26 screens ---------- */
 /* stop edits of locked library entries before the editor opens */
 function lkTarget(el){const a=el.dataset.act,d=el.dataset;
@@ -8529,6 +8733,7 @@ function settingsHTML(){
   ${viewHTML()}
   ${syncSettingsHTML()}
   ${r('ui.theme','Theme',[['auto','Auto'],['light','Light'],['dark','Dark']],'Auto follows your device setting.')}
+  <div class="fld set"><label>Used actions</label><div class="seg"><button class="${(S.ui.actRule||'fight')==='fight'?'on':''}" data-act="setOpt" data-p="ui.actRule" data-v="fight">Block in fights</button><button class="${S.ui.actRule==='always'?'on':''}" data-act="setOpt" data-p="ui.actRule" data-v="always">Always block</button><button class="${S.ui.actRule==='off'?'on':''}" data-act="setOpt" data-p="ui.actRule" data-v="off">Don't block</button></div><div class="hint">Buttons for things that need an action, bonus action or reaction you've already used wait until New turn (or until you untick it at the top). Extra Attack, Action Surge and other extra actions count.</div></div>
   <div class="fld set"><label>Dice</label><div class="seg"><button class="${S.ui.ownDice!==true?'on':''}" data-act="setOpt" data-p="ui.ownDice" data-v="false">The app rolls</button><button class="${S.ui.ownDice===true?'on':''}" data-act="setOpt" data-p="ui.ownDice" data-v="true">I roll my own dice</button></div><div class="hint">With your own dice, every roll button first shows what to roll and what to add (and why), then you type what your dice show. Your DM sees the result like any other roll.</div></div>
   <div class="fld set"><label>Resources at the top</label><div class="seg"><button class="${S.ui.resTop!==false?'on':''}" data-act="setOpt" data-p="ui.resTop" data-v="true">Show</button><button class="${S.ui.resTop===false?'on':''}" data-act="setOpt" data-p="ui.resTop" data-v="false">Hide</button></div><div class="hint">Spell slots, superiority dice, sorcery points, rage and other uses, right under your ability scores.</div></div>
   <div class="fld set"><label>Day and night background</label><div class="seg"><button class="${S.ui.sky!==false?'on':''}" data-act="setOpt" data-p="ui.sky" data-v="true">On</button><button class="${S.ui.sky===false?'on':''}" data-act="setOpt" data-p="ui.sky" data-v="false">Off</button></div><div class="hint">The sky behind the sheet shows the time in your game: the sun and moon move, stars come out at night, and the weather shows. Without a game it follows your own clock.</div></div>
@@ -8651,7 +8856,7 @@ function renderModal3(){
   const o=M.obj,k=M.kind,h=H(o);let b='';
   if(k==='feature')b=edFeature(o,h);
   else if(k==='item'||k==='gear')b=edItem(o,h,k)+(k==='gear'?xaEd(h,o):'');
-  else if(k==='attack')b=`${h.T('name','Name')}<div class="two">${h.SEL('kind','Type',[['melee','Melee'],['ranged','Ranged']])}${h.SEL('ability','Ability',[['str','STR'],['dex','DEX'],['finesse','Finesse (best of STR/DEX)'],['con','CON'],['int','INT'],['wis','WIS'],['cha','CHA']])}</div>
+  else if(k==='attack')b=`${h.T('name','Name')}<div class="two">${h.SEL('act','Uses',[['attack','The Attack action (Extra Attack counts)'],['bonus','A bonus action'],['reaction','A reaction'],['free','Nothing (free)']])}<div class="hint">Off your turn, a normal attack uses your reaction (an opportunity attack).</div></div><div class="two">${h.SEL('kind','Type',[['melee','Melee'],['ranged','Ranged']])}${h.SEL('ability','Ability',[['str','STR'],['dex','DEX'],['finesse','Finesse (best of STR/DEX)'],['con','CON'],['int','INT'],['wis','WIS'],['cha','CHA']])}</div>
     <div class="two">${h.SEL('cat','Weapon category',[['','Unknown / special'],['simple','Simple'],['martial','Martial']])}<div class="fld"><label>Weapon type (for training)</label><input data-m="base" value="${esc(o.base)}" data-combo="weapList" placeholder="e.g. Longbow"><datalist id="weapList">${allWeapons().map(w=>`<option value="${w[0]}">`).join('')}</datalist></div></div>
     <div class="two">${h.SEL('profMode','Proficiency',[['auto','Automatic (from my training)'],['yes','Always proficient'],['no','Not proficient']])}${h.N('wt','Weight (lb)')}</div>
     <div class="two">${h.T('dice','Damage dice','e.g. 1d8')}${h.T('dmgType','Damage type')}</div><div class="two">${h.N('magic','Magic bonus (hit and damage)')}${h.N('hitBonus','Extra to-hit')}</div><div class="two">${h.N('dmgBonus','Extra damage')}${h.T('range','Range')}</div>
@@ -8996,7 +9201,7 @@ function act5(el){
 function change5(t){
   if(!t.classList)return false;
   if(t.classList.contains('condPick')){const v=t.value;t.value='';if(!v)return true;if(v==='__new'){openEditor('cond',null,{cat:'Homebrew'});return true}
-    if(!S.conditions.some(c=>parseCond(c).base.toLowerCase()===v.toLowerCase()))S.conditions.push(v);save();render();return true}
+    if(!S.conditions.some(c=>parseCond(c).base.toLowerCase()===v.toLowerCase())){S.conditions.push(v);try{buffTimer(v)}catch(e){}}save();render();return true}
   if(t.classList.contains('slotSel')){const s=t.dataset.slot,pos=+t.dataset.pos||0,cur=worn(s)[pos],id=t.value;
     try{if(!id){if(cur)equipItem(cur,false)}
       else{const it=S.items.find(x=>x.id===id);if(it&&it!==cur){if(!it.slot)it.slot=s;const msg=equipItem(it,true,pos);if(msg)toast({label:'Swapped',sub:msg,total:'⇄',parts:[]})}}}
@@ -9278,7 +9483,7 @@ function castAction(a,ma){
   const doCast=()=>{if(o.done)return true;
     if(/^\d+$/.test(o.slot)){if(!spendSlot(+o.slot)){toast({label:'No slot left',sub:ORD[+o.slot]+' level slots are used up',total:'0',parts:[]});return false}}
     else if(o.slot==='p'){if(!spendSlot(0,true)){toast({label:'No pact slot left',sub:'they come back on a short rest',total:'0',parts:[]});return false}}
-    if(sp.co)setConc({name:sp.n});timerForSpell(sp);o.done=true;save();return true};
+    if(sp.co)setConc({name:sp.n});timerForSpell(sp);{const ck=spellAct(sp.t);if(ck)useSlot(ck)}o.done=true;save();return true};
   if(a==='castGo'){if(doCast()){render();rr()}return}
   if(a==='spAtk'){if(!doCast())return;spellRollAtk(e,L);render();rr();return}
   if(a==='spDmg'){if(!doCast())return;spellRollDmg(e,L);save();render();rr();return}
@@ -9919,7 +10124,7 @@ function rDM(){const D=SY.dm;document.title='DM screen';
   const cnt={npcs:(D.npcs||[]).length,quests:(D.quests||[]).filter(q=>q.status==='active').length,party:dmCardsList().length};
   return `<div class="dm-page dm2" style="--dmz:${+u.zoom||1}"><header class="dm-top"><div class="dm-id"><div class="hint">DM screen${D.ro?' · <span class="tag">admin view · read-only</span>':''}</div>
     <h1>${esc(m.name||'Game')}</h1>${cc?`<button class="dm-nowc ${crun?'run':''}" data-act="dmGo" data-v="home" title="${crun?'The game clock is running':'In-game date and time'}">${crun?'<i class="clk-dot"></i>':'🕰'} <span data-clk="dfull">${esc(calText(cc,Math.floor(ct)))}</span>${cw&&cw.k?' <span class="dm-nowx">'+esc(wxText(cw,!cst.day))+'</span>':''}</button>`:''}${mine.length>1&&!D.ro?`<select class="dm-sw" data-dmchg="game" aria-label="Switch game">${mine.map(([g,x])=>`<option value="${g}" ${g===D.g?'selected':''}>${esc(x.name||'Game')}</option>`).join('')}</select>`:''}</div>
-    <div class="chips">${D.ro?'':'<button class="btn" data-act="annOpen" title="One line that pops up on every player\'s screen">📣 Message everyone</button><button class="btn" data-act="curOpen" title="Add, remove or rename the coins used in this game">🪙 Currencies</button><button class="btn" data-act="ptPool" title="What the party has put in the shared treasure">💰 Party treasure</button><button class="btn" data-act="prOpen" title="Roll something everyone sees, with a title">🎲 Public roll</button><button class="btn" data-act="dmInvite">Invite players</button>'}<button class="btn" data-act="dmBackup" title="One file with every character, for Import">Download all</button>${SY.user?`<button class="btn" data-act="acctOpen" title="Sign out or switch to another Google account">👤 ${esc(SY.user.name)}</button>`:''}<button class="btn" data-act="dmSet" title="Settings for the DM screen">⚙ Settings</button><button class="btn ghost" data-act="dmClose">Back</button></div></header>
+    <div class="chips">${D.ro?'':'<button class="btn" data-act="annOpen" title="One line that pops up on every player\'s screen">📣 Message everyone</button><button class="btn" data-act="curOpen" title="Add, remove or rename the coins used in this game">🪙 Currencies</button><button class="btn" data-act="ptPool" title="What the party has put in the shared treasure">💰 Party treasure</button><button class="btn" data-act="prOpen" title="Roll something everyone sees, with a title">🎲 Public roll</button><button class="btn" data-act="ssOpen" title="What happened this session, ready to paste into your group chat">📝 Session recap</button><button class="btn" data-act="dmInvite">Invite players</button>'}<button class="btn" data-act="dmBackup" title="One file with every character, for Import">Download all</button>${SY.user?`<button class="btn" data-act="acctOpen" title="Sign out or switch to another Google account">👤 ${esc(SY.user.name)}</button>`:''}<button class="btn" data-act="dmSet" title="Settings for the DM screen">⚙ Settings</button><button class="btn ghost" data-act="dmClose">Back</button></div></header>
   <nav class="dm-tabs">${DMTABS.map(([k,l])=>`<button class="${t===k?'on':''}" data-act="dmTab" data-v="${k}">${l}${cnt[k]?`<i class="dm-ct">${cnt[k]}</i>`:''}</button>`).join('')}</nav>
   <div class="dm-dice"><div class="seg">${[['dis','Disadvantage'],['normal','Normal'],['adv','Advantage']].map(([v,l])=>`<button class="${(D.mode||'normal')===v?'on':''}" data-act="dmMode" data-v="${v}">${l}</button>`).join('')}</div>
     <input id="dmExpr" placeholder="Roll anything: 1d20+5, 8d6, 4d6kh3" value="${esc(D.expr||'')}" aria-label="Dice to roll"><button class="btn sm" data-act="dmRollFree">Roll</button>${rfBtn()}
@@ -10161,9 +10366,9 @@ function cbAmt(id){const el=$('#cba-'+id);const n=Math.abs(Math.round(+(el&&el.v
 function cbAdd(x){SY.dm.combat.list.push(x)}
 function cbSortList(){const cb=SY.dm.combat,cur=cb.list[cb.turn];cb.list.sort((a,b)=>(+b.init||-99)-(+a.init||-99)||(+b.bonus||0)-(+a.bonus||0));if(cur)cb.turn=Math.max(0,cb.list.indexOf(cur))}
 function cbStep(dir){const cb=SY.dm.combat,was=cb.on,prev=was&&cb.list[cb.turn]?cb.list[cb.turn].id:null;cbStep0(dir);const x=cb.list[cb.turn];if(cb.on&&x&&x.k==='mon')SY.dm.cbOpen=x.id;if(dir>0&&was)try{tmTurnPassed(prev)}catch(e){console.warn(e)}}   /* a monster's stats open on its turn */
-function cbStep0(dir){const cb=SY.dm.combat,n=cb.list.length;if(!n)return;if(!cb.on){cb.on=true;cb.round=1;cb.turn=0;return}
+function cbStep0(dir){const cb=SY.dm.combat,n=cb.list.length;if(!n)return;if(!cb.on){cb.on=true;cb.round=1;cb.turn=0;try{sessFight(cb)}catch(e){}return}
   for(let k=0;k<n;k++){cb.turn+=dir;if(cb.turn>=n){cb.turn=0;cb.round++}if(cb.turn<0){cb.turn=n-1;cb.round=Math.max(1,cb.round-1)}const x=cb.list[cb.turn];if(!(x.k!=='pc'&&+x.max&&+x.hp<=0))break}}
-async function giveTo(c,fn,cardOf,label){const v=(SY.dm.cards||{})[c]||{};await dmApply(c,fn,cardOf);toast({label:label,sub:'to '+(v.name||'them')+' · they get a note',total:'✓',parts:[]})}
+async function giveTo(c,fn,cardOf,label){try{sessLoot(label,c)}catch(e){}const v=(SY.dm.cards||{})[c]||{};await dmApply(c,fn,cardOf);toast({label:label,sub:'to '+(v.name||'them')+' · they get a note',total:'✓',parts:[]})}
 function act19(el){const a=el.dataset.act,d=el.dataset,D=SY.dm;
   switch(a){
     case 'dmClose':dmFlush(D);dmLeave();return true;
@@ -10209,7 +10414,7 @@ function act19(el){const a=el.dataset.act,d=el.dataset,D=SY.dm;
     case 'cbStat':D.cbOpen=D.cbOpen===d.id?'':d.id;render();return true;
     case 'cbEnd':openPanel('cbend',cbEndHTML());return true;
     case 'cbClear':if(!armed(el))return true;D.combat=cbNorm(null);cbSaveR();return true;
-    case 'cbClearGo':{closeModal();const keep={hpv:D.combat.hpv,autoPd:D.combat.autoPd};D.combat=Object.assign(cbNorm(null),keep);D.pdIn=[];D.tg=[];D.pend=null;cbSaveR();SY.F.remove(rf(`games/${D.g}/acts`)).catch(()=>{});return true}
+    case 'cbClearGo':{try{sessFightEnd(D.combat)}catch(e){}closeModal();const keep={hpv:D.combat.hpv,autoPd:D.combat.autoPd};D.combat=Object.assign(cbNorm(null),keep);D.pdIn=[];D.tg=[];D.pend=null;cbSaveR();SY.F.remove(rf(`games/${D.g}/acts`)).catch(()=>{});return true}
     case 'cbLoot':{const mons=monCache(),res={coins:{},items:[]};D.combat.list.filter(x=>x.k==='mon'&&+x.max&&+x.hp<=0&&mons[x.m]).forEach(x=>lootMerge(res,lootRoll(mons[x.m],x.name)));D.lootR=res;openPanel('loot',lootHTML());return true}
     case 'monLoot':{const m=monCache()[d.id];if(!m)return true;D.lootR=lootRoll(m,m.name);openPanel('loot',lootHTML());return true}
     case 'ltGive':{const L=D.lootR,it=L&&L.items.find(x=>x.id===d.id),c=($('#ltTo-'+d.id)||{}).value;if(!it||!c)return true;
@@ -10283,7 +10488,7 @@ const dmVal=id=>(($(id)||{}).value||'');
 /* ===== player side: the table bar on the sheet ===== */
 function tableHTML(){const e=activeLink();if(!e||e.link.dme||!SY.user)return '';const c=e.link.c,T=SY.tb;let h='';
   Object.entries(T.req||{}).filter(([k,r])=>reqFor(r,c)&&!(r.r&&r.r[c])).sort((a,b)=>(+a[1].at||0)-(+b[1].at||0)).forEach(([k,r])=>{const d=reqD(r);
-    h+=`<div class="rq-bar"><span>🎲 <b>${esc(r.bn||'Your DM')}</b> asks for: <b>${esc(reqText(d))}</b>${d.note?` <span class="hint">· ${esc(d.note)}</span>`:''}</span><span class="chips"><button class="btn sm primary" data-act="rqRoll" data-id="${k}">Roll</button><button class="btn sm ghost" data-act="rqSkip" data-id="${k}">Skip</button></span></div>`});
+    h+=`<div class="rq-bar"><span>${d.kind==='rest'?'🛌':'🎲'} <b>${esc(r.bn||'Your DM')}</b> ${d.kind==='rest'?'calls a':'asks for:'} <b>${esc(reqText(d))}</b>${d.note?` <span class="hint">· ${esc(d.note)}</span>`:''}</span><span class="chips"><button class="btn sm primary" data-act="rqRoll" data-id="${k}">${d.kind==='rest'?'Take the '+(d.rest==='long'?'long':'short')+' rest':'Roll'}</button><button class="btn sm ghost" data-act="rqSkip" data-id="${k}">Skip</button></span></div>`});
   const f=T.fight;if(f&&!(S.battle.on&&S.battle.dm)){let d={};try{d=JSON.parse(f.d)}catch(x){}const L=d.list||[];
     h+=`<div class="fv-bar"><div class="fv-h"><b>⚔ ${d.on?'Round '+d.round:'Getting ready'}</b>${d.on&&L[d.turn]?` <span class="hint">· ${L[d.turn].c===c?'<b>your turn</b>':esc(L[d.turn].n)+"'s turn"}</span>`:''}</div>
       <ol class="fv-l">${L.map((x,i)=>`<li class="${i===d.turn&&d.on?'now':''} ${x.c===c?'me':''} k-${x.k}"><span class="fv-i">${x.init==null?'–':esc(x.init)}</span><b>${esc(x.n)}</b>${typeof x.hp==='object'?`<span class="fv-hp">${x.hp.cur}/${x.hp.max}</span>`:x.hp?`<span class="fv-st ${hpSlug(x.hp)}">${esc(x.hp)}</span>`:''}${(x.conds||[]).length?`<span class="hint">${esc(x.conds.join(', '))}</span>`:''}</li>`).join('')}</ol></div>`}
@@ -10652,14 +10857,14 @@ function act21(el){const a=el.dataset.act,d=el.dataset,D=SY.dm;
       const e=activeLink();if(!e)return true;if(inn){for(const k in co)if((+S.money[k]||0)<co[k]){toast({label:'You don\'t have '+coinLong(k,co[k]),sub:'',total:'!',parts:[]});return true}}
       syBusy(poolTx(e.link.g,p=>{if(!inn)for(const k in co)if((+p.coins[k]||0)<co[k])return false;for(const k in co)p.coins[k]=(+p.coins[k]||0)+(inn?co[k]:-co[k]);poolLog(p,S.name||syMe(),(inn?'put in ':'took ')+coinTxt(co))})
         .then(()=>{invAllow();for(const k in co)S.money[k]=(+S.money[k]||0)+(inn?-co[k]:co[k]);save();flushSave();render();$('#modal').innerHTML=poolHTML(false)}),inn?'Putting in':'Taking');return true}
-    case 'plGive':{const c=dmVal('#plTo-'+d.id);let got=null;if(!c)return true;syBusy(poolTx(D.g,p=>{const it=p.items.find(x=>x.id===d.id);if(!it)return false;got=Object.assign({},it);p.items=p.items.filter(x=>x!==it);poolLog(p,'DM','gave '+it.name+' ×'+it.qty+' to '+(((D.cards||{})[c]||{}).name||'?'))})
+    case 'plGive':{const c=dmVal('#plTo-'+d.id);let got=null;if(!c)return true;try{const it=poolNorm(D.pool).items.find(x=>x.id===d.id);if(it)sessLoot(it.name+(+it.qty>1?' ×'+it.qty:''),c)}catch(e){}syBusy(poolTx(D.g,p=>{const it=p.items.find(x=>x.id===d.id);if(!it)return false;got=Object.assign({},it);p.items=p.items.filter(x=>x!==it);poolLog(p,'DM','gave '+it.name+' ×'+it.qty+' to '+(((D.cards||{})[c]||{}).name||'?'))})
       .then(()=>dmApply(c,st=>stAddTpl(st,got.tpl||got.name,got.qty,got.note||''),null)).then(()=>{$('#modal').innerHTML=poolHTML(true)}),'Giving');return true}
     /* DM party tools */
     case 'ptPool':openPanel('pool',poolHTML(true));return true;
     case 'ptRest':{const to='*';dmBusy(SY.F.set(rf(`games/${D.g}/req/${mid('r')}`),{by:SY.user.uid,bn:syMe(),at:ts(),d:JSON.stringify({kind:'rest',rest:d.v,to,note:''})}).then(()=>toast({label:(d.v==='long'?'Long':'Short')+' rest called',sub:'each player takes it on their sheet',total:'🛌',parts:[]})),'Sending');return true}
     case 'ptXp':openPanel('xp',xpAwardHTML(d.v||''));return true;
     case 'xpGo':{const n=Math.max(0,Math.round(+dmVal('#xpN')||0)),how=dmVal('#xpHow'),why=dmVal('#xpWhy').trim(),to=[...document.querySelectorAll('.xpTo')].filter(x=>x.checked).map(x=>x.value);if(!n||!to.length){closeModal();return true}
-      const each=how==='each'?n:Math.floor(n/to.length);closeModal();dmBusy(Promise.all(to.map(c=>dmApply(c,st=>{st.xp=(+st.xp||0)+each;st.xpOn=true},st=>({xp:+st.xp||0})))).then(()=>toast({label:'XP awarded',sub:each+' XP each'+(why?' · '+why:''),total:'✦',parts:[]})),'Awarding');return true}
+      const each=how==='each'?n:Math.floor(n/to.length);try{sessXp(each,to,why)}catch(e){}closeModal();dmBusy(Promise.all(to.map(c=>dmApply(c,st=>{st.xp=(+st.xp||0)+each;st.xpOn=true},st=>({xp:+st.xp||0})))).then(()=>toast({label:'XP awarded',sub:each+' XP each'+(why?' · '+why:''),total:'✦',parts:[]})),'Awarding');return true}
     case 'ptMile':{if(!armed(el))return true;dmBusy(Promise.all(dmCardsList().map(([c,v])=>dmApply(c,st=>{st.lvlReady=(+st.level||1)+1},null))).then(()=>toast({label:'Level up!',sub:'everyone sees a level-up prompt',total:'⬆',parts:[]})),'Sending');return true}
     case 'dwSend':{const t=dmVal('#dwT');if(!t.trim())return true;dmBusy(msgSend(D.g,d.c,'dm',t).then(()=>{const x=$('#dwT');if(x)x.value=''}),'Sending');return true}
     case 'dmHist':syBusy(histList(D.g,d.c).then(L=>openPanel('hist',histHTML(L,true,d.c))),'Loading');return true;
