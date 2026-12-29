@@ -2320,6 +2320,17 @@ button.lnk{background:none;border:0;padding:0;color:var(--accent);text-decoratio
 .dm-mny{margin:4px 0 2px}.dm-mny input:disabled{opacity:1;color:var(--text);-webkit-text-fill-color:var(--text);cursor:default}
 .dm-mny-t{margin-bottom:4px}.dq .dm-mny{margin-top:6px}
 .dq-in .tag.empty{opacity:.5}
+/* v62: the search bar, top middle */
+.dm2 .dm-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,520px) minmax(0,1fr);align-items:center}
+.dm2 .dm-top>.chips{justify-self:end}
+.dm-ks{position:relative;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:0 10px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.dm-ks:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.dm-ks input,.dm-ks input[type=search]{flex:1;min-width:0;border:0;background:transparent;outline:0;box-shadow:none;padding:9px 2px;font-size:15px;color:inherit;border-radius:0}
+.dm-ks-i{opacity:.7}.dm-ks-k{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px;white-space:nowrap;font-family:inherit}
+.dm-ks:focus-within .dm-ks-k{display:none}
+.dm-ks-l{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:60;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.3);padding:6px;max-height:min(60vh,480px);overflow:auto;display:flex;flex-direction:column;gap:2px}
+.dm-ks-l[hidden]{display:none}.dm-ks-l>.hint{padding:6px 10px}.dm-ks-h{border-top:1px dashed var(--line);margin-top:4px;font-size:11px}
+@media (max-width:900px){.dm2 .dm-top{grid-template-columns:minmax(0,1fr) auto}.dm2 .dm-top>.dm-ks{grid-column:1/-1;grid-row:2}}
 </style>
 </head>
 <body>
@@ -3062,7 +3073,7 @@ const FSTYLE_LV={fighter:1,paladin:2,ranger:2};
 
 /* ---------- state ---------- */
 let S=null,C={},saveT=null;
-const BUILD='v61';
+const BUILD='v63';
 /* objects keyed by ids or dice: take the saved one as it is, never fill it in from the defaults */
 const MAPS=new Set(['skillProf','hitReady','fight','ui.bag','ui.craftN','ui.miVar','ui.open','ui.mif','ui.spf','slots.used','slots.ov']);
 function mergeDefaults(d,s,p){
@@ -8475,7 +8486,7 @@ function atkGrant(f){if(!grantsAtk(f))return false;S.turn.paidAtk=paidAtkLeft()+
 /* ---------- v49: "new version" notice, class numbers that grow on level up, timed buffs, the DM's session recap ---------- */
 
 /* ===== what's new (old versions read this block from the new page, so keep it plain JSON) ===== */
-const WHATSNEW=/*WHATSNEW:*/{"v": "v61", "items": ["DM, Party tab: coins now look like the player's own coin boxes. Type a new amount to change it on their sheet; they get a note.", "DM, Party tab → Change their sheet → Their things: ✎ on any item to change its name, how many, weight, charges, note, description, whether they carry it, and attunement. + / − and ✕ still add and remove.", "DM, Combat: a character's Card shows what they wear, not their whole inventory. Coins and inventory stay in the Party tab.", "Charges left now show next to items in Their things, and the carried weight next to the item count."]};
+const WHATSNEW=/*WHATSNEW:*/{"v": "v63", "items": ["Admins: “🧪 Make a test game, filled in” (in the Online section, under Start a game) makes a new game you DM with three level-5 characters (Brakk the fighter, Mira the cleric, Tamsin the wizard), five NPCs, four quests, two shops, notes, a bestiary, a secret for each character and a ready Tonight page with three encounters."]};
 const VER_KEY='dnd-seenBuild';
 var VER={tag:null,newB:'',news:null,hid:'',busy:false};
 function verNum(b){const m=String(b||'').match(/v(\d+)/);return m?+m[1]:0}
@@ -8673,7 +8684,7 @@ function accExempt(a){return /^lu/.test(a||'')||a==='levelUp'||/^imp/.test(a||''
 const _act0_51=act0;
 act0=function(el){const d=(el&&el.dataset)||{},a=d.act;
   if(VIEW==='sheet'&&S&&a&&!accExempt(a)){const k=accActSec(el);if(k){accToast(k);return true}}
-  if(a&&(act51(el)||act52(el)||act53(el)||act54(el)||act55(el)||act56(el)||act57(el)||act58(el)))return true;
+  if(a&&(act51(el)||act52(el)||act53(el)||act54(el)||act55(el)||act56(el)||act57(el)||act58(el)||act59(el)))return true;
   if(VIEW!=='sheet'||!S||accExempt(a)||!accList().length||accOwners(el).length)return _act0_51.apply(this,arguments);
   try{lvlCheck()}catch(e){}
   const snap=accSnap(),S0=S,A0=ACTIVE;const r=_act0_51.apply(this,arguments);
@@ -9598,6 +9609,197 @@ function act58(el){const a=el.dataset.act,d=el.dataset,D=SY.dm;if(!D||VIEW!=='dm
       it.uses=Object.assign({max:'',per:'none',used:0},it.uses||{});if(UM===''){it.uses.max='';it.uses.used=0}else{it.uses.max=Math.max(0,Math.round(+UM)||0);it.uses.used=Math.min(UU,it.uses.max)}},
       st=>{const o=invOf(st);return {inv:o.inv,gear:o.gear}},N+' changed');return true}
   return false}
+/* ===== v62: the DM screen's search is a bar that's always there, top middle (Ctrl+K jumps into it) ===== */
+function dmKsBar(){const open=!!(KS.open&&KS.q.trim());
+  return `<div class="dm-ks" role="search"><span class="dm-ks-i" aria-hidden="true">🔎</span><input id="dmKs" type="search" value="${esc(KS.q)}" placeholder="Search monsters, NPCs, quests, notes, library…" autocomplete="off" spellcheck="false" aria-label="Search everything" aria-controls="dmKsL" aria-expanded="${open}"><kbd class="dm-ks-k" title="Ctrl+K jumps here">Ctrl K</kbd>
+   <div class="dm-ks-l" id="dmKsL" ${open?'':'hidden'}>${open?ksRows()+'<div class="hint dm-ks-h">↑ ↓ to move · Enter to open · Esc to close</div>':''}</div></div>`}
+function dmKsDraw(){const l=$('#dmKsL'),i=$('#dmKs');if(!l)return;const open=!!(KS.open&&KS.q.trim());l.hidden=!open;l.innerHTML=open?ksRows()+'<div class="hint dm-ks-h">↑ ↓ to move · Enter to open · Esc to close</div>':'';
+  if(i)i.setAttribute('aria-expanded',String(open));const on=l.querySelector('.ks-r.on');if(on)on.scrollIntoView({block:'nearest'})}
+function dmKsClose(clear){KS.open=false;if(clear){KS.q='';KS.list=[];KS.i=0;const i=$('#dmKs');if(i)i.value=''}dmKsDraw()}
+/* picking a result: go there, and the bar empties */
+const _ksGo62=ksGo;
+ksGo=function(i){if(!KS.list[i])return;const a=document.activeElement;if(a&&a.id==='dmKs')a.blur();KS.open=false;KS.q='';const r=_ksGo62.apply(this,arguments);KS.list=[];KS.i=0;return r};
+/* Ctrl+K: into the bar (before the old search window gets it) */
+window.addEventListener('keydown',e=>{if(VIEW!=='dm'||!SY.dm)return;
+  if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key==='k'||e.key==='K')){const i=$('#dmKs');if(!i||(M&&M.kind!=='ks'))return;e.preventDefault();e.stopPropagation();if(M)closeModal();i.focus();i.select();if(KS.q.trim()){KS.open=true;dmKsDraw()}return}
+  const t=e.target;if(!t||t.id!=='dmKs')return;
+  if(e.key==='ArrowDown'){e.preventDefault();if(!KS.open&&KS.q.trim()){KS.open=true}else KS.i=Math.min(KS.list.length-1,KS.i+1);dmKsDraw()}
+  else if(e.key==='ArrowUp'){e.preventDefault();KS.i=Math.max(0,KS.i-1);dmKsDraw()}
+  else if(e.key==='Enter'){e.preventDefault();e.stopPropagation();if(KS.list.length)ksGo(KS.i)}
+  else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(KS.q)dmKsClose(true);else t.blur()}},true);
+document.addEventListener('input',e=>{const t=e.target;if(!t||t.id!=='dmKs')return;KS.q=t.value;KS.list=ksFind(KS.q);KS.i=0;KS.open=true;dmKsDraw()});
+document.addEventListener('focusin',e=>{const t=e.target;if(!t||t.id!=='dmKs'||!SY.dm)return;if(!SY.dm.ksLib){SY.dm.ksLib=1;try{dmLibUse()}catch(x){}}if(KS.q.trim()){KS.open=true;dmKsDraw()}});
+document.addEventListener('mousedown',e=>{if(KS.open&&!(e.target&&e.target.closest&&e.target.closest('.dm-ks')))dmKsClose(false)});
+/* a redraw while typing keeps you in the bar */
+const _render62=render;
+render=function(){const a=document.activeElement,f=!!(a&&a.id==='dmKs'),s=f?a.selectionStart:0,en=f?a.selectionEnd:0;const r=_render62.apply(this,arguments);
+  if(f){const n=$('#dmKs');if(n&&document.activeElement!==n){n.focus();try{n.setSelectionRange(s,en)}catch(x){}}}return r};
+/* ===== v63: 🧪 a test game, filled in, made with one click (admins only) =====
+   Everything is created with the signed-in account: the game (you are its DM), three level-5 characters you own,
+   NPCs, quests, shops, notes, a bestiary, the Tonight page, and SRD monsters in the shared monster list (reused if the name is already there).
+   Monster stat blocks: System Reference Document 5.1, CC-BY-4.0. */
+const DEMO_MON={
+goblin:`Goblin
+Small Humanoid (Goblinoid), Neutral Evil
+Armor Class 15 (Leather Armor, Shield)
+Hit Points 7 (2d6)
+Speed 30 ft.
+STR DEX CON INT WIS CHA
+8 (-1) 14 (+2) 10 (+0) 10 (+0) 8 (-1) 8 (-1)
+Skills Stealth +6
+Senses Darkvision 60 ft., passive Perception 9
+Languages Common, Goblin
+Challenge 1/4 (50 XP)
+Nimble Escape. The goblin can take the Disengage or Hide action as a bonus action on each of its turns.
+Actions
+Scimitar. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 + 2) slashing damage.
+Shortbow. Ranged Weapon Attack: +4 to hit, range 80/320 ft., one target. Hit: 5 (1d6 + 2) piercing damage.`,
+wolf:`Wolf
+Medium Beast, Unaligned
+Armor Class 13 (Natural Armor)
+Hit Points 11 (2d8 + 2)
+Speed 40 ft.
+STR DEX CON INT WIS CHA
+12 (+1) 15 (+2) 12 (+1) 3 (-4) 12 (+1) 6 (-2)
+Skills Perception +3, Stealth +4
+Senses passive Perception 13
+Languages -
+Challenge 1/4 (50 XP)
+Keen Hearing and Smell. The wolf has advantage on Wisdom (Perception) checks that rely on hearing or smell.
+Pack Tactics. The wolf has advantage on an attack roll against a creature if at least one of the wolf's allies is within 5 feet of the creature and the ally isn't incapacitated.
+Actions
+Bite. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 7 (2d4 + 2) piercing damage. If the target is a creature, it must succeed on a DC 11 Strength saving throw or be knocked prone.`,
+captain:`Bandit Captain
+Medium Humanoid (Any Race), Any Non-Lawful Alignment
+Armor Class 15 (Studded Leather)
+Hit Points 65 (10d8 + 20)
+Speed 30 ft.
+STR DEX CON INT WIS CHA
+15 (+2) 16 (+3) 14 (+2) 14 (+2) 11 (+0) 14 (+2)
+Saving Throws Str +4, Dex +5, Wis +2
+Skills Athletics +4, Deception +4
+Senses passive Perception 10
+Languages Any two languages
+Challenge 2 (450 XP)
+Actions
+Multiattack. The captain makes three melee attacks: two with its scimitar and one with its dagger. Or the captain makes two ranged attacks with its daggers.
+Scimitar. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) slashing damage.
+Dagger. Melee or Ranged Weapon Attack: +5 to hit, reach 5 ft. or range 20/60 ft., one target. Hit: 5 (1d4 + 3) piercing damage.
+Reactions
+Parry. The captain adds 2 to its AC against one melee attack that would hit it. To do so, the captain must see the attacker and be wielding a melee weapon.`,
+dragon:`Adult Red Dragon
+Huge Dragon, Chaotic Evil
+Armor Class 19 (Natural Armor)
+Hit Points 256 (19d12 + 133)
+Speed 40 ft., climb 40 ft., fly 80 ft.
+STR DEX CON INT WIS CHA
+27 (+8) 10 (+0) 25 (+7) 16 (+3) 13 (+1) 21 (+5)
+Saving Throws Dex +6, Con +13, Wis +7, Cha +11
+Skills Perception +13, Stealth +6
+Damage Immunities Fire
+Senses Blindsight 60 ft., Darkvision 120 ft., passive Perception 23
+Languages Common, Draconic
+Challenge 17 (18,000 XP)
+Legendary Resistance (3/Day). If the dragon fails a saving throw, it can choose to succeed instead.
+Actions
+Multiattack. The dragon can use its Frightful Presence. It then makes three attacks: one with its bite and two with its claws.
+Bite. Melee Weapon Attack: +14 to hit, reach 10 ft., one target. Hit: 19 (2d10 + 8) piercing damage plus 7 (2d6) fire damage.
+Claw. Melee Weapon Attack: +14 to hit, reach 5 ft., one target. Hit: 15 (2d6 + 8) slashing damage.
+Tail. Melee Weapon Attack: +14 to hit, reach 15 ft., one target. Hit: 17 (2d8 + 8) bludgeoning damage.
+Frightful Presence. Each creature of the dragon's choice that is within 120 feet of the dragon and aware of it must succeed on a DC 19 Wisdom saving throw or become frightened for 1 minute.
+Fire Breath (Recharge 5–6). The dragon exhales fire in a 60-foot cone. Each creature in that area must make a DC 21 Dexterity saving throw, taking 63 (18d6) fire damage on a failed save, or half as much damage on a successful one.
+Legendary Actions
+The dragon can take 3 legendary actions, choosing from the options below. Only one legendary action option can be used at a time and only at the end of another creature's turn. The dragon regains spent legendary actions at the start of its turn.
+Detect. The dragon makes a Wisdom (Perception) check.
+Tail Attack. The dragon makes a tail attack.
+Wing Attack (Costs 2 Actions). The dragon beats its wings. Each creature within 10 feet of the dragon must succeed on a DC 22 Dexterity saving throw or take 15 (2d6 + 8) bludgeoning damage and be knocked prone.`};
+const DEMO_LAIR={desc:'On initiative count 20 (losing initiative ties), the dragon takes a lair action. It can\'t use the same effect two rounds in a row.',
+  list:[{name:'Magma eruption',desc:'Magma erupts from a point on the ground the dragon can see within 120 feet. Each creature within 20 feet of it makes a DC 15 Dexterity saving throw, taking 21 (6d6) fire damage on a failure, or half as much on a success.'},
+   {name:'Tremor',desc:'A tremor shakes the lair in a 60-foot radius. Each creature other than the dragon on the ground there makes a DC 15 Dexterity saving throw or falls prone.'},
+   {name:'Volcanic gases',desc:'A 20-foot-radius cloud of volcanic gas fills a point within 120 feet. Each creature in it makes a DC 13 Constitution saving throw or is poisoned until the end of its next turn.'}]};
+/* three level-5 characters, built the way the character wizard builds them */
+const DEMO_PC=[
+ {name:'Brakk',cls:'Fighter',sub:'Champion',sp:'Orc',bg:'Soldier',assign:{str:0,con:1,dex:2,wis:3,cha:4,int:5},p2:'str',p1:'con',spells:[],
+  hp:31,money:{gp:84,sp:12,cp:30},items:[['Potion of Healing',2,'Heal 2d4 + 2 when you drink it.'],['Rope (50 feet)',1,''],['Whetstone',1,'']],wand:null},
+ {name:'Mira',cls:'Cleric',sub:'Life Domain',sp:'Dwarf',bg:'Acolyte',assign:{wis:0,con:1,str:2,cha:3,dex:4,int:5},p2:'wis',p1:'cha',
+  spells:['Guidance','Sacred Flame','Bless','Cure Wounds','Guiding Bolt','Healing Word','Spiritual Weapon','Spirit Guardians'],hp:null,money:{gp:42,sp:25},items:[['Potion of Healing',1,'Heal 2d4 + 2 when you drink it.'],['Holy Water (flask)',2,'']],wand:null,insp:true},
+ {name:'Tamsin',cls:'Wizard',sub:'Evoker',sp:'Human',bg:'Sage',assign:{int:0,con:1,dex:2,wis:3,cha:4,str:5},p2:'int',p1:'con',
+  spells:['Fire Bolt','Mage Hand','Light','Magic Missile','Shield','Misty Step','Fireball','Counterspell'],hp:null,money:{pp:2,gp:120,sp:4},items:[['Spell Scroll (Fly)',1,'Cast Fly once from it.']],wand:['Wand of Magic Missiles',7,3]}];
+function demoTpl(name){const keep=S;try{S=blankChar();try{libApplyDevice()}catch(e){}return (S.clsLib||[]).find(t=>String(t.name).toLowerCase()===name.toLowerCase())||null}finally{S=keep}}
+function demoKey(obj,name){const k=Object.keys(obj).find(x=>x.toLowerCase()===name.toLowerCase())||Object.keys(obj).find(x=>x.toLowerCase().includes(name.toLowerCase()));return k||''}
+function demoSpell(n){const k=Object.keys(SRD_BY).find(x=>SRD_BY[x]&&String(SRD_BY[x].n).toLowerCase()===n.toLowerCase());return k?'srd:'+k:''}
+function demoChar(d){const t=demoTpl(d.cls);if(!t)throw new Error('No '+d.cls+' class template in this sheet');const keepW=W;
+  try{W=wizNew();Object.assign(W,{rules:'2024',name:d.name,level:5,cls:t.id,sub:d.sub,sp:demoKey(SRD_SPECIES,d.sp),bg:demoKey(SRD_BG,d.bg),abilMode:'array',asiMode:'21',asiP2:d.p2,asiP1:d.p1,equipCls:'A',equipBg:'A',
+      skills:(t.skills||[]).slice(0,t.skN||2),spells:d.spells.map(demoSpell).filter(Boolean)});AB.forEach(a=>W.assign[a]=d.assign[a]);
+    const st=wizBuild();if(!st)throw new Error('Could not build '+d.name);
+    st.player='';st.money=Object.assign({cp:0,sp:0,ep:0,gp:0,pp:0},st.money||{},d.money);
+    d.items.forEach(([n,q,desc])=>st.items.push(Object.assign(newObj('item'),{name:n,qty:q,desc})));
+    if(d.wand)st.items.push(Object.assign(newObj('item'),{name:d.wand[0],qty:1,desc:'Spend 1 or more charges to cast Magic Missile. Regains 1d6 + 1 charges at dawn.',uses:{max:d.wand[1],per:'long',used:d.wand[2]}}));
+    if(d.hp)st.hp.cur=Math.min(+st.hp.max||d.hp,d.hp);if(d.insp)st.inspiration=true;
+    st.noteEntries=[{id:uid('n'),title:'Test character',cat:'general',body:'Made by “Make a test game”. Change anything you like.',pinned:false,updated:Date.now()}];
+    return st}finally{W=keepW}}
+/* the card and snapshot a character's own sheet would send */
+function demoCardOf(st){const keep=S;let snap,card;try{S=st;compute();snap=makeSnap({notes:false});card=syCard(snap)}finally{S=keep;try{compute()}catch(e){}}
+  card=JSON.parse(JSON.stringify(card));card.pic='';card.player=syMe();return {snap,card}}
+async function demoMons(){const have={};try{const s=await SY.F.get(rf('dmlib/mon'));const v=s.val()||{};for(const id in v){const n=String((v[id]||{}).n||'').toLowerCase();if(n&&!have[n])have[n]=id}}catch(e){}
+  const out={};for(const k in DEMO_MON){const m=monParse(DEMO_MON[k]),n=String(m.name).toLowerCase();if(k==='dragon')m.lair=JSON.parse(JSON.stringify(DEMO_LAIR));
+    if(have[n]){out[k]=have[n];continue}m.src='SRD 5.1';const x=await monPut(m);out[k]=x.id}
+  return out}
+async function demoMake(){if(!SY.user||!SY.F)throw new Error('Sign in first');const u=SY.user.uid;
+  const g=await syCreateGame('Test table · '+new Date().toLocaleDateString());const b=`games/${g}/`,p={},C={};
+  /* characters */
+  for(const d of DEMO_PC){const st=demoChar(d),c='c'+rnd(12),{snap,card}=demoCardOf(st);C[d.name]=c;
+    p[b+'sheets/'+c]={owner:u,data:JSON.stringify(syStrip(st)),rev:1,h:syHash(st),dev:devId(),by:u,bn:syMe(),at:ts()};
+    p[b+'cards/'+c]=Object.assign(card,{owner:u,at:ts()});p[b+'snaps/'+c]={owner:u,data:JSON.stringify(snap,(k,x)=>typeof x==='string'&&/^data:image\//.test(x)?'':x),at:ts()}}
+  const mon=await demoMons();
+  /* NPCs, quests, shops, notes */
+  const N={vex:mid('n'),mags:mid('n'),ilsa:mid('n'),kesh:mid('n'),tomas:mid('n')};
+  const npcs=[
+   {id:N.vex,name:'Captain Vex Harrow',role:'Harbourmaster',place:'Saltmarsh docks',faction:'Harbour Watch',att:'friendly',look:'Grey coat, salt-stained boots, a scar through one eyebrow.',voice:'Clipped, tired, polite.',wants:'Keep the docks quiet until the council meeting.',secret:'Takes coin from the Red Hand to look the other way.',known:'Runs the docks. Hired you to find the missing caravan.',shown:true},
+   {id:N.mags,name:'Old Mags',role:'Fishwife',place:'Saltmarsh docks',att:'neutral',look:'Tiny, loud, always gutting fish.',wants:'Her nephew back from the caves.',secret:'Saw the caravan wagons go into the sea caves at night.',known:'Sells fish on the pier. Told Mira, and only Mira, about wagons near the sea caves at night.',vis:[]},
+   {id:N.ilsa,name:'Sister Ilsa',role:'Priest of the Tide',place:'Temple of the Tide',faction:'Temple of the Tide',att:'friendly',look:'Blue robes, hands stained with ink.',wants:'Someone to look into the whispers under the temple.',known:'Keeps the temple records. Kind, but worried about something.',shown:true},
+   {id:N.kesh,name:'Kesh the Red',role:'Leader of the Red Hand',place:"Smugglers' caves",faction:'The Red Hand',att:'hostile',look:'Red-dyed gloves, a captain\'s coat that isn\'t hers.',wants:'The dragon\'s hoard, and the town in her pocket.',secret:'Bargained with the red dragon for safe passage.',known:'',shown:false},
+   {id:N.tomas,name:'Brother Tomas',role:'Shopkeeper',place:'Saltmarsh market',att:'friendly',look:'Round, cheerful, sells anything.',wants:'Rare things to sell.',known:'Runs Tomas\'s Curios in the market.',shown:true}];
+  const qid=[mid('q'),mid('q'),mid('q'),mid('q')];
+  const quests=[
+   {id:qid[0],title:'The missing caravan',status:'active',shared:true,giver:'Captain Vex Harrow',reward:'200 gp from the Harbour Watch',desc:'A merchant caravan vanished on the coast road two nights ago. Captain Vex wants it found before the council meets.',
+    steps:[{id:mid('s'),text:'Talk to the dockhands',done:true},{id:mid('s'),text:'Search the empty warehouse',done:false},{id:mid('s'),text:'Follow the wagon tracks',done:false},{id:mid('s'),text:'Find out who paid the Watch',done:false,hide:true}],
+    notes:'The caravan is in the sea caves. Vex knows more than he says.',npcs:[N.vex,N.mags],places:['Saltmarsh docks',"Smugglers' caves"]},
+   {id:qid[1],title:'Whispers under the temple',status:'active',shared:false,vis:[],giver:'Sister Ilsa',reward:'A blessing and a scroll',desc:'Sister Ilsa hears whispering from below the temple at night. She asked Tamsin, quietly, to look into it.',
+    steps:[{id:mid('s'),text:'Find the old crypt door',done:false}],npcs:[N.ilsa],places:['Temple of the Tide']},
+   {id:qid[2],title:'Clear the old lighthouse',status:'done',shared:true,giver:'Captain Vex Harrow',reward:'50 gp',desc:'Wolves had taken over the old lighthouse. Not any more.',steps:[{id:mid('s'),text:'Drive out the wolves',done:true}],npcs:[N.vex],places:['Old lighthouse']},
+   {id:qid[3],title:'The Red Hand',status:'active',shared:false,giver:'',reward:'',desc:'The smugglers behind everything. The players don\'t know about this yet.',notes:'Kesh plans to hand the town to the dragon. Reveal after the caves.',steps:[{id:mid('s'),text:'Find Kesh',done:false}],npcs:[N.kesh],places:["Smugglers' caves"]}];
+  const it=(name,price,stage,desc,extra)=>Object.assign({id:mid('i'),name,pic:'',price,stock:'',stage,blurb:'',info:desc,tpl:Object.assign(newObj('item'),{name,qty:1,desc}),lk:'',tn:'',sold:[]},extra||{});
+  const sh=[mid('h'),mid('h')];
+  const shops=[
+   {id:sh[0],name:'Tomas\'s Curios',keeper:'Brother Tomas',place:'Saltmarsh market',desc:'A cluttered stall that smells of incense and fish.',shown:true,auto:true,
+    items:[it('Potion of Healing',50,'full','Heal 2d4 + 2 when you drink it.',{stock:6}),it('Rope (50 feet)',1,'full','Hempen rope.'),it('Antitoxin',50,'full','Advantage on saves against poison for an hour.',{stock:3}),
+     it('Cloudy blue amulet',300,'teaser','An Amulet of Health. Your Constitution becomes 19.',{tn:'Cloudy blue amulet',blurb:'Hums when you hold it.'}),it('Bag of Holding',500,'hidden','Holds 500 pounds in a space of 64 cubic feet.')]},
+   {id:sh[1],name:'The Black Market',keeper:'Kesh the Red',place:"Smugglers' caves",desc:'Behind a loose plank in the fish warehouse. Only Brakk has been told the password.',shown:false,vis:[],auto:true,
+    items:[it('Stolen silk',25,'full','Fine silk from the missing caravan.',{stock:4}),it('Poison (vial)',100,'full','A creature hit must make a DC 10 Constitution save or take 2d4 poison damage.',{stock:2})]}];
+  const notes=[{id:mid('n'),title:'Saltmarsh docks',text:'Busy by day, empty by night. Vex\'s office overlooks the pier. The fish warehouse hides the Black Market.',at:Date.now()},
+   {id:mid('n'),title:"Smugglers' caves",text:'Sea caves north of town, only reachable at low tide. Goblins guard the mouth; the Red Hand keeps the caravan goods inside.',at:Date.now()},
+   {id:mid('n'),title:'Session plan',text:'1. Docks: Vex and Mags.\n2. Coast road ambush (wolves and a bandit captain).\n3. The caves.\n4. If they rush: the dragon.',at:Date.now()}];
+  /* who knows what: secrets for one character each */
+  npcs[1].vis=[C.Mira];quests[1].vis=[C.Tamsin];shops[1].vis=[C.Brakk];
+  const bst={};bst[mon.goblin]={on:true,p:Object.assign({},BS_NEW),alias:'',note:'',at:Date.now()};bst[mon.wolf]={on:true,p:Object.assign({},BS_NEW),alias:'',note:'',at:Date.now()};bst[mon.captain]={on:false,vis:[C.Brakk],p:Object.assign({},BS_NEW),alias:'',note:'Brakk fought one in the war.',at:Date.now()};
+  /* Tonight */
+  const tonight={pins:[{k:'quest',id:qid[0]},{k:'npc',id:N.vex},{k:'npc',id:N.mags},{k:'shop',id:sh[0]},{k:'mon',id:mon.captain}],
+   enc:[{id:mid('e'),name:'Ambush on the coast road',rows:[{m:mon.wolf,n:3,g:true},{m:mon.captain,n:1,g:false}],party:true,lair:false,ra:'Howls answer each other in the dunes. Then the wolves come, and behind them a figure in a stolen captain\'s coat.',ran:0,sent:'',sat:0},
+    {id:mid('e'),name:'Mouth of the sea caves',rows:[{m:mon.goblin,n:4,g:true},{m:mon.captain,n:1,g:false}],party:true,lair:false,ra:'',ran:0,sent:'',sat:0},
+    {id:mid('e'),name:'The dragon\'s lair',rows:[{m:mon.dragon,n:1,g:false}],party:true,lair:true,ra:'The cave opens into a cavern of black glass and red light. Something enormous breathes in the dark.',ran:0,sent:'',sat:0}],
+   ra:[{id:mid('r'),t:'Arriving in Saltmarsh',x:'Gulls scream over a harbour full of patched sails. The town smells of salt, tar and fish. On the pier, a man in a grey coat is waiting for you.',sent:'',sat:0},
+    {id:mid('r'),t:'The fish warehouse',x:'Empty crates, wet floors, and a single clean plank in the far wall.',sent:'',sat:0}],
+   ho:[{id:mid('d'),t:'A torn map',k:'note',x:'Half a map of the coast. An X near the sea caves, and the words “low tide only”.',p:'',u:'',fn:''}],
+   note:'Start at the docks. If they skip Mags, the caves are harder to find.'};
+  const dm=(k,v)=>{p[b+'dm/'+k]={d:JSON.stringify(v),at:ts()}};
+  dm('npcs',npcs);dm('quests',quests);dm('shops',shops);dm('notes',notes);dm('bst',bst);dm('tonight',tonight);
+  await SY.F.update(rf(),p);return {g,C}}
+/* after the DM screen has the data: publish what players can see (and each one's secrets) */
+function demoPublish(g,tries){const D=SY.dm;if(!D||D.g!==g)return;if(!(D.quests||[]).length||!(D.npcs||[]).length||!(D.shops||[]).length||!Object.keys(D.cards||{}).length){if((tries||0)<40)setTimeout(()=>demoPublish(g,(tries||0)+1),500);return}
+  try{questPub();npcPub();shopPub();bstPub();D.privS=null;privPush()}catch(e){console.warn('demo publish',e)}}
+function act59(el){const a=el.dataset.act;if(a!=='demoGo')return false;if(!SY.adminReal)return true;if(!armed(el))return true;
+  syBusy(demoMake().then(({g})=>{syToast('Test game ready','3 characters, NPCs, quests, shops and a Tonight page');try{closeModal()}catch(e){}dmOpen(g);setTimeout(()=>demoPublish(g),800)}),'Making the test game');return true}
 /* ---------- v26 screens ---------- */
 /* stop edits of locked library entries before the editor opens */
 function lkTarget(el){const a=el.dataset.act,d=el.dataset;
@@ -10982,7 +11184,7 @@ function syOnlineHTML(inPanel){
   return `<section class="st-sec sy-sec">${head}<div class="sy-me">Signed in as <b>${esc(SY.user.name)}</b>${SY.user.email?' · '+esc(SY.user.email):''} <button class="btn sm ghost" data-act="sySwitch">Switch account</button><button class="btn sm ghost" data-act="syOut">Sign out</button>${SY.admin?' <button class="btn sm" data-act="adminOpen" title="You are an admin: every game, read-only">🛠 All games (admin)</button>':''}${SY.adminReal?'<button class="btn" data-act="admAcc">👥 Accounts</button>':''}</div>
   ${!SY.meLoaded?'<p class="hint">Loading your games…</p>':gs.length?`<div class="gm-l">${gs.map(card).join('')}</div>`:'<p class="hint">You are not in any game yet.</p>'}
   <div class="sy-forms"><div class="sy-f"><label>Join a game</label><div class="chips"><input id="syCode" data-sy="code" value="${esc(SY.form.code||SY.join||'')}" placeholder="Code from your DM" maxlength="12" autocomplete="off"><button class="btn primary" data-act="syJoin">Join</button></div></div>
-  <div class="sy-f"><label>Start a game as DM</label><div class="chips"><input id="syGName" data-sy="gname" value="${esc(SY.form.gname||'')}" placeholder="Game name, e.g. Curse of Strahd" maxlength="80"><button class="btn" data-act="syNew">Start</button></div></div>
+  <div class="sy-f"><label>Start a game as DM</label><div class="chips"><input id="syGName" data-sy="gname" value="${esc(SY.form.gname||'')}" placeholder="Game name, e.g. Curse of Strahd" maxlength="80"><button class="btn" data-act="syNew">Start</button></div></div>${SY.adminReal?`<div class="sy-f"><label>Test game (admins)</label><div class="chips"><button class="btn" data-act="demoGo" title="A new game you DM, with 3 level-5 characters you own, NPCs, quests, shops, notes, a bestiary and a Tonight page">🧪 Make a test game, filled in</button></div><p class="hint">Makes a new game with three level-5 characters, NPCs, quests, shops, notes, secrets and a Tonight page. Its SRD monsters go into the shared monster list (skipped if one with the same name is there). When you're done, delete it with its Delete button in your games list here.</p></div>`:''}
   ${syOwnG()?'':'<div class="sy-f"><label>No DM? Keep your characters online anyway</label><div class="chips"><button class="btn" data-act="syOwn">Make my own table</button></div></div>'}</div>
   <p class="hint">${SY_PRIV}</p></section>`}
 function syGamesPanel(){return `<div class="mbox wide"><h2>Online games</h2>${syOnlineHTML(true)||'<p>Online games are not set up.</p>'}<div class="mfoot"><button class="btn ghost" data-act="syCfgOpen">Online setup</button><button class="btn primary" data-ma="cancel">Done</button></div></div>`}
@@ -11360,7 +11562,7 @@ function rDM(){const D=SY.dm;document.title='DM screen';
   const cnt={npcs:(D.npcs||[]).length,quests:(D.quests||[]).filter(q=>q.status==='active').length,party:dmCardsList().length};
   return `<div class="dm-page dm2" style="--dmz:${+u.zoom||1}"><header class="dm-top"><div class="dm-id"><div class="hint">DM screen${D.ro?' · <span class="tag">admin view · read-only</span>':''}</div>
     <h1>${esc(m.name||'Game')}</h1>${cc?`<button class="dm-nowc ${crun?'run':''}" data-act="dmGo" data-v="home" title="${crun?'The game clock is running':'In-game date and time'}">${crun?'<i class="clk-dot"></i>':'🕰'} <span data-clk="dfull">${esc(calText(cc,Math.floor(ct)))}</span>${cw&&cw.k?' <span class="dm-nowx">'+esc(wxText(cw,!cst.day))+'</span>':''}</button>`:''}${mine.length>1&&!D.ro?`<select class="dm-sw" data-dmchg="game" aria-label="Switch game">${mine.map(([g,x])=>`<option value="${g}" ${g===D.g?'selected':''}>${esc(x.name||'Game')}</option>`).join('')}</select>`:''}</div>
-    <div class="chips">${D.ro?'':'<button class="btn" data-act="annOpen" title="One line that pops up on every player\'s screen">📣 Message everyone</button><button class="btn" data-act="prOpen" title="Roll something everyone sees, with a title">🎲 Public roll</button>'}<button class="btn" data-act="ksOpen" title="Find a monster, NPC, quest, shop, handout or library entry (Ctrl+K)">🔎 Search</button><button class="btn ghost" data-act="dmClose">Leave DM screen</button></div></header>
+    ${dmKsBar()}<div class="chips">${D.ro?'':'<button class="btn" data-act="annOpen" title="One line that pops up on every player\'s screen">📣 Message everyone</button><button class="btn" data-act="prOpen" title="Roll something everyone sees, with a title">🎲 Public roll</button>'}<button class="btn ghost" data-act="dmClose">Leave DM screen</button></div></header>
   ${dmNavHTML()}${dmLiveHTML()}
   <div class="dm-dice"><div class="seg">${[['dis','Disadvantage'],['normal','Normal'],['adv','Advantage']].map(([v,l])=>`<button class="${(D.mode||'normal')===v?'on':''}" data-act="dmMode" data-v="${v}">${l}</button>`).join('')}</div>
     <input id="dmExpr" placeholder="Roll anything: 1d20+5, 8d6, 4d6kh3" value="${esc(D.expr||'')}" aria-label="Dice to roll"><button class="btn sm" data-act="dmRollFree">Roll</button>${rfBtn()}
