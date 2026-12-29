@@ -1851,7 +1851,6 @@ html.sky-full #sky .sk-scrim{opacity:.2}
 @media (prefers-reduced-motion:reduce){#sky,#sky *{animation:none!important;transition:none!important}}
 @media print{#sky{display:none!important}html.sky body{background:#fff!important}}
 /* things that sit straight on the page stay readable over the sky */
-html.sky .dm2 .dm-tabs,html.sky .dm2 .dm-dice{background:color-mix(in srgb,var(--bg) 90%,transparent)}
 
 /* ---------- v37: the DM screen, refined ---------- */
 .dm2{zoom:var(--dmz,1)}
@@ -2033,7 +2032,7 @@ html.sky .m-nav{background:color-mix(in srgb,var(--panel) 88%,transparent);borde
 #sky .sk-ov{left:0;right:0;top:0;height:62%;opacity:var(--ov-o,0);transition:opacity 2s;background:linear-gradient(180deg,var(--cl-c) 0%,color-mix(in srgb,var(--cl-c) 70%,transparent) 38%,transparent 100%)}
 #sky[data-scn=cave] .sk-ov{display:none}
 /* v42: every block that sat straight on the sky gets the page color behind it (spread a little past its edges, so nothing moves) */
-html.sky :is(.wz-top,.wz-body,.wz-foot,.st-hero,.st-sec,.st-meter,.st-page>.hint,.dm-top,.dm-plist,.dm-cb,.mon-side,.ho-wrap,.dm-lib,.dn-wrap,.n-head,.legal){
+html.sky :is(.wz-top,.wz-body,.wz-foot,.st-hero,.st-sec,.st-meter,.st-page>.hint,.n-head,.legal){
   background:color-mix(in srgb,var(--bg) 84%,transparent);box-shadow:0 0 0 10px color-mix(in srgb,var(--bg) 84%,transparent);border-radius:12px}
 html.sky .mon-empty{background:color-mix(in srgb,var(--panel) 88%,transparent)}
 /* v44: database storage meter in the admin panel */
@@ -2331,6 +2330,102 @@ button.lnk{background:none;border:0;padding:0;color:var(--accent);text-decoratio
 .dm-ks-l{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:60;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.3);padding:6px;max-height:min(60vh,480px);overflow:auto;display:flex;flex-direction:column;gap:2px}
 .dm-ks-l[hidden]{display:none}.dm-ks-l>.hint{padding:6px 10px}.dm-ks-h{border-top:1px dashed var(--line);margin-top:4px;font-size:11px}
 @media (max-width:900px){.dm2 .dm-top{grid-template-columns:minmax(0,1fr) auto}.dm2 .dm-top>.dm-ks{grid-column:1/-1;grid-row:2}}
+/* v64: the player's search button */
+.n-ks{font-size:15px;padding:6px 10px;line-height:1}
+.ps-box #psQ{width:100%;font-size:16px;padding:10px 12px}
+.qu.hl{outline:2px solid var(--accent);outline-offset:2px}
+/* ===== v65 (from the v63 look review): one set of sizes for the DM screen =====
+   Controls 30px (header 36px), corners 8px (panels 12px, pills round), text 12 / 13 / 14 / 16 / 20 / 28, gaps 6 / 10 / 14.
+   .dm2 is written twice so these win over older single rules without !important. */
+.dm2{--ch:30px;--chl:36px;--r:8px;--rp:12px;--g1:6px;--g2:10px;--g3:14px}
+.dm2.dm2 :is(.btn,.chip,.np-eye):not(.sm-in){min-height:var(--ch);border-radius:var(--r);font-size:13px}
+.dm2.dm2 :is(.btn,.btn.sm,.btn.xs){padding:0 10px}
+.dm2.dm2 button.chip,.dm2.dm2 .chips>.chip{padding:0 10px}
+.dm2.dm2 .btn.sm{min-width:var(--ch)}
+.dm2.dm2 .seg{min-height:var(--ch);border-radius:var(--r);align-items:stretch}
+.dm2.dm2 .seg button{padding:0 10px;font-size:13px}
+.dm2.dm2 :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select){height:var(--ch);border-radius:var(--r);font-size:13px;padding:0 8px;box-sizing:border-box}
+.dm2.dm2 textarea{border-radius:var(--r);font-size:13px;padding:8px}
+.dm2.dm2 .chips{gap:var(--g1);align-items:center}
+.dm2.dm2 .hint{font-size:12px;line-height:1.45}
+.dm2.dm2 .tag{font-size:11px;letter-spacing:.03em}
+.dm2.dm2 :is(.dm-rk,.dmh-ac,.dm-st,.dm-coins) small{font-size:11px;letter-spacing:0}
+
+/* the frame: name, dice, tabs and sub-tabs are one block, as wide as everything under it */
+.dm2.dm2 .dm-top{margin:0;padding:14px;background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:var(--rp) var(--rp) 0 0;box-shadow:none}
+.dm2.dm2 .dm-top h1{font-size:28px;margin:0}
+.dm2.dm2 .dm-id{flex-flow:row wrap;align-items:center;gap:4px 8px}.dm2.dm2 .dm-id>:is(.hint,h1){flex:0 0 100%}.dm2.dm2 .dm-id>.dm-sw{flex:0 1 200px;min-width:120px;width:auto}
+.dm2.dm2 .dm-id>.dm-nowc{min-height:var(--ch);border-radius:var(--r);padding:0 10px}
+.dm2.dm2 .dm-top .chips{margin:0}
+.dm2.dm2 .dm-top>.chips .btn{min-height:var(--chl);padding:0 12px;border-radius:var(--r)}
+.dm2.dm2 .dm-top .dm-ks input{height:var(--chl)}
+.dm2.dm2 .dm-dice{margin:0;padding:8px 14px;gap:8px;background:var(--panel);border:1px solid var(--line);border-width:1px 1px 0;border-radius:0}
+.dm2.dm2 .dm-dice::before{margin:0}
+.dm2.dm2 .dm-tabs{margin:0 0 var(--g3);padding:0 6px;background:var(--panel);border:1px solid var(--line);border-radius:0 0 var(--rp) var(--rp)}
+.dm2.dm2 .dm-tabs:has(+.dm-sub){margin:0;border-radius:0}
+.dm2.dm2 .dm-sub{margin:0 0 var(--g3);padding:8px 14px;background:color-mix(in srgb,var(--panel2) 55%,var(--panel));border:1px solid var(--line);border-top:0;border-radius:0 0 var(--rp) var(--rp)}
+.dm2.dm2 .dm-sub .chip:not(.on){background:none;border-color:transparent}
+.dm2.dm2 .dm-sub .chip:not(.on):hover{background:var(--panel2)}
+.dm2.dm2 .dm-sub .dm-gap{flex:1}
+.dm2.dm2 .dm-live{margin:0 0 var(--g3);border-radius:var(--rp)}
+
+/* panels: same edge, corner and padding everywhere, no halo sticking out over the scenery */
+.dm2.dm2 :is(.dm-plist,.mon-side,.dm-cb,.dn-wrap,.ho-wrap,.dm-lib,.dm-acc,.dm-libtop){background:var(--panel);border:1px solid var(--line);border-radius:var(--rp);padding:14px;box-shadow:none;box-sizing:border-box}
+.dm2.dm2 :is(.dmh-card,.dmh-now,.dm-card,.dm-quick,.tm-now,.mon-empty,.dm-sum){border-radius:var(--rp);padding:14px}
+.dm2.dm2 :is(.dm-row,.mon-li,.dn-li,.dmh-pc,.dmh-q,.cb-row,.np-eye){border-radius:10px}
+.dm2.dm2 :is(.dm-party,.mon-wrap,.np-wrap,.dn-wrap,.dmh-two,.dmh-four,.tn,.cb-split){gap:var(--g3)}
+.dm2.dm2 :is(.dm-row,.mon-li,.dn-li){background:color-mix(in srgb,var(--panel2) 60%,var(--panel))}
+.dm2.dm2 .mon-side{top:58px}.dm2.dm2 .mon-side>.seg{align-self:flex-start}
+.dm2.dm2 .dm-bar{margin:0 0 10px;gap:8px;align-items:center}
+.dm2.dm2 :is(.dmh-card>header h3,.dm-quick h3){font-size:16px}
+.dm2.dm2 .mon-empty h2,.dm2.dm2 .dm-sum h2{font-size:20px;margin:0 0 8px}
+.dm2.dm2 .dmh{display:grid;gap:var(--g3)}.dm2.dm2 .dmh>*{margin:0}
+.dm2.dm2 .dm-pdet{display:grid;gap:var(--g3)}.dm2.dm2 .dm-pdet>*,.dm2.dm2 .cb-side>*{margin:0}
+.dm2.dm2 .dm-pdet>.dm-backl{justify-self:start;min-height:var(--ch);padding:0 10px;align-items:center}
+
+/* side by side means same height */
+.dm2.dm2 :is(.dmh-two,.dmh-four,.tn){align-items:stretch}
+.dm2.dm2 .dmh-tonight .tn-ov{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:6px 28px}
+.dm2.dm2 .dmh-tonight .tn-ovi{display:flex;align-items:center;gap:8px;min-width:0}
+.dm2.dm2 .dmh-tonight .tn-ovi b{white-space:nowrap}
+.dm2.dm2 .dmh-tonight .tn-ovi small{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dm2.dm2 .dmh-tonight .tn-ovi .btn{margin-left:auto}
+
+/* the library's title block is one panel, not a box in a box */
+.dm2.dm2 .dm-libtop{margin-bottom:var(--g3)}.dm2.dm2 .dm-libtop .dm-lib{border:0;padding:0;background:none}.dm2.dm2 .dm-libtop :is(h1,h2){margin:0 0 4px;font-size:20px}.dm2.dm2 .dm-libtop .dm-bar{margin:0}
+/* "+ New" once: the big one only while the list is empty */
+.dm2.dm2 .mon-side:has(.mon-li)~* .mon-empty>.btn.primary{display:none}
+
+/* columns that line up */
+.dm2.dm2 .dm-plist .dm-rn small{white-space:normal}
+.dm2.dm2 .np-eye{width:38px;padding:0;flex:none}
+.dm2.dm2 .qu-step{align-items:center}
+.dm2.dm2 .cb-dmg{align-items:center;justify-self:end}
+.dm2.dm2 :is(input[type=checkbox],input[type=radio]){vertical-align:middle;margin-top:0;margin-bottom:0}
+.dm2.dm2 .clk-cu{align-items:center}
+/* text boxes share the row in place of cutting off what's in them */
+.dm2.dm2 .np-ed .me-g{display:flex;flex-wrap:wrap}.dm2.dm2 .np-ed .me-g>.fl{flex:1 1 130px;min-width:0}.dm2.dm2 .np-ed .me-g>:is(.wide,:not(.fl):not(datalist)){flex:1 0 100%}
+.dm2.dm2 .chip.on :is(.muted,small){color:inherit;opacity:.85}
+@media(min-width:1101px){.dm2.dm2 .dm-party{grid-template-columns:minmax(380px,440px) minmax(0,1fr)}
+  .dm2.dm2 .dm-plist .dm-row{grid-template-columns:40px minmax(0,1fr) 92px 34px 62px auto}
+  .dm2.dm2 .dm-top{grid-template-columns:minmax(0,1fr) minmax(220px,440px) auto}.dm2.dm2 .dm-top>.chips{flex-wrap:nowrap}
+  /* the Time tab uses the whole width */
+  .dm2.dm2 .tm-wrap{display:block;max-width:none;columns:2;column-gap:var(--g3)}
+  .dm2.dm2 .tm-wrap>*{break-inside:avoid;margin:0 0 var(--g3)}}
+@media(max-width:760px){.dm2.dm2 .dm-top{padding:10px;grid-template-columns:minmax(0,1fr)}.dm2.dm2 .dm-top>*{grid-column:1!important;grid-row:auto!important;justify-self:stretch!important}.dm2.dm2 .dm-top>.chips{justify-content:flex-start}.dm2.dm2 .dm-top h1{font-size:22px}
+  .dm2.dm2 :is(.dm-party,.mon-wrap,.np-wrap,.dn-wrap){grid-template-columns:minmax(0,1fr)}.dm2.dm2 .dm-bar{flex-wrap:wrap}.dm2.dm2 .dm-dice{padding:8px 10px}.dm2.dm2 .dm-sub{padding:8px 10px}
+  .dm2.dm2 :is(.dm-plist,.mon-side,.dm-cb,.dn-wrap,.ho-wrap,.dm-lib,.dm-acc){padding:10px}}
+@media(pointer:coarse){.dm2{--ch:40px;--chl:40px}}
+
+/* the character sheet: the box and the buttons beside it are the same height */
+.hprow>.btn.sm{min-height:30px}
+:root:is([data-skin=modern],[data-skin=classic2]) .n-hp-ctl :is(input,.btn){height:37px;box-sizing:border-box}
+/* v65: on narrow screens, card headers and list rows wrap instead of pushing the page sideways */
+.dm2.dm2 .dmh-card>header{flex-wrap:wrap;row-gap:var(--g1)}
+.dm2.dm2 .dmh-r{min-width:0}.dm2.dm2 .dmh-n{min-width:0;overflow-wrap:anywhere}
+@media(max-width:760px){.dm2.dm2 .dmh-card>header>h3{flex:1 0 100%}.dm2.dm2 .dmh-r{flex-wrap:wrap}}
+/* v65: on wide screens the search bar sits in the true middle of the header */
+@media(min-width:1400px){.dm2.dm2 .dm-top{grid-template-columns:minmax(0,1fr) minmax(220px,440px) minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -3073,7 +3168,7 @@ const FSTYLE_LV={fighter:1,paladin:2,ranger:2};
 
 /* ---------- state ---------- */
 let S=null,C={},saveT=null;
-const BUILD='v63';
+const BUILD='v65';
 /* objects keyed by ids or dice: take the saved one as it is, never fill it in from the defaults */
 const MAPS=new Set(['skillProf','hitReady','fight','ui.bag','ui.craftN','ui.miVar','ui.open','ui.mif','ui.spf','slots.used','slots.ov']);
 function mergeDefaults(d,s,p){
@@ -4502,7 +4597,7 @@ setInterval(()=>{const p=SY.pendIn;if(!p||M&&M.kind)return;SY.pendIn=null;const 
 /* ----- what changed, in words (for the note the player gets) ----- */
 const CHL={name:'Name',classLine:'Class',race:'Species',background:'Background',player:'Player',level:'Level',speed:'Speed',inspiration:'Inspiration',
   defenses:'Resistances & immunities',acOverride:'AC (set by hand)',profOverride:'Proficiency bonus (set by hand)',quiverCap:'Quiver size',conc:'Concentration',
-  concDC:'Concentration DC',concQ:'Concentration checks',xp:'XP',lvlReady:'Level-up prompt (to level)',calT:'In-game time seen',nextAdv:'Next roll',portrait:'Picture',saveProf:'Saving throw proficiencies',skillProf:'Skill proficiencies',prof:'Proficiencies & languages',
+  concDC:'Concentration DC',concQ:'Concentration checks',xp:'XP',xpOn:'XP shown on the sheet',lvlReady:'Level-up prompt (to level)',calT:'In-game time seen',nextAdv:'Next roll',portrait:'Picture',saveProf:'Saving throw proficiencies',skillProf:'Skill proficiencies',prof:'Proficiencies & languages',
   pro:'Armor & weapon training',death:'Death saves',turn:'Action / bonus action / reaction',craft:'Crafting',slots:'Spell slots',rules:'Rules edition',hitDice:'Hit dice',timers:'Timers'};
 const CHA={items:['item','qty'],attacks:['attack'],ammo:['ammo','qty'],features:['feature'],spells:['spell'],conditions:['condition'],pools:['resource'],classes:['class'],
   companions:['companion','hp'],noteEntries:['note'],customSkills:['custom skill'],recipes:['recipe']};
@@ -6259,7 +6354,7 @@ function nHeader(){
   <div class="n-idt"><div class="n-nrow"><input class="n-name" data-path="name" value="${esc(S.name)}" style="--w:${Math.max(4,(S.name||'').length+1)}" aria-label="Name">${NEWSKIN()?inspChip():''}</div>
   <div class="n-sub">${inp('classLine')}<i>·</i>${inp('race')}<i>·</i>${inp('background')}<span class="n-lv">Level ${lvlField(48)}</span>${c2?`<span class="n-pl">Player ${inp('player')}</span>`:''}</div></div></div>
   <div class="n-acts">${modeSeg()}${battleBtn()}${S.battle.on?'':'<button class="btn" data-act="newTurn" title="Resets action, bonus action, reaction and once-per-turn riders">New turn</button>'}<button class="btn" data-act="shortRest">Short rest</button><button class="btn" data-act="longRest">Long rest</button></div>
-  <div class="n-tools">${syChip()}${moreMenu()}</div></header>`;
+  <div class="n-tools"><button class="btn n-ks" data-act="psOpen" title="Search your sheet, library and table (Ctrl+K)" aria-label="Search">🔎</button>${syChip()}${moreMenu()}</div></header>`;
 }
 function hpPct(){const cur=+S.hp.cur||0,mx=C.hpMax||1;return Math.max(0,Math.min(100,cur/mx*100))}
 function hpCol(p){return p>50?'var(--good)':p>25?'var(--accent2)':'var(--bad)'}
@@ -8486,7 +8581,7 @@ function atkGrant(f){if(!grantsAtk(f))return false;S.turn.paidAtk=paidAtkLeft()+
 /* ---------- v49: "new version" notice, class numbers that grow on level up, timed buffs, the DM's session recap ---------- */
 
 /* ===== what's new (old versions read this block from the new page, so keep it plain JSON) ===== */
-const WHATSNEW=/*WHATSNEW:*/{"v": "v63", "items": ["Admins: “🧪 Make a test game, filled in” (in the Online section, under Start a game) makes a new game you DM with three level-5 characters (Brakk the fighter, Mira the cleric, Tamsin the wizard), five NPCs, four quests, two shops, notes, a bestiary, a secret for each character and a ready Tonight page with three encounters."]};
+const WHATSNEW=/*WHATSNEW:*/{"v": "v65", "items": ["DM screen: one set of sizes everywhere. Buttons, boxes and switches are all the same height (bigger on touch screens), with the same corners, text sizes and gaps, so things side by side line up.", "The dice bar now sits above the tabs. The name, dice, tabs and sub-tabs form one block, and pages start right under it.", "Sub-tab rows: pages on the left, buttons that open a window (Currencies, Account, Player changes…) on the right.", "Fixes: Inspiration showed twice on party rows; “AC” no longer wraps in the Party list; a selected Library filter's number is readable; empty lists show one “+ New”, not two; the player's note says “XP shown on the sheet”, not a field name.", "Players: the hit point box and the Heal and Damage buttons next to it are now the same height."]};
 const VER_KEY='dnd-seenBuild';
 var VER={tag:null,newB:'',news:null,hid:'',busy:false};
 function verNum(b){const m=String(b||'').match(/v(\d+)/);return m?+m[1]:0}
@@ -8684,7 +8779,7 @@ function accExempt(a){return /^lu/.test(a||'')||a==='levelUp'||/^imp/.test(a||''
 const _act0_51=act0;
 act0=function(el){const d=(el&&el.dataset)||{},a=d.act;
   if(VIEW==='sheet'&&S&&a&&!accExempt(a)){const k=accActSec(el);if(k){accToast(k);return true}}
-  if(a&&(act51(el)||act52(el)||act53(el)||act54(el)||act55(el)||act56(el)||act57(el)||act58(el)||act59(el)))return true;
+  if(a&&(act51(el)||act52(el)||act53(el)||act54(el)||act55(el)||act56(el)||act57(el)||act58(el)||act59(el)||act60(el)))return true;
   if(VIEW!=='sheet'||!S||accExempt(a)||!accList().length||accOwners(el).length)return _act0_51.apply(this,arguments);
   try{lvlCheck()}catch(e){}
   const snap=accSnap(),S0=S,A0=ACTIVE;const r=_act0_51.apply(this,arguments);
@@ -9800,6 +9895,56 @@ function demoPublish(g,tries){const D=SY.dm;if(!D||D.g!==g)return;if(!(D.quests|
   try{questPub();npcPub();shopPub();bstPub();D.privS=null;privPush()}catch(e){console.warn('demo publish',e)}}
 function act59(el){const a=el.dataset.act;if(a!=='demoGo')return false;if(!SY.adminReal)return true;if(!armed(el))return true;
   syBusy(demoMake().then(({g})=>{syToast('Test game ready','3 characters, NPCs, quests, shops and a Tonight page');try{closeModal()}catch(e){}dmOpen(g);setTimeout(()=>demoPublish(g),800)}),'Making the test game');return true}
+/* ===== v64: search on the player side. A 🔎 button in the sheet's header (and Ctrl+K) opens a search window over
+   your own sheet, your rules library and what your table shares with you (quests, people, shops, creatures, handouts) ===== */
+const PS={q:'',i:0,list:[]};
+function psIndex(){const L=[];if(!S)return L;const add=(t,s,ic,go)=>{if(t!=null&&String(t).trim())L.push({t:String(t).trim(),s,ic,go})};
+  (S.items||[]).forEach(i=>i&&add(i.name,(i.special?'Special gear':'Inventory')+(parseInt(i.qty)>1?' · ×'+parseInt(i.qty):'')+(i.equipped?' · worn':''),i.special?'💎':'🎒',['tab',i.special?'gear':'inventory',i.id]));
+  (S.attacks||[]).forEach(a=>a&&add(a.name,'Attack','⚔',['tab','actions',a.id]));
+  (S.spells||[]).forEach(e=>{if(!e)return;let sp=null;try{sp=spellData(e)}catch(x){}if(sp)add(sp.n,'Spell · '+(+sp.l?ORD[+sp.l]+' level':'cantrip'),'✨',['spell','powers',e.id])});
+  (S.features||[]).forEach(f=>f&&add(f.name,(f.pw&&f.pw.on?'Power':'Feature')+(f.source?' · '+f.source:''),'⭐',['tab',f.pw&&f.pw.on?'powers':'features',f.id]));
+  (S.classes||[]).forEach(c=>c&&add(c.name,'Class · level '+(c.level||1)+(c.sub?' · '+c.sub:''),'🎓',['tab','classes',c.id]));
+  (S.companions||[]).forEach(c=>c&&add(c.name,'Companion','🐾',['tab','comps',c.id]));
+  (S.recipes||[]).forEach(r=>r&&add(r.name,'Recipe','⚗',['tab','craft',r.id]));
+  (S.noteEntries||[]).forEach(n=>n&&add(n.title||'Untitled note','Note'+(n.cat?' · '+n.cat:''),'🗒',['tab','notes',n.id]));
+  SKILLS.forEach(([id,n,ab])=>add(n,'Skill · '+String(ab).toUpperCase(),'🎯',['skill','',id]));
+  [['condLib','cond','Condition'],['itemLib','items','Item'],['featLib','feats','Feat'],['spellLib','spells','Spell'],['weapLib','weap','Weapon or armor'],['diceLib','dice','Dice']].forEach(([k,tab,lab])=>(S[k]||[]).forEach(x=>{if(x&&(x.name||x.n)&&!x.hid)add(x.name||x.n,'Rules library · '+lab+(x.cat?' · '+x.cat:''),'📚',['lib',tab,x.id])}));
+  const T=SY.tb,P=(T&&T.pub)||{},J=k=>{try{const v=JSON.parse((P[k]||{}).d||'[]');return Array.isArray(v)?v:[]}catch(e){return []}};
+  if(T&&T.g){J('quests').forEach(q=>add(q.title||'Quest','Quest · '+(q.status||'')+(q.sec?' · 🔒 secret':''),'📜',['tb','tbQuests',q.id]));
+    J('npcs').forEach(n=>add(n.name,'Person'+(n.role?' · '+n.role:'')+(n.place?' · '+n.place:'')+(n.sec?' · 🔒 secret':''),'🧑',['tb','tbNpcs',n.id]));
+    J('shops').forEach(s=>add(s.name,'Shop'+(s.keeper?' · '+s.keeper:'')+(s.sec?' · 🔒 secret':''),'🏪',['tb','tbShops',s.id]));
+    J('beasts').forEach(b=>add(b.name,'Creature'+(b.type?' · '+b.type:'')+(b.sec?' · 🔒 secret':''),'🐉',['tb','tbBeasts',b.id]));
+    Object.entries(T.hand||{}).forEach(([h,x])=>x&&add(x.t,'Handout','📄',['tb','tbHand',h]))}
+  return L}
+function psFind(q){const n=ksNorm(q).trim();if(!n)return [];const out=[];psIndex().forEach(x=>{const a=ksNorm(x.t),b=ksNorm(x.s);let sc=a===n?0:a.startsWith(n)?1:a.split(/\s+/).some(w=>w.startsWith(n))?2:a.includes(n)?3:b.includes(n)?5:-1;if(sc>=0)out.push([sc+(x.go[0]==='lib'?0.5:0),x])});
+  const seen=new Set();return out.sort((p,q2)=>p[0]-q2[0]||p[1].t.localeCompare(q2[1].t)).map(p=>p[1]).filter(x=>{const k=x.go.join('|')+x.t;if(seen.has(k))return false;seen.add(k);return true}).slice(0,40)}
+function psRows(){return PS.list.length?PS.list.map((x,i)=>`<button class="ks-r ${i===PS.i?'on':''}" data-act="psGo" data-i="${i}"><span class="ks-ic">${x.ic}</span><span class="ks-t"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span></button>`).join('')
+  :`<p class="hint">${PS.q?'Nothing found.':'Your items, spells, attacks, features, skills, notes, your rules library'+(SY.tb&&SY.tb.g?', and the quests, people, shops, creatures and handouts your table shares with you':'')+'.'}</p>`}
+function psHTML(){return `<div class="mbox ks-box ps-box"><input id="psQ" value="${esc(PS.q)}" placeholder="Search your sheet…" autocomplete="off" spellcheck="false" aria-label="Search"><div class="ks-l" id="psL">${psRows()}</div><div class="mfoot"><span class="hint">↑ ↓ to move · Enter to open · Esc to close</span><button class="btn ghost" data-ma="cancel">Close</button></div></div>`}
+function psOpen(){if(VIEW!=='sheet'||!S)return;PS.q='';PS.i=0;PS.list=[];openPanel('ps',psHTML());setTimeout(()=>{const i=$('#psQ');if(i)i.focus()},30)}
+function psDraw(){const l=$('#psL');if(!l)return;l.innerHTML=psRows();const on=l.querySelector('.ks-r.on');if(on)on.scrollIntoView({block:'nearest'})}
+/* show a tab in whichever layout the sheet uses */
+function psTab(k){if(S.ui.skin==='modern')S.ui.mtab=k==='actions'?'combat':k;else S.ui.tab=k}
+function psHit(sels){setTimeout(()=>{let el=null;for(const s of sels){el=document.querySelector(s);if(el)break}if(!el)return;
+  const box=el.closest('tr,li,.sp-row,.row,.pw,.sk-row,.skill,.it-row,.f-row,.feat,.lib-c,.lib-i,.cmp,.rc,.note,details,.qu,.np-c,.sh-card,.card')||el;
+  box.scrollIntoView({block:'center'});box.classList.add('ks-hit');setTimeout(()=>box.classList.remove('ks-hit'),2400)},90)}
+function psGo(i){const x=PS.list[i];if(!x||!S)return;closeModal();const [k,a,id]=x.go,E=v=>CSS.escape(String(v));
+  if(k==='tab'){psTab(a);render();psHit([`#app [data-id="${E(id)}"]`,`#app [data-v="${E(id)}"]`])}
+  else if(k==='spell'){S.ui.spOpen='m'+id;psTab('powers');render();psHit([`#app [data-act="spOpen"][data-v="m${E(id)}"]`,`#app [data-id="${E(id)}"]`])}
+  else if(k==='lib'){S.ui.libTab=a;psTab('library');render();psHit([`#app [data-id="${E(id)}"]`])}
+  else if(k==='skill'){if(S.ui.skin==='modern'){S.ui.mtab='overview';render()}psHit([`#app [data-act="rollSkill"][data-id="${E(id)}"]`])}
+  else if(k==='tb'){if(a==='tbBeasts'&&SY.tb)SY.tb.bsOpen=id;act0({dataset:{act:a},closest:()=>null});setTimeout(()=>{const s=a==='tbNpcs'?`#modal .np-c[data-npc="${E(id)}"]`:a==='tbQuests'?`#modal .qu[data-q="${E(id)}"]`:'';const el=s&&document.querySelector(s);if(el){el.scrollIntoView({block:'center'});el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),2400)}},60)}}
+/* quests in the player's window carry their id so search can point at one */
+const _tbQuestsHTML64=tbQuestsHTML;
+tbQuestsHTML=function(){let h=_tbQuestsHTML64.apply(this,arguments);let Q=[];try{Q=JSON.parse(((SY.tb.pub||{}).quests||{}).d||'[]')}catch(x){}
+  let n=0;const grp=['active','done','failed'].flatMap(s=>Q.filter(q=>q.status===s));return h.replace(/<div class="qu /g,m=>{const q=grp[n++];return q?`<div data-q="${esc(q.id)}" class="qu `:m})};
+window.addEventListener('keydown',e=>{if(VIEW!=='sheet'||!S)return;
+  if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key==='k'||e.key==='K')){if(M&&M.kind!=='ps')return;e.preventDefault();e.stopPropagation();if(M&&M.kind==='ps')closeModal();else psOpen();return}
+  const t=e.target;if(!t||t.id!=='psQ')return;
+  if(e.key==='ArrowDown'){e.preventDefault();PS.i=Math.min(PS.list.length-1,PS.i+1);psDraw()}else if(e.key==='ArrowUp'){e.preventDefault();PS.i=Math.max(0,PS.i-1);psDraw()}
+  else if(e.key==='Enter'){e.preventDefault();e.stopPropagation();if(PS.list.length)psGo(PS.i)}},true);
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='psQ'){PS.q=e.target.value;PS.list=psFind(PS.q);PS.i=0;psDraw()}});
+function act60(el){const a=el.dataset.act;if(a==='psOpen'){psOpen();return true}if(a==='psGo'){psGo(+el.dataset.i);return true}return false}
 /* ---------- v26 screens ---------- */
 /* stop edits of locked library entries before the editor opens */
 function lkTarget(el){const a=el.dataset.act,d=el.dataset;
@@ -11528,7 +11673,7 @@ function dmWait(){const D=SY.dm;return{dmg:(D.pdIn||[]).length,msg:dmCardsList()
 function dmNavHTML(){const D=SY.dm,t=D.tab||'home',g=DMGROUPS.find(x=>x[2].includes(t))||DMGROUPS[0],w=dmWait(),lab=k=>DMTABS.find(x=>x[0]===k)[1];(D.gl=D.gl||{})[g[0]]=t;
   const al={combat:w.dmg||(D.combat&&D.combat.on?'on':''),party:w.msg};
   return `<nav class="dm-tabs">${DMGROUPS.map(x=>`<button class="${x===g?'on':''}" data-act="dmTab" data-v="${(D.gl||{})[x[0]]||x[2][0]}">${x[1]}${al[x[0]]?`<i class="dm-ct al">${al[x[0]]}</i>`:''}</button>`).join('')}</nav>
-   ${g[2].length>1||DMTOOLS[g[0]]?`<div class="dm-sub chips">${g[2].map(k=>`<button class="chip ${k===t?'on':''}" data-act="dmTab" data-v="${k}">${lab(k)}</button>`).join('')}${D.ro?'':(DMTOOLS[g[0]]||[]).map(([a,l])=>`<button class="btn sm" data-act="${a}">${l}</button>`).join('')}</div>`:''}`}
+   ${g[2].length>1||DMTOOLS[g[0]]?`<div class="dm-sub chips">${g[2].map(k=>`<button class="chip ${k===t?'on':''}" data-act="dmTab" data-v="${k}">${lab(k)}</button>`).join('')}${D.ro||!DMTOOLS[g[0]]?'':'<span class="dm-gap"></span>'+(DMTOOLS[g[0]]||[]).map(([a,l])=>`<button class="btn sm" data-act="${a}">${l}</button>`).join('')}</div>`:''}`}
 function dmLiveHTML(){const D=SY.dm,cb=D.combat,w=dmWait(),t=D.tab||'home',on=cb&&cb.on&&t!=='combat';if(!on&&!w.msg)return '';const x=on&&cb.list[cb.turn];
   return `<div class="dm-live">${on?`<b>⚔ Round ${cb.round}</b>${x?`<span>${esc(x.name)}'s turn</span>`:''}${w.dmg?`<span class="tag">${w.dmg} damage waiting</span>`:''}<button class="btn sm primary" data-act="dmGo" data-v="combat">Open the fight</button>${D.ro?'':'<button class="btn sm" data-act="cbNext">Next turn ▶</button>'}`:''}${w.msg&&t!=='party'?`<button class="btn sm" data-act="dmGo" data-v="party">✉ ${w.msg} unread</button>`:''}</div>`}
 const MAKT={mw:'Melee Attack Roll',rw:'Ranged Attack Roll',mrw:'Melee or Ranged Attack Roll',ms:'Melee Spell Attack Roll',rs:'Ranged Spell Attack Roll'};
@@ -11536,7 +11681,7 @@ const capF=s=>String(s||'').charAt(0).toUpperCase()+String(s||'').slice(1);
 const txtB=s=>esc(String(s||'')).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
 /* party row: what's going on with them, in full words */
 function dmRowChips(v){const c=arr(v.conds),out=c.slice(0,3).map(n=>`<i>${esc(n)}</i>`);if(luCardWait(v))out.unshift(`<i class="lu" title="Allowed to level up, not done yet">⬆ can reach ${(+v.level||1)+luCardWait(v)}</i>`);if(c.length>3)out.push(`<i title="${esc(c.slice(3).join(', '))}">${c.length-3} more</i>`);
-  if(v.conc)out.push(`<i class="cc" title="Concentrating">Concentrating: ${esc(v.conc)}</i>`);if(v.insp)out.push(`<i class="in">★ Inspiration</i>`);
+  if(v.conc)out.push(`<i class="cc" title="Concentrating">Concentrating: ${esc(v.conc)}</i>`);
   const d=v.death||{};if(v.hp&&+v.hp.max&&+v.hp.cur<=0)out.push(`<i class="dd">Death saves ${+d.s||0} ✓ ${+d.f||0} ✗</i>`);
   return out.length?`<span class="dm-rc">${out.join('')}</span>`:''}
 function dmCardsList(){const D=SY.dm;return Object.entries(D.cards||{}).filter(([c,v])=>v&&!v.dmb)}
@@ -11563,10 +11708,10 @@ function rDM(){const D=SY.dm;document.title='DM screen';
   return `<div class="dm-page dm2" style="--dmz:${+u.zoom||1}"><header class="dm-top"><div class="dm-id"><div class="hint">DM screen${D.ro?' · <span class="tag">admin view · read-only</span>':''}</div>
     <h1>${esc(m.name||'Game')}</h1>${cc?`<button class="dm-nowc ${crun?'run':''}" data-act="dmGo" data-v="home" title="${crun?'The game clock is running':'In-game date and time'}">${crun?'<i class="clk-dot"></i>':'🕰'} <span data-clk="dfull">${esc(calText(cc,Math.floor(ct)))}</span>${cw&&cw.k?' <span class="dm-nowx">'+esc(wxText(cw,!cst.day))+'</span>':''}</button>`:''}${mine.length>1&&!D.ro?`<select class="dm-sw" data-dmchg="game" aria-label="Switch game">${mine.map(([g,x])=>`<option value="${g}" ${g===D.g?'selected':''}>${esc(x.name||'Game')}</option>`).join('')}</select>`:''}</div>
     ${dmKsBar()}<div class="chips">${D.ro?'':'<button class="btn" data-act="annOpen" title="One line that pops up on every player\'s screen">📣 Message everyone</button><button class="btn" data-act="prOpen" title="Roll something everyone sees, with a title">🎲 Public roll</button>'}<button class="btn ghost" data-act="dmClose">Leave DM screen</button></div></header>
-  ${dmNavHTML()}${dmLiveHTML()}
   <div class="dm-dice"><div class="seg">${[['dis','Disadvantage'],['normal','Normal'],['adv','Advantage']].map(([v,l])=>`<button class="${(D.mode||'normal')===v?'on':''}" data-act="dmMode" data-v="${v}">${l}</button>`).join('')}</div>
     <input id="dmExpr" placeholder="Roll anything: 1d20+5, 8d6, 4d6kh3" value="${esc(D.expr||'')}" aria-label="Dice to roll"><button class="btn sm" data-act="dmRollFree">Roll</button>${rfBtn()}
     ${(D.log||[]).length?`<span class="dm-last hint" title="${esc((D.log||[]).slice(0,8).map(x=>x.l+': '+x.t+' ('+x.s+')').join('\n'))}">Last: ${esc(D.log[0].l)} <b>${esc(D.log[0].t)}</b></span>`:''}</div>
+  ${dmNavHTML()}${dmLiveHTML()}
   <div class="dm-body">${body}</div></div>`}
 
 /* ----- party ----- */
@@ -11578,7 +11723,7 @@ function dmParty(){const D=SY.dm,mem=D.members||{},cards=dmCardsList(),open=dmOp
     return `<button class="dm-row ${sel&&sel[0]===c?'on':''} ${cur<=0&&max?'down':''}" data-act="dmSel" data-tog="1" data-c="${c}" title="${sel&&sel[0]===c?'Click again to go back to the party':''}"><span class="dm-pic sm">${v.pic?picAny(v.pic,''):esc(String(v.name||'?').charAt(0).toUpperCase())}</span>
       <span class="dm-rn"><b>${esc(v.name)}${open.has(c)?' <i class="dm-on" title="Open right now">●</i>':''}</b><small>${esc(who)}${who?' · ':''}${esc(v.line||'')}${v.level?' · level '+esc(v.level):''}</small>${dmRowChips(v)}</span>
       <span class="dm-rhp ${lvl}"><span class="bar"><i style="width:${pct}%"></i></span><em>${cur}/${max}${+h.temp?' +'+(+h.temp):''}</em></span>
-      <span class="dm-rk"><small>Armor class</small>${esc(v.ac)}</span><span class="dm-rk"><small>Perception</small>${esc((v.pass||{}).per)}</span>${msgUnread(c)?`<span class="tag wh-n">✉ ${msgUnread(c)}</span>`:''}</button>`};
+      <span class="dm-rk"><small title="Armor class">AC</small>${esc(v.ac)}</span><span class="dm-rk"><small>Perception</small>${esc((v.pass||{}).per)}</span>${msgUnread(c)?`<span class="tag wh-n">✉ ${msgUnread(c)}</span>`:''}</button>`};
   const pp=k=>{const a=cards.map(([,v])=>+(v.pass||{})[k]).filter(n=>!isNaN(n));return a.length?(Math.min(...a)===Math.max(...a)?a[0]:Math.min(...a)+'–'+Math.max(...a)):'–'};
   const lv=cards.map(([,v])=>+v.level).filter(n=>n>0),down=cards.filter(([,v])=>v.hp&&+v.hp.max&&+v.hp.cur<=0);
   const summary=`<div class="dm-sum"><h2>The party</h2><div class="dm-st"><span><small>Characters</small><b>${cards.length}</b></span><span><small>Open now</small><b>${open.size}</b></span><span><small>Average level</small><b>${lv.length?Math.round(lv.reduce((a,b)=>a+b,0)/lv.length*10)/10:'–'}</b></span>
@@ -11793,7 +11938,7 @@ function monSetField(el){const p=el.dataset.mp,t=el.dataset.t;let v=el.type==='c
 
 /* ----- library and notes ----- */
 function dmLibrary(){const e=ACTIVE&&rEntry(ACTIVE);if(!e||!e.dmb)return '<p class="hint">Opening the library…</p>';
-  return `${dmLibHTML()}<div class="chips"><button class="btn sm" data-act="lhOpen">Library history…</button></div><div class="dm-libwrap">${rLibrary()}</div>`}
+  return `<div class="dm-libtop">${dmLibHTML()}<div class="chips"><button class="btn sm" data-act="lhOpen">Library history…</button></div></div><div class="dm-libwrap">${rLibrary()}</div>`}
 function dmNotes(){const D=SY.dm,ns=D.notes||[],sel=ns.find(n=>n.id===D.noteSel)||ns[0],ro=D.ro;
   return `<div class="dn-wrap"><aside><div class="chips">${ro?'':'<button class="btn sm primary" data-act="dnNew">+ New note</button>'}</div><div id="dnL" class="dn-l">${dnListHTML(sel)}</div>
    <p class="hint">Only you can see these. Session plans, NPCs, secrets, what happened last time.</p></aside>
