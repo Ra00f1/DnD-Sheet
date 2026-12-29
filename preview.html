@@ -2425,7 +2425,200 @@ button.lnk{background:none;border:0;padding:0;color:var(--accent);text-decoratio
 .dm2.dm2 .dmh-r{min-width:0}.dm2.dm2 .dmh-n{min-width:0;overflow-wrap:anywhere}
 @media(max-width:760px){.dm2.dm2 .dmh-card>header>h3{flex:1 0 100%}.dm2.dm2 .dmh-r{flex-wrap:wrap}}
 /* v65: on wide screens the search bar sits in the true middle of the header */
-@media(min-width:1400px){.dm2.dm2 .dm-top{grid-template-columns:minmax(0,1fr) minmax(220px,440px) minmax(0,1fr)}}
+@media(min-width:1400px){.dm2.dm2 .dm-top{grid-template-columns:minmax(0,1fr) minmax(220px,400px) minmax(0,1fr)}}
+/* v66: the DM header's settings button */
+.dm2.dm2 .dm-top>.chips .dm-setb{min-width:var(--chl);padding:0 10px;font-size:16px}
+/* v66: with bigger DM text the search bar takes its own row, so nothing in the header overlaps */
+.dm2.dm-zbig.dm2 .dm-top{grid-template-columns:minmax(0,1fr) auto}
+.dm2.dm-zbig.dm2 .dm-top>.dm-ks{grid-column:1/-1;grid-row:2;max-width:none}
+.dm2.dm-zbig.dm2 .dm-top>.chips{flex-wrap:wrap}
+
+/* ===== v67 (from the v63 player sheet review): player sheet, one set of sizes ===== */
+/* ---------- player sheet: one set of sizes ----------
+   --pc = every button, box and menu in the main rows, --ps = the small ones inside cards and tables.
+   body:not(.noview) = the sheet is showing (not the DM screen, start page or wizard). */
+body{--pc:36px;--ps:30px}
+@media (max-width:760px),(pointer:coarse){body{--pc:40px;--ps:36px}}
+
+/* 1. heights */
+body:not(.noview) #app .btn:not(.xs){min-height:var(--pc)}
+body:not(.noview) #app .btn.sm{min-height:var(--ps)}
+body:not(.noview) #app .btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;line-height:1.2}
+body:not(.noview) #app :is(input:not([type=checkbox],[type=radio],[type=file],[type=range],[type=color],.n-name,.big-in),select){min-height:var(--ps);box-sizing:border-box}
+body:not(.noview) #app :is(.n-sub,.n-hp-n,.score,.sc,.hp-mxb,.n-lv) input{min-height:0}
+body:not(.noview) #app :is(.n-hp-ctl,.hprow,.n-status,.statusbar,.cls-top,.cls-h) :is(.btn,.btn.sm,input:not([type=checkbox]),select){height:var(--pc);min-height:var(--pc)}
+body:not(.noview) #app :is(.rb,.bonus){min-height:var(--ps)}
+body:not(.noview) #app .bonus{display:inline-flex;align-items:center;justify-content:center}
+body:not(.noview) #app .n-acts .seg{height:var(--pc)}
+body:not(.noview) #app .insp-chip{min-height:28px}
+body:not(.noview) #app .chip:is(button){min-height:28px}
+body:not(.noview) #app .lockbtn{min-height:24px;padding:2px 9px;font-size:12px}
+
+/* 2. smallest text is 12px */
+body:not(.noview) #app :is(.tag,.eff,.eff i,.lbl,.abdg,.hint,.lockbtn,.dmgst,.rs-h,.chip i,th,.row .ab,.money label,.sp-ovr label,.sp-st span,.n-cat,.n-cat span,.n-s,.cls-k,.fld>label,.m-roll small,.hp-mxb){font-size:12px}
+body:not(.noview) #app :is(th,.lbl,.money label,.sp-st span,.hp-mxb){letter-spacing:.02em}
+body:not(.noview) #app .chip.on :is(span,i,b,small){color:inherit}
+
+/* 3. header: the save chip no longer resizes it, and the empty Player box looks like a box */
+body:not(.noview) .n-tools #syChip{min-width:98px;justify-content:center}
+body:not(.noview) .n-pl input{min-width:7ch;border-bottom:1px dashed var(--line);border-radius:0}
+body:not(.noview) #app .tb-chips{display:inline-flex;gap:6px;margin:0 6px 10px 0;vertical-align:top}
+
+/* 4. hit points and stats line up */
+body:not(.noview) .n-right .n-status{flex:1;align-content:center}
+body:not(.noview) .n-st{justify-content:space-between}
+body:not(.noview) .n-hp-ctl>input{width:86px;flex:0 1 86px;padding-left:9px;padding-right:4px}
+@media (min-width:1181px){body:not(.noview) .n-vitals{grid-template-columns:minmax(430px,1.15fr) minmax(0,1.5fr)}}
+:root[data-skin=classic] .vitals .stat .val{font-size:28px}
+:root.sky .n-head{margin-top:12px}
+body:not(.noview) .n-tmp input{width:56px}
+body:not(.noview) .vitals .hp{border-color:var(--line)}
+:root[data-skin=classic] body:not(.noview) .abil{border-color:var(--line)}
+.ds-g{display:inline-flex;gap:6px;align-items:center;white-space:nowrap;margin-left:auto}
+body:not(.noview) #app :is(.abil .score,.m-ab .sc,.hpn,.n-hp-n,.hp-mxb,.n-hp-ctl,.n-tmp,.hprow) input[type=number]{appearance:textfield;-moz-appearance:textfield}
+body:not(.noview) #app :is(.abil .score,.m-ab .sc,.hpn,.n-hp-n,.hp-mxb,.n-hp-ctl,.n-tmp,.hprow) input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+body:not(.noview) #app :is(.abil .score,.m-ab .sc,.hpn,.hp-mxb) input[type=number]{text-align:center}
+
+/* 5. things that belong together stay together */
+.cls-add,.cls-act{display:inline-flex;gap:8px;align-items:center;flex:none;max-width:100%}
+.cls-act{margin-left:auto}
+.cls-add select{min-width:0;flex:1 1 170px;max-width:210px}
+
+/* 6. windows: the title and the buttons stay in view, and the main button is always bottom right */
+#modal .mbox:not(.me)>:is(.mfoot,.m-foot){position:sticky;bottom:-20px;z-index:3;display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap;background:var(--panel);border-top:1px solid var(--line);margin:14px -14px -14px;padding:10px 14px;border-radius:0 0 12px 12px}
+#modal .mbox:not(.me)>.mfoot>:first-child:not(:last-child):not([data-ma=cancel]){margin-right:auto}
+#modal .mbox .btn.primary[data-ma=cancel]{background:var(--panel2);border-color:var(--line);color:var(--text)}
+#modal .btn:not(.xs):not(.sm){min-height:36px}
+#modal :is(.btn.sm,input:not([type=checkbox],[type=radio],[type=file],[type=range],[type=color]),select,.seg button){min-height:var(--ps);box-sizing:border-box}
+#modal :is(.hint,.tag,.fld>label,.lbl,th){font-size:12px}
+@media (max-width:760px),(pointer:coarse){#modal .btn:not(.xs):not(.sm){min-height:40px}}
+
+#modal input:is([type=checkbox],[type=radio]){flex:none;width:16px;height:16px}
+
+/* the "+ Timer" button in the battle bar was white on pale grey with the day/night background on */
+:root.sky .hud .btn.ghost:not(:hover){background:transparent;color:#fff}
+
+/* tablets: no holes in the stat rows */
+@media (max-width:1000px){
+  :root[data-skin=classic] .vitals{grid-template-columns:repeat(6,minmax(0,1fr))}
+  :root[data-skin=classic] .vitals>.stat{grid-column:span 2}
+  :root[data-skin=classic] .vitals>.stat:nth-child(4),:root[data-skin=classic] .vitals>.stat:nth-child(5){grid-column:span 3}
+  :root[data-skin=classic] .vitals>.hp{grid-column:1/-1}
+}
+@media (min-width:761px) and (max-width:1000px){
+  body:not(.noview) .n-stats{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+  .n-st .kl{display:none}.n-st .ks{display:inline}.n-st .v{font-size:24px;padding:0}
+  .m-abils{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* dice drawer */
+#drawer .btn:not(.xs){min-height:var(--ps)}
+#drawer :is(input:not([type=checkbox]),select){min-height:var(--ps);box-sizing:border-box}
+
+/* 7. phones */
+.n-bot svg{flex:none}
+@media (max-width:760px){
+  body:not(.noview) #app .tb-chips{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 0 6px}
+  body:not(.noview) #app .tb-chips::-webkit-scrollbar{display:none}
+  body:not(.noview) #app .tb-chips .btn{flex:none}
+  /* header: picture, name and buttons on one row, the details under them at full width */
+  .n-head{grid-template-columns:auto minmax(0,1fr) auto!important;grid-template-areas:"pf nm tools" "sub sub sub" "acts acts acts"!important;gap:8px 10px!important}
+  .n-head .n-id,.n-head .n-idt{display:contents}
+  .n-head .n-pf{grid-area:pf;width:52px;height:52px;border-radius:15px}
+  .n-head .n-nrow{grid-area:nm;gap:4px 8px}
+  .n-head .n-sub{grid-area:sub;margin:0}
+  .n-head .n-tools{align-self:start}
+  /* classic gets the same bottom bar, so the page needs room for it */
+  :root[data-skin=classic] body:not(.noview) .fab{bottom:calc(76px + env(safe-area-inset-bottom));right:14px;width:52px;height:52px}
+  :root[data-skin=classic] body:not(.noview) .wrap{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+  /* classic: weapons as cards, the same way Classic (refreshed) already does it */
+  [data-skin=classic] .atk,[data-skin=classic] .atk tbody{display:block;width:100%}
+  [data-skin=classic] .atk tr:first-child{display:none}
+  [data-skin=classic] .atk tr{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:6px 10px;padding:10px;margin-bottom:8px;border:1px solid var(--line);border-radius:10px}
+  [data-skin=classic] .atk td{padding:0!important;border:0!important}
+  [data-skin=classic] .atk td:nth-child(1){grid-area:1/1}
+  [data-skin=classic] .atk td:nth-child(2){grid-area:1/2}
+  [data-skin=classic] .atk td:nth-child(4){grid-area:1/3}
+  [data-skin=classic] .atk td:nth-child(3){grid-area:2/2/3/4;color:var(--muted)}
+  [data-skin=classic] .atk td:nth-child(3)::before{content:'Range ';font-weight:600}
+  [data-skin=classic] .atk td:nth-child(5){grid-area:3/2/4/4}
+  [data-skin=classic] .atk td:nth-child(6){grid-area:4/2/5/4}
+  /* with the day/night background on, section text needs a panel behind it */
+  :root.sky[data-skin=classic2] .n-tabcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);padding:12px}
+  :root.sky[data-skin=modern] .m-main>.n-tabtitle{display:inline-block;background:color-mix(in srgb,var(--panel) 90%,transparent);border-radius:12px;padding:4px 12px;margin-left:0;width:fit-content}
+  body:not(.noview) .n-tools #syChip{min-width:0}
+  body:not(.noview) #app .sp-row{gap:4px 6px}body:not(.noview) #app .sp-row .rb{padding-left:9px;padding-right:9px}
+  body:not(.noview) .lib-h{flex-wrap:wrap}
+  /* a section is at least a screen tall, so it can always be scrolled to the top */
+  .m-main,.c2-tabs{min-height:calc(100vh - 130px)}
+  /* hit points: amount, heal and damage fill one row */
+  .n-hp-ctl{display:grid;grid-template-columns:minmax(0,1fr) 1fr 1fr;gap:8px}
+  body:not(.noview) .n-hp-ctl>input{width:auto}
+  .n-hp-ctl .n-tmp{grid-column:2/-1;justify-content:flex-end}
+  .hprow .ds-g{margin-left:0}
+  /* class card: buttons get their own row */
+  .cls-top .cls-add{width:100%}.cls-top .cls-add select{max-width:none}
+  .cls-act{width:100%}.cls-act .btn{flex:1}
+  /* inventory: two lines per item in place of a table wider than the screen */
+  table.inv,table.inv tbody{display:block;width:100%}
+  table.inv tr:first-child{display:none}
+  table.inv tr{display:grid;grid-template-columns:26px 84px 84px minmax(0,1fr);gap:6px 8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+  table.inv td{padding:0!important;border:0!important;min-width:0}
+  table.inv td:nth-child(1){grid-area:1/1}
+  table.inv td:nth-child(2){grid-area:1/2/2/4;overflow-wrap:anywhere}
+  table.inv td:nth-child(6){grid-area:1/4;justify-self:end}
+  table.inv td:nth-child(3){grid-area:2/2}
+  table.inv td:nth-child(4){grid-area:2/3}
+  table.inv td:nth-child(5){grid-area:2/4}
+  table.inv td:is(:nth-child(3),:nth-child(4)){display:flex;align-items:center;gap:5px;color:var(--muted);font-size:12px}
+  table.inv td:nth-child(3)::before{content:'Qty'}table.inv td:nth-child(4)::before{content:'lb'}
+  table.inv td:is(:nth-child(3),:nth-child(4)) input{width:auto!important;min-width:0;flex:1}
+  table.inv td:nth-child(5) input{width:100%}
+}
+
+/* ===== v68 (from the player UX review on v65) ===== */
+/* ---------- player: the "needs you" bar ---------- */
+#pdock{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:32;width:min(560px,calc(100vw - 180px));display:flex;flex-direction:column;gap:6px;pointer-events:none}
+#pdock:empty,.noview #pdock{display:none}
+.pdk-r{pointer-events:auto;display:flex;align-items:center;gap:8px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;box-shadow:0 6px 22px rgba(0,0,0,.28);padding:7px 8px 7px 11px;font-size:14px}
+.pdk-r.hot{border-color:var(--accent)}
+.pdk-r>span{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.3}.pdk-r small{display:block;color:var(--muted);font-size:12px}
+.pdk-r .btn{flex:none;min-height:36px}
+body:not(.noview) .rq-bar{display:none}   /* the same request is in the bar at the bottom */
+.chip.cond[data-act]{cursor:pointer}
+#tray .tr-dmg{display:block;width:100%;margin:12px 0 0;min-height:44px;font-size:16px}
+@media (max-width:760px){
+  #pdock{left:10px;right:76px;width:auto;transform:none;bottom:calc(82px + env(safe-area-inset-bottom))}
+  #pdock .pdk-r .btn{min-height:40px}
+  /* the save button is only its dot while saving too, so it never squeezes the name */
+  .n-tools #syChip.busy{font-size:0;gap:0;min-width:0}
+  /* skills are rolled far more than saves are edited: show them first */
+  .grid3>.col:nth-child(2){order:-1}
+  /* battle bar: three short rows in place of five or six */
+  .hud{gap:5px 6px!important;padding:7px 9px!important}
+  .hud .hud-st,.hud .hud-dm,.hud .hud-tm .btn[data-act=tmOpen]{display:none}   /* + Timer is also in the status box */
+  .hud .hud-round{font-size:15px}
+  .hud .hud-hp{font-size:12.5px;padding:2px 9px}
+  .hud .pill{font-size:12.5px;padding:3px 9px;min-height:32px}
+  body:not(.noview) #app .hud .btn,.hud .btn{min-height:32px!important;padding:3px 10px;font-size:13px}
+}
+/* v68: messages inside an open window */
+.m-tnote{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:7px 11px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;background:var(--panel2);font-size:13.5px;line-height:1.3;animation:mtIn .2s ease-out}
+.m-tnote .mt-t{flex:none;font-weight:800;font-size:17px;min-width:1.4em;text-align:center}
+.m-tnote .mt-x{min-width:0;overflow-wrap:anywhere}.m-tnote small{display:block;color:var(--muted);font-size:12px}
+@keyframes mtIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.m-tnote{animation:none}}
+/* v68: on phones the dice are in the bottom bar */
+@media (max-width:760px){
+  .n-bot:has(.nb-dice){grid-template-columns:repeat(6,minmax(0,1fr))}
+  body:has(.n-bot .nb-dice) .fab{display:none!important}
+  body:has(.n-bot .nb-dice) #pdock{right:10px}
+}
+@media (min-width:761px){.nb-dice{display:none}}
+/* v68: the page ends above the needs-you bar */
+body:not(.noview) #app::after{content:'';display:block;height:var(--pdh,0px)}
+/* v68: Modern weapon cards on phones fit the screen (the roll boxes could push the card past the right edge) */
+@media (max-width:760px){[data-skin=modern] .m-atk{grid-template-columns:minmax(0,1fr)}.m-at,.m-at-b>.m-roll{min-width:0}}
 </style>
 </head>
 <body>
@@ -3168,7 +3361,7 @@ const FSTYLE_LV={fighter:1,paladin:2,ranger:2};
 
 /* ---------- state ---------- */
 let S=null,C={},saveT=null;
-const BUILD='v65';
+const BUILD='v68';
 /* objects keyed by ids or dice: take the saved one as it is, never fill it in from the defaults */
 const MAPS=new Set(['skillProf','hitReady','fight','ui.bag','ui.craftN','ui.miVar','ui.open','ui.mif','ui.spf','slots.used','slots.ov']);
 function mergeDefaults(d,s,p){
@@ -4860,7 +5053,7 @@ SY.tb={req:{},fight:null,hand:{},pub:{},seenTurn:''};
 function tableWatch(){['tReq','tFight','tHand','tPub','tPool','tBuy','tMsg','tActs','tCur','tParty','tAid'].forEach(syUnlisten);SY.tb={req:{},fight:null,hand:{},pub:{},seenTurn:'',pool:null,buy:{},msg:{},cur:null};
   ANN.q=[];annDraw();const e=activeLink();if(!e||!SY.user||e.link.gone||e.link.dme||!(+e.link.rev>0))return;const g=e.link.g,c=e.link.c;SY.tb.g=g;SY.tb.c=c;let first=true,firstH=true;
   if(syMine(e.link))partyPub(e.link,SY.user.uid);   /* v31: on the party list as soon as the sheet is open in the game, not only after the next change */
-  syListen('tReq',`games/${g}/req`,v=>{const old=SY.tb.req;SY.tb.req=v||{};if(!first)Object.keys(SY.tb.req).forEach(k=>{if(!old[k]&&reqFor(SY.tb.req[k],c)){const q=reqD(SY.tb.req[k]),rs=q.kind==='rest';toast({label:rs?'🛌 Your DM calls a '+reqText(q).toLowerCase():'🎲 Your DM asks for a roll',sub:rs?'take it from the bar at the top':reqText(q),total:rs?'🛌':'?',parts:[]})}});first=false;syRenderSoon()},()=>{});
+  syListen('tReq',`games/${g}/req`,v=>{const old=SY.tb.req;SY.tb.req=v||{};if(!first)Object.keys(SY.tb.req).forEach(k=>{if(!old[k]&&reqFor(SY.tb.req[k],c)){const q=reqD(SY.tb.req[k]),rs=q.kind==='rest';toast({label:rs?'🛌 Your DM calls a '+reqText(q).toLowerCase():'🎲 Your DM asks for a roll',sub:rs?'take it from the bar at the bottom':reqText(q),total:rs?'🛌':'?',parts:[]})}});first=false;syRenderSoon()},()=>{});
   syListen('tFight',`games/${g}/fight`,v=>{SY.tb.fight=v&&v.on?v:null;fightTurnPing(c);try{fightSync()}catch(e){console.warn(e)}syRenderSoon()},()=>{});
   syListen('tHand',`games/${g}/hand/${c}`,v=>{const old=SY.tb.hand;SY.tb.hand=v||{};if(!firstH)Object.keys(SY.tb.hand).forEach(k=>{if(!old[k])toast({label:'📜 New handout',sub:SY.tb.hand[k].t||'',total:'📜',parts:[]})});firstH=false;syRenderSoon()},()=>{});
   syListen('tPub',`games/${g}/pub`,v=>{const wasLk=invLocked();SY.tb.pubRaw=v||{};SY.tb.pub=pubMerge(SY.tb.pubRaw);if(SY.tb.pub.cal)calTick(SY.tb.pub.cal);if(SY.tb.pub.roll)prIn(SY.tb.pub.roll);if(invLocked()&&!wasLk)invBase();syRenderSoon()},()=>{});
@@ -4880,7 +5073,7 @@ function reqText(d){const w=d.kind==='rest'?(d.rest==='long'?'Long rest':'Short 
   return w+(d.dc?' (DC '+d.dc+')':'')+(d.mode==='adv'?', with advantage':d.mode==='dis'?', with disadvantage':'')}
 /* player answers a request with the sheet's own roller */
 function reqAnswer(rid){const e=activeLink();const r=SY.tb.req[rid];if(!e||!r)return;const d=reqD(r),c=e.link.c;
-  if(d.kind==='rest'){act({dataset:{act:d.rest==='long'?'longRest':'shortRest'},closest:()=>null});const res={by:SY.user.uid,at:ts(),t:'✓ rested',nm:S.name||''};SY.F.set(rf(`games/${e.link.g}/req/${rid}/r/${c}`),res).catch(()=>{});(r.r=r.r||{})[c]=res;render();return}
+  if(d.kind==='rest'){act({dataset:{act:d.rest==='long'?'longRest':'shortRest',dm:'1'},closest:()=>null});const res={by:SY.user.uid,at:ts(),t:'✓ rested',nm:S.name||''};SY.F.set(rf(`games/${e.link.g}/req/${rid}/r/${c}`),res).catch(()=>{});(r.r=r.r||{})[c]=res;render();return}
   const o={mode:d.mode&&d.mode!=='normal'?d.mode:undefined,dc:+d.dc||undefined,noReq:true};let x=null;
   try{if(d.kind==='save')x=d20Roll(ABN[d.ab]+' save',C.save[d.ab],Object.assign(o,{event:'save',ctx:{ab:d.ab}}));
     else if(d.kind==='check')x=d20Roll(ABN[d.ab]+' check',C.check[d.ab],Object.assign(o,{event:'check',ctx:{ab:d.ab}}));
@@ -5172,7 +5365,7 @@ function animateRoll(e){
   const finish=()=>{
     const res=tray.querySelector('.tr-res');
     const dc=dcLine(e);
-    res.innerHTML=`<div class="tr-l"><b>${esc(e.label)}</b>${e.sub?`<span>${esc(e.sub)}</span>`:''}</div><div class="tr-t">${esc(e.total)}</div>${e.nat===20?'<div class="r-badge crit">Natural 20!</div>':e.crit?'<div class="r-badge crit">Critical hit!</div>':e.fumble?'<div class="r-badge fum">Natural 1</div>':''}${dc}<div class="tr-b">${fmtParts(e.parts)}</div>${fmtExtras(e.extras)}<div class="tr-hint">Tap anywhere to close</div>`;
+    res.innerHTML=`<div class="tr-l"><b>${esc(e.label)}</b>${e.sub?`<span>${esc(e.sub)}</span>`:''}</div><div class="tr-t">${esc(e.total)}</div>${e.nat===20?'<div class="r-badge crit">Natural 20!</div>':e.crit?'<div class="r-badge crit">Critical hit!</div>':e.fumble?'<div class="r-badge fum">Natural 1</div>':''}${dc}<div class="tr-b">${fmtParts(e.parts)}</div>${fmtExtras(e.extras)}${VIEW==='sheet'&&e.dmgI!=null&&S.attacks[e.dmgI]&&S.hitReady[S.attacks[e.dmgI].id]?`<button class="btn primary tr-dmg" data-i="${e.dmgI}">${e.crit?'Roll critical damage':e.pass?'It hits: roll damage':'If it hits: roll damage'}</button>`:''}<div class="tr-hint">Tap anywhere to close</div>`;
     res.classList.add('in');
     if(e.crit)tray.classList.add('crit');if(e.fumble)tray.classList.add('fumble');
     const tt=res.querySelector('.tr-t'),target=+e.total;
@@ -5315,7 +5508,7 @@ function rVitals(){
   <div class="hp-mx">${hpMaxClassic()}</div>
   <div><div class="lbl">Temp</div><input type="number" data-path="hp.temp" data-type="num" value="${esc(S.hp.temp)}"></div></div>
   <div class="hprow"><input type="number" min="0" data-path="ui.hpAmt" data-type="num" value="${esc(S.ui.hpAmt)}" placeholder="amount" aria-label="HP amount" data-nr="1"><button class="btn sm good" data-act="heal">Heal</button><button class="btn sm danger" data-act="dmg">Damage</button>${potBtn('sm')}
-  <span class="muted" style="margin-left:auto;font-size:12px">Death saves</span> ${deathRow()}</div>
+  <span class="ds-g"><span class="muted" style="font-size:12px">Death saves</span> ${deathRow()}</span></div>
   <div class="hprow"><span class="muted" style="font-size:12px" title="Spend these when you finish a short rest to heal">Hit Point Dice · spend on a short rest</span> ${hdRow()}</div></div></div>
   ${resStrip()}<div class="card statusbar">
   ${(()=>{const ot=offTurn(),dis=ot?` disabled title="${OFFT}"`:'';return `<label class="${ot?'off':''}"${ot?` title="${OFFT}"`:''}><input type="checkbox" data-path="turn.action" ${t.action?'checked':''}${dis}> Action</label><label class="${ot?'off':''}"${ot?` title="${OFFT}"`:''}><input type="checkbox" data-path="turn.bonus" ${t.bonus?'checked':''}${dis}> Bonus action</label>`})()}<label><input type="checkbox" data-path="turn.reaction" ${t.reaction?'checked':''}> Reaction</label>${xaChecks()}
@@ -5420,7 +5613,7 @@ function rNotes(){
   const ed=sel?`<div class="n-edhead"><input id="noteTitle" class="n-title" data-path="noteEntries.${si}.title" value="${esc(sel.title)}" placeholder="Note title">
     <select data-path="noteEntries.${si}.cat">${selO(NOTECATS,sel.cat)}</select><button class="btn sm ${sel.pinned?'primary':''}" data-act="notePin" data-id="${sel.id}" title="Pin to top">★</button><button class="btn sm danger" data-act="noteDel" data-id="${sel.id}">Delete</button></div>
     <textarea class="n-body" data-nr="1" data-path="noteEntries.${si}.body" placeholder="Write here...">${esc(sel.body)}</textarea><div class="hint">Last edited ${new Date(sel.updated||Date.now()).toLocaleString()}</div>`
-    :`<div class="n-empty"><p>Pick a note on the left, or make a new one.</p><button class="btn primary" data-act="noteNew">+ New note</button></div>`;
+    :`<div class="n-empty"><p>Pick a note from the list, or make a new one.</p><button class="btn primary" data-act="noteNew">+ New note</button></div>`;
   return `<div class="notes"><aside class="n-side"><div class="n-top"><input data-path="ui.noteQ" data-live="1" value="${esc(S.ui.noteQ)}" placeholder="Search notes"><button class="btn sm primary" data-act="noteNew">+ New</button></div>
   <div class="chips n-chips"><button class="chip ${cf==='all'?'on':''}" data-act="noteCat" data-v="all">All ${S.noteEntries.length}</button>${NOTECATS.map(c=>{const k=S.noteEntries.filter(n=>n.cat===c).length;return k?`<button class="chip ${cf===c?'on':''}" data-act="noteCat" data-v="${c}">${c} ${k}</button>`:''}).join('')}</div>
   <div class="n-list">${list||'<p class="muted" style="padding:8px">No notes match.</p>'}</div></aside><section class="n-edit">${ed}</section></div>`;
@@ -5509,7 +5702,7 @@ function render(){setTimeout(navSync,0);try{admDraw()}catch(e){}try{setTimeout(s
   document.title=(S.name||'Character')+' · Character sheet';
   compute();applyTheme();
   const cmain=()=>rAbilities()+rVitals()+`<div class="grid3"><div class="col">${rLeft()}</div><div class="col">${rSkills()}</div><div class="col">${rTabs()}</div></div>`;
-  $('#app').innerHTML=backupNag()+syBanners()+tmDoneHTML()+(S.ui.skin==='modern'?mRender():S.ui.skin==='classic2'?c2Main():(nHeader()+battleHud()+(S.battle.on?`<div class="bwrap"><div class="bmain">${cmain()}</div>${initPanel()}</div>`:cmain())))+footer5();
+  $('#app').innerHTML=backupNag()+syBanners()+tmDoneHTML()+(S.ui.skin==='modern'?mRender():S.ui.skin==='classic2'?c2Main():(nHeader()+battleHud()+(S.battle.on?`<div class="bwrap"><div class="bmain">${cmain()}</div>${initPanel()}</div>`:cmain())+botBar()))+footer5();
   const d=$('#drawer');d.innerHTML=rDrawer();d.classList.toggle('open',!!S.ui.drawer);
   nAfterRender();
   if(fk){const n=document.querySelector('[data-path="'+fk+'"]');if(n){n.focus();try{if(ss!=null)n.setSelectionRange(ss,se==null?ss:se);else if(all&&n.select)n.select()}catch(e){}if(all)n.dataset.fresh='1'}}
@@ -5518,7 +5711,7 @@ function render(){setTimeout(navSync,0);try{admDraw()}catch(e){}try{setTimeout(s
 /* ---------- v3 render: powers, crafting, companions ---------- */
 function nextAdvChip(){return S.nextAdv?`<span class="chip on adv-next">▲ Advantage on your next attack (${esc(S.nextAdv)}) <button class="x" data-act="clearNextAdv" title="Cancel">×</button></span>`:''}
 function rPools(){
-  return `<div class="h">Resources <span class="hh">(spell slots, focus points, anything a power can cost)</span></div><div class="pools">${(S.pools||[]).map(p=>{const mx=usesMax(p);return `<div class="pool"><b>${esc(p.name)}</b> ${pips(mx,Math.min(mx,+p.used||0),'poolPip','data-id="'+p.id+'"')}<span class="tag">${esc({short:'short rest',long:'long rest',dawn:'dawn',turn:'turn',none:'manual'}[p.per]||p.per)}</span><button class="btn sm ghost" data-act="edit" data-kind="pool" data-id="${p.id}">Edit</button></div>`}).join('')||'<span class="muted">None. '+esc(S.name||'This character')+' has no spell slots here; add a resource only if a power needs one.</span>'}<button class="btn sm" data-act="add" data-kind="pool">+ Resource</button></div>`;
+  return `<div class="h">Resources <span class="hh">(spell slots, focus points, anything a power can cost)</span></div><div class="pools">${(S.pools||[]).map(p=>{const mx=usesMax(p);return `<div class="pool"><b>${esc(p.name)}</b> ${pips(mx,Math.min(mx,+p.used||0),'poolPip','data-id="'+p.id+'"')}<span class="tag">${esc({short:'short rest',long:'long rest',dawn:'dawn',turn:'turn',none:'manual'}[p.per]||p.per)}</span><button class="btn sm ghost" data-act="edit" data-kind="pool" data-id="${p.id}">Edit</button></div>`}).join('')||'<span class="muted">None yet. Add one only if a power needs it, like focus points or charges.</span>'}<button class="btn sm" data-act="add" data-kind="pool">+ Resource</button></div>`;
 }
 function pwAtkB(f){
   const a=f.pw.atk,ab=a.ab||'dex';
@@ -5580,7 +5773,7 @@ function rWeight(){
 function rClasses(){
   const cl=S.classes||[],tot=cl.reduce((s,c)=>s+(+c.level||0),0);
   return `<div class="cls-top"><span>Total level <b>${tot}</b> · proficiency <b>${sg(C.prof)}</b> · hit dice <b>${S.hitDice.map(h=>h.total+'d'+h.die).join(' + ')}</b></span><span class="sp"></span><button class="btn primary" data-act="levelUp">⬆ Level up</button>${S.luUndo?'<button class="btn sm ghost" data-act="luUndo" title="Puts classes, HP, features and proficiencies back to how they were before the last level-up">↶ Undo last level-up</button>':''}
-  <select data-path="ui.addCls" data-nr="1">${(S.clsLib||[]).map(t=>`<option value="${t.id}" ${S.ui.addCls===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}<option value="blank" ${S.ui.addCls==='blank'?'selected':''}>Blank class (make your own)</option></select><button class="btn sm primary" data-act="clsAdd">+ Add class</button></div>
+  <span class="cls-add"><select data-path="ui.addCls" data-nr="1">${(S.clsLib||[]).map(t=>`<option value="${t.id}" ${S.ui.addCls===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}<option value="blank" ${S.ui.addCls==='blank'?'selected':''}>Blank class (make your own)</option></select><button class="btn sm primary" data-act="clsAdd">+ Add class</button></span></div>
   <div class="hint" style="margin-bottom:8px">Your first class gives your saving throws. Your level, hit dice and the class line in the header follow these cards. Templates live in Rules library › Class templates, and every part is editable.</div>`+cl.map(clsCard).join('')+(cl.length?'':'<p class="muted">No classes yet.</p>');
 }
 function clsCard(c,i){
@@ -5592,7 +5785,7 @@ function clsCard(c,i){
   const picked=pk.length,yn=(b,l)=>`<span class="tag ${b?'yes':'no'}">${b?'✓':'✕'} ${l}</span>`;
   return `<div class="cls"><div class="cls-h"><div class="cls-name"><b>${esc(c.name)}</b>${c.sub?` <span class="muted">· ${esc(c.sub)}</span>`:''}${i===0?' <span class="tag first">first class</span>':''}</div>
   <span class="step mini"><button data-act="clsLvl" data-i="${i}" data-d="-1">-</button><span>Lv ${c.level}</span><button data-act="clsLvl" data-i="${i}" data-d="1">+</button></span>
-  <input data-path="classes.${i}.sub" value="${esc(c.sub)}" placeholder="Subclass" style="width:170px" data-combo="subl_${i}"><datalist id="subl_${i}">${subsFor(c.name).map(([n,s])=>`<option value="${esc(n)}">${esc(s)}</option>`).join('')}</datalist><span class="tag">d${c.hd} hit die</span><span class="sp"></span><button class="btn sm" data-act="edit" data-kind="class" data-id="${c.id}">Edit class</button><button class="btn sm danger" data-act="clsDel" data-id="${c.id}">Remove</button></div>
+  <input data-path="classes.${i}.sub" value="${esc(c.sub)}" placeholder="Subclass" style="width:170px" data-combo="subl_${i}"><datalist id="subl_${i}">${subsFor(c.name).map(([n,s])=>`<option value="${esc(n)}">${esc(s)}</option>`).join('')}</datalist><span class="tag">d${c.hd} hit die</span><span class="sp"></span><span class="cls-act"><button class="btn sm" data-act="edit" data-kind="class" data-id="${c.id}">Edit class</button><button class="btn sm danger" data-act="clsDel" data-id="${c.id}">Remove</button></span></div>
   <div class="cls-g"><div><div class="h">Core traits</div>
    <div class="kv"><span>Primary ability</span><b>${esc(c.primary||'-')}</b></div>
    <div class="kv"><span>Saving throws</span><b>${(c.saves||[]).map(a=>a.toUpperCase()).join(', ')||'-'}</b>${i>0?' <span class="hint">(only your first class gives these)</span>':''}</div>
@@ -5622,7 +5815,7 @@ function effLine(e,src){
 function condRow(){
   const groups=CCATS.map(c=>[c,S.condLib.filter(d=>(d.cat||'Condition')===c)]).filter(g=>g[1].length);
   return `${S.conditions.map((c,i)=>{const p=parseCond(c),d=condDef(c)||condDef(p.base),st=d&&d.stack;
-    return `<span class="chip cond ${d?CATCLS[d.cat||'Condition']||'':'unk'}" title="${esc(d?d.desc:'Not in the library, so it has no automatic effects')}">${esc(st?d.name:c)}${st?` <button class="x" data-act="condLvl" data-i="${i}" data-d="-1">−</button><b>${condDef(c)?1:p.lvl}</b><button class="x" data-act="condLvl" data-i="${i}" data-d="1">+</button>`:''}<button class="x" data-act="tmOpen" data-cond="${esc(c)}" title="Set a timer for ${esc(c)}">◷</button><button class="x" data-act="condDel" data-i="${i}">×</button></span>`}).join('')}<select class="condPick" aria-label="Add a condition or buff"><option value="">+ condition / buff…</option>${groups.map(([c,L])=>`<optgroup label="${c}">${L.map(d=>`<option value="${esc(d.name)}">${esc(d.name)}</option>`).join('')}</optgroup>`).join('')}<optgroup label="Your own"><option value="__new">✎ New homebrew…</option></optgroup></select>${S.battle&&S.battle.on?'':timerChips()}`;
+    return `<span class="chip cond ${d?CATCLS[d.cat||'Condition']||'':'unk'}" data-act="cdInfo" data-c="${esc(c)}" title="${esc(d?d.desc:'Not in the library, so it has no automatic effects')}">${esc(st?d.name:c)}${st?` <button class="x" data-act="condLvl" data-i="${i}" data-d="-1">−</button><b>${condDef(c)?1:p.lvl}</b><button class="x" data-act="condLvl" data-i="${i}" data-d="1">+</button>`:''}<button class="x" data-act="tmOpen" data-cond="${esc(c)}" title="Set a timer for ${esc(c)}">◷</button><button class="x" data-act="condDel" data-i="${i}">×</button></span>`}).join('')}<select class="condPick" aria-label="Add a condition or buff"><option value="">+ condition / buff…</option>${groups.map(([c,L])=>`<optgroup label="${c}">${L.map(d=>`<option value="${esc(d.name)}">${esc(d.name)}</option>`).join('')}</optgroup>`).join('')}<optgroup label="Your own"><option value="__new">✎ New homebrew…</option></optgroup></select>${S.battle&&S.battle.on?'':timerChips()}`;
 }
 function hdRow(){return S.hitDice.map((h,i)=>{const left=(+h.total||0)-(+h.used||0);return `<span class="hdg"><span class="muted">d${h.die}</span> ${pips(+h.total,+h.used,'hdPip','data-i2="'+i+'"')} <button class="btn sm" data-act="spendHD" data-i="${i}" ${left>0?'':'disabled'} title="When you finish a short rest: spend a d${h.die}, heal d${h.die} ${sg(C.mod.con)} (CON), at least 1. ${left} left. A long rest gives back ${S.ui.hd2014?'half your dice (2014 rule)':'all of them (2024 rule)'}.">Spend d${h.die}</button></span>`}).join(' ')}
 function lvlField(w){return ((S.classes||[]).length?`<b title="Set by your classes (Classes tab)">${S.level}</b>`:`<input type="number" data-path="level" data-type="num" value="${esc(S.level)}" style="width:${w}px" ${lvlLocked()?'disabled title="Your DM opens level ups"':''}>`)+` <button class="btn sm lvup${lvlLocked()?' lk':''}" data-act="levelUp" title="${lvlLocked()?'Your DM opens level ups':'Open the level-up screen'}">${lvlLocked()?'🔒':'⬆'} Level up</button>`+xpChip()}
@@ -5674,7 +5867,7 @@ function rInventory(){
   <table class="inv"><tr><th>Eq.</th><th>Item</th><th>Qty</th><th title="Weight in pounds">lb</th><th>Notes</th><th></th></tr>`+rows.map(({it,i})=>{
     const fx=(it.armor&&it.armor.type!=='none')||(it.effects&&it.effects.length)||(it.triggers&&it.triggers.length)||it.attune||it.cursed||it.slot||(it.wpn&&it.wpn.on);
     const sd=it.slot&&slotDef(it.slot);
-    return `<tr class="${it.cursed?'cursed':''}"><td>${fx?eqBox(it,i):''}</td><td>${it.pic?pimg(it.pic,'it-th sm'):''}<b>${esc(it.name)}</b>${sd?` <span class="tag slot">${sd[1]}</span>`:''}${it.wpn&&it.wpn.on?' <span class="tag trg">weapon</span>':''}${it.cursed?' <span class="tag curse">☠ cursed</span>':''}${it.attune?` <label class="tag"><input type="checkbox" data-path="items.${i}.attuned" ${it.attuned?'checked':''}> attuned</label>`:''} ${useBtn(it)}${effList(it)}</td><td><input data-path="items.${i}.qty" value="${esc(it.qty)}" style="width:80px"></td><td><input type="number" step="0.1" min="0" data-path="items.${i}.wt" data-type="num" value="${esc(it.wt)}" style="width:60px" title="${it.wtMode==='total'?'Total weight':'Weight per item'} (lb)${it.carried===false?' - not carried':''}"></td><td><input data-path="items.${i}.note" value="${esc(it.note)}" data-nr="1"></td><td><button class="btn sm ghost" data-act="edit" data-kind="item" data-id="${it.id}">Edit</button></td></tr>`}).join('')+'</table>';
+    return `<tr class="${it.cursed?'cursed':''}"><td>${fx?eqBox(it,i):''}</td><td>${it.pic?pimg(it.pic,'it-th sm'):''}<b>${esc(it.name)}</b>${sd?` <span class="tag slot">${sd[1]}</span>`:''}${it.wpn&&it.wpn.on?' <span class="tag trg">weapon</span>':''}${it.cursed?' <span class="tag curse">☠ cursed</span>':''}${it.attune?` <label class="tag"><input type="checkbox" data-path="items.${i}.attuned" ${it.attuned?'checked':''}> attuned</label>`:''} ${useBtn(it)}${effList(it)}</td><td><input data-path="items.${i}.qty" value="${esc(it.qty)}" style="width:80px"></td><td><input type="number" step="0.1" min="0" data-path="items.${i}.wt" data-type="num" value="${esc(it.wt)}" style="width:60px" title="${it.wtMode==='total'?'Total weight':'Weight per item'} (lb)${it.carried===false?' - not carried':''}"></td><td><input data-path="items.${i}.note" value="${esc(it.note)}" data-nr="1" placeholder="note"></td><td><button class="btn sm ghost" data-act="edit" data-kind="item" data-id="${it.id}">Edit</button></td></tr>`}).join('')+'</table>';
 }
 /* ---------- crafting ---------- */
 function rCraft(){
@@ -6321,7 +6514,7 @@ function mRender(){
 function mAttacks(){
   return `<div class="m-atk">${S.attacks.map((a,i)=>{const n=attackInfo(a);return `<div class="m-at"><div class="m-at-h"><div><div class="m-at-n">${esc(a.name)} ${atkBadge(a)}</div><div class="hint">${esc(a.kind)} · ${esc(a.range)}${a.dmgType?' · '+esc(a.dmgType):''}</div></div><button class="btn sm ghost" data-act="edit" data-kind="attack" data-id="${a.id}">Edit</button></div>
   <div class="m-at-b"><button class="m-roll" data-act="rollHit" data-i="${i}" title="${esc(atkWhy(a))||tip(n.hit)}"${atkWhy(a)?' disabled':''}><small>To hit</small><b>${esc(n.hitText)}${advMark({adv:n.adv,dis:n.dis,fail:[]})}</b></button>${dmgButtons(a,i,true).dmg}</div><div class="m-at-st">${dmgButtons(a,i,true).st}</div>
-  ${a.useAmmo?`<div class="m-at-am"><span class="muted">Arrow</span>${ammoSel(a,i)}</div>`:''}${a.notes?`<div class="hint">${esc(a.notes)}</div>`:''}${trigList(a,'attack')}</div>`}).join('')}</div><div style="margin-top:10px"><button class="btn sm" data-act="add" data-kind="attack">+ Add weapon / attack</button></div>`;
+  ${a.useAmmo?`<div class="m-at-am"><span class="muted">Arrow</span>${ammoSel(a,i)}</div>`:''}${a.notes?`<div class="hint">${esc(a.notes.replace(/^[\s·]+/,''))}</div>`:''}${trigList(a,'attack')}</div>`}).join('')}</div><div style="margin-top:10px"><button class="btn sm" data-act="add" data-kind="attack">+ Add weapon / attack</button></div>`;
 }
 function mPage(t){
   if(t==='overview')return `<div class="m-abils">${AB.map(a=>`<div class="m-ab"><div class="k">${ABN[a]}</div><button class="mod" data-act="rollCheck" data-ab="${a}" title="Roll ${ABN[a]} check: ${btip(C.check[a])}">${sg(C.mod[a])}</button><label class="sc"><input type="number" data-path="abilities.${a}" data-type="num" value="${esc(S.abilities[a])}" aria-label="${ABN[a]} score">${C.score[a]!==(+S.abilities[a]||0)?`<small>score ${C.score[a]}</small>`:''}</label><div class="sv"><button class="dot ${S.saveProf[a]?'p1':''}" data-act="saveProf" data-ab="${a}" title="Save proficiency"></button><span>Save</span><button class="bonus" data-act="rollSave" data-ab="${a}" title="${btip(C.save[a])}">${btxt(C.save[a])}</button></div></div>`).join('')}</div>
@@ -6413,19 +6606,30 @@ function c2Main(){
   return nHeader()+battleHud()+(S.battle.on?`<div class="bwrap"><div class="bmain">${body}</div>${initPanel()}</div>`:body)+miniBar()+botBar();
 }
 /* remember which section was showing, so switching sections fades in but other clicks don't */
-let N_LAST='';
+let N_LAST='',N_ACT=null;
+/* bring the section that was just opened into view. Phones: always, because it starts below the hit points.
+   Wider screens: only when its start has scrolled off the top. Uses the mini-bar / battle bar height as the offset. */
+function secShow(){
+  const sk=S.ui.skin,ph=matchMedia('(max-width:760px)').matches;
+  if(ph&&(sk==='modern'?(S.ui.mtab||'overview')==='overview':(S.ui.ptab||'sheet')==='sheet')){window.scrollTo(0,0);return}
+  const tb=document.querySelector('#app .tabs'),el=sk==='modern'?document.querySelector(ph?'.m-main':'.m-shell'):sk==='classic2'?document.querySelector('.c2-tabs'):tb&&tb.closest('.card');
+  if(!el)return;const top=el.getBoundingClientRect().top;if(!ph&&top>=0)return;
+  const hud=S.battle.on&&document.querySelector('#app .hud'),mini=!S.battle.on&&document.querySelector('.n-mini');
+  const off=(hud?hud.offsetHeight:mini?mini.offsetHeight:0)+8;
+  window.scrollTo(0,Math.max(0,top+window.scrollY-off));
+}
 function nAfterRender(){
   const r=document.documentElement;
   if(S.ui.skin==='classic2')r.dataset.ptab=(S.ui.ptab||'sheet');else delete r.dataset.ptab;
   if(NEWSKIN()&&VIEW==='sheet'){const k=S.ui.skin+'|'+(S.ui.skin==='modern'?S.ui.mtab:S.ui.tab)+'|'+(S.ui.ptab||'');
-    if(N_LAST&&k!==N_LAST){const el=document.querySelector('.m-main,.n-pane');if(el)el.classList.add('n-in')}N_LAST=k}
+    if(N_LAST&&k!==N_LAST){const el=document.querySelector('.m-main,.n-pane');if(el)el.classList.add('n-in');if(N_ACT===ACTIVE)secShow()}N_LAST=k;N_ACT=ACTIVE}
   nMiniCheck();
 }
 document.addEventListener('click',e=>{document.querySelectorAll('details.mmenu[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('details.mmenu[open]').forEach(d=>{d.open=false;const s=d.querySelector('summary');if(s)s.focus()})});
 function act22(el){const a=el.dataset.act,d=el.dataset;
   switch(a){
-    case 'nbGo':nbGo(d.v);if(M&&M.kind==='nbmore')closeModal();save();render();window.scrollTo(0,0);return true;
+    case 'nbGo':nbGo(d.v);if(M&&M.kind==='nbmore')closeModal();save();render();secShow();return true;
     case 'nbMore':openPanel('nbmore',nbMoreHTML());return true;
     case 'nTop':window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return true;
   }
@@ -7636,11 +7840,11 @@ const DMUI_KEY='dnd-dmui';
 function dmUI(){if(SY._dmui)return SY._dmui;let o={};try{o=JSON.parse(lsGet(DMUI_KEY)||'{}')||{}}catch(e){}return SY._dmui=Object.assign({sky:true,skyK:'soft',scm:'color',zoom:'1',open:'home',anim:true,rq:true,fp:true},o)}
 function dmUISet(k,v){const o=dmUI();o[k]=v;try{lsSet(DMUI_KEY,JSON.stringify(o))}catch(e){}}
 function dmSetHTML(){const u=dmUI(),D=SY.dm;
-  const r=(k,l,opts,hint)=>`<div class="fld set"><label>${l}</label><div class="seg">${opts.map(([v,t])=>`<button class="${String(u[k])===String(v)?'on':''}" data-act="dmUISet" data-k="${k}" data-v="${v}">${t}</button>`).join('')}</div>${hint?`<div class="hint">${hint}</div>`:''}</div>`;
+  const r=(k,l,opts,hint)=>`<div class="fld set"><label>${l}</label><div class="seg">${opts.map(([v,t])=>`<button class="${String(u[k]??'')===String(v)?'on':''}" data-act="dmUISet" data-k="${k}" data-v="${v}">${t}</button>`).join('')}</div>${hint?`<div class="hint">${hint}</div>`:''}</div>`;
   return `<div class="mbox dm-set"><h2>⚙ DM screen settings</h2><div class="h">On this device</div>
   ${r('sky','Day and night background',[['true','On'],['false','Off']],'The page behind everything shows the time in your game: the sun and moon move, stars come out at night, and the weather shows too.')}
   ${u.sky!==false?r('skyK','Background strength',[['soft','Soft'],['full','Strong']]):''}
-  ${r('zoom','Text size',[['1','Normal'],['1.1','Large'],['1.2','Larger']],'Bigger text is easier to read across the table.')}
+  ${r('theme','Theme',[['','Same as my sheet'],['auto','Auto'],['light','Light'],['dark','Dark']],'Auto follows your device setting.')}${r('zoom','Text size',[['0.9','Small'],['1','Normal'],['1.1','Large'],['1.2','Larger'],['1.35','Huge']],'Bigger text is easier to read across the table.')}<div class="fld set"><label>High contrast</label><div class="seg"><button class="${viewOpt().hc?'':'on'}" data-act="dmHc" data-v="">Off</button><button class="${viewOpt().hc?'on':''}" data-act="dmHc" data-v="1">On</button></div><div class="hint">Stronger colours and borders. The same switch as in a sheet's settings: it applies to everything on this device.</div></div>
   ${r('open','Open the DM screen on',[['home','Overview'],['last','The tab I used last']])}
   ${r('anim','Dice animation for public rolls',[['true','On'],['false','Off']])}
   ${r('rq','A pop-up for every roll a player sends',[['true','On'],['false','Off']],'Off: answers still show on the Combat tab and under Rolls.')}
@@ -8581,7 +8785,7 @@ function atkGrant(f){if(!grantsAtk(f))return false;S.turn.paidAtk=paidAtkLeft()+
 /* ---------- v49: "new version" notice, class numbers that grow on level up, timed buffs, the DM's session recap ---------- */
 
 /* ===== what's new (old versions read this block from the new page, so keep it plain JSON) ===== */
-const WHATSNEW=/*WHATSNEW:*/{"v": "v65", "items": ["DM screen: one set of sizes everywhere. Buttons, boxes and switches are all the same height (bigger on touch screens), with the same corners, text sizes and gaps, so things side by side line up.", "The dice bar now sits above the tabs. The name, dice, tabs and sub-tabs form one block, and pages start right under it.", "Sub-tab rows: pages on the left, buttons that open a window (Currencies, Account, Player changes…) on the right.", "Fixes: Inspiration showed twice on party rows; “AC” no longer wraps in the Party list; a selected Library filter's number is readable; empty lists show one “+ New”, not two; the player's note says “XP shown on the sheet”, not a field name.", "Players: the hit point box and the Heal and Damage buttons next to it are now the same height."]};
+const WHATSNEW=/*WHATSNEW:*/{"v": "v68", "items": ["A bar near the bottom of the sheet shows what needs you now: a roll or rest your DM asked for, death saves when you're down, a concentration check, a new whisper or handout, and advantage left on.", "Damage, Heal, Long rest, Drop concentration and removing a condition can be undone from that bar for 20 seconds. Damage and Heal with no amount now say so instead of doing nothing.", "After a hit, the dice card has a button to roll the damage. Tap a condition to read what it does.", "Search also finds things to do, like Short rest, Long rest, Potions or Settings.", "In your DM's game, Battle tells you the DM starts the fights, and still lets you track one yourself.", "Start page: a first-time player sees the game first, and “Open my character” opens it straight away.", "Phones: the dice are in the bottom bar, so no round button covers the page; new characters start in Classic (refreshed); skills come before saving throws in Classic; Modern weapon cards fit the screen.", "A message that comes while a window is open now shows inside the window, under its title, instead of covering it."]};
 const VER_KEY='dnd-seenBuild';
 var VER={tag:null,newB:'',news:null,hid:'',busy:false};
 function verNum(b){const m=String(b||'').match(/v(\d+)/);return m?+m[1]:0}
@@ -8779,7 +8983,7 @@ function accExempt(a){return /^lu/.test(a||'')||a==='levelUp'||/^imp/.test(a||''
 const _act0_51=act0;
 act0=function(el){const d=(el&&el.dataset)||{},a=d.act;
   if(VIEW==='sheet'&&S&&a&&!accExempt(a)){const k=accActSec(el);if(k){accToast(k);return true}}
-  if(a&&(act51(el)||act52(el)||act53(el)||act54(el)||act55(el)||act56(el)||act57(el)||act58(el)||act59(el)||act60(el)))return true;
+  if(a&&(act51(el)||act52(el)||act53(el)||act54(el)||act55(el)||act56(el)||act57(el)||act58(el)||act59(el)||act60(el)||act61(el)||act62(el)))return true;
   if(VIEW!=='sheet'||!S||accExempt(a)||!accList().length||accOwners(el).length)return _act0_51.apply(this,arguments);
   try{lvlCheck()}catch(e){}
   const snap=accSnap(),S0=S,A0=ACTIVE;const r=_act0_51.apply(this,arguments);
@@ -9915,16 +10119,17 @@ function psIndex(){const L=[];if(!S)return L;const add=(t,s,ic,go)=>{if(t!=null&
     J('shops').forEach(s=>add(s.name,'Shop'+(s.keeper?' · '+s.keeper:'')+(s.sec?' · 🔒 secret':''),'🏪',['tb','tbShops',s.id]));
     J('beasts').forEach(b=>add(b.name,'Creature'+(b.type?' · '+b.type:'')+(b.sec?' · 🔒 secret':''),'🐉',['tb','tbBeasts',b.id]));
     Object.entries(T.hand||{}).forEach(([h,x])=>x&&add(x.t,'Handout','📄',['tb','tbHand',h]))}
+  PS_DO.forEach(([n,a,w,ic])=>add(n,'Do it now · '+w,ic,['act',a]));if(T&&T.g)PS_TB.forEach(([n,a,w,ic])=>add(n,'Your table · '+w,ic,['act',a]));
   return L}
 function psFind(q){const n=ksNorm(q).trim();if(!n)return [];const out=[];psIndex().forEach(x=>{const a=ksNorm(x.t),b=ksNorm(x.s);let sc=a===n?0:a.startsWith(n)?1:a.split(/\s+/).some(w=>w.startsWith(n))?2:a.includes(n)?3:b.includes(n)?5:-1;if(sc>=0)out.push([sc+(x.go[0]==='lib'?0.5:0),x])});
   const seen=new Set();return out.sort((p,q2)=>p[0]-q2[0]||p[1].t.localeCompare(q2[1].t)).map(p=>p[1]).filter(x=>{const k=x.go.join('|')+x.t;if(seen.has(k))return false;seen.add(k);return true}).slice(0,40)}
 function psRows(){return PS.list.length?PS.list.map((x,i)=>`<button class="ks-r ${i===PS.i?'on':''}" data-act="psGo" data-i="${i}"><span class="ks-ic">${x.ic}</span><span class="ks-t"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span></button>`).join('')
-  :`<p class="hint">${PS.q?'Nothing found.':'Your items, spells, attacks, features, skills, notes, your rules library'+(SY.tb&&SY.tb.g?', and the quests, people, shops, creatures and handouts your table shares with you':'')+'.'}</p>`}
+  :`<p class="hint">${PS.q?'Nothing found.':'Your items, spells, attacks, features, skills, notes, rules library, and things to do like Short rest or Settings'+(SY.tb&&SY.tb.g?', and the quests, people, shops, creatures and handouts your table shares with you':'')+'.'}</p>`}
 function psHTML(){return `<div class="mbox ks-box ps-box"><input id="psQ" value="${esc(PS.q)}" placeholder="Search your sheet…" autocomplete="off" spellcheck="false" aria-label="Search"><div class="ks-l" id="psL">${psRows()}</div><div class="mfoot"><span class="hint">↑ ↓ to move · Enter to open · Esc to close</span><button class="btn ghost" data-ma="cancel">Close</button></div></div>`}
 function psOpen(){if(VIEW!=='sheet'||!S)return;PS.q='';PS.i=0;PS.list=[];openPanel('ps',psHTML());setTimeout(()=>{const i=$('#psQ');if(i)i.focus()},30)}
 function psDraw(){const l=$('#psL');if(!l)return;l.innerHTML=psRows();const on=l.querySelector('.ks-r.on');if(on)on.scrollIntoView({block:'nearest'})}
 /* show a tab in whichever layout the sheet uses */
-function psTab(k){if(S.ui.skin==='modern')S.ui.mtab=k==='actions'?'combat':k;else S.ui.tab=k}
+function psTab(k){if(S.ui.skin==='modern')S.ui.mtab=k==='actions'?'combat':k;else{S.ui.tab=k;S.ui.ptab='tab'}}
 function psHit(sels){setTimeout(()=>{let el=null;for(const s of sels){el=document.querySelector(s);if(el)break}if(!el)return;
   const box=el.closest('tr,li,.sp-row,.row,.pw,.sk-row,.skill,.it-row,.f-row,.feat,.lib-c,.lib-i,.cmp,.rc,.note,details,.qu,.np-c,.sh-card,.card')||el;
   box.scrollIntoView({block:'center'});box.classList.add('ks-hit');setTimeout(()=>box.classList.remove('ks-hit'),2400)},90)}
@@ -9932,7 +10137,8 @@ function psGo(i){const x=PS.list[i];if(!x||!S)return;closeModal();const [k,a,id]
   if(k==='tab'){psTab(a);render();psHit([`#app [data-id="${E(id)}"]`,`#app [data-v="${E(id)}"]`])}
   else if(k==='spell'){S.ui.spOpen='m'+id;psTab('powers');render();psHit([`#app [data-act="spOpen"][data-v="m${E(id)}"]`,`#app [data-id="${E(id)}"]`])}
   else if(k==='lib'){S.ui.libTab=a;psTab('library');render();psHit([`#app [data-id="${E(id)}"]`])}
-  else if(k==='skill'){if(S.ui.skin==='modern'){S.ui.mtab='overview';render()}psHit([`#app [data-act="rollSkill"][data-id="${E(id)}"]`])}
+  else if(k==='act'){act({dataset:{act:a},closest:()=>null});if(!M)render()}
+  else if(k==='skill'){if(S.ui.skin==='modern')S.ui.mtab='overview';else S.ui.ptab='sheet';render();psHit([`#app [data-act="rollSkill"][data-id="${E(id)}"]`])}
   else if(k==='tb'){if(a==='tbBeasts'&&SY.tb)SY.tb.bsOpen=id;act0({dataset:{act:a},closest:()=>null});setTimeout(()=>{const s=a==='tbNpcs'?`#modal .np-c[data-npc="${E(id)}"]`:a==='tbQuests'?`#modal .qu[data-q="${E(id)}"]`:'';const el=s&&document.querySelector(s);if(el){el.scrollIntoView({block:'center'});el.classList.add('hl');setTimeout(()=>el.classList.remove('hl'),2400)}},60)}}
 /* quests in the player's window carry their id so search can point at one */
 const _tbQuestsHTML64=tbQuestsHTML;
@@ -9945,6 +10151,89 @@ window.addEventListener('keydown',e=>{if(VIEW!=='sheet'||!S)return;
   else if(e.key==='Enter'){e.preventDefault();e.stopPropagation();if(PS.list.length)psGo(PS.i)}},true);
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='psQ'){PS.q=e.target.value;PS.list=psFind(PS.q);PS.i=0;psDraw()}});
 function act60(el){const a=el.dataset.act;if(a==='psOpen'){psOpen();return true}if(a==='psGo'){psGo(+el.dataset.i);return true}return false}
+/* ===== v66: the DM screen picks its own theme (or follows the sheet), and high contrast can be switched from the DM side ===== */
+const _applyTheme66=applyTheme;
+applyTheme=function(){const r=_applyTheme66.apply(this,arguments);try{if(VIEW==='dm'&&SY.dm){const t=dmUI().theme;if(t)document.documentElement.dataset.theme=t}}catch(e){}return r};
+function act61(el){const a=el.dataset.act;if(a!=='dmHc')return false;R.view=Object.assign({zoom:1,hc:false},R.view||{});R.view.hc=!!el.dataset.v;rosterSave();applyView();render();if(M&&M.kind==='dmset')$('#modal').innerHTML=dmSetHTML();return true}
+/* ===== v68 (from the player UX review on v65) ===== */
+/* ===== player side: what needs you now =====
+   One bar near the bottom of the sheet, on every tab: what the DM asked for, death saves, a pending concentration
+   check, unread whispers and handouts, advantage left on, and a short undo. */
+const PDU={u:null,t:0};
+const PDU_K=['hp','death','conc','concQ','concDC','conditions','slots','features','items','hitDice','companions','timers','craft','turn','fight','pools','cx','hitReady'];
+const PDU_A={dmg:()=>'Took '+(+S.ui.hpAmt||0)+' damage',heal:()=>'Healed '+(+S.ui.hpAmt||0),longRest:()=>'Long rest taken',dropConc:()=>'Dropped '+(S.conc||'concentration'),condDel:d=>'Removed '+(S.conditions[+d.i]||'a condition')};
+const pduPick=()=>{const o={};PDU_K.forEach(k=>{o[k]=JSON.stringify(S[k])});return o};
+function pduOpen(el){const d=el&&el.dataset;if(!d||d.dm||VIEW!=='sheet'||!S||OWN.dry||!PDU_A[d.act])return null;   /* d.dm: a rest the DM called, not one to take back */return {l:PDU_A[d.act](d),id:ACTIVE,pre:pduPick()}}
+function pduClose(u){if(!u||VIEW!=='sheet'||ACTIVE!==u.id)return;u.post=pduPick();if(!PDU_K.some(k=>u.pre[k]!==u.post[k]))return;
+  u.till=Date.now()+20000;PDU.u=u;clearTimeout(PDU.t);PDU.t=setTimeout(()=>{if(PDU.u===u)PDU.u=null;dockDraw()},20000);setTimeout(dockDraw,0)}
+/* puts back only what that press changed, and only where nothing else has changed since (a DM edit, another roll) */
+function pduGo(){const u=PDU.u;PDU.u=null;if(!u||u.id!==ACTIVE)return dockDraw();let miss=0;
+  PDU_K.forEach(k=>{if(u.pre[k]===u.post[k])return;if(JSON.stringify(S[k])!==u.post[k]){miss++;return}if(u.pre[k]===undefined)delete S[k];else S[k]=JSON.parse(u.pre[k])});
+  toast({label:'Undone',sub:u.l+(miss?' · some of it had changed since, so check your numbers':''),total:'↶',parts:[]});save();render()}
+const _act68=act;
+act=function(el){const d=el&&el.dataset;
+  if(d&&(d.act==='dmg'||d.act==='heal')&&VIEW==='sheet'&&S&&!(+S.ui.hpAmt>0)){toast({label:'Type an amount first',sub:'then press '+(d.act==='dmg'?'Damage':'Heal'),total:'?',parts:[]});const i=document.querySelector('#app [data-path="ui.hpAmt"]');if(i)i.focus();return}
+  const u=pduOpen(el);try{return _act68(el)}finally{pduClose(u)}};
+function dockList(){const L=[];if(!S)return L;const e=activeLink(),T=SY.tb||{},c=e&&e.link&&!e.link.dme?e.link.c:null;
+  const row=(t,sub,b,hot)=>L.push(`<div class="pdk-r${hot?' hot':''}"><span>${t}${sub?`<small>${sub}</small>`:''}</span>${b}</div>`),bt=(a,l,x,cls)=>`<button class="btn ${cls||'primary'}" data-act="${a}"${x||''}>${l}</button>`;
+  if(c&&SY.user)Object.entries(T.req||{}).filter(([,r])=>reqFor(r,c)&&!(r.r&&r.r[c])).sort((a,b)=>(+a[1].at||0)-(+b[1].at||0)).forEach(([k,r])=>{const d=reqD(r),rs=d.kind==='rest';
+    row(`${rs?'🛌':'🎲'} <b>${esc(reqText(d))}</b>`,esc((r.bn||'Your DM')+(rs?' calls a rest':' asks for this'))+(d.note?' · '+esc(d.note):''),bt('rqRoll',rs?'Take it':'Roll',` data-id="${k}"`)+bt('rqSkip','Skip',` data-id="${k}"`,'ghost'),1)});
+  const ds=S.death||{};if((+S.hp.cur||0)<=0&&C.hpMax>0&&(+ds.s||0)<3&&(+ds.f||0)<3)row('<b>You\'re down</b>',`Death saves: ${+ds.s||0} passed, ${+ds.f||0} failed. Roll one at the start of your turn.`,bt('dsRoll','Roll'),1);
+  const q=concQ(S);if(q.length&&S.conc)row(`◎ <b>Concentration check</b>`,`${esc(S.conc)} · DC ${q[0].dc}`,bt('concSave','Roll'),1);
+  if(c&&dmFightMine()&&!offTurn()&&matchMedia('(max-width:760px)').matches){const k=S.ui.skin==='modern'?S.ui.mtab:(S.ui.ptab||'sheet')==='sheet'?'':S.ui.tab;if(k!=='actions'&&k!=='combat'&&k!=='powers')row('⚔ <b>It\'s your turn</b>','',bt('pdAct','My attacks'),1)}
+  if(PDU.u&&PDU.u.id===ACTIVE&&PDU.u.till>Date.now())row(esc(PDU.u.l),'',bt('pdUndo','↶ Undo','',' '));
+  if(c){const w=msgList(T.msg).filter(m=>m.fr==='dm'&&!m.seen).length;if(w)row(`✉ <b>${w===1?'A whisper':w+' whispers'} from your DM</b>`,'',bt('tbMsg','Read'));
+    const h=Object.values(T.hand||{}).filter(x=>x&&x.t&&!x.seen);if(h.length)row(`📜 <b>${h.length===1?'New handout':h.length+' new handouts'}</b>`,h.length===1?esc(h[0].t):'',bt('tbHand','Open'))}
+  if(S.ui.mode&&S.ui.mode!=='normal')row(`<b>${S.ui.mode==='adv'?'Advantage':'Disadvantage'} is on</b>`,'for every d20 you roll',bt('mode','Turn off',' data-v="normal"',' '));
+  return L}
+function dockDraw(){let b=document.getElementById('pdock');if(!b){b=document.createElement('div');b.id='pdock';b.setAttribute('role','status');document.body.appendChild(b)}
+  const L=VIEW==='sheet'?dockList():[],h=L.slice(0,3).join('')+(L.length>3?`<div class="pdk-r"><span class="hint">and ${L.length-3} more after these</span></div>`:'');if(b._h!==h){b._h=h;b.innerHTML=h;document.documentElement.style.setProperty('--pdh',(h?b.offsetHeight+12:0)+'px')}}   /* v68: room at the end of the page so the bar never hides the last row */
+const _nAfter68=nAfterRender;nAfterRender=function(){_nAfter68();try{dockDraw()}catch(e){console.warn(e)}};
+/* a death save: 10 or more passes, a natural 20 wakes you with 1 hit point, a natural 1 counts as two fails */
+OWN_ACTS.add('dsRoll');
+function dsRoll(){if((+S.hp.cur||0)>0)return;S.death=isObj(S.death)?S.death:{s:0,f:0};const ad=S.features.some(f=>f.active!==false&&/^durable$/i.test(String(f.name||'').trim()))?['Durable']:[];
+  return d20Roll('Death save',{parts:[],adv:ad},{dc:10,event:'death',mode:'normal',after:e=>{const D=S.death,add=t=>{e.sub+=(e.sub?' · ':'')+t};
+    if(e.nat===20){S.hp.cur=1;S.death={s:0,f:0};e.pass=true;add('you wake up with 1 hit point');return}
+    if(e.nat===1){D.f=Math.min(3,(+D.f||0)+2);e.pass=false;add('counts as two fails')}else if(e.pass)D.s=Math.min(3,(+D.s||0)+1);else D.f=Math.min(3,(+D.f||0)+1);
+    add(D.f>=3?'three fails':D.s>=3?'stable':(+D.s||0)+' passed, '+(+D.f||0)+' failed')}})}
+/* Battle in a DM's game: say that the DM starts fights, before opening a private tracker */
+const _startBattle68=startBattle;
+startBattle=function(ok){const e=activeLink(),g=e&&e.link&&!e.link.dme&&!e.link.gone&&SY.user?SY.games[e.link.g]:null;
+  if(ok===true||S.battle.on||!g||g.role==='own'||g.role==='dm'||dmFightD())return _startBattle68();
+  openPanel('btAsk',`<div class="mbox"><h2>Your DM starts the fights</h2><p>When the DM of <b>${esc(g.name||'this game')}</b> starts a fight, your sheet joins by itself and shows the turn order.</p><p class="hint">If your DM runs fights without the app, you can track one here. Only you will see it.</p><div class="mfoot"><button class="btn" data-act="btOwn">Track a fight myself</button><button class="btn primary" data-ma="cancel">OK, I'll wait</button></div></div>`)};
+function cdInfo(c){const p=parseCond(c),x=condDef(c)||condDef(p.base),i=S.conditions.indexOf(c);if(i<0)return;
+  openPanel('cdinfo',`<div class="mbox"><h2>${esc(c)}</h2><p>${esc(x?x.desc:'This one isn\'t in the library, so it has no automatic effects.')}</p>${x?effList(x):''}<div class="mfoot"><button class="btn danger" data-act="condDel" data-i="${i}">Remove it</button><button class="btn" data-ma="cancel">Close</button></div></div>`)}
+function act62(el){const a=el.dataset.act,d=el.dataset;switch(a){
+  case 'pdUndo':pduGo();return true;
+  case 'dsRoll':dsRoll();return true;
+  case 'pdAct':psTab('actions');save();render();if(typeof secShow==='function')secShow();return true;
+  case 'btOwn':closeModal();startBattle(true);return true;
+  case 'cdInfo':cdInfo(d.c);return true;
+  case 'condDel':if(M&&M.kind==='cdinfo')closeModal();return false;
+  case 'jnGo':{const i=document.querySelector('#syCode'),x=i||document.querySelector('[data-act=syIn]');if(x){x.scrollIntoView({block:'center'});x.focus()}return true}}
+  return false}
+/* things to do, for the search window */
+const PS_DO=[['Short rest','shortRest','rest heal hit dice','🛌'],['Long rest','longRest','rest sleep','🛌'],['Level up','levelUp','level class','⬆'],['Potions','potOpen','drink heal','🧪'],['Timers','tmOpen','timer rounds minutes','◷'],['Roll dice','drawer','dice log','🎲'],['Settings','settings','layout theme text size dark','⚙'],['Switch character','roster','characters new','☰'],['Print or save as PDF','printOpen','print pdf','⎙'],['Export backup','export','save backup file','⤓'],['Character picture','picOpen','portrait','🖼']];
+const PS_TB=[['Whisper to the DM','tbMsg','message secret','✉'],['Party treasure','tbPool','loot gold coins share','💰'],['Shops','tbShops','buy store','🛒'],['Quests','tbQuests','quest','🗺'],['People we\'ve met','tbNpcs','npc','👥'],['Handouts','tbHand','letter map','📜']];
+/* ===== v68: the rest of that review's list ===== */
+/* new characters made on a phone start in Classic (refreshed): Classic is a very long page there */
+const _wizBuild68=wizBuild;
+wizBuild=function(){const st=_wizBuild68.apply(this,arguments);try{if(st&&st.ui&&(!st.ui.skin||st.ui.skin==='classic')&&matchMedia('(max-width:760px)').matches)st.ui.skin='classic2'}catch(e){}return st};
+/* on phones the dice live in the bottom bar, so no round button sits over the right edge of the page */
+const NB_DICE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 2v20M3 7l9 5 9-5M3 17l9-5 9 5"/></svg>';
+const _botBar68=botBar;
+botBar=function(){return _botBar68.apply(this,arguments).replace(/<button class="[^"]*" data-act="nbMore"/,m=>`<button class="nb-dice${S.ui.drawer?' on':''}" data-act="drawer" title="Dice, log and d20 stats">${NB_DICE}<span>Dice</span></button>`+m)};
+/* a message that comes while a window is open shows inside the window, under its title, so it never covers the title */
+let TN68=0;
+function tnoteShow(lab,sub,tot,ms){const mb=document.querySelector('#modal.open .mbox');if(!mb)return false;let n=mb.querySelector(':scope>.m-tnote');
+  if(!n){n=document.createElement('div');n.className='m-tnote';n.setAttribute('role','status');const h=mb.querySelector(':scope>h2,:scope>h3,:scope>header');if(h)h.after(n);else mb.prepend(n)}
+  n.innerHTML=`${tot?`<span class="mt-t">${esc(tot)}</span>`:''}<span class="mt-x"><b>${esc(lab||'')}</b>${sub?`<small>${esc(sub)}</small>`:''}</span>`;
+  const id=++TN68;if(ms)setTimeout(()=>{if(id===TN68&&n.isConnected)n.remove()},ms);return true}
+const _toast68=toast;
+toast=function(e,stick){if(OWN.dry||!e)return;if(M&&document.querySelector('#modal.open .mbox')&&tnoteShow(e.label,e.sub,e.total,stick?0:(e.extras?7000:5000))){const t=$('#toast');if(t)t.classList.remove('show');return}return _toast68.apply(this,arguments)};
+/* a message that was already up when a window opens moves into the window too */
+(()=>{const m=document.getElementById('modal');if(!m||!window.MutationObserver)return;new MutationObserver(()=>{if(!m.classList.contains('open'))return;const t=document.getElementById('toast');if(!t||!t.classList.contains('show'))return;
+  const q=s=>{const x=t.querySelector(s);return x?x.textContent:''};if(tnoteShow(q('.tl b'),q('.tl span'),q('.tt'),4000)){t.classList.remove('show');clearTimeout(toastT)}}).observe(m,{attributes:true,attributeFilter:['class']})})();
 /* ---------- v26 screens ---------- */
 /* stop edits of locked library entries before the editor opens */
 function lkTarget(el){const a=el.dataset.act,d=el.dataset;
@@ -10176,7 +10465,7 @@ function dmgButtons(a,i,modern){
   const st=ds.ready?(ds.crit?'<span class="dmgst crit">natural 20: damage is critical</span>':`<span class="dmgst ok">${ds.manual?'marked as a hit':'hit'}: roll damage</span>`)
     :`<span class="dmgst">roll to hit first</span><button class="lockbtn" data-act="unlockDmg" data-id="${a.id}" title="Unlock damage without a to-hit roll (the DM says it hits, or you rolled real dice)">Mark hit</button>`;
   if(modern)return{dmg:`<button class="m-roll ${ds.crit?'critready':''}" data-act="rollDmg" data-i="${i}" ${dis} title="${ttl}"><small>Damage${ds.crit?' ×2':''}</small><b>${esc(n.dmgText)}</b></button><button class="m-roll crit ${ds.crit?'critready':''}" data-act="rollDmg" data-i="${i}" data-crit="1" ${dis} title="Critical hit: dice doubled"><small>Critical</small><b>×2 dice</b></button>`,st};
-  return `<button class="rb ${ds.crit?'critready':''}" data-act="rollDmg" data-i="${i}" ${dis} title="${ttl}">${esc(n.dmgText)}${ds.crit?' ×2':''}</button> <button class="rb alt ${ds.crit?'critready':''}" data-act="rollDmg" data-i="${i}" data-crit="1" ${dis} title="Critical hit: dice doubled">Crit</button><div class="hint">${st}${a.dmgType?' · '+esc(a.dmgType):''}</div>`;
+  return `<button class="rb ${ds.crit?'critready':''}" data-act="rollDmg" data-i="${i}" ${dis} title="${ttl}">${esc(n.dmgText)}${ds.crit?' ×2':''}</button> <button class="rb alt ${ds.crit?'critready':''}" data-act="rollDmg" data-i="${i}" data-crit="1" ${dis} title="Critical hit: dice doubled">Crit</button>${a.dmgType?`<div class="hint">${esc(a.dmgType)}</div>`:''}<div class="hint">${st}</div>`;
 }
 
 /* ---------- initiative ---------- */
@@ -11110,13 +11399,14 @@ function rosterHTML(){
   <div class="mfoot"><span class="hint">Sheet ${esc(BUILD)}</span><button class="btn primary" data-ma="cancel">Done</button></div></div>`;
 }
 function rStart(){
-  const list=(R.chars.some(e=>!e.dmb)?`<section class="st-sec"><h2>Your characters</h2>${rosterGroups(R.chars.filter(e=>!e.dmb))}</section>`:'')+invBanner()+syOnlineHTML()+storeHTML();
+  const jg=SY.user?Object.entries(SY.games).filter(([,x])=>x.role!=='dm'&&x.role!=='own'):[],first=!R.chars.some(e=>!e.dmb),jf=first&&jg.length>0,g1=jf&&jg.length===1?jg[0]:null;
+  const list=(R.chars.some(e=>!e.dmb)?`<section class="st-sec"><h2>Your characters</h2>${rosterGroups(R.chars.filter(e=>!e.dmb))}</section>`:'')+invBanner()+(jf?'':syOnlineHTML())+storeHTML();
   return `<div class="st-page"><header class="st-hero"><div class="st-d20" aria-hidden="true">20</div><div><h1>${R.chars.length?'Characters':'Welcome'}</h1><p>${R.chars.length?'Open a character, or start a new one.':'Make your first character step by step, or bring one in from a backup file.'}</p></div></header>
-  <div class="st-go"><button class="st-card" data-act="wizStart"><b>Create a new character</b><span>Class, species, background, ability scores, skills, gear and spells, one step at a time. Works for 2024 and 2014 rules.</span></button>
+  ${jf?syOnlineHTML():''}<div class="st-go">${first&&!jf&&syOn()?'<button class="st-card" data-act="jnGo"><b>Join your DM\'s game</b><span>Sign in with Google, then type the code your DM gave you.</span></button>':''}<button class="st-card" data-act="wizStart"${g1?` data-g="${g1[0]}"`:''}><b>${g1?'Create a character for '+esc(g1[1].name||'this game'):'Create a new character'}</b><span>Class, species, background, ability scores, skills, gear and spells, one step at a time. Works for 2024 and 2014 rules.</span></button>
   <button class="st-card" data-act="import"><b>Import a backup</b><span>A file made with Export, from any version of this sheet, or a file with all your characters.</span></button>
   ${ACTIVE?`<button class="st-card" data-act="stBack"><b>Back to ${esc(S.name||'your character')}</b><span>Go back to the sheet you had open.</span></button>`:''}</div>
   ${list}${legacyAvailable().length?`<div class="note5">Found characters saved by older versions of this sheet in this browser. <button class="btn sm" data-act="charLegacy">Bring them in</button></div>`:''}
-  <p class="hint st-foot">Everything is saved in this browser only. Use Export now and then to keep a backup file. <button class="btn sm ghost" data-act="viewOpen">Text size and contrast</button></p></div>`;
+  <p class="hint st-foot">${SY.user?'Characters in an online game are saved online too. Others are only in this browser, so use Export now and then.':'Everything is saved in this browser only. Use Export now and then to keep a backup file.'} <button class="btn sm ghost" data-act="viewOpen">Text size and contrast</button></p></div>`;
 }
 /* ---------- imports: a character, a file of characters, or homebrew ---------- */
 function impReceive(text,file){
@@ -11260,7 +11550,7 @@ function syChip(){const e=activeLink();if(!syOn()&&!e)return '';let cls='',t='',
     else if(L.dirty&&syMode()!=='live'){const m=Math.max(1,Math.ceil((600000-(Date.now()-(L.at||0)))/60000));t='Saves in '+m+' min';cls='warn'}
     else if(L.dirty){t=SY.conn?'Saving…':'Waiting for internet';cls=SY.conn?'busy':'warn'}
     else if(L.err){t='Not saved';cls='bad'}
-    else{t='Saved online · '+agoS(L.at);cls='ok'}
+    else{t='Saved';cls='ok';tip='Saved online · '+agoS(L.at)+' · in '+(L.gname||'a game')}
     if(L.dme){t='DM edit · '+t;tip=tip||('Editing '+(L.pn||'a player')+"'s character as the DM")}
     tip=tip||('Online in '+(L.gname||'a game'))}
   return `<button id="syChip" class="btn sy-chip ${cls}" data-act="syPanel" title="${esc(tip)}"><span class="sy-dot"></span>${esc(t)}</button>`}
@@ -11324,7 +11614,7 @@ function syOnlineHTML(inPanel){
       <div class="chips">${dm?`<button class="btn sm primary" data-act="dmOpen" data-g="${g}">DM screen</button>`:''}
       ${!dm&&!here.length&&!miss.length?`<button class="btn sm primary" data-act="wizStart" data-g="${g}">Create a character for this game</button>`:''}
       ${unl.length?`<select class="sm" id="syAdd-${g}"><option value="">Add a character…</option>${unl.map(e=>`<option value="${e.id}">${esc(e.name||'Unnamed')}</option>`).join('')}</select><button class="btn sm" data-act="syAddGo" data-g="${g}">Add</button>`:''}
-      ${miss.length?`<button class="btn sm" data-act="syGet" data-g="${g}">Get ${miss.length} of my characters here</button>`:''}
+      ${miss.length?`<button class="btn sm" data-act="syGet" data-g="${g}">${miss.length===1?'Open my character':'Bring my '+miss.length+' characters here'}</button>`:''}
       ${own?`<button class="btn sm ghost danger" data-act="syDelGame" data-g="${g}" title="Takes these characters offline; your copies here stay">Delete</button>`:dm?`<button class="btn sm ghost danger" data-act="syDelGame" data-g="${g}" title="Deletes the game and every character in it online (each player keeps their own copy)">Delete game</button>`:`<button class="btn sm ghost danger" data-act="syLeave" data-g="${g}" title="Takes your characters out of this game online; your copies here stay">Leave</button>`}</div></div>`};
   return `<section class="st-sec sy-sec">${head}<div class="sy-me">Signed in as <b>${esc(SY.user.name)}</b>${SY.user.email?' · '+esc(SY.user.email):''} <button class="btn sm ghost" data-act="sySwitch">Switch account</button><button class="btn sm ghost" data-act="syOut">Sign out</button>${SY.admin?' <button class="btn sm" data-act="adminOpen" title="You are an admin: every game, read-only">🛠 All games (admin)</button>':''}${SY.adminReal?'<button class="btn" data-act="admAcc">👥 Accounts</button>':''}</div>
   ${!SY.meLoaded?'<p class="hint">Loading your games…</p>':gs.length?`<div class="gm-l">${gs.map(card).join('')}</div>`:'<p class="hint">You are not in any game yet.</p>'}
@@ -11396,7 +11686,7 @@ function act17(el){const a=el.dataset.act,d=el.dataset;
     case 'syNew':{const n=($('#syGName')||{}).value;syBusy(syCreateGame(n).then(g=>{SY.form.gname='';syToast('Game started','invite players from the DM screen');dmOpen(g)}),'Starting the game');return true}
     case 'syAddGo':{const id=($('#syAdd-'+d.g)||{}).value;if(!id){toast({label:'Pick a character first',sub:'',total:'!',parts:[]});return true}syBusy(syLink(id,d.g).then(ok=>{if(ok){syToast('Online now',(rEntry(id)||{}).name+' is in '+((SY.games[d.g]||{}).name||'the game'));syRefresh(true)}}),'Adding');return true}
     case 'syLinkGo':{const g=($('#syLinkG')||{}).value;if(!g)return true;syBusy(syLink(ACTIVE,g).then(ok=>{if(ok){closeModal();syToast('Online now',(S.name||'Character')+' is in '+((SY.games[g]||{}).name||'the game'));render()}}),'Adding');return true}
-    case 'syGet':syBusy(syDownload(d.g).then(n=>{syToast(n?n+' character'+(n===1?'':'s')+' added to this device':'Nothing new to get');syRefresh(true)}),'Getting characters');return true;
+    case 'syGet':syBusy(syDownload(d.g).then(n=>{syToast(n?n+' character'+(n===1?'':'s')+' added to this device':'Nothing new to get');syRefresh(true);const mc=R.chars.filter(e=>e.link&&e.link.g===d.g&&!e.link.dme&&!e.dmb);if(n===1&&mc.length===1&&VIEW==='start')openChar(mc[0].id)}),'Getting characters');return true;
     case 'syLeave':if(!armed(el))return true;syBusy(syLeave(d.g).then(()=>{syToast('Left the game','your characters stay on this device');syRefresh(true)}),'Leaving');return true;
     case 'syDelGame':if(!armed(el))return true;syBusy(syDeleteGame(d.g).then(()=>{syToast('Game deleted','players keep their own copies');syRefresh(true)}),'Deleting');return true;
     case 'syRemove':if(!armed(el))return true;syBusy(syRemoveChar(ACTIVE).then(()=>{closeModal();syToast('Taken out of the game','the copy on this device stays');render()}),'Removing');return true;
@@ -11705,9 +11995,9 @@ function rDM(){const D=SY.dm;document.title='DM screen';
   const body=t==='home'?dmHome():t==='combat'?dmCombat():t==='mon'?dmMonsters():t==='npcs'?dmNPCs():t==='quests'?dmQuests():t==='hand'?dmHand():t==='shops'?dmShops():t==='tables'?dmTables():t==='time'?dmTime():t==='lib'?dmLibrary():t==='notes'?dmNotes():t==='access'?dmAccess():t==='tonight'?dmTonight():dmParty();
   const u=dmUI(),cc=D.cal,ct=cc?clkLive(cc):0,cw=cc?wxNorm(cc.w):null,cq=cc?skyHF({c:cc,t:ct,w:cw}):null,cst=cq?skyState(cq.h,cq.f):null,crun=cc&&cc.run&&cc.run.on;
   const cnt={npcs:(D.npcs||[]).length,quests:(D.quests||[]).filter(q=>q.status==='active').length,party:dmCardsList().length};
-  return `<div class="dm-page dm2" style="--dmz:${+u.zoom||1}"><header class="dm-top"><div class="dm-id"><div class="hint">DM screen${D.ro?' · <span class="tag">admin view · read-only</span>':''}</div>
+  return `<div class="dm-page dm2${(+u.zoom||1)>1.05?' dm-zbig':''}" style="--dmz:${+u.zoom||1}"><header class="dm-top"><div class="dm-id"><div class="hint">DM screen${D.ro?' · <span class="tag">admin view · read-only</span>':''}</div>
     <h1>${esc(m.name||'Game')}</h1>${cc?`<button class="dm-nowc ${crun?'run':''}" data-act="dmGo" data-v="home" title="${crun?'The game clock is running':'In-game date and time'}">${crun?'<i class="clk-dot"></i>':'🕰'} <span data-clk="dfull">${esc(calText(cc,Math.floor(ct)))}</span>${cw&&cw.k?' <span class="dm-nowx">'+esc(wxText(cw,!cst.day))+'</span>':''}</button>`:''}${mine.length>1&&!D.ro?`<select class="dm-sw" data-dmchg="game" aria-label="Switch game">${mine.map(([g,x])=>`<option value="${g}" ${g===D.g?'selected':''}>${esc(x.name||'Game')}</option>`).join('')}</select>`:''}</div>
-    ${dmKsBar()}<div class="chips">${D.ro?'':'<button class="btn" data-act="annOpen" title="One line that pops up on every player\'s screen">📣 Message everyone</button><button class="btn" data-act="prOpen" title="Roll something everyone sees, with a title">🎲 Public roll</button>'}<button class="btn ghost" data-act="dmClose">Leave DM screen</button></div></header>
+    ${dmKsBar()}<div class="chips">${D.ro?'':'<button class="btn" data-act="annOpen" title="One line that pops up on every player\'s screen">📣 Message everyone</button><button class="btn" data-act="prOpen" title="Roll something everyone sees, with a title">🎲 Public roll</button>'}<button class="btn dm-setb" data-act="dmSet" title="Screen settings: theme, text size, background, pop-ups" aria-label="Screen settings">⚙</button><button class="btn ghost" data-act="dmClose">Leave DM screen</button></div></header>
   <div class="dm-dice"><div class="seg">${[['dis','Disadvantage'],['normal','Normal'],['adv','Advantage']].map(([v,l])=>`<button class="${(D.mode||'normal')===v?'on':''}" data-act="dmMode" data-v="${v}">${l}</button>`).join('')}</div>
     <input id="dmExpr" placeholder="Roll anything: 1d20+5, 8d6, 4d6kh3" value="${esc(D.expr||'')}" aria-label="Dice to roll"><button class="btn sm" data-act="dmRollFree">Roll</button>${rfBtn()}
     ${(D.log||[]).length?`<span class="dm-last hint" title="${esc((D.log||[]).slice(0,8).map(x=>x.l+': '+x.t+' ('+x.s+')').join('\n'))}">Last: ${esc(D.log[0].l)} <b>${esc(D.log[0].t)}</b></span>`:''}</div>
@@ -12600,8 +12890,8 @@ function act0(el){
   if(act39(el)||act38(el)||act37(el)||act36(el)||act35(el)||act34(el)||act33(el)||act31(el)||act30(el)||act29(el)||act28(el)||act27(el)||act26(el)||act25(el)||act24(el)||act23(el)||act22(el)||act21(el)||act20(el)||act19(el)||act18(el)||act17(el)||act16(el)||act15(el)||act14(el)||act13(el)||act12(el)||act11(el)||act10(el)||act9(el)||act8(el)||act7(el)||act6(el)||act5(el)||act2(el))return;
   const a=el.dataset.act,d=el.dataset;
   switch(a){
-    case 'tab':S.ui.tab=d.v;break;
-    case 'mtab':S.ui.mtab=d.v;window.scrollTo({top:0});break;
+    case 'tab':S.ui.tab=d.v;S.ui.ptab='tab';break;
+    case 'mtab':S.ui.mtab=d.v;break;
     case 'actF':S.ui.actFilter=d.v;break;
     case 'featF':S.ui.featFilter=d.v;break;
     case 'mode':S.ui.mode=d.v;break;
@@ -12684,7 +12974,7 @@ function act0(el){
         const acK=tg&&tg.ac!==''&&tg.ac!=null;let hit=e.nat===20||(e.nat!==1&&(!acK||e.total>=+tg.ac));
         if(acK){e.dc=+tg.ac;e.vsAC=true;e.pass=hit}
         if(e.nat===1)e.sub+=(e.sub?' \u00b7 ':'')+'automatic miss';
-        if(hit)S.hitReady[at.id]={nat:e.nat,total:e.total,ammo:ov};else delete S.hitReady[at.id];}});}
+        if(hit){S.hitReady[at.id]={nat:e.nat,total:e.total,ammo:ov};e.dmgI=+d.i}else delete S.hitReady[at.id];}});}
     case 'rollDmg':{
       const at=S.attacks[+d.i],hr=S.hitReady[at.id],n=attackInfo(at,hr&&hr.ammo);
       if(!hr){toast({label:'Roll to hit first',sub:'or press Mark hit if the DM says it hits',total:'\u2715',parts:[]});return}
@@ -12755,7 +13045,7 @@ function applyField(el){
 document.addEventListener('pointerdown',()=>{pdown=true},true);
 document.addEventListener('pointerup',()=>{setTimeout(()=>{pdown=false;if(pending){pending=false;render()}},0)},true);
 document.addEventListener('click',e=>{
-  if(e.target.closest('#tray')){hideTray();return}
+  if(e.target.closest('#tray')){const q=e.target.closest('.tr-dmg');hideTray();if(q)act({dataset:{act:'rollDmg',i:q.dataset.i},closest:()=>null});return}
   const ma=e.target.closest('[data-ma]');
   if(ma&&M){modalAction(ma.dataset.ma,ma);return}
   if(e.target===$('#modal')){if(M&&M.sticky)return;closeModal();return}
