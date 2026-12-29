@@ -2619,6 +2619,31 @@ body:not(.noview) .rq-bar{display:none}   /* the same request is in the bar at t
 body:not(.noview) #app::after{content:'';display:block;height:var(--pdh,0px)}
 /* v68: Modern weapon cards on phones fit the screen (the roll boxes could push the card past the right edge) */
 @media (max-width:760px){[data-skin=modern] .m-atk{grid-template-columns:minmax(0,1fr)}.m-at,.m-at-b>.m-roll{min-width:0}}
+/* ===== v69 ===== */
+/* campaign backup */
+.bk-box p{margin:0 0 10px}.bk-last{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.bk-acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.bk-opt{display:grid;grid-template-columns:minmax(150px,auto) 1fr;gap:6px 12px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.bk-opt>span{font-size:13.5px;color:var(--muted);line-height:1.35}
+.bk-warn{border-left:4px solid var(--warn,#c78a1a);padding:6px 10px;background:var(--panel2);border-radius:8px}
+.cbk-nag{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 12px;padding:9px 12px;border:1px solid var(--line);border-left:5px solid var(--warn,#c78a1a);border-radius:12px;background:var(--panel)}
+.cbk-nag>span{flex:1;min-width:200px}
+@media (max-width:560px){.bk-opt{grid-template-columns:1fr}}
+/* random names */
+.rn-w{display:flex;gap:6px;align-items:center}.rn-w>input{flex:1;min-width:0}.rn-w>.rn-b{flex:none;min-width:38px}
+.rn-k{margin:0 0 10px}
+.rn-o{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end;margin:0 0 10px}.rn-o .fl{min-width:170px;flex:1}
+.rn-l{display:flex;flex-direction:column;gap:2px}
+.rn-r{display:flex;align-items:center;gap:6px;padding:6px 4px;border-bottom:1px solid var(--line)}.rn-r>b{flex:1;min-width:0;overflow-wrap:anywhere;font-size:15.5px}
+/* pinned rolls */
+.pins{display:flex;gap:6px;align-items:stretch;margin:8px 0 10px;overflow-x:auto;scrollbar-width:thin;padding:2px 1px 4px}
+.pin-c{flex:none;display:flex;align-items:baseline;gap:6px;min-height:38px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--text);font:inherit;font-size:14px;cursor:pointer}
+.pin-c b{font-weight:800}.pin-c:hover:not(:disabled){border-color:var(--accent)}.pin-c:disabled{opacity:.5;cursor:not-allowed}
+.pin-c.atk b,.pin-c.sp b{color:var(--accent)}
+.pin-e{flex:none;min-height:38px;padding:6px 10px;border:1px dashed var(--line);border-radius:999px;background:transparent;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+.pin-g{margin:0 0 12px}.pin-g .h{margin:0 0 6px}.pin-t.on{border-color:var(--accent);background:var(--accent);color:#fff}.pin-t b{opacity:.8;font-weight:700}
+@media (min-width:761px){.pins{flex-wrap:wrap;overflow:visible}}
+@media print{.pins{display:none}}
 </style>
 </head>
 <body>
@@ -3361,7 +3386,7 @@ const FSTYLE_LV={fighter:1,paladin:2,ranger:2};
 
 /* ---------- state ---------- */
 let S=null,C={},saveT=null;
-const BUILD='v68';
+const BUILD='v69';
 /* objects keyed by ids or dice: take the saved one as it is, never fill it in from the defaults */
 const MAPS=new Set(['skillProf','hitReady','fight','ui.bag','ui.craftN','ui.miVar','ui.open','ui.mif','ui.spf','slots.used','slots.ov']);
 function mergeDefaults(d,s,p){
@@ -8785,7 +8810,7 @@ function atkGrant(f){if(!grantsAtk(f))return false;S.turn.paidAtk=paidAtkLeft()+
 /* ---------- v49: "new version" notice, class numbers that grow on level up, timed buffs, the DM's session recap ---------- */
 
 /* ===== what's new (old versions read this block from the new page, so keep it plain JSON) ===== */
-const WHATSNEW=/*WHATSNEW:*/{"v": "v68", "items": ["A bar near the bottom of the sheet shows what needs you now: a roll or rest your DM asked for, death saves when you're down, a concentration check, a new whisper or handout, and advantage left on.", "Damage, Heal, Long rest, Drop concentration and removing a condition can be undone from that bar for 20 seconds. Damage and Heal with no amount now say so instead of doing nothing.", "After a hit, the dice card has a button to roll the damage. Tap a condition to read what it does.", "Search also finds things to do, like Short rest, Long rest, Potions or Settings.", "In your DM's game, Battle tells you the DM starts the fights, and still lets you track one yourself.", "Start page: a first-time player sees the game first, and “Open my character” opens it straight away.", "Phones: the dice are in the bottom bar, so no round button covers the page; new characters start in Classic (refreshed); skills come before saving throws in Classic; Modern weapon cards fit the screen.", "A message that comes while a window is open now shows inside the window, under its title, instead of covering it."]};
+const WHATSNEW=/*WHATSNEW:*/{"v": "v69", "items": ["DM: 💾 Backup in Settings saves the whole campaign in one file: NPCs, quests, shops, notes, creatures, handouts, the Tonight page, the shared rules library, party treasure, whispers, every character, and your monsters and random tables.", "DM: bring a backup back three ways: add back only what's missing, replace the campaign with it (a copy of how it is now downloads first), or start a new game from it. The Overview reminds you after two weeks without a backup.", "DM: 🎲 Random name for people, shops and taverns. Pick the people (human, dwarf, goblin and more), who they are, what a shop sells or how rough a tavern is, then use a name or make an NPC or shop from it. There's a 🎲 next to the name boxes in the NPC and shop editors too.", "Pinned rolls: your favourite skills, saves, checks, initiative, attacks and spells in a row at the top of every tab. Tap 📌 to choose them."]};
 const VER_KEY='dnd-seenBuild';
 var VER={tag:null,newB:'',news:null,hid:'',busy:false};
 function verNum(b){const m=String(b||'').match(/v(\d+)/);return m?+m[1]:0}
@@ -8983,7 +9008,7 @@ function accExempt(a){return /^lu/.test(a||'')||a==='levelUp'||/^imp/.test(a||''
 const _act0_51=act0;
 act0=function(el){const d=(el&&el.dataset)||{},a=d.act;
   if(VIEW==='sheet'&&S&&a&&!accExempt(a)){const k=accActSec(el);if(k){accToast(k);return true}}
-  if(a&&(act51(el)||act52(el)||act53(el)||act54(el)||act55(el)||act56(el)||act57(el)||act58(el)||act59(el)||act60(el)||act61(el)||act62(el)))return true;
+  if(a&&(act51(el)||act52(el)||act53(el)||act54(el)||act55(el)||act56(el)||act57(el)||act58(el)||act59(el)||act60(el)||act61(el)||act62(el)||act63(el)||act64(el)||act65(el)))return true;
   if(VIEW!=='sheet'||!S||accExempt(a)||!accList().length||accOwners(el).length)return _act0_51.apply(this,arguments);
   try{lvlCheck()}catch(e){}
   const snap=accSnap(),S0=S,A0=ACTIVE;const r=_act0_51.apply(this,arguments);
@@ -10234,6 +10259,305 @@ toast=function(e,stick){if(OWN.dry||!e)return;if(M&&document.querySelector('#mod
 /* a message that was already up when a window opens moves into the window too */
 (()=>{const m=document.getElementById('modal');if(!m||!window.MutationObserver)return;new MutationObserver(()=>{if(!m.classList.contains('open'))return;const t=document.getElementById('toast');if(!t||!t.classList.contains('show'))return;
   const q=s=>{const x=t.querySelector(s);return x?x.textContent:''};if(tnoteShow(q('.tl b'),q('.tl span'),q('.tt'),4000)){t.classList.remove('show');clearTimeout(toastT)}}).observe(m,{attributes:true,attributeFilter:['class']})})();
+/* ===== v69: back up the whole campaign, and bring it back =====
+   One file with everything the DM can read in a game, plus the DM's monster library and random tables.
+   Bring it back three ways: add back only what is gone (nothing you have now changes), replace the campaign with the
+   backup (a copy of how it is now downloads first), or start a new game from it. */
+const BK_GAME=['meta','members','cards','sheets','dm','pub','priv','hand','msg','pool','cur','party','lib','liblk','libh','plog'];
+const BK_LIB=['mon','tab'];
+let BK=null;
+const bkJ=v=>{try{return JSON.parse(v&&v.d)}catch(e){return null}};
+async function bkGet(p){try{const s=await SY.F.get(rf(p));return {v:s.val()}}catch(e){return {err:syErr(e)||'error'}}}
+async function bkMake(g){const out={game:{},dmlib:{},miss:[]};
+  const rs=await Promise.all(BK_GAME.map(k=>bkGet(`games/${g}/${k}`)));BK_GAME.forEach((k,i)=>{if(rs[i].err)out.miss.push(k);else if(rs[i].v!=null)out.game[k]=rs[i].v});
+  const ls=await Promise.all(BK_LIB.map(k=>bkGet('dmlib/'+k)));BK_LIB.forEach((k,i)=>{if(ls[i].err)out.miss.push('dmlib/'+k);else if(ls[i].v!=null)out.dmlib[k]=ls[i].v});
+  if(out.miss.includes('dm'))throw new Error('Could not read the campaign. Check the connection and try again.');
+  return out}
+function bkFile(g,b,why){const D=SY.dm,nm=(D&&D.g===g&&D.meta&&D.meta.name)||((SY.games[g]||{}).name)||'Game';
+  return {_export:{app:'dnd-character-sheet',build:BUILD,kind:'campaign',at:new Date().toISOString(),game:nm,g,by:syMe(),why:why||'',miss:b.miss},game:b.game,dmlib:b.dmlib}}
+function bkCounts(j){const G=j.game||{},dm=G.dm||{},n=k=>{const x=bkJ(dm[k]);return Array.isArray(x)?x.length:isObj(x)?Object.keys(x).length:0},hs=new Set(),tn=bkJ(dm.tonight)||{};
+  Object.values(G.hand||{}).forEach(x=>Object.keys(x||{}).forEach(h=>hs.add(h)));
+  return {quests:n('quests'),npcs:n('npcs'),shops:n('shops'),notes:n('notes'),beasts:n('bst'),hand:hs.size,tonight:['pins','enc','ra','ho'].reduce((a,k)=>a+(Array.isArray(tn[k])?tn[k].length:0),0),
+    chars:Object.keys(G.sheets||{}).length,home:Object.values(G.lib||{}).reduce((a,x)=>a+Object.values(x||{}).filter(e=>e&&!e.del).length,0),mons:Object.keys((j.dmlib||{}).mon||{}).length,tabs:Object.keys((j.dmlib||{}).tab||{}).length}}
+function bkCountTxt(c){const L=[[c.npcs,'NPC','NPCs'],[c.quests,'quest','quests'],[c.shops,'shop','shops'],[c.notes,'note','notes'],[c.beasts,'creature','creatures'],[c.hand,'handout','handouts'],[c.tonight,'Tonight item','Tonight items'],[c.home,'shared library entry','shared library entries'],[c.chars,'character','characters'],[c.mons,'monster','monsters'],[c.tabs,'random table','random tables']];
+  const s=L.filter(x=>x[0]>0).map(x=>x[0]+' '+(x[0]===1?x[1]:x[2]));return s.length?andWords(s):'nothing yet'}
+function bkName(j,why){const t=new Date();return fileSafe((j._export||{}).game||'Game')+'_campaign_'+(why?why+'_':'')+dayStr(t)+'_'+String(t.getHours()).padStart(2,'0')+String(t.getMinutes()).padStart(2,'0')+'.json'}
+async function bkDownload(g){const b=await bkMake(g),f=bkFile(g,b);download(f,bkName(f));if(SY.dm&&SY.dm.g===g&&!SY.dm.ro)dmData('bk',{at:Date.now(),by:syMe()});return f}
+function bkLast(){const D=SY.dm,b=D&&isObj(D.bk)?D.bk:null;return b&&+b.at?b:null}
+function bkHTML(){const D=SY.dm,b=bkLast();
+  return `<div class="mbox bk-box"><h2>💾 Back up the campaign</h2>
+  <p>One file with everything in <b>${esc((D.meta&&D.meta.name)||'this game')}</b>: NPCs, quests, shops, notes, creatures, handouts, the Tonight page, the fight you set up, the table's shared rules library, party treasure, whispers, every character, and your monster library and random tables.</p>
+  <p class="bk-last">${b?`Last backup: <b>${esc(ago(b.at))}</b>${b.by?' by '+esc(b.by):''}`:'<b>No backup yet.</b>'} <span class="hint">Keep the file somewhere safe, like a cloud drive. One after each session is plenty.</span></p>
+  <div class="bk-acts"><button class="btn primary" data-act="bkGo">⬇ Download a backup</button><button class="btn" data-act="bkPick">⬆ Bring back from a backup…</button><button class="btn ghost" data-act="dmBackup" title="Only the characters, as a file players can import">Characters only</button></div>
+  <div class="mfoot"><button class="btn" data-ma="cancel">Close</button></div></div>`}
+function bkPick(){let i=document.getElementById('bkImp');
+  if(!i){i=document.createElement('input');i.type='file';i.id='bkImp';i.accept='.json,application/json';i.hidden=true;document.body.appendChild(i);
+    i.addEventListener('change',()=>{const f=i.files&&i.files[0];i.value='';if(!f)return;const r=new FileReader();r.onload=()=>bkRead(String(r.result||''),f.name);r.readAsText(f)})}
+  i.click()}
+function bkRead(text,fn){let j=null;try{j=JSON.parse(String(text||'').replace(/^\uFEFF/,''))}catch(e){}
+  if(!j||!j._export||j._export.kind!=='campaign'||!isObj(j.game)||!isObj(j.game.dm)){toast({label:'Not a campaign backup',sub:'pick a file made with 💾 Backup on the DM screen',total:'!',parts:[]});return}
+  BK={j,fn:fn||'',c:bkCounts(j)};openPanel('bkRes',bkResHTML())}
+function bkResHTML(){const D=SY.dm,j=BK.j,x=j._export||{},other=x.g&&x.g!==D.g,when=x.at?new Date(x.at):null;
+  return `<div class="mbox bk-box"><h2>⬆ Bring back a campaign</h2>
+  <p><b>${esc(x.game||'A game')}</b>${when?`, saved ${esc(when.toLocaleString())}`:''}${x.by?' by '+esc(x.by):''}.</p><p class="hint">In it: ${esc(bkCountTxt(BK.c))}.</p>
+  ${other?`<p class="bk-warn">This backup is from another game. Bringing it into <b>${esc((D.meta&&D.meta.name)||'this game')}</b> mixes the two campaigns. Starting a new game from it may be what you want.</p>`:''}
+  <div class="bk-opt"><button class="btn primary" data-act="bkMerge">Add back what's missing</button><span>Brings back NPCs, quests, shops, notes, creatures, handouts, Tonight items, library entries and monsters that are in the backup but gone now. Nothing you have now changes.</span></div>
+  <div class="bk-opt"><button class="btn danger" data-act="bkRepl">Replace with the backup</button><span>The campaign goes back to how it was in the backup, and changes since then are gone. A backup of how it is now downloads first, so you can undo this. Characters stay as they are: they belong to the players.</span></div>
+  <div class="bk-opt"><button class="btn" data-act="bkNew">Start a new game from it</button><span>A new game with this campaign. Players join it with its new code and add their characters. Things shown to only some players are hidden until you pick the players again.</span></div>
+  ${BK.c.chars?`<div class="bk-opt"><button class="btn ghost" data-act="bkChars">Download its ${BK.c.chars} character${BK.c.chars===1?'':'s'}</button><span>As a file players can import on the start page.</span></div>`:''}
+  <div class="mfoot"><button class="btn" data-ma="cancel">Close</button></div></div>`}
+function bkCharsOf(j){const out=[];Object.values((j.game||{}).sheets||{}).forEach(x=>{try{const c=JSON.parse(x.data);if(c&&c.abilities)out.push(c)}catch(e){}});return out}
+/* --- the three ways back --- */
+function bkStopWrites(D){['combat','notes','npcs','quests','shops','bst','cal','sess','tonight','bk'].forEach(k=>{if(D[k+'T']){clearTimeout(D[k+'T']);D[k+'T']=null}})}
+function bkPublish(g,tries){const D=SY.dm;if(!D||D.g!==g)return;if(!D.meta||D.quests==null||D.npcs==null||D.shops==null){if((tries||0)<30)setTimeout(()=>bkPublish(g,(tries||0)+1),400);return}
+  try{questPub();npcPub();shopPub();bstPub();D.privS=null;privPush()}catch(e){console.warn('restore publish',e)}}
+const bkMissing=(cur,id)=>!cur||!isObj(cur)||!(id in cur)||(cur[id]&&cur[id].del===true);
+async function bkLibUp(up,base,old,cur,uid,all){for(const kind in (old||{}))for(const k in (old[kind]||{})){const v=old[kind][k];if(!isObj(v)||v.del)continue;
+  const c=((cur||{})[kind]||{})[k];if(all?!(isObj(c)&&!c.del&&c.d===v.d):bkMissing((cur||{})[kind],k))up[`${base}/${kind}/${k}`]=Object.assign({},v,{by:uid,at:ts()})}}
+async function bkMonsUp(up,j,uid){const cur=await bkGet('dmlib');const C=cur.v||{};let n=0;
+  for(const kind of BK_LIB)for(const k in (((j.dmlib||{})[kind])||{})){const v=j.dmlib[kind][k];if(!isObj(v)||typeof v.d!=='string')continue;if(C[kind]&&C[kind][k])continue;up[`dmlib/${kind}/${k}`]=Object.assign({},v,{by:uid,at:ts()});n++}return n}
+async function bkMerge(){const D=SY.dm,g=D.g,j=BK.j,G=j.game,dm=G.dm||{},uid=SY.user.uid,got={};const add=(k,n)=>{if(n)got[k]=(got[k]||0)+n};
+  const lists=[['quests',questNorm,'quest','quests'],['npcs',npcNorm,'NPC','NPCs'],['shops',shopsNorm,'shop','shops'],['notes',notesNorm,'note','notes']];
+  for(const [k,norm] of lists){const old=bkJ(dm[k]);if(!Array.isArray(old))continue;const cur=Array.isArray(D[k])?D[k].slice():[],have=new Set(cur.map(x=>x&&x.id));let n=0;
+    old.forEach(x=>{if(isObj(x)&&x.id&&!have.has(x.id)){cur.push(x);n++}});if(n){dmData(k,norm(cur));add(k,n)}}
+  {const old=bkJ(dm.bst);if(isObj(old)){const cur=Object.assign({},D.bst||{});let n=0;for(const k in old)if(!(k in cur)){cur[k]=old[k];n++}if(n){dmData('bst',bstNorm(cur));add('beasts',n)}}}
+  {const old=tnNorm(bkJ(dm.tonight)),cur=tnNorm(D.tonight);let n=0;
+    const pk=new Set(cur.pins.map(p=>p.k+'|'+p.id));old.pins.forEach(p=>{if(!pk.has(p.k+'|'+p.id)){cur.pins.push(p);n++}});
+    ['enc','ra','ho'].forEach(k=>{const have=new Set(cur[k].map(x=>x.id));old[k].forEach(x=>{if(!have.has(x.id)){cur[k].push(x);n++}})});
+    if(!cur.note&&old.note){cur.note=old.note;n++}if(n){dmData('tonight',cur);add('tonight',n)}}
+  for(const k of ['cal','sess'])if(dm[k]&&(D[k]==null))dmData(k,bkJ(dm[k]));
+  const up={},hc=await bkGet(`games/${g}/hand`),H=hc.v||{};let hn=new Set();
+  for(const c in (G.hand||{}))for(const h in (G.hand[c]||{}))if(!(H[c]&&H[c][h])){up[`games/${g}/hand/${c}/${h}`]=G.hand[c][h];hn.add(h)}add('hand',hn.size);
+  const lc=await bkGet(`games/${g}/lib`),lh=await bkGet(`games/${g}/libh`),lk=await bkGet(`games/${g}/liblk`);
+  const n0=Object.keys(up).length;await bkLibUp(up,`games/${g}/lib`,G.lib,lc.v,uid,false);add('home',Object.keys(up).length-n0);await bkLibUp(up,`games/${g}/libh`,G.libh,lh.v,uid,false);
+  for(const kind in (G.liblk||{}))for(const k in (G.liblk[kind]||{}))if(!((lk.v||{})[kind]||{})[k]&&typeof G.liblk[kind][k]==='boolean')up[`games/${g}/liblk/${kind}/${k}`]=G.liblk[kind][k];
+  for(const k of ['cur','pool'])if(G[k]){const c=await bkGet(`games/${g}/${k}`);if(c.v==null&&!c.err)up[`games/${g}/${k}`]=Object.assign({},G[k],{at:ts()})}
+  add('mons',await bkMonsUp(up,j,uid));
+  if(Object.keys(up).length)await SY.F.update(rf(),up);
+  setTimeout(()=>bkPublish(g),900);return got}
+async function bkReplace(){const D=SY.dm,g=D.g,j=BK.j,G=j.game,uid=SY.user.uid;
+  const now=bkFile(g,await bkMake(g),'before');download(now,bkName(now,'before_restore'));   /* the way back, first */
+  bkStopWrites(D);const up={},keep=v=>Object.assign({},v);
+  const dm={};for(const k in (G.dm||{})){const v=G.dm[k];if(isObj(v)&&typeof v.d==='string')dm[k]=keep(v)}up[`games/${g}/dm`]=dm;
+  const pub={};for(const k in (G.pub||{})){const v=G.pub[k];if(isObj(v)&&typeof v.d==='string')pub[k]=keep(v)}up[`games/${g}/pub`]=pub;
+  const cur=await Promise.all(['hand','priv','lib','libh'].map(k=>bkGet(`games/${g}/${k}`)));const [hc,pc]=cur;
+  for(const c in (hc.v||{}))if(!(G.hand||{})[c])up[`games/${g}/hand/${c}`]=null;for(const c in (G.hand||{}))up[`games/${g}/hand/${c}`]=G.hand[c];
+  for(const c in (pc.v||{}))if(!(G.priv||{})[c])up[`games/${g}/priv/${c}`]=null;for(const c in (G.priv||{}))if(isObj(G.priv[c])&&typeof G.priv[c].d==='string')up[`games/${g}/priv/${c}`]=G.priv[c];
+  await bkLibUp(up,`games/${g}/lib`,G.lib,cur[2].v,uid,true);await bkLibUp(up,`games/${g}/libh`,G.libh,cur[3].v,uid,true);
+  for(const kind in (G.liblk||{}))for(const k in (G.liblk[kind]||{}))if(typeof G.liblk[kind][k]==='boolean')up[`games/${g}/liblk/${kind}/${k}`]=G.liblk[kind][k];
+  for(const k of ['cur','pool'])if(isObj(G[k])&&typeof G[k].d==='string')up[`games/${g}/${k}`]=keep(G[k]);
+  const mons=await bkMonsUp(up,j,uid);
+  await SY.F.update(rf(),up);
+  dmOpen(g);setTimeout(()=>bkPublish(g),600);return {mons}}
+async function bkNewGame(){const j=BK.j,G=j.game,uid=SY.user.uid,x=j._export||{};
+  const g=await syCreateGame(String((x.game||'Game')+' (brought back)').slice(0,80));const up={};
+  const dm={};for(const k in (G.dm||{})){const v=G.dm[k];if(isObj(v)&&typeof v.d==='string'&&k!=='bk')dm[k]=Object.assign({},v,{at:ts()})}up[`games/${g}/dm`]=dm;
+  const pub={};for(const k in (G.pub||{})){const v=G.pub[k];if(isObj(v)&&typeof v.d==='string'&&k!=='roll')pub[k]=Object.assign({},v,{at:ts()})}up[`games/${g}/pub`]=pub;
+  await bkLibUp(up,`games/${g}/lib`,G.lib,{},uid,true);await bkLibUp(up,`games/${g}/libh`,G.libh,{},uid,true);
+  for(const kind in (G.liblk||{}))for(const k in (G.liblk[kind]||{}))if(typeof G.liblk[kind][k]==='boolean')up[`games/${g}/liblk/${kind}/${k}`]=G.liblk[kind][k];
+  for(const k of ['cur','pool'])if(isObj(G[k])&&typeof G[k].d==='string')up[`games/${g}/${k}`]=Object.assign({},G[k],{at:ts()});
+  await bkMonsUp(up,j,uid);await SY.F.update(rf(),up);dmOpen(g);setTimeout(()=>bkPublish(g),600);return g}
+/* --- the Overview reminds the DM when there has been no backup for two weeks --- */
+function bkNagHTML(){const D=SY.dm;if(!D||D.ro||!D.meta)return '';const b=bkLast(),c=+D.meta.created||0,stuff=(D.quests||[]).length+(D.npcs||[]).length+(D.shops||[]).length+(D.notes||[]).length;
+  if(stuff<3)return '';const old=b?Date.now()-b.at>14*864e5:(!c||Date.now()-c>7*864e5);if(!old)return '';
+  return `<div class="cbk-nag">💾 <span>${b?'Last campaign backup: <b>'+esc(ago(b.at))+'</b>.':'<b>This campaign has never been backed up.</b>'} One wrong delete can lose weeks of work.</span><button class="btn sm primary" data-act="bkGo">Back up now</button><button class="btn sm ghost" data-act="dmBk">More</button></div>`}
+const _dmHome69=dmHome;
+dmHome=function(){const h=_dmHome69.apply(this,arguments);let n='';try{n=bkNagHTML()}catch(e){}return n?h.replace('<div class="dmh">','<div class="dmh">'+n):h};
+const _dmOpenMore69=dmOpenMore;
+dmOpenMore=function(){const r=_dmOpenMore69.apply(this,arguments);try{if(SY.dm)dmDataWatch('bk',x=>isObj(x)?x:null)}catch(e){console.warn(e)}return r};
+const _dmStop69=dmStop;dmStop=function(){try{syUnlisten('dm_bk')}catch(e){}return _dmStop69.apply(this,arguments)};
+/* a campaign backup brought in on the start page: offer its characters */
+const _impReceive69=impReceive;
+impReceive=function(text,file){let j=null;try{j=JSON.parse(String(text||'').replace(/^\uFEFF/,''))}catch(e){}
+  if(j&&j._export&&j._export.kind==='campaign'){const chars=bkCharsOf(j);if(!chars.length){toast({label:'A campaign backup',sub:'bring it back from the DM screen: Settings › 💾 Backup',total:'!',parts:[]});return}
+    return _impReceive69(JSON.stringify({_export:{kind:'roster',count:chars.length},chars}),file)}
+  return _impReceive69.apply(this,arguments)};
+function bkToolInit(){try{const L=DMTOOLS.set;const i=L.findIndex(x=>x[0]==='dmBackup');if(i>=0)L.splice(i,1,['dmBk','💾 Backup']);else if(!L.some(x=>x[0]==='dmBk'))L.push(['dmBk','💾 Backup'])}catch(e){}}
+setTimeout(bkToolInit,0);
+function act63(el){const a=el.dataset.act;
+  switch(a){
+    case 'dmBk':if(!SY.dm||SY.dm.ro)return true;openPanel('bk',bkHTML());return true;
+    case 'bkGo':if(!SY.dm)return true;syBusy(bkDownload(SY.dm.g).then(f=>{syToast('Campaign backed up',bkCountTxt(bkCounts(f)));if(M&&M.kind==='bk')$('#modal').innerHTML=bkHTML();render()}),'Backing up');return true;
+    case 'bkPick':bkPick();return true;
+    case 'bkChars':if(!BK)return true;{const ch=bkCharsOf(BK.j);download({_export:{app:'dnd-character-sheet',build:BUILD,kind:'roster',count:ch.length,at:new Date().toISOString(),game:(BK.j._export||{}).game||''},chars:ch},fileSafe((BK.j._export||{}).game||'Game')+'_all_characters.json')}return true;
+    case 'bkMerge':if(!BK||!SY.dm||SY.dm.ro)return true;syBusy(bkMerge().then(got=>{closeModal();const L=Object.entries(got);syToast(L.length?'Brought back':'Nothing was missing',L.length?bkCountTxt(Object.assign({quests:0},got)):'everything in the backup is still here');render()}),'Bringing back');return true;
+    case 'bkRepl':if(!BK||!SY.dm||SY.dm.ro)return true;if(!armed(el))return true;syBusy(bkReplace().then(()=>{closeModal();syToast('Campaign replaced with the backup','a copy of how it was is in your downloads')}),'Replacing');return true;
+    case 'bkNew':if(!BK||!SY.user)return true;if(!armed(el))return true;syBusy(bkNewGame().then(()=>{closeModal();syToast('New game made from the backup','invite the players with its code')}),'Making the game');return true;
+  }
+  return false}
+/* ===== v69: random names for the people, shops and inns players find that you didn't plan =====
+   Names are built from syllables and word lists made for this sheet, so they come out new each time. */
+const rnP=a=>a[Math.floor(Math.random()*a.length)];
+const RN_BLOCK=new Set(['drizzt','elminster','gimli','legolas','frodo','bilbo','samwise','gandalf','aragorn','raistlin','tanis','sturm','caramon','minsc','jarlaxle','volo','mordenkainen','tenser','bigby','strahd','vecna','acererak','tiamat','bahamut','gollum','arwen','galadriel','elrond','thorin','balin','dwalin','gloin','oin','ori','nori','dori','bombur','bofur','bifur','kili','fili','durin','merry','pippin','sauron','saruman','bruenor','wulfgar','regis','geralt','dobby','uriel','gabriel','raphael','michael','azog','bolg','ymir','thrym','ellie']);
+const RN_RACES=[['human','Human'],['elf','Elf'],['dwarf','Dwarf'],['halfling','Halfling'],['gnome','Gnome'],['halfelf','Half-elf'],['halforc','Half-orc'],['orc','Orc'],['tiefling','Tiefling'],['dragonborn','Dragonborn'],['goliath','Goliath'],['aasimar','Aasimar'],['goblin','Goblin'],['kobold','Kobold'],['lizard','Lizardfolk'],['tabaxi','Tabaxi'],['giant','Giant']];
+const RN_ANY=['human','human','human','human','elf','dwarf','dwarf','halfling','halfling','gnome','halfelf','halforc','tiefling','dragonborn'];
+const RN_FAM={
+  human:()=>rnP(['Ash','Black','Brook','Cole','Fair','Gray','Hart','Holt','Marsh','Mill','Red','Stone','Thorn','Well','West','Wood','Ames','Barrow','Crane','Fletch','Hay','Lark','Tan','Wren','Pell','Dun'])+rnP(['ford','wood','well','more','field','ley','ton','by','wick','hill','ridge','water','croft','den','combe','ham']),
+  elf:()=>rnP(['Moon','Star','Silver','Leaf','Dawn','Mist','Wind','Night','Sun','Willow','Gold','Swift','Amber','Rain','Frost','Ever','Thorn','Glimmer'])+rnP(['whisper','bough','song','shade','brook','bloom','glade','dew','runner','petal','fall','light','weaver','spire']),
+  dwarf:()=>rnP(['Iron','Stone','Copper','Deep','Anvil','Granite','Hammer','Ember','Frost','Gold','Gravel','Oak','Black','Bright','Coal','Flint','Rune','Silver'])+rnP(['forge','beard','fist','delve','shield','helm','hammer','brow','mantle','vein','arm','hearth','axe','mail']),
+  halfling:()=>rnP(['Apple','Honey','Tumble','Copper','Quick','Bramble','Hazel','Clover','Barley','Puddle','Warm','Bright','Fern','Toad','Pepper','Butter'])+rnP(['foot','bottom','kettle','brook','pot','bun','dale','wick','burrow','field','hollow','mead','bank','cap']),
+  gnome:()=>rnP(['Cog','Gear','Spark','Tinker','Whistle','Fizz','Gem','Button','Copper','Pebble','Sprocket','Puzzle'])+rnP(['wick','spinner','bottle','pocket','nose','fuss','toggle','dapple','lock','sprout','whirl']),
+  orc:()=>rnP(['Bone','Skull','Iron','Blood','Ash','Black','Stone','Red','Gut','Storm','Grim','Broken'])+rnP(['breaker','tusk','fang','maw','hide','crusher','eye','hand','jaw','biter','splitter']),
+  dragonborn:()=>rnP(['Kor','Myas','Del','Yar','Ner','Clet','Dar','Fen','Ker','Prex','Vyr','Shes','Turn','Orth'])+rnP(['inth','jhan','rhyl','thar','ion','avar','eth','ix','ennar','orath'])};
+/* [first parts, masculine endings, feminine endings] */
+const RN_SYL={
+  human:[['Al','Bran','Cal','Dar','Ed','Gar','Hal','Is','Jor','Kar','Lor','Mar','Ner','Os','Ran','Ser','Tom','Ul','Var','Wil','Bel','Cor','Fen','Gil','Hen','Jas','Lin','Mor','Ros','Ter','Ev','Ad','Bri','Den'],['ric','an','in','ard','ek','on','win','mond','ias','or','en','as','ert','old','im'],['a','ia','wyn','ine','ora','elle','ith','ra','na','issa','e','ette','ys','anne','ah']],
+  elf:[['Ae','Ara','Cael','Eli','Fae','Gal','Ilm','Iva','Lia','Mira','Nai','Quel','Rael','Sael','Tha','Vael','Yl','Ely','Sil','Thal','Ael','Ithi','Lae','Nae','Tae'],['ion','ar','or','is','ril','ian','eth','as','orn','andir','ael'],['a','iel','wen','ra','ya','lia','eth','ynn','ae','iss','anna']],
+  dwarf:[['Bar','Thr','Dor','Bal','Har','Ker','Mor','Rur','Tor','Vond','Eb','Brot','Dag','Fal','Gar','Gund','Hel','Kar','Orn','Rag','Ul','Bel','Grim','Hold','Tharn','Bruk','Dval'],['in','ek','ar','um','or','rik','grim','nar','dal','gar','ok','an','ur'],['a','ra','dis','hild','wyn','ryn','na','la','gret','ka','ja','ris']],
+  halfling:[['Pip','Tob','Mil','Ned','Cor','Per','Wel','Ros','Fen','Lin','Bram','Dob','Hal','Jem','Kip','Lob','Nob','Os','Rud','Tam','Wil','Ber','Cal','Dil','Fil','Ger','Hob','Lil','Mab','Nel','Pol','Til'],['','in','o','by','wick','kin','ry','ric','bo','al','do','fred'],['a','y','ie','ella','ina','etta','ly','sy','ra','ette','bell']],
+  gnome:[['Al','Bim','Bod','Dim','Fon','Jeb','Nack','Orr','Roon','Seeb','Wren','Zook','Fiz','Tink','Nim','Bel','Quill','Pock','Zan','Wob','Glim','Fenn','Bix'],['ble','dle','wick','kin','pip','ix','o','nock','ston','bo','zle'],['a','i','ella','ie','ina','wyn','ra','sy','bell','nie']],
+  orc:[['Gor','Thok','Kru','Mug','Rak','Ush','Grak','Dur','Brug','Hol','Zug','Ogg','Shag','Vol','Yur','Gash','Krom','Mok','Nar','Ruk','Skar','Urz','Vrog'],['ash','ug','ak','gar','nak','rok','ush','ek','um','oth'],['a','ha','ra','ga','tha','ka','vi','sha','gra','ela']],
+  tiefling:[['Ak','Bar','Dam','Ek','Ia','Kal','Lev','Mor','Nem','Ori','Ska','Zar','Mal','Ves','Cri','Ara','Sha','Ryv','Az','Bel','Kre','Mez','Xan'],['akas','os','ai','eon','ath','ius','oth','iel','ex','an','is'],['a','ia','eris','ith','ka','is','ana','ys','eth','ira']],
+  dragonborn:[['Ar','Bal','Dra','Ghes','Kav','Med','Nad','Pan','Rho','Sha','Tor','Vrak','Kri','Sor','Zor','Har','Bhar','Mys','Thar','Ur','Kel','Ner','Tal','Yrr'],['ash','ax','jhan','ran','gar','esh','ak','inn','ozz','uun','ar'],['ra','ith','ys','arra','ara','eth','inn','ndra','isa','ul']],
+  goliath:[['Kan','Thal','Gau','Nal','Orth','Pav','Vim','Lo','Ma','Ul','Ka','Tha','Keo','Aug','Il','Eg'],['an','ith','ek','ul','ath','eo','ak','u'],['ani','ia','ith','ea','u','ara','eth']],
+  aasimar:[['Ari','Cael','Eli','Iri','Lum','Mal','Ora','Sar','Thal','Zar','Ama','Ise','Lia','Rae','Sol','Ves'],['el','on','as','iah','ael','or','ius'],['a','iel','ia','ara','eth','ine','iah','ys']],
+  goblin:[['Snik','Grib','Nub','Zit','Krag','Mog','Rat','Skab','Glim','Yip','Dreg','Bog','Fizz','Gnaw','Lug','Pok','Rik','Skiv','Tik','Wort'],['','le','gob','nik','zz','it','ka','grub'],['','le','zza','ka','ig','sy']],
+  kobold:[['Kip','Mek','Tik','Rax','Yip','Zek','Sss','Ik','Vex','Kro','Drik','Ark','Pex','Snix','Tazz'],['','ik','ak','ix','iss','eek','ok'],['','a','ika','ixa','issa','ee']],
+  giant:[['Gor','Hrim','Thun','Brak','Skar','Jot','Ulf','Grom','Hald','Svar','Bor','Ketil','Hrod','Mag'],['ar','ir','ung','rak','old','eth','gar','vald','ulf'],['a','hild','run','dis','gerd','ra','vor']]};
+function rnSyl(r,sex){const S=RN_SYL[r];if(!S)return '';for(let i=0;i<20;i++){const f=sex==='f'||(sex!=='m'&&Math.random()<0.5);const n=rnP(S[0])+rnP(f?S[2]:S[1]);if(n.length>=3&&!RN_BLOCK.has(n.toLowerCase())&&!/([aiu])\1|[aeiouy]{3}/i.test(n))return n}return rnP(S[0])+rnP(S[1])}
+function rnPerson(race,sex,fam){let r=race==='any'?rnP(RN_ANY):race;
+  const two=(a,b)=>fam&&b?a+' '+b:a;
+  switch(r){
+    case 'halfelf':return two(rnSyl(Math.random()<0.5?'elf':'human',sex),(Math.random()<0.5?RN_FAM.elf:RN_FAM.human)());
+    case 'halforc':return two(rnSyl(Math.random()<0.6?'orc':'human',sex),(Math.random()<0.6?RN_FAM.human:RN_FAM.orc)());
+    case 'orc':return two(rnSyl('orc',sex),RN_FAM.orc());
+    case 'tiefling':{const v=Math.random()<0.3;const n=v?rnP(['Hope','Glory','Torment','Sorrow','Quiet','Ember','Mercy','Reverie','Silence','Wander','Riddle','Vow','Solace','Whisper','Lament','Cinder','Faith','Gloom','Promise','Thorn']):rnSyl('tiefling',sex);return v?n:two(n,RN_FAM.human())}
+    case 'aasimar':return two(rnSyl('aasimar',sex),RN_FAM.human());
+    case 'goliath':{const n=rnSyl('goliath',sex),nick=rnP(['Steady','Long','Bright','Bear','Stone','Swift','High','True','Iron','Storm','Wolf','Far'])+rnP(['hand','stride','eye','killer','climber','walker','heart','foot','horn','shout','reach']);
+      return `${n} “${nick}”`+(fam?' '+rnP(['Thunder','Peak','Frost','Sky','Stone','Wind','Ice'])+rnP(['peak','ridge','crag','field','reach','pass']):'')}
+    case 'goblin':return two(rnSyl('goblin',sex),'the '+rnP(['Quick','Sneaky','Smelly','Lucky','Toothy','Loud','Clever','Wobbly','Biter','Small','Grabby','Twitchy']));
+    case 'kobold':return two(rnSyl('kobold',sex),'the '+rnP(['Trapmaker','Tunneler','Egg-Keeper','Shiny-Finder','Dragon-Sworn','Scaleback','Lamplighter']));
+    case 'lizard':{const t=rnP(['Sun','Mud','Reed','Quick','Long','Green','Stone','Deep','Sharp','Still','Cold','Bright'])+rnP(['basker','fin','walker','tooth','tail','scale','eye','swimmer','hunter','claw','wader']);
+      return fam?rnP(['Sss','Thra','Ksh','Ixa','Saur','Ghes','Vyss','Zath','Hiss'])+rnP(['ash','eth','ik','urr','ess','ax'])+' (“'+t+'”)':t}
+    case 'tabaxi':{const N=['Smoke','Rain','Shadow','Lantern','Whisper','Song','Spark','Feather','Ripple','Ember','Thunder'],P=['the Rafters','the Rooftops','the Tall Grass','the Quiet River','the Old Wall','the Window','the Deep Well','the Marketplace'];
+      return rnP([()=>rnP(['Two','Three','Five','Seven','Nine','Twelve'])+' '+rnP(['Copper Bells','Silver Threads','Red Leaves','Little Stars','Hidden Doors','Bright Feathers','Cold Stones','Open Windows']),()=>rnP(N)+' '+rnP(['on','in','over','under'])+' '+rnP(P),()=>rnP(['Song','Dream','Smell','Memory'])+' of '+rnP(P)])()}
+    case 'giant':return two(rnSyl('giant',sex),'of the '+rnP(['Frost','Fire','Stone','Hill','Cloud','Storm'])+' '+rnP(['Hold','Steading','Clan','Hall']));
+    default:return two(rnSyl(r,sex),(RN_FAM[r]||RN_FAM.human)())}}
+const RN_SHOPS={
+  smith:['Blacksmith',['Anvil','Hammer','Forge','Tongs','Bellows','Horseshoe','Ember'],['Forge','Smithy','Ironworks','Metalwork']],
+  arms:['Weapons and armour',['Blade','Shield','Helm','Spear','Buckler','Gauntlet','Axe'],['Arms','Armoury','Blades','Arms & Armour']],
+  alch:['Alchemist',['Flask','Cauldron','Retort','Phial','Crucible','Bubble'],['Alchemy','Elixirs','Tinctures','Concoctions']],
+  herb:['Herbalist or apothecary',['Leaf','Root','Sprig','Thistle','Mortar','Willow','Mandrake','Sage'],['Herbs','Remedies','Apothecary','Salves','Cures']],
+  gen:['General store',['Barrel','Lantern','Crate','Scale','Basket','Rope','Kettle'],['Goods','Supplies','Sundries','Provisions','Trading Post','Outfitters']],
+  magic:['Magic shop',['Wand','Star','Rune','Owl','Moon','Candle','Mirror','Comet'],['Curios','Wonders','Arcana','Oddities','Enchantments','Marvels']],
+  tailor:['Tailor or clothier',['Needle','Thimble','Spindle','Bobbin','Button','Ribbon'],['Fine Cloth','Tailoring','Garments','Weaves']],
+  jewel:['Jeweller',['Gem','Ring','Pearl','Facet','Locket','Crown'],['Gems','Jewels','Fine Settings','Goldwork']],
+  books:['Books, maps and scrolls',['Quill','Page','Scroll','Lamp','Inkwell','Compass'],['Books','Maps & Scrolls','Pages','Charts']],
+  bows:['Bowyer and fletcher',['Arrow','Bow','Feather','Quiver','Fletch','Hawk'],['Bows','Arrows','Archery','Bowyers']],
+  stable:['Stables',['Horseshoe','Saddle','Bridle','Mare','Stallion','Hay'],['Stables','Livery','Mounts','Saddlery']],
+  bake:['Baker',['Loaf','Oven','Wheat','Crumb','Honeycake','Rolling Pin'],['Bakery','Breads','Ovens','Pastries']],
+  pawn:['Pawnbroker or fence',['Scale','Coin','Key','Lockbox','Magpie','Rat'],['Pawn','Trades','Exchange','Odds & Ends']],
+  ship:['Ship chandler',['Anchor','Rope','Compass','Lantern','Gull','Oar'],['Chandlery','Ship Supplies','Marine Goods']],
+  temple:['Shrine or temple shop',['Candle','Lamp','Dove','Sun','Bell','Censer'],['Blessings','Relics','Devotions','Offerings']]};
+const RN_SADJ=['Gilded','Rusty','Crooked','Silver','Lucky','Honest','Old','Golden','Red','Merry','Quiet','Wandering','Copper','Hidden','Brass','Iron','Velvet','Painted','Humble','Bright','Dancing','Sleepy','Blue','Green'];
+function rnFirst(o){return String(o).split(/[\s“(]/)[0]}
+function rnShop(kind,owner){const K=RN_SHOPS[kind==='any'?rnP(Object.keys(RN_SHOPS)):kind]||RN_SHOPS.gen,[,T,W]=K,o=rnFirst(rnPerson(owner,'any',false)),fam=(RN_FAM[owner]||RN_FAM.human)();
+  const t2=()=>{const a=rnP(T);let b=rnP(T);for(let i=0;i<6&&b===a;i++)b=rnP(T);return a+' & '+b};
+  return rnP([()=>`${o}'s ${rnP(W)}`,()=>`The ${rnP(RN_SADJ)} ${rnP(T)}`,t2,()=>`${fam}'s ${rnP(W)}`,()=>`${o} & ${rnP(['Sons','Daughters','Daughter','Son','Kin','Partners'])}`,()=>`${rnP(RN_SADJ)} ${rnP(W)}`,()=>`The ${rnP(T)}`])()}
+const RN_TN=['Stag','Boar','Goose','Dragon','Griffon','Mermaid','Lantern','Barrel','Tankard','Anchor','Crown','Raven','Owl','Fox','Badger','Kettle','Wyvern','Unicorn','Hound','Mule','Pig','Cask','Harp','Lute','Bell','Sword','Shield','Rose','Thistle','Oak','Moon','Star','Wheel','Plough','Ship','Candle','Goat','Bear','Salmon','Toad','Hen','Ox','Cat','Hearth','Wolf'];
+const RN_PL={Goose:'Geese',Ox:'Oxen',Wolf:'Wolves',Fox:'Foxes',Mermaid:'Mermaids',Thistle:'Thistles'};
+const RN_TA={rough:['Rusty','Broken','Leaky','Crooked','One-Eyed','Drunken','Salty','Rotten','Muddy','Blind','Sour','Bloody','Lame','Toothless','Mangy'],plain:['Laughing','Sleeping','Jolly','Wandering','Rampant','Dancing','Grinning','Thirsty','Lucky','Red','Black','Green','Old','Merry','Sly','Bold','Flying','Weary','Hungry','Copper','Three-Legged','Lonely','Howling','Wise','Spotted','Singing'],fine:['Gilded','Golden','Silver','Velvet','Crowned','Ivory','Laurel','Royal','Noble','Gentle','Silken','Pearl','White','Starlit']};
+function rnInn(feel,kind){const f=feel==='any'?rnP(['rough','plain','plain','fine']):feel,A=RN_TA[f]||RN_TA.plain,inn=kind==='inn'||(kind==='any'&&Math.random()<0.4);
+  const suf=inn?rnP([' Inn',' Inn',' Lodge','']):rnP(['','','',' Tavern',' Taproom',' Alehouse']),n2=()=>{const a=rnP(RN_TN);let b=rnP(RN_TN);for(let i=0;i<6&&b===a;i++)b=rnP(RN_TN);return [a,b]};
+  for(let i=0;i<10;i++){const s=rnP([()=>`The ${rnP(A)} ${rnP(RN_TN)}${suf}`,()=>`The ${rnP(A)} ${rnP(RN_TN)}${suf}`,()=>{const [a,b]=n2();return `The ${a} and ${b}`+(inn?' Inn':'')},()=>`${rnFirst(rnPerson('any','any',false))}'s ${inn?rnP(['Rest','Lodge','Hearth']):rnP(['Taproom','Hall','Cellar','Table','Hearth'])}`,()=>{const n=rnP(RN_TN);return `The ${rnP(['Two','Three','Four','Five','Seven','Nine'])} ${RN_PL[n]||n+'s'}`+suf}])();
+    if(!/green dragon|prancing pony/i.test(s))return s}return 'The Tired Traveller'}
+/* the window */
+const RN={k:'person',race:'any',sex:'any',fam:true,shop:'any',owner:'any',feel:'any',inn:'any',list:[],to:''};
+function rnRoll(){const out=[],seen=new Set();for(let i=0;i<40&&out.length<8;i++){const n=RN.k==='person'?rnPerson(RN.race,RN.sex,RN.fam):RN.k==='shop'?rnShop(RN.shop,RN.owner):rnInn(RN.feel,RN.inn);if(n&&!seen.has(n)){seen.add(n);out.push(n)}}RN.list=out}
+function rnRaceOf(t){t=String(t||'').toLowerCase();const m=[['half-elf','halfelf'],['half elf','halfelf'],['half-orc','halforc'],['half orc','halforc'],['lizardfolk','lizard'],['lizard','lizard']].find(([w])=>t.includes(w));if(m)return m[1];
+  const r=RN_RACES.find(([k,l])=>new RegExp('\\b'+l.toLowerCase()+'\\b').test(t));return r?r[0]:''}
+function rnHTML(){const sel=(id,v,L)=>`<select id="${id}" data-rn="${id}">${L.map(([k,l])=>`<option value="${k}" ${v===k?'selected':''}>${esc(l)}</option>`).join('')}</select>`,to=RN.to,fill=!!to;
+  const seg=fill?'':`<div class="seg rn-k">${[['person','A person'],['shop','A shop'],['inn','A tavern or inn']].map(([k,l])=>`<button class="${RN.k===k?'on':''}" data-act="rnK" data-v="${k}">${l}</button>`).join('')}</div>`;
+  const opts=RN.k==='person'?`<label class="fl">People${sel('rnRace',RN.race,[['any','Any']].concat(RN_RACES))}</label><label class="fl">Name for${sel('rnSex',RN.sex,[['any','Anyone'],['m','A man'],['f','A woman']])}</label><label class="chk"><input type="checkbox" id="rnFam" data-rn="rnFam" ${RN.fam?'checked':''}> Family name or title</label>`
+    :RN.k==='shop'?`<label class="fl">What they sell${sel('rnShop',RN.shop,[['any','Anything']].concat(Object.entries(RN_SHOPS).map(([k,v])=>[k,v[0]])))}</label><label class="fl">The owner's people${sel('rnOwner',RN.owner,[['any','Any']].concat(RN_RACES))}</label>`
+    :`<label class="fl">What it's like${sel('rnFeel',RN.feel,[['any','Any'],['rough','Rough'],['plain','Ordinary'],['fine','Fine']])}</label><label class="fl">Kind${sel('rnInn',RN.inn,[['any','Either'],['tavern','A tavern'],['inn','An inn with rooms']])}</label>`;
+  const tgt={np:'this NPC',sh:'this shop',shk:'the shopkeeper'}[to]||'';
+  const row=(n,i)=>`<div class="rn-r"><b>${esc(n)}</b>${fill?`<button class="btn sm primary" data-act="rnUse" data-i="${i}">Use</button>`:`<button class="btn sm ghost" data-act="rnCopy" data-i="${i}" title="Copy the name">Copy</button>${RN.k==='person'?`<button class="btn sm" data-act="rnMake" data-i="${i}">+ NPC</button>`:`<button class="btn sm" data-act="rnMake" data-i="${i}">+ Shop</button>`}`}</div>`;
+  return `<div class="mbox rn-box"><h2>🎲 Random ${RN.k==='person'?'name':RN.k==='shop'?'shop name':'tavern name'}${tgt?' for '+tgt:''}</h2>${seg}<div class="rn-o">${opts}</div>
+  <div class="rn-l">${RN.list.map(row).join('')}</div>
+  <div class="mfoot"><button class="btn" data-ma="cancel">Close</button><button class="btn primary" data-act="rnMore">🎲 More names</button></div></div>`}
+function rnOpen(to){RN.to=to||'';const D=SY.dm;
+  if(to==='np'){RN.k='person';const s=D&&(D.npcs||[]).find(n=>n.id===D.npSel),r=s&&rnRaceOf([s.look,s.role,s.notes].join(' '));if(r)RN.race=r}
+  else if(to==='shk')RN.k='person';else if(to==='sh'){RN.k=RN.k==='inn'?'inn':'shop'}
+  rnRoll();openPanel('rn',rnHTML())}
+function rnDraw(){if(M&&M.kind==='rn')$('#modal').innerHTML=rnHTML()}
+function rnFill(sel,v){const i=document.querySelector(sel);if(!i)return false;i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));return true}
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.rn)return;const k=t.dataset.rn;
+  if(k==='rnFam')RN.fam=t.checked;else RN[{rnRace:'race',rnSex:'sex',rnShop:'shop',rnOwner:'owner',rnFeel:'feel',rnInn:'inn'}[k]]=t.value;rnRoll();rnDraw()});
+/* a 🎲 next to the name boxes in the NPC and shop editors */
+const _dmNPCs69=dmNPCs;
+dmNPCs=function(){const h=_dmNPCs69.apply(this,arguments);if(SY.dm&&SY.dm.ro)return h;return h.replace(/(<input data-np="name"[^>]*>)/,'<span class="rn-w">$1<button class="btn sm rn-b" data-act="rnOpen" data-to="np" title="A random name" aria-label="A random name">🎲</button></span>')};
+function rnShopEd(h){if(SY.dm&&SY.dm.ro)return h;return h.replace(/(<input data-sh="name"[^>]*>)/,'<span class="rn-w">$1<button class="btn sm rn-b" data-act="rnOpen" data-to="sh" title="A random shop or tavern name" aria-label="A random shop name">🎲</button></span>').replace(/(<input data-sh="keeper"[^>]*>)/,'<span class="rn-w">$1<button class="btn sm rn-b" data-act="rnOpen" data-to="shk" title="A random name for the shopkeeper" aria-label="A random shopkeeper name">🎲</button></span>')}
+function rnNavInit(){try{if(!DMTOOLS.world)DMTOOLS.world=[];if(!DMTOOLS.world.some(x=>x[0]==='rnOpen'))DMTOOLS.world.push(['rnOpen','🎲 Random name'])}catch(e){}}
+setTimeout(rnNavInit,0);
+function act64(el){const a=el.dataset.act,d=el.dataset,D=SY.dm;
+  switch(a){
+    case 'rnOpen':if(VIEW!=='dm'||!D)return true;rnOpen(d.to||'');return true;
+    case 'rnK':RN.k=d.v;rnRoll();rnDraw();return true;
+    case 'rnMore':rnRoll();rnDraw();return true;
+    case 'rnCopy':{const n=RN.list[+d.i];if(!n)return true;try{navigator.clipboard.writeText(n).then(()=>syToast('Copied',n),()=>syToast(n,'select it to copy'))}catch(e){syToast(n,'select it to copy')}return true}
+    case 'rnUse':{const n=RN.list[+d.i],sel={np:'[data-np=name]',sh:'[data-sh=name]',shk:'[data-sh=keeper]'}[RN.to];if(!n||!sel)return true;closeModal();setTimeout(()=>{if(!rnFill('#app '+sel,n))syToast('Open the editor first','then press 🎲 again')},30);return true}
+    case 'rnMake':{const n=RN.list[+d.i];if(!n||!D||D.ro)return true;closeModal();
+      if(RN.k==='person'){const r=RN_RACES.find(x=>x[0]===RN.race),look=[r?r[1]:'',RN.sex==='m'?'man':RN.sex==='f'?'woman':''].filter(Boolean).join(' ');const x=npcNorm([{name:n,look,at:Date.now()}])[0];D.npcs=[x].concat(D.npcs||[]);D.npSel=x.id;dmData('npcs',D.npcs);D.tab='npcs';render();syToast('NPC added',n)}
+      else{const x=shopsNorm([{name:n,desc:RN.k==='inn'?(RN.inn==='inn'?'An inn':'A tavern'):''}])[0];D.shops=[x].concat(D.shops||[]);D.shSel=x.id;dmData('shops',D.shops);D.tab='shops';render();syToast('Shop added',n)}return true}
+  }
+  return false}
+const _dmShops69=dmShops;dmShops=function(){return rnShopEd(_dmShops69.apply(this,arguments))};
+/* ===== v69: pinned rolls =====
+   A row of your favourite rolls just under the header (under the battle bar in a fight), on every tab, so Perception is
+   one tap away instead of a long scroll. Skills, saves, checks, initiative, attacks and spells. */
+const PIN_MAX=12;
+function pinsGet(){if(!S||!S.ui)return [];if(Array.isArray(S.ui.pins))return S.ui.pins.filter(p=>p&&p.k);
+  const L=[{k:'init'},{k:'skill',id:'perception'}];const a=(S.attacks||[]).find(x=>x&&x.name);if(a&&a.id)L.push({k:'atk',id:a.id});return L}   /* until the player picks their own */
+function pinKey(p){return p.k+'|'+(p.id||'')}
+function pinHas(p){return pinsGet().some(x=>pinKey(x)===pinKey(p))}
+function pinSet(L){S.ui.pins=L.slice(0,PIN_MAX).map(p=>p.id!=null?{k:p.k,id:String(p.id)}:{k:p.k})}
+/* one pinned roll as a button: the same action and the same rules as the button it copies */
+function pinBtn(p){try{
+  if(p.k==='init')return `<button class="pin-c" data-act="rollInit" title="Roll initiative: ${btip(C.init)}"><span>Initiative</span><b>${btxt(C.init)}</b></button>`;
+  if(p.k==='skill'){const k=C.skills[p.id];if(!k)return '';return `<button class="pin-c" data-act="rollSkill" data-id="${esc(p.id)}" title="${btip(k)}"><span>${esc(k.name)}</span><b>${btxt(k)}</b></button>`}
+  if(p.k==='save'){const b=C.save[p.id];if(!b)return '';return `<button class="pin-c" data-act="rollSave" data-ab="${esc(p.id)}" title="${btip(b)}"><span>${esc(String(p.id).toUpperCase())} save</span><b>${btxt(b)}</b></button>`}
+  if(p.k==='chk'){const b=C.check[p.id];if(!b)return '';return `<button class="pin-c" data-act="rollCheck" data-ab="${esc(p.id)}" title="${btip(b)}"><span>${esc(String(p.id).toUpperCase())} check</span><b>${btxt(b)}</b></button>`}
+  if(p.k==='atk'){const i=(S.attacks||[]).findIndex(a=>a&&a.id===p.id);if(i<0)return '';const a=S.attacks[i],n=attackInfo(a),w=atkWhy(a);
+    return `<button class="pin-c atk" data-act="rollHit" data-i="${i}" title="${esc(w||'Roll to hit · '+(a.name||''))}"${w?' disabled':''}><span>${esc(a.name||'Attack')}</span><b>${esc(n.hitText)}</b></button>`}
+  if(p.k==='sp'){const e=(S.spells||[]).find(x=>x&&x.id===p.id),sp=e&&spellData(e);if(!sp)return '';const x=castFor(e);
+    if(+sp.l===0){if(sp.a){const b=spellAtkB(x);return `<button class="pin-c sp" data-act="spAtk" data-id="${esc(e.id)}" title="${esc(tip(b.parts))}"><span>${esc(sp.n||sp.name||'Cantrip')}</span><b>hit ${sg(b.total)}</b></button>`}
+      if(sp.dm)return `<button class="pin-c sp" data-act="spDmg" data-id="${esc(e.id)}"><span>${esc(sp.n||sp.name||'Cantrip')}</span><b>${esc(spellDice(sp,0))}</b></button>`;
+      return `<button class="pin-c sp" data-act="psPinSp" data-id="${esc(e.id)}"><span>${esc(sp.n||sp.name||'Cantrip')}</span><b>open</b></button>`}
+    const ak=spellAct(sp.t);return `<button class="pin-c sp" data-act="spCast" data-id="${esc(e.id)}"${ak?actDis(ak):''}><span>${esc(sp.n||sp.name||'Spell')}</span><b>Cast</b></button>`}
+  }catch(e){console.warn('pin',e)}return ''}
+function pinsHTML(){if(VIEW!=='sheet'||!S||!S.ui||OWN.dry)return '';const L=pinsGet();if(Array.isArray(S.ui.pins)&&!S.ui.pins.length)return '';
+  const b=L.map(pinBtn).filter(Boolean).join('');
+  return `<div class="pins" role="toolbar" aria-label="Pinned rolls">${b}<button class="pin-e" data-act="pinEd" title="Choose your pinned rolls" aria-label="Choose your pinned rolls">📌${Array.isArray(S.ui.pins)?'':' Pin your rolls'}</button></div>`}
+const _battleHud69=battleHud;
+battleHud=function(){const h=_battleHud69.apply(this,arguments);let p='';try{p=pinsHTML()}catch(e){console.warn(e)}return h+p};
+/* the window to choose them */
+function pinEdHTML(){const ch=(p,label,val,dis)=>{const on=pinHas(p);return `<button class="chip pin-t ${on?'on':''}" data-act="pinT" data-k="${p.k}"${p.id!=null?` data-id="${esc(p.id)}"`:''} aria-pressed="${on}"${dis?' disabled':''}>${on?'📌 ':''}${esc(label)}${val?` <b>${esc(val)}</b>`:''}</button>`};
+  const sk=SKILLS.map(([id,n])=>ch({k:'skill',id},n,C.skills[id]?sg(C.skills[id].total):'')).join('');
+  const sv=AB.map(a=>ch({k:'save',id:a},a.toUpperCase()+' save',sg(C.save[a].total))).join(''),ck=AB.map(a=>ch({k:'chk',id:a},a.toUpperCase()+' check',sg(C.check[a].total))).join('');
+  const at=(S.attacks||[]).filter(a=>a&&a.id&&a.name).map(a=>{let t='';try{t=attackInfo(a).hitText}catch(e){}return ch({k:'atk',id:a.id},a.name,t)}).join('');
+  const sp=(S.spells||[]).map(e=>({e,sp:spellData(e)})).filter(o=>o.sp).sort((a,b)=>(+a.sp.l-+b.sp.l)||String(a.sp.n||a.sp.name).localeCompare(String(b.sp.n||b.sp.name))).map(({e,sp})=>ch({k:'sp',id:e.id},sp.n||sp.name||'Spell',+sp.l?ORD[+sp.l]:'cantrip')).join('');
+  const n=pinsGet().length;
+  return `<div class="mbox pin-box"><h2>📌 Pinned rolls</h2><p class="hint">Tap to pin or unpin. Pinned rolls sit at the top of every tab${n?`: ${n} of ${PIN_MAX} pinned`:''}.</p>
+  <div class="pin-g"><div class="h">Quick</div><div class="chips">${ch({k:'init'},'Initiative',sg(C.init.total))}</div></div>
+  <div class="pin-g"><div class="h">Skills</div><div class="chips">${sk}</div></div>
+  ${at?`<div class="pin-g"><div class="h">Attacks</div><div class="chips">${at}</div></div>`:''}
+  ${sp?`<div class="pin-g"><div class="h">Spells</div><div class="chips">${sp}</div></div>`:''}
+  <div class="pin-g"><div class="h">Saving throws</div><div class="chips">${sv}</div></div>
+  <div class="pin-g"><div class="h">Ability checks</div><div class="chips">${ck}</div></div>
+  <div class="mfoot">${n?'<button class="btn ghost" data-act="pinNone">Unpin all</button>':''}<button class="btn primary" data-ma="cancel">Done</button></div></div>`}
+function pinEdDraw(){if(M&&M.kind==='pinEd'){const b=$('#modal .pin-box'),y=b?b.scrollTop:0;$('#modal').innerHTML=pinEdHTML();const b2=$('#modal .pin-box');if(b2)b2.scrollTop=y}}
+/* search can find this window too */
+try{PS_DO.push(['Pinned rolls','pinEd','pin favourite quick rolls top','📌'])}catch(e){}
+function act65(el){const a=el.dataset.act,d=el.dataset;
+  switch(a){
+    case 'pinEd':if(VIEW!=='sheet'||!S)return true;openPanel('pinEd',pinEdHTML());return true;
+    case 'pinT':{const p=d.id!=null?{k:d.k,id:d.id}:{k:d.k};let L=pinsGet().slice();if(pinHas(p))L=L.filter(x=>pinKey(x)!==pinKey(p));else{if(L.length>=PIN_MAX){toast({label:'That is the most',sub:PIN_MAX+' pinned rolls: unpin one first',total:'📌',parts:[]});return true}L.push(p)}
+      pinSet(L);save();render();pinEdDraw();return true}
+    case 'pinNone':pinSet([]);save();render();pinEdDraw();return true;
+    case 'psPinSp':{S.ui.spOpen='m'+d.id;psTab('powers');save();render();return true}
+  }
+  return false}
 /* ---------- v26 screens ---------- */
 /* stop edits of locked library entries before the editor opens */
 function lkTarget(el){const a=el.dataset.act,d=el.dataset;
