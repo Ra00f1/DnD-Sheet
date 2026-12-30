@@ -2949,6 +2949,96 @@ html.tbl-on body{background:#000}
 html.tbl-on #adFab,html.tbl-on #adPanel{display:none!important}
 .tbl-name{left:auto;right:330px}
 @media(max-width:900px){.tbl-name{right:16px}}
+
+/* ---------- Welcome and Characters: one panel, even gaps, castle silhouette behind ---------- */
+/* the hidden dice result and drawer left a dark smudge at the top and right edge of every page */
+#toast:not(.show),#drawer:not(.open){box-shadow:none!important}
+html.sky-start #sky .sk-scrim{opacity:.1!important}
+.st-page.st-v2{box-sizing:border-box;max-width:880px;margin:32px auto;padding:24px;display:flex;flex-direction:column;gap:20px;background:var(--bg);border:1px solid var(--line);border-radius:16px}
+.st-v2>*{margin:0!important}
+html.sky .st-page.st-v2 :is(.st-hero,.st-sec:not(.st-join),.st-foot,.st-meter,.hint){background:none;box-shadow:none;border-radius:0}
+.st-v2 .st-hero{gap:16px}.st-v2 .st-ht{flex:1;min-width:0}.st-v2 .st-hero h1{font-size:32px}
+.st-v2 .st-d20{width:64px;height:64px;font-size:23px}
+.st-v2 .st-go{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.st-v2 .st-card{min-height:0;border-radius:12px;justify-content:flex-start}
+.st-v2 .st-sec h2{margin:0 0 8px}
+.st-v2 .st-join{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center;padding:16px;border:1px solid color-mix(in srgb,var(--accent) 65%,var(--line));border-radius:12px;background:var(--panel)}
+.st-v2 .st-join h2{margin:0 0 4px}.st-v2 .st-join p{margin:0}.st-v2 .st-join>:is(.hint,.note5){grid-column:1/-1;margin:0}
+.st-v2 .st-join .btn{min-height:44px;padding-left:18px;padding-right:18px}
+.st-v2 .st-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;border-top:1px solid var(--line);padding-top:16px}
+.st-v2 .st-foot .hint{margin:0;flex:1 1 320px;font-size:13px}.st-v2 .st-join .hint{font-size:13px}
+.st-v2 .st-foot :is(.st-meter,.st-ac){flex:1 0 100%;margin:0}
+.st-v2 .sy-me .btn{margin:2px 0 2px 6px}.st-v2 .sy-f label{text-transform:none;letter-spacing:0;font-size:13px}.st-v2 .sy-sec>:last-child{margin-bottom:0}
+html[data-look=paper]:not(.hc) .st-v2 :is(.st-join,.st-card){padding-left:0;padding-right:0}
+html[data-look=paper]:not(.hc) .st-v2 .st-join{padding-bottom:0}
+@media(max-width:640px){
+  html.sky .st-page.st-v2{margin:calc(152px / var(--zoom,1)) -14px 0;min-height:calc((100vh - 152px) / var(--zoom,1));border-width:1px 0 0;border-radius:16px 16px 0 0}
+  html.sky-start #sky .sk-land{top:0;bottom:auto;height:190px;min-height:0}
+  html.sky-start #sky .sk-g{bottom:auto;height:200px}
+  .st-page.st-v2{margin:0;padding:20px 16px 90px;gap:16px;border-radius:0}
+  html[data-look=paper]:not(.hc) .st-page.st-v2{border:0;padding:8px 0 90px}
+  html[data-look=paper]:not(.hc) .st-v2 .st-join .btn{justify-self:start;padding-left:0;padding-right:0}
+  .st-v2 .st-hero{flex-wrap:wrap}.st-v2 .st-hero .st-ht{flex-basis:200px}.st-v2 .st-hero>.btn{flex:1 0 100%;min-height:44px}
+  .st-v2 .st-d20{width:54px;height:54px;font-size:20px}.st-v2 .st-hero h1{font-size:28px}
+  .st-v2 .st-go,.st-v2 .st-join{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ===== map editor 2 ===== */
+.ob-g{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px}.ob-l{font-size:12.5px;color:var(--muted);margin-right:2px}.ob-n{min-width:34px;font-size:13px}
+.btn.ob{min-height:30px}.btn.ob.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent,#fff)}
+.ed2 .ed-grid{grid-template-columns:minmax(0,1fr) 312px}
+.ed2.is-pv .ed-grid{grid-template-columns:minmax(0,1fr)}
+.ed-opts{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;min-height:36px}
+.ed-opts input[type=range]{width:110px}.ed-opts input[type=color]{width:38px;height:28px;padding:2px}
+.ob-do{display:inline-flex;flex-wrap:wrap;gap:6px 8px;align-items:center;flex:1 1 240px}
+.ed-look{padding-bottom:8px;border-bottom:1px solid var(--line)}
+.ed-work{display:flex;gap:8px;min-width:0;min-height:0}
+.ed-cv{flex:1;min-width:0;position:relative;display:flex;flex-direction:column}
+.ed-dock{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;justify-content:center;width:max-content;max-width:calc(100% - 24px);padding:6px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.25);z-index:3;box-sizing:border-box}
+.ed-dock>.hint:only-child{pointer-events:none}
+.ed-work .map-slot,.ed2 .ed-main .ed-work .map-slot{flex:none;width:100%;min-width:0;height:min(74vh,800px);max-height:none;min-height:340px;aspect-ratio:auto}
+.ed-strip{flex:none;width:62px;display:flex;flex-direction:column;gap:3px;max-height:min(74vh,800px);overflow-y:auto;scrollbar-width:thin}
+.ed-strip button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:47px;padding:4px 2px;border:1px solid transparent;border-radius:9px;background:none;color:inherit;font:600 11px/1.1 inherit;font-family:inherit;cursor:pointer}
+.ed-strip button:hover{background:var(--panel2);border-color:var(--line)}.ed-strip button.on{background:var(--accent);color:var(--on-accent,#fff)}
+.ed-strip button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ed-strip i{flex:none;height:1px;margin:3px 8px;background:var(--line)}
+.ed2 .ed-side{top:8px}.ed-row .seg{align-self:flex-start;max-width:100%}.ed-row .ob-g{gap:5px}
+.ed2 .chk{display:flex;align-items:flex-start;gap:7px}.ed2 .chk input{flex:none;margin-top:3px}.ed2 .fl select{width:100%}
+.ed2 .ed-side .fl label{display:block}.ed2 .ed-side .fl :is(input:not([type=checkbox]),textarea){width:100%;box-sizing:border-box}
+.ed2 .seg{border:0!important;gap:4px;flex-wrap:wrap;overflow:visible!important;background:none!important;min-height:0!important}.ed2 .seg button{border:1px solid var(--line);border-radius:8px;min-height:30px;padding:3px 10px}.ed2 .ed-wh input[type=number]{width:96px}
+body:has(.ed2) #adFab{display:none!important}
+.ed-pick{display:flex;flex-wrap:wrap;gap:5px}.ed-pick .chip{display:inline-flex;align-items:center;gap:4px}.ed-pick .chip:disabled{opacity:1;cursor:default}
+.ed-ly{border-top:1px solid var(--line);padding-top:8px}.ed-ly summary{cursor:pointer;font-weight:700}.ed-ly h4{margin:10px 0 2px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.ed-lr{display:flex;align-items:center;border-radius:7px}.ed-lr:hover{background:var(--panel2)}.ed-lr.on{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.ed-lr button{border:0;background:none;color:inherit;font:inherit;font-size:14px;cursor:pointer;padding:5px 6px;min-width:30px}.ed-lr .ed-ln{flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ed-lr .dim{opacity:.35}
+.mv[data-mv=edit]{background:#2b2833}.mv .ed-cur{fill:rgba(240,180,64,.12);stroke:#f0b440}
+.mv.mv-hand .mv-svg *{cursor:grab!important}
+.mv-gc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.mv-svg{position:relative}
+.mv:has(.ml-grat),.mv.mv-gl{background:#0c101c}
+.mv-zoom button{display:grid;place-items:center;padding:0}
+.mtools{border:0!important;overflow:visible!important;gap:4px;flex-wrap:wrap;background:none!important}.mtools button{border:1px solid var(--line)!important;border-radius:8px!important}
+.mnew .fl label{display:block}.mnew .fl input{width:100%;box-sizing:border-box}.mnew h3{margin:16px 0 8px;font-size:15px}.mnew-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mnew-c{display:grid;grid-template-columns:104px minmax(0,1fr);gap:2px 12px;align-items:center;text-align:left;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:inherit;font:inherit;cursor:pointer}
+.mnew-c svg{grid-row:1/3;width:104px;height:70px}.mnew-c b{align-self:end}.mnew-c span{align-self:start;font-size:13px;color:var(--muted)}.mnew-c:hover,.mnew-c:focus-visible{border-color:var(--accent)}
+/* full screen */
+html[data-mf]{overflow:hidden}
+html[data-mf] :is(.fab,#adFab,#adPanel,#snd-pl,#pdock,.n-bot,.n-mini){display:none!important}
+html[data-mf=edit] .ed,html[data-mf=dm] .dmap,html[data-mf=dmb] .cbm-split,html[data-mf=pl] .plmap{position:fixed;inset:0;z-index:36;margin:0;padding:10px;box-sizing:border-box;background:var(--bg)!important;overflow:auto}
+html[data-mf=edit] .ed{display:flex;gap:8px;overflow:hidden}
+html[data-mf=edit] .ed-grid{flex:1;min-height:0;align-items:stretch}html[data-mf=edit] .ed-main{min-height:0}html[data-mf=edit] .ed-work{flex:1}
+html[data-mf=edit] .ed2 .ed-main .ed-work .map-slot{height:100%;flex:1;min-height:0}html[data-mf=edit] .ed-strip{max-height:none}
+html[data-mf=edit] .ed-side{max-height:none;position:static}html[data-mf=edit] .ed-main :is(.snd-bar,.mnote){display:none}
+html[data-mf=dm] .dmap,html[data-mf=dmb] .cbm-split{align-items:stretch}html[data-mf=dm] .dmap-main,html[data-mf=dmb] .cbm-map{min-height:0;height:100%;box-sizing:border-box}
+html[data-mf=dm] .dmap-main .map-slot,html[data-mf=dmb] .cbm-map .map-slot{flex:1;height:auto;max-height:none;min-height:200px;aspect-ratio:auto!important}
+html[data-mf=dm] .dmap-side,html[data-mf=dmb] .cbm-col{overflow:auto;min-height:0}html[data-mf=dm] .dmap-main :is(.snd-bar,.mnote){display:none}
+html[data-mf=pl] .plmap{display:flex;flex-direction:column}html[data-mf=pl] .plmap .map-slot{flex:1;height:auto;min-height:220px}
+@media(max-width:1100px){.ed2 .ed-grid{grid-template-columns:minmax(0,1fr) 272px}.ed2 .ed-side{grid-column:auto;position:sticky;max-height:calc(100vh - 24px)}}
+@media(max-width:860px){.ed2 .ed-grid{grid-template-columns:minmax(0,1fr)}.ed2 .ed-side{position:static;max-height:none}.ed-work{flex-direction:column}.ed-strip{width:auto;flex-direction:row;overflow-x:auto;max-height:none;padding-bottom:4px}.ed-strip button{min-width:56px}.ed-opts{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.ed-opts>*{flex:none}.ed-opts .ob-g{flex-wrap:nowrap}.ed-opts>.hint{flex:0 1 auto;min-width:200px}.ed-strip i{width:1px;height:auto;margin:6px 3px}
+  .ed-work .map-slot,.ed2 .ed-main .ed-work .map-slot{height:58vh;min-height:300px;flex:none}.mnew-g{grid-template-columns:1fr}
+  html[data-mf=edit] .ed{overflow:auto}html[data-mf=edit] .ed-grid{flex:none}html[data-mf=dm] .dmap,html[data-mf=dmb] .cbm-split{display:block}html[data-mf=dm] .dmap-main,html[data-mf=dmb] .cbm-map{height:auto}html[data-mf=dm] .dmap-main .map-slot,html[data-mf=dmb] .cbm-map .map-slot{height:62vh;flex:none}}
+html[data-look=paper]:not(.hc) .btn.ob.on{background:none!important;color:var(--accent)!important;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px;border-color:transparent}
+html[data-look=paper]:not(.hc) .ed-strip button.on{background:none;color:var(--accent);border-color:transparent;box-shadow:inset 3px 0 0 var(--accent);border-radius:0}
+html[data-mf=edit] .ed-top{flex:none}
 </style>
 </head>
 <body>
@@ -5573,7 +5663,7 @@ SY.inv={on:false,ok:true};
 async function invCheck(){if(!SY.user)return;try{const on=true;let ok=true;   /* v27: everyone needs the admin's approval, always */
     if(on&&!SY.adminReal){const b=await SY.F.get(rf('allowed/'+SY.user.uid));ok=b.val()===true;if(!ok)SY.F.set(rf('pending/'+SY.user.uid),{name:syMe(),email:SY.user.email||'',at:ts()}).catch(()=>{})}
     SY.inv={on,ok};}catch(e){}if(VIEW!=='sheet')render()}
-function invBanner(){return SY.user&&SY.inv.on&&!SY.inv.ok?`<div class="note5 inv-w">🔒 Your account (<b>${esc(SY.user.email||syMe())}</b>) is waiting for the admin to approve it. Until then you can use the sheet on this device, but not online games. Once approved, reload the page.</div>`:''}
+function apprBanner(){return SY.user&&SY.inv.on&&!SY.inv.ok?`<div class="note5 inv-w">🔒 Your account (<b>${esc(SY.user.email||syMe())}</b>) is waiting for the admin to approve it. Until then you can use the sheet on this device, but not online games. Once approved, reload the page.</div>`:''}
 
 /* ----- version history of a sheet, kept before the DM changes it (10 slots, newest wins) ----- */
 async function histKeep(g,c,data,why){try{const r=await SY.F.runTransaction(rf(`games/${g}/histm/${c}/_n`),n=>(+n||0)+1,{applyLocally:false});const n=+(r&&r.snapshot&&r.snapshot.val())||1,slot='s'+(n%10);
@@ -6072,6 +6162,7 @@ function render(){setTimeout(navSync,0);try{admDraw()}catch(e){}try{setTimeout(s
   if(ae&&ae.dataset&&ae.dataset.path&&!ae.closest('#modal')){fk=ae.dataset.path;try{ss=ae.selectionStart;se=ae.selectionEnd}catch(e){}if(ss==null&&ae.value!==undefined&&ae.dataset.fresh)all=true}
   document.body.classList.toggle('noview',VIEW!=='sheet');applyView();if(VIEW!=='sheet')document.documentElement.classList.remove('battle');
   dmbGuard();
+  if(render.sky!==VIEW){render.sky=VIEW;setTimeout(()=>{try{skyApply()}catch(e){}},0)}
   if(VIEW!=='sheet'){compute();applyTheme();document.title='Character sheet';$('#app').innerHTML=VIEW==='wizard'?rWizard():VIEW==='dm'?rDM():rStart();$('#drawer').classList.remove('open');return}
   document.title=(S.name||'Character')+' · Character sheet';
   compute();applyTheme();
@@ -8170,10 +8261,10 @@ function skyEl(){let el=document.getElementById('sky');if(el)return el;el=docume
 let SKY_K='';
 function skyApply(){const R0=document.documentElement,on=skyOn();R0.classList.toggle('sky',on);if(!on){SKY_K='';try{pxSet('')}catch(e){}return}
   const src=skySrc(),q=skyHF(src),st=skyState(q.h,q.f),full=(VIEW==='dm'?dmUI().skyK:(S.ui.skyK||'soft'))==='full';R0.classList.toggle('sky-full',full);
-  const scn=scnKey(src&&src.c?src.c.sc:'hills'),mode=scnModeNow();R0.classList.toggle('sky-sil',mode==='sil');
-  const lw=innerWidth,lh=scn==='cave'?SKY_WH[1]:Math.max(260,SKY_WH[1]*.6),LW=Math.round(lw/lh*500/40)*40;
+  const st0=VIEW==='start',scn=st0?'castle':scnKey(src&&src.c?src.c.sc:'hills'),mode=st0?'sil':scnModeNow();R0.classList.toggle('sky-start',st0);R0.classList.toggle('sky-sil',mode==='sil');
+  const lw=innerWidth,lh=st0&&lw<=640?190:scn==='cave'?SKY_WH[1]:Math.max(260,SKY_WH[1]*.6),LW=Math.round(lw/lh*500/40)*40;
   const key=[Math.round(q.h*60),Math.round(q.f*200),q.wk,full,VIEW,scn,mode,LW].join('|');if(key===SKY_K&&document.getElementById('sky'))return;SKY_K=key;
-  const el=skyEl(),[top,bot]=skyCols(st.e),wx=WXF[q.wk]||WXF.clear,lit=Math.max(0,Math.min(1,(st.e+.15)/.5)),gl=wx[1];
+  const el=skyEl(),[top,bot]=skyCols(st0?Math.max(-.16,st.e):st.e),wx=WXF[q.wk]||WXF.clear,lit=Math.max(0,Math.min(1,(st.e+.15)/.5)),gl=wx[1];
   const mid=lerp3(top,bot,.6),X=v=>(4+v*92).toFixed(2),Y=e=>(73-Math.max(-.25,e)*60).toFixed(2);
   const sunC=lerp3([255,150,80],[255,244,214],Math.max(0,Math.min(1,st.e*2.2))),nightC=lerp3([233,237,247],[200,206,224],gl);
   /* moon phase: game days on a 30-day cycle, or the real moon on this device */
@@ -10923,7 +11014,7 @@ function mapNorm(m){m=isObj(m)?Object.assign({},m):{};
   m.brush=mL(m.brush).filter(b=>Array.isArray(b.p)&&b.p.length).map(b=>({k:b.k==='show'?'show':'hide',r:Math.max(4,+b.r||40),p:mL2(b.p)}));
   m.glows=mL(m.glows).map(g=>Object.assign({id:mid('g'),as:'dot',r:40,p:[],text:'',see:'all'},g,{p:mL2(g.p)}));
   m.places=mL(m.places).map(p=>Object.assign({id:mid('p'),rid:mid('r'),name:'',x:0,y:0,icon:'pin',state:'hidden',as:'dot',rumor:'',pub:'',map:'',see:'all'},p));
-  m.things=mL(m.things).map(t=>Object.assign({id:mid('t'),t:'pic',a:'b:pine',x:0,y:0,w:50,h:50,rot:0,z:'normal',see:'all',use:'none'},t));
+  m.things=mL(m.things).map(t=>Object.assign({id:mid('t'),t:'pic',a:'b:pine',x:0,y:0,w:50,h:50,rot:0,z:'normal',see:'all',use:'none'},t));if(m.globe)mGlobeNorm(m);
   return m}
 function mL2(p){return (Array.isArray(p)?p:[]).filter(q=>Array.isArray(q)&&q.length>=2).map(q=>[mRnd(q[0]),mRnd(q[1])])}
 /* ---------- geometry ---------- */
@@ -10931,10 +11022,10 @@ function pip(x,y,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i
 function dSeg(px,py,a,b){const vx=b[0]-a[0],vy=b[1]-a[1],l=vx*vx+vy*vy;let t=l?((px-a[0])*vx+(py-a[1])*vy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(px-(a[0]+t*vx),py-(a[1]+t*vy))}
 function onStroke(x,y,s){const p=s.p;if(p.length===1)return Math.hypot(x-p[0][0],y-p[0][1])<=s.r;for(let i=0;i<p.length-1;i++)if(dSeg(x,y,p[i],p[i+1])<=s.r)return true;return false}
 function segX(a,b,c,d){const o=(p,q,r)=>Math.sign((q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]));return o(a,b,c)!==o(a,b,d)&&o(c,d,a)!==o(c,d,b)}
-function thingPoly(t){if(Array.isArray(t.line)&&t.line.length>2)return t.line;const w=(+t.w||50)/2,h=(+t.h||50)/2,r=(+t.rot||0)*Math.PI/180,c=Math.cos(r),s=Math.sin(r);
+function thingPoly(t){if(Array.isArray(t.line)&&t.line.length>2)return tLine(t);const w=(+t.w||50)/2,h=(+t.h||50)/2,r=(+t.rot||0)*Math.PI/180,c=Math.cos(r),s=Math.sin(r);
   return [[-w,-h],[w,-h],[w,h],[-w,h]].map(([x,y])=>[t.x+x*c-y*s,t.y+x*s+y*c])}
 /* hidden for players? Areas first, then brush strokes in order: the last one wins. A closed room is always hidden. */
-function mCovered(m,x,y){let hid=true;for(const a of m.areas)if(a.line.length>2&&pip(x,y,a.line))hid=a.state!=='shown';
+function mCovered(m,x,y){if(m.globe)return mCoveredG(m,x,y);let hid=true;for(const a of m.areas)if(a.line.length>2&&pip(x,y,a.line))hid=a.state!=='shown';
   for(const s of m.brush)if(onStroke(x,y,s))hid=s.k!=='show';
   if(!hid)for(const t of m.things)if(t.t==='room'&&t.closed&&pip(x,y,thingPoly(t)))return true;return hid}
 const mSees=(t,c)=>t.see==='all'||(Array.isArray(t.see)&&!!c&&t.see.includes(c));
@@ -10943,8 +11034,8 @@ function mSq(m,x,y){const g=mGridPx(m);return [Math.floor(x/g),Math.floor(y/g)]}
 function mCenter(m,x,y){const g=mGridPx(m),[i,j]=mSq(m,x,y);return [i*g+g/2,j*g+g/2]}
 /* 5 ft for every square, diagonals too (the 2024 rule) */
 function mFeet(m,a,b){const g=mGridPx(m);return Math.max(Math.abs(Math.floor(a[0]/g)-Math.floor(b[0]/g)),Math.abs(Math.floor(a[1]/g)-Math.floor(b[1]/g)))*(+m.grid.ft||5)}
-function mMiles(m,a,b){return Math.round(Math.hypot(a[0]-b[0],a[1]-b[1])/100*(+m.grid.mi||10)*10)/10}
-function mWallHit(m,a,b){for(const t of m.things){if(t.t==='wall'&&Array.isArray(t.line))for(let i=0;i<t.line.length-1;i++)if(segX(a,b,t.line[i],t.line[i+1]))return t;
+function mMiles(m,a,b){if(m.globe)return gMiles(m,a,b);return Math.round(Math.hypot(a[0]-b[0],a[1]-b[1])/100*(+m.grid.mi||10)*10)/10}
+function mWallHit(m,a,b){for(const t of m.things){if(t.t==='wall'&&Array.isArray(t.line)){const L=tLine(t);for(let i=0;i<L.length-1;i++)if(segX(a,b,L[i],L[i+1]))return t}
   if(t.t==='door'&&!t.open){const P=thingPoly(t);for(let i=0;i<4;i++)if(segX(a,b,P[i],P[(i+1)%4]))return t}}return null}
 function mThin(p,d){if(p.length<3)return p;const o=[p[0]];for(let i=1;i<p.length-1;i++){const q=o[o.length-1];if(Math.hypot(p[i][0]-q[0],p[i][1]-q[1])>=d)o.push(p[i])}o.push(p[p.length-1]);return o}
 /* ---------- the players' copy: built field by field, never copied and trimmed ---------- */
@@ -10953,18 +11044,18 @@ function lookPub(m){const l=m.look;return {bg:l.bg,floor:l.floor,color:l.color,p
 function maskFor(m){return {a:m.areas.filter(a=>a.line.length>2).map(a=>({l:a.line,s:a.state==='shown'?1:0})),b:m.brush.map(s=>({k:s.k==='show'?1:0,r:s.r,p:s.p})),r:m.things.filter(t=>t.t==='room'&&t.closed).map(t=>thingPoly(t).map(q=>[mRnd(q[0]),mRnd(q[1])]))}}
 function placePub(p){return {id:p.id,name:String(p.name||'').slice(0,80),x:mRnd(p.x),y:mRnd(p.y),icon:p.icon,pub:String(p.pub||'').slice(0,600),map:p.mapShown||''}}
 function thingPub(t){const o={id:t.id,t:t.t,x:mRnd(t.x),y:mRnd(t.y),w:mRnd(t.w),h:mRnd(t.h),rot:mRnd(t.rot),z:t.z};
-  if(t.t==='pic'||t.t==='door'||t.t==='shape'||t.t==='line')o.a=String(t.pa||t.a||'');if(Array.isArray(t.line))o.line=t.line;if(t.color)o.color=String(t.color).slice(0,20);
+  if(t.t==='pic'||t.t==='door'||t.t==='shape'||t.t==='line')o.a=String(t.pa||t.a||'');if(Array.isArray(t.line)){o.line=t.line;if(t.sm)o.sm=1;if(+t.ro)o.ro=+t.ro;if(Array.isArray(t.cn)&&t.cn.length)o.cn=t.cn;if(+t.lw)o.lw=+t.lw;if(t.tp)o.tp=1}if(t.color)o.color=String(t.color).slice(0,20);
   if(+t.alpha>0&&+t.alpha<1)o.alpha=+t.alpha;if(t.flip)o.flip=1;if(t.t==='door')o.open=!!t.open;if(t.t==='text')o.text=String(t.text||'').slice(0,200);
   if(t.use==='open'||t.use==='move')o.use=t.use;if(t.t==='room'){if(t.floor)o.floor=String(t.floor).slice(0,12);if(+t.edge>0)o.edge=Math.min(30,+t.edge)}if(t.showName&&t.name)o.name=String(t.name).slice(0,60);return o}
 /* a thing drawn by its outline (room, shape, wall, road) is sent when any part of it is uncovered */
-function mThingSeen(m,t){if(t.t==='room'&&t.closed)return false;const L=Array.isArray(t.line)&&t.line.length>1?t.line:null;if(!L)return !mCovered(m,t.x,t.y);
-  const poly=(t.t==='room'||t.t==='shape')&&L.length>2,E=poly?L.concat([L[0]]):L;let n=0;
-  for(let i=0;i<E.length-1;i++){const a=E[i],b=E[i+1],k=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/25));for(let j=0;j<k;j++){if(++n>800)break;if(!mCovered(m,a[0]+(b[0]-a[0])*j/k,a[1]+(b[1]-a[1])*j/k))return true}}
+function mThingSeen(m,t){if(t.t==='room'&&t.closed)return false;const L=Array.isArray(t.line)&&t.line.length>1?tLine(t):null;if(!L)return !mCovered(m,t.x,t.y);
+  const poly=(t.t==='room'||t.t==='shape')&&L.length>2,E=poly?L.concat([L[0]]):L;
+  if(mWalk(E,20,(x,y)=>!mCovered(m,x,y)))return true;
   if(!poly)return false;const c=L.reduce((s,q)=>[s[0]+q[0]/L.length,s[1]+q[1]/L.length],[0,0]);if(!mCovered(m,c[0],c[1]))return true;
   for(const s of m.brush)if(s.k==='show'&&s.p.some(q=>pip(q[0],q[1],L)&&!mCovered(m,q[0],q[1])))return true;
   for(const a of m.areas)if(a.state==='shown'&&a.line.some(q=>pip(q[0],q[1],L)))return true;return false}
 function mapForPlayers(m,c){const spot=t=>mCovered(m,t.x,t.y),sees=t=>mSees(t,c);
-  const v={v:1,id:m.id,name:String(m.pubName||m.name).slice(0,80),kind:m.kind,size:m.size,grid:gridPub(m),look:lookPub(m),hide:maskFor(m),
+  const v={v:1,id:m.id,name:String(m.pubName||m.name).slice(0,80),kind:m.kind,size:m.size,...(m.globe?{globe:1}:{}),grid:gridPub(m),look:lookPub(m),hide:maskFor(m),
     glows:m.glows.filter(g=>g.see==='all').map(g=>({as:g.as,r:g.r,p:g.p,text:String(g.text||'').slice(0,200)})),
     rumors:m.places.filter(p=>p.state==='rumor'&&p.see==='all').map(p=>({id:p.rid,x:mRnd(p.x),y:mRnd(p.y),as:p.as,text:String(p.rumor||'').slice(0,200)})).concat(
       m.areas.filter(a=>a.state==='rumor'&&a.line.length>2).map(a=>({id:a.rid||('r'+a.id.slice(-6)),as:a.as||'area',line:a.line,text:String(a.rumor||'').slice(0,200)}))),
@@ -11050,11 +11141,11 @@ function mBg(U,V,o){const W=V.size[0],H=V.size[1],b=(V.look&&V.look.bg)||'plain'
 function mThingSVG(U,t,o){const sel=o.sel&&o.sel.includes(t.id),tf=`translate(${t.x} ${t.y})${t.rot?` rotate(${t.rot})`:''}`,al=+t.alpha>0&&+t.alpha<1?` opacity="${+t.alpha}"`:'',dat=o.dm||o.useable&&(t.use==='open'||t.use==='move')?` data-th="${mE(t.id)}"`:'';let s='';
   if(t.t==='room'||t.t==='shape'){const P=thingPoly(t).map(q=>q.join(',')).join(' '),fl=t.t==='room'?(t.floor||(o.floor||'sand')):(t.a||'water');
     const fill=t.t==='room'?(fl==='none'?'none':`url(#${U}fl-${fl})`):(t.color||`var(--m-sh-${mE(fl)})`);
-    s=`<polygon points="${P}" fill="${fill}"${t.t==='shape'?' stroke="var(--m-shore)" stroke-width="10" stroke-linejoin="round"':''}${al}${dat} class="mt-${t.t}"/>`;
+    s=`<polygon points="${P}" fill="${fill}"${al}${dat} class="mt-${t.t}"/>`;
     if(o.dm&&t.t==='room'&&t.closed)s+=`<polygon points="${P}" fill="none" stroke="#e0b44a" stroke-width="4" stroke-dasharray="14 10" pointer-events="none"/>`}
-  else if(t.t==='wall'||t.t==='line'){const P=(t.line||[]).map(q=>q.join(',')).join(' '),k=t.t==='wall'?'wall':(t.a||'road');
-    const st={wall:'stroke="var(--m-wall)" stroke-width="'+(+t.w>0&&+t.w<60?+t.w:14)+'" stroke-linecap="round" stroke-linejoin="round"',road:'stroke="var(--m-road)" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 13"',river:'stroke="var(--m-water)" stroke-width="12" stroke-linecap="round"',cliff:'stroke="var(--m-ink)" stroke-width="5" stroke-dasharray="14 6"',path:'stroke="var(--m-road)" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"'}[k]||'stroke="var(--m-ink)" stroke-width="4"';
-    s=`<polyline points="${P}" fill="none" ${st}${t.color?` style="stroke:${mE(t.color)}"`:''}${al}${dat}/>`}
+  else if(t.t==='wall'||t.t==='line'){const TL=tLine(t)||[],P=TL.map(q=>q.join(',')).join(' '),k=t.t==='wall'?'wall':(t.a||'road'),lw=t.t==='line'&&+t.lw>0?Math.min(80,+t.lw):0;
+    const st={wall:'stroke="var(--m-wall)" stroke-width="'+(+t.w>0&&+t.w<60?+t.w:14)+'" stroke-linecap="round" stroke-linejoin="round"',road:`stroke="var(--m-road)" stroke-width="${lw||7}" stroke-linecap="round" stroke-dasharray="${mRnd1((lw||7)*.3)} ${mRnd1((lw||7)*1.86)}"`,river:`stroke="var(--m-water)" stroke-width="${lw||12}" stroke-linecap="round" stroke-linejoin="round"`,cliff:`stroke="var(--m-ink)" stroke-width="${lw||5}" stroke-dasharray="${mRnd1((lw||5)*2.8)} ${mRnd1((lw||5)*1.2)}"`,path:`stroke="var(--m-road)" stroke-width="${lw||4}" stroke-linecap="round" stroke-dasharray="1 ${mRnd1((lw||4)*2.25)}"`}[k]||'stroke="var(--m-ink)" stroke-width="4"';
+    s=k==='river'&&t.tp&&TL.length>1?`<polygon points="${mTaper(TL,lw||12).map(q=>q.join(',')).join(' ')}" fill="${t.color?mE(t.color):'var(--m-water)'}"${al}${dat}/>`:`<polyline points="${P}" fill="none" ${st}${t.color?` style="stroke:${mE(t.color)}"`:''}${al}${dat}/>`}
   else if(t.t==='text')s=`<text transform="${tf}" text-anchor="middle" dominant-baseline="middle" class="mt-text" font-size="${Math.max(10,+t.h||24)}"${t.color?` fill="${mE(t.color)}"`:''}${dat}>${mE(t.text||t.name||'Text')}</text>`;
   else if(t.t==='mon'){if(!o.dm)return '';const r=(+t.w||50)*.42,mn=(typeof monCache==='function'&&monCache()[t.m])||{};s=`<g transform="${tf}"${dat} class="mt-mon"><circle r="${r}" fill="rgba(155,42,34,.35)" stroke="var(--m-tok-foe)" stroke-width="3" stroke-dasharray="6 4"/><text text-anchor="middle" dominant-baseline="central" font-size="${r*.9}" font-weight="800" fill="#fff">${mE(String(mn.name||'?')[0].toUpperCase())}</text></g>`}
   else if(t.t==='sound'){if(!o.dm)return '';s=`<g transform="${tf}"${dat}><circle r="18" fill="#2f4a86" opacity=".85"/><path d="M-8-4h5l7-6v20l-7-6h-5zM8-6q5 6 0 12" fill="#fff" stroke="#fff" stroke-width="1.5"/></g>`}
@@ -11063,7 +11154,7 @@ function mThingSVG(U,t,o){const sel=o.sel&&o.sel.includes(t.id),tf=`translate(${
     else{const u=o.asset&&o.asset(a);inner=u?`<image href="${mE(u)}" x="-50" y="-50" width="100" height="100" preserveAspectRatio="xMidYMid meet"/>`:'<rect x="-40" y="-40" width="80" height="80" rx="8" fill="var(--m-stone)" opacity=".7"/>'}
     if(t.t==='door'&&t.open)inner=`<g transform="rotate(-70 -25 0)" opacity=".8">${inner}</g>`;
     s=`<g transform="${tf} scale(${(+t.w||50)/100*(t.flip?-1:1)} ${(+t.h||50)/100})"${al}${dat}${t.color?` style="--m-wood:${mE(t.color)};--m-tree:${mE(t.color)};--m-stone:${mE(t.color)}"`:''}>${inner}</g>`}
-  if(sel){const P=thingPoly(t.t==='wall'||t.t==='line'?Object.assign({},t,{line:null,w:40,h:40,x:(t.line||[[0,0]])[0][0],y:(t.line||[[0,0]])[0][1]}):t).map(q=>q.join(',')).join(' ');s+=`<polygon points="${P}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="8 6" pointer-events="none"/><polygon points="${P}" fill="none" stroke="#111" stroke-width="1" pointer-events="none"/>`}
+  if(sel&&!(Array.isArray(t.line)&&t.line.length>1)){const P=thingPoly(t.t==='wall'||t.t==='line'?Object.assign({},t,{line:null,w:40,h:40,x:(t.line||[[0,0]])[0][0],y:(t.line||[[0,0]])[0][1]}):t).map(q=>q.join(',')).join(' ');s+=`<polygon points="${P}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="8 6" pointer-events="none"/><polygon points="${P}" fill="none" stroke="#111" stroke-width="1" pointer-events="none"/>`}
   return s}
 function mPinSVG(p,o,cls){const ic=MAP_ICONS[p.icon]||'',dim=o.dm&&p.state==='hidden',rum=p.state==='rumor';
   return `<g class="mp ${cls||''}${dim?' mp-dim':''}" transform="translate(${p.x} ${p.y})" data-pl="${mE(p.id)}"><path d="M0 0C-10-14-16-22-16-30A16 16 0 1 1 16-30C16-22 10-14 0 0Z" fill="${rum?'#b7791f':p.color||'var(--m-pin)'}" stroke="#fff" stroke-width="2.5"/><g transform="translate(0 -30)">${ic?`<path d="${ic}" fill="#fff" stroke="#fff" stroke-width=".8"/>`:'<circle r="5" fill="#fff"/>'}</g>
@@ -11076,15 +11167,15 @@ function mTokSVG(V,k,o){const g=mGridPx(V),r=g*0.42*(+k.sz||1),ring={pc:'var(--m
 /* the fog: players get solid #000 where hidden (soft edges only over shown land); the DM gets the same parts darkened */
 function mMaskSVG(U,V,id,blur){const W=V.size[0],H=V.size[1],h=V.hide||{a:[],b:[],r:[]};
   return `<mask id="${U}${id}" maskUnits="userSpaceOnUse" x="-50" y="-50" width="${W+100}" height="${H+100}"><rect x="-50" y="-50" width="${W+100}" height="${H+100}" fill="#fff"/><g${blur?` filter="url(#${U}soft)"`:''}>
-  ${(h.a||[]).map(a=>`<polygon points="${a.l.map(q=>q.join(',')).join(' ')}" fill="${a.s?'#000':'#fff'}"/>`).join('')}
-  ${(h.b||[]).map(s=>s.p.length===1?`<circle cx="${s.p[0][0]}" cy="${s.p[0][1]}" r="${s.r}" fill="${s.k?'#000':'#fff'}"/>`:`<polyline points="${s.p.map(q=>q.join(',')).join(' ')}" fill="none" stroke="${s.k?'#000':'#fff'}" stroke-width="${s.r*2}" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
+  ${(h.a||[]).map(a=>gMaskA(V,a)).join('')}
+  ${(h.b||[]).map((s,i)=>V.globe?gMaskB(V,s,i):s.p.length===1?`<circle cx="${s.p[0][0]}" cy="${s.p[0][1]}" r="${s.r}" fill="${s.k?'#000':'#fff'}"/>`:`<polyline points="${s.p.map(q=>q.join(',')).join(' ')}" fill="none" stroke="${s.k?'#000':'#fff'}" stroke-width="${s.r*2}" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
   ${(h.r||[]).map(P=>`<polygon points="${P.map(q=>q.join(',')).join(' ')}" fill="#fff"/>`).join('')}</g></mask>`}
-function mapSVG(V,o){o=Object.assign({mode:'player',sel:[],toks:[],U:'mv',asset:x=>MAP_ASSET(x)},o||{});const U=o.U,W=V.size[0],H=V.size[1],dm=o.mode==='dm',things=V.things||[],z=k=>things.filter(t=>(t.z||'normal')===k);
+function mapSVG(V,o){o=Object.assign({mode:'player',sel:[],toks:[],U:'mv',asset:x=>MAP_ASSET(x)},o||{});const U=o.U,W=V.size[0],H=V.size[1],dm=o.mode==='dm',things=V.globe&&!G_NOW?gCopies(V.things||[],W):V.things||[],z=k=>things.filter(t=>(t.z||'normal')===k);
   const room=things.filter(t=>t.t==='room'||t.t==='shape'),rest=t=>t.t!=='room'&&t.t!=='shape';o.floor=V.look&&V.look.floor;o.dm=dm;
   const gridOn=V.grid&&V.grid.kind!=='none'&&V.grid.show!=='off';
   let s=`<svg xmlns="http://www.w3.org/2000/svg" class="mv-svg" viewBox="${o.vb||`0 0 ${W} ${H}`}" preserveAspectRatio="xMidYMid meet">${mDefs(U,V)}${dm?'':mMaskSVG(U,V,'fm',0)+mMaskSVG(U,V,'fs',1)}${dm?mMaskSVG(U,V,'fm',0):''}
-  <g class="ml-bg">${mBg(U,V,o)}</g><g class="ml-floor">${room.filter(t=>t.t==='room'&&+t.edge>0).map(t=>`<polygon points="${thingPoly(t).map(q=>q.join(',')).join(' ')}" fill="var(--m-wall)" stroke="var(--m-wall)" stroke-width="${Math.min(60,2*(+t.edge))}" stroke-linejoin="round" pointer-events="none"/>`).join('')}${room.map(t=>mThingSVG(U,t,o)).join('')}</g>${gridOn?`<rect class="ml-grid" x="0" y="0" width="${W}" height="${H}" fill="url(#${U}grid)" pointer-events="none"/>`:''}
-  <g class="ml-under">${z('under').filter(rest).map(t=>mThingSVG(U,t,o)).join('')}</g><g class="ml-normal">${z('normal').filter(rest).map(t=>mThingSVG(U,t,o)).join('')}</g>
+  <g class="ml-bg">${mBg(U,V,o)}</g><clipPath id="${U}sheet"><rect x="0" y="0" width="${W}" height="${H}"/></clipPath><g class="ml-floor" clip-path="url(#${U}sheet)">${room.filter(t=>t.t==='room'&&+t.edge>0).map(t=>`<polygon points="${thingPoly(t).map(q=>q.join(',')).join(' ')}" fill="var(--m-wall)" stroke="var(--m-wall)" stroke-width="${Math.min(60,2*(+t.edge))}" stroke-linejoin="round" pointer-events="none"/>`).join('')}${mGround(U,room,o)}</g>${gridOn?`<rect class="ml-grid" x="0" y="0" width="${W}" height="${H}" fill="url(#${U}grid)" pointer-events="none"/>`:''}
+  <g class="ml-under" clip-path="url(#${U}sheet)">${z('under').filter(rest).map(t=>mThingSVG(U,t,o)).join('')}</g><g class="ml-normal">${z('normal').filter(rest).map(t=>mThingSVG(U,t,o)).join('')}</g>
   <g class="ml-tok">${(o.toks||[]).map(k=>mTokSVG(V,k,o)).join('')}${V.party?`<g class="mparty" transform="translate(${V.party[0]} ${V.party[1]})"><circle r="16" fill="var(--m-tok-pc)" stroke="#fff" stroke-width="3"/><path d="M-7 6a7 7 0 0 1 14 0M0-1a4 4 0 1 0 0-.1" fill="#fff"/></g>`:''}</g>
   <g class="ml-over">${z('over').filter(rest).map(t=>mThingSVG(U,t,o)).join('')}</g>`;
   if(dm){if(!o.edit)s+=`<rect class="ml-fog" x="-50" y="-50" width="${W+100}" height="${H+100}" fill="#000" opacity=".55" mask="url(#${U}fm)" pointer-events="none"/>`}
@@ -11100,29 +11191,29 @@ function mapSVG(V,o){o=Object.assign({mode:'player',sel:[],toks:[],U:'mv',asset:
 const MV={};let MV_DRAG=0,MV_PEND=0;
 function mvGet(key){if(MV[key])return MV[key];const el=document.createElement('div');el.className='mv';el.dataset.mv=key;
   const v=MV[key]={key,el,vb:null,get:null,tool:null,pt:new Map(),draw(){if(!v.get)return;const r=v.get();if(!r){el.innerHTML='';return}v.V=r.V;
-      if(!v.vb||v.sz!==r.V.size.join('x')){v.sz=r.V.size.join('x');v.vb=[0,0,r.V.size[0],r.V.size[1]]}
-      if(r.focus&&r.focus.key!==v.fkey){v.fkey=r.focus.key;if(r.focus.box){const [x,y,w,h]=r.focus.box,R=el.getBoundingClientRect(),ar=R.width&&R.height?R.width/R.height:1.4;let W2=w,H2=h;if(W2/H2<ar)W2=H2*ar;else H2=W2/ar;v.vb=[x+w/2-W2/2,y+h/2-H2/2,W2,H2]}}
-      r.o=Object.assign({U:'mv'+key+'-'},r.o,{vb:v.vb.map(n=>Math.round(n*10)/10).join(' ')});el.innerHTML=mapSVG(r.V,r.o)+(r.ui||'')+`<div class="mv-ui mv-zoom"><button type="button" data-act="mvZoom" data-k="${key}" data-v="in" aria-label="Zoom in">+</button><button type="button" data-act="mvZoom" data-k="${key}" data-v="out" aria-label="Zoom out">−</button><button type="button" data-act="mvZoom" data-k="${key}" data-v="fit" aria-label="Whole map" title="Whole map">⤢</button></div>`;v.svg=el.querySelector('svg')},
-    toMap(e){const s=v.svg;if(!s)return [0,0];const m=s.getScreenCTM();if(!m)return [0,0];const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());return [p.x,p.y]},
-    setVB(){if(v.svg)v.svg.setAttribute('viewBox',v.vb.map(n=>Math.round(n*10)/10).join(' '))},
-    zoom(f,cx,cy){const [x,y,w,h]=v.vb,S=v.V?v.V.size:[w,h],nw=Math.max(150,Math.min(S[0]*2.2,w*f)),nh=nw*h/w,px=cx==null?x+w/2:cx,py=cy==null?y+h/2:cy;
+      const gl=mvGlobe(v,r.V),sz=r.V.size.join('x')+(gl?'g':'');if(!v.vb||v.sz!==sz){v.sz=sz;v.gx=null;v.vb=mvHome(v,r.V)}
+      if(r.focus&&r.focus.key!==v.fkey){v.fkey=r.focus.key;if(r.focus.box&&gl)mvTurn(v,r.focus.box[0]+r.focus.box[2]/2,r.focus.box[1]+r.focus.box[3]/2);else if(r.focus.box){const [x,y,w,h]=r.focus.box,R=el.getBoundingClientRect(),ar=R.width&&R.height?R.width/R.height:1.4;let W2=w,H2=h;if(W2/H2<ar)W2=H2*ar;else H2=W2/ar;v.vb=[x+w/2-W2/2,y+h/2-H2/2,W2,H2]}}
+      r.o=Object.assign({U:'mv'+key+'-'},r.o,{vb:v.vb.map(n=>Math.round(n*10)/10).join(' ')});G_NOW=gl?1:0;let mh='';try{mh=mapSVG(r.V,r.o)}finally{G_NOW=0}v.gx=null;v.gcv=null;el.classList.toggle('mv-gl',gl);el.innerHTML=mh+(r.ui||'')+mvBtns(key,r.V);v.svg=el.querySelector('svg');if(gl)gInit(v,r.V,r.o)},
+    toMap(e){const s=v.svg;if(!s)return [0,0];const m=s.getScreenCTM();if(!m)return [0,0];const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());if(v.g&&v.V)return gToMap(v,p.x,p.y);return [p.x,p.y]},
+    setVB(){if(v.svg)v.svg.setAttribute('viewBox',v.vb.map(n=>Math.round(n*10)/10).join(' '));if(v.g)gPicDraw(v);if(key==='edit'){clearTimeout(v.zt);v.zt=setTimeout(()=>{if(!MV_DRAG)v.draw()},160)}},
+    zoom(f,cx,cy){if(v.g)cx=cy=null;const [x,y,w,h]=v.vb,S=v.g?[gR(v.V),gR(v.V)]:v.V?v.V.size:[w,h],nw=Math.max(v.g?60:150,Math.min(S[0]*2.2,w*f)),nh=nw*h/w,px=cx==null?x+w/2:cx,py=cy==null?y+h/2:cy;
       v.vb=[px-(px-x)*nw/w,py-(py-y)*nh/h,nw,nh];v.setVB()},
-    fit(){if(v.V){v.vb=[0,0,v.V.size[0],v.V.size[1]];v.setVB()}},
-    center(x,y){const [,,w,h]=v.vb;v.vb=[x-w/2,y-h/2,w,h];v.setVB()}};
+    fit(){if(v.V){v.vb=mvHome(v,v.V);v.setVB()}},
+    center(x,y){if(v.g){mvTurn(v,x,y);return}const [,,w,h]=v.vb;v.vb=[x-w/2,y-h/2,w,h];v.setVB()}};
   el.addEventListener('wheel',e=>{if(!v.svg)return;e.preventDefault();const [x,y]=v.toMap(e);v.zoom(e.deltaY>0?1.15:1/1.15,x,y)},{passive:false});
-  el.addEventListener('pointerdown',e=>{if(!v.svg||e.target.closest('.mv-ui,.mv-bar,button,input,select'))return;const p=v.toMap(e);v.pt.set(e.pointerId,{x:e.clientX,y:e.clientY,m:p});
+  el.addEventListener('pointerdown',e=>{if(!v.svg||e.target.closest('.mv-ui,.mv-bar,button,input,select'))return;v.drag=null;const p=v.toMap(e);v.pt.set(e.pointerId,{x:e.clientX,y:e.clientY,m:p});
     if(v.pt.size===2){v.pinch=null;v.drag=null;return}
     const pan=e.button===1||e.button===2||(!v.tool||!v.tool.down||v.tool.pan)&&!e.target.closest('[data-tok],[data-th],[data-pl],[data-pin]');
     const t=v.tool;v.drag={pan:pan&&!(t&&t.down&&t.grab&&t.grab(e)),sx:e.clientX,sy:e.clientY,vb:v.vb.slice(),moved:false,id:e.pointerId,start:p,target:e.target};
-    if(!v.drag.pan&&t&&t.down&&t.down(p,e,v)===false)v.drag.pan=true;try{el.setPointerCapture(e.pointerId)}catch(x){}MV_DRAG++});
+    if(!v.drag.pan&&t&&t.down&&t.down(p,e,v)===false)v.drag.pan=true;if(v.g)gUI(v);try{el.setPointerCapture(e.pointerId)}catch(x){}MV_DRAG++});
   el.addEventListener('pointermove',e=>{const q=v.pt.get(e.pointerId);if(q){q.x=e.clientX;q.y=e.clientY}
     if(v.pt.size===2){const P=[...v.pt.values()],d=Math.hypot(P[0].x-P[1].x,P[0].y-P[1].y);if(v.pinch){const c=v.toMap({clientX:(P[0].x+P[1].x)/2,clientY:(P[0].y+P[1].y)/2});v.zoom(v.pinch/d,c[0],c[1])}v.pinch=d;return}
-    const D=v.drag;if(!D||D.id!==e.pointerId){if(v.tool&&v.tool.hover)v.tool.hover(v.toMap(e),e,v);return}
+    const D=v.drag;if(!D||D.id!==e.pointerId){if(v.tool&&v.tool.hover){v.tool.hover(v.toMap(e),e,v);if(v.g)gUI(v)}return}
     if(Math.hypot(e.clientX-D.sx,e.clientY-D.sy)>4)D.moved=true;
-    if(D.pan){if(!D.moved)return;const r=el.getBoundingClientRect(),[,,w,h]=D.vb,k=Math.max(w/r.width,h/r.height);v.vb=[D.vb[0]-(e.clientX-D.sx)*k,D.vb[1]-(e.clientY-D.sy)*k,w,h];v.setVB()}
-    else if(v.tool&&v.tool.move)v.tool.move(v.toMap(e),e,v)});
-  const up=e=>{const D=v.drag;v.pt.delete(e.pointerId);if(v.pt.size<2)v.pinch=null;if(!D||D.id!==e.pointerId)return;v.drag=null;MV_DRAG=Math.max(0,MV_DRAG-1);
-    if(!D.pan&&v.tool&&v.tool.up)v.tool.up(v.toMap(e),e,v,D);else if(!D.moved&&v.tool&&v.tool.click)v.tool.click(D.start,e,v,D.target);
+    if(D.pan){if(!D.moved)return;const r=el.getBoundingClientRect(),[,,w,h]=D.vb,k=Math.max(w/r.width,h/r.height);if(v.g){mvPanG(v,D,e,k);return}v.vb=[D.vb[0]-(e.clientX-D.sx)*k,D.vb[1]-(e.clientY-D.sy)*k,w,h];v.setVB()}
+    else if(v.tool&&v.tool.move){v.tool.move(v.toMap(e),e,v);if(v.g)gUI(v)}});
+  const up=e=>{const D=v.drag;v.pt.delete(e.pointerId);if(v.pt.size<2)v.pinch=null;if(!D||D.id!==e.pointerId)return;const upP=v.toMap(e);v.drag=null;if(v.g)gPicDraw(v);MV_DRAG=Math.max(0,MV_DRAG-1);
+    if(!D.pan&&v.tool&&v.tool.up)v.tool.up(upP,e,v,D);else if(!D.moved&&v.tool&&v.tool.click)v.tool.click(D.start,e,v,D.target);
     if(!MV_DRAG&&MV_PEND){MV_PEND=0;setTimeout(render,0)}};
   el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('contextmenu',e=>e.preventDefault());
   return v}
@@ -12142,8 +12233,8 @@ async function ppicMake(id){const D=SY.dm,m=mapOf(id);if(!D||!m||!m.look.pic||!m
     const W=m.size[0],H=m.size[1],k=Math.min(1,2048/Math.max(W,H)),cw=Math.round(W*k),ch=Math.round(H*k);
     const mk=document.createElement('canvas');mk.width=cw;mk.height=ch;const x=mk.getContext('2d');x.scale(k,k);x.lineCap='round';x.lineJoin='round';
     const poly=(P,erase)=>{x.globalCompositeOperation=erase?'destination-out':'source-over';x.fillStyle='#fff';x.beginPath();P.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.closePath();x.fill()};
-    m.areas.filter(a=>a.line.length>2).forEach(a=>poly(a.line,a.state!=='shown'));
-    m.brush.forEach(s=>{x.globalCompositeOperation=s.k==='show'?'source-over':'destination-out';x.strokeStyle='#fff';x.fillStyle='#fff';x.lineWidth=s.r*2;
+    m.areas.filter(a=>a.line.length>2).forEach(a=>(m.globe?[0,-W,W]:[0]).forEach(o=>poly(o?a.line.map(q=>[q[0]+o,q[1]]):a.line,a.state!=='shown')));
+    m.brush.forEach(s=>{x.globalCompositeOperation=s.k==='show'?'source-over':'destination-out';if(m.globe){x.fillStyle='#fff';x.fill(new Path2D(gFlatPath(s,W,H)));return}x.strokeStyle='#fff';x.fillStyle='#fff';x.lineWidth=s.r*2;
       if(s.p.length===1){x.beginPath();x.arc(s.p[0][0],s.p[0][1],s.r,0,Math.PI*2);x.fill()}else{x.beginPath();s.p.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.stroke()}});
     m.things.filter(t=>t.t==='room'&&t.closed).forEach(t=>poly(thingPoly(t),true));
     const cv=document.createElement('canvas');cv.width=cw;cv.height=ch;const c=cv.getContext('2d');c.drawImage(img,0,0,cw,ch);c.globalCompositeOperation='destination-in';c.drawImage(mk,0,0);
@@ -12570,6 +12661,341 @@ function act73(el){const d=el.dataset||{},a=d.act,D=SY.dm;
     case 'mapFileOut':{const m=edMap();if(m)mapFileOut(m);return true}
   }
   return false}
+/* ===== map editor 2: curved lines, globe maps, full screen, and a tool strip =====
+   Curves: t.line stays the points the DM placed; tLine() turns them into the drawn line, and everything that asks
+   where a line is (walls, rooms, what players may see, the players' copy) asks tLine, so they always agree.
+   Globe: the map is still one flat sheet, W x W/2, x = longitude, y = latitude. Only the view wraps it on a ball. */
+/* ---------- curves ---------- */
+const TL_C=new WeakMap();
+const tShut=t=>t.t==='room'||t.t==='shape';
+function tLine(t){const L=t&&t.line;if(!Array.isArray(L)||L.length<2||(!t.sm&&!t.ro))return L;
+  const k=(t.sm?1:0)+'|'+(+t.ro||0)+'|'+(t.cn||[]).join(',')+'|'+t.id+'|'+tShut(t)+'|'+L.join(';'),c=TL_C.get(L);if(c&&c.k===k)return c.v;
+  let v=L;try{v=mRough(mCurve(L,tShut(t),t.sm?(t.cn||[]):null),tShut(t),+t.ro||0,String(t.id||''))}catch(e){console.warn('curve',e)}TL_C.set(L,{k,v});return v}
+/* a curve through every point; a point listed in cn stays sharp; cn===null means straight lines, cut into short steps */
+function mCurve(L,shut,cn){const n=L.length,P=i=>shut?L[(i%n+n)%n]:L[Math.max(0,Math.min(n-1,i))],m=shut?n:n-1;if(n<3&&cn)cn=null;
+  const u=i=>{const a=P(i-1),b=P(i+1),d=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return [(b[0]-a[0])/d,(b[1]-a[1])/d]},sharp=i=>cn&&cn.includes((i%n+n)%n),O=[],len=[];let tot=0;
+  for(let i=0;i<m;i++){const a=P(i),b=P(i+1);len[i]=Math.hypot(b[0]-a[0],b[1]-a[1]);tot+=len[i]}const step=Math.max(8,tot/900);
+  for(let i=0;i<m;i++){const a=P(i),b=P(i+1),d=len[i],k=Math.max(1,Math.ceil(d/step));if(d<.5)continue;
+    if(!cn){for(let j=0;j<k;j++)O.push([a[0]+(b[0]-a[0])*j/k,a[1]+(b[1]-a[1])*j/k]);continue}
+    const e=[(b[0]-a[0])/d,(b[1]-a[1])/d],ua=sharp(i)?e:u(i),ub=sharp(i+1)?e:u(i+1),q=d*.36,c1=[a[0]+ua[0]*q,a[1]+ua[1]*q],c2=[b[0]-ub[0]*q,b[1]-ub[1]*q];
+    for(let j=0;j<k;j++){const s=j/k,r=1-s,A=r*r*r,B=3*r*r*s,C=3*r*s*s,D=s*s*s;O.push([A*a[0]+B*c1[0]+C*c2[0]+D*b[0],A*a[1]+B*c1[1]+C*c2[1]+D*b[1]])}}
+  if(!shut)O.push(L[n-1].slice());return O.map(q=>[Math.round(q[0]*10)/10,Math.round(q[1]*10)/10])}
+/* natural edges: small bends that are always the same for the same line, so every screen draws the same coast */
+function mRough(L,shut,ro,id){if(!ro||L.length<4)return L;let h=2166136261;for(let i=0;i<id.length;i++){h^=id.charCodeAt(i);h=Math.imul(h,16777619)}
+  const rnd=(o,i)=>{let a=Math.imul(h^Math.imul(o+1,374761393)^Math.imul(i+1,668265263),1274126177);a^=a>>>15;a=Math.imul(a,2246822519);a^=a>>>13;return (a>>>0)/4294967295*2-1};
+  const n=L.length,S=[0];for(let i=1;i<=(shut?n:n-1);i++){const a=L[i-1],b=L[i%n];S.push(S[i-1]+Math.hypot(b[0]-a[0],b[1]-a[1]))}const T=S[S.length-1]||1,amp=Math.min([0,5,13,24][ro]||5,T/14);
+  const no=(o,w,s)=>{const c=Math.max(shut?3:1,Math.round(T/w)),x=s/T*c,i=Math.floor(x),f=x-i,g=f*f*(3-2*f),q=j=>rnd(o,shut?j%c:j);return q(i)*(1-g)+q(i+1)*g};
+  return L.map((p,i)=>{const a=L[shut?(i-1+n)%n:Math.max(0,i-1)],b=L[shut?(i+1)%n:Math.min(n-1,i+1)],d=Math.hypot(b[0]-a[0],b[1]-a[1])||1,s=S[i],fade=shut?1:Math.min(1,s/60,(T-s)/60),k=(no(0,150,s)+no(1,62,s)*.55+no(2,26,s)*.3)*amp*Math.max(0,fade);
+    return [Math.round((p[0]-(b[1]-a[1])/d*k)*10)/10,Math.round((p[1]+(b[0]-a[0])/d*k)*10)/10]})}
+/* a river that starts thin and widens: its outline */
+function mTaper(P,w){const A=[],B=[],n=P.length;P.forEach((p,i)=>{const a=P[Math.max(0,i-1)],b=P[Math.min(n-1,i+1)],d=Math.hypot(b[0]-a[0],b[1]-a[1])||1,h=w*(.14+.86*Math.pow(i/(n-1),.8))/2,x=-(b[1]-a[1])/d*h,y=(b[0]-a[0])/d*h;A.push([mRnd1(p[0]+x),mRnd1(p[1]+y)]);B.push([mRnd1(p[0]-x),mRnd1(p[1]-y)])});return A.concat(B.reverse())}
+/* the ground: neighbours of the same kind share one shore, so two pieces of land become one coast */
+function mGround(U,L,o){let s='',i=0;while(i<L.length){const t=L[i];if(t.t!=='shape'||!['land','water','snow'].includes(t.a||'water')){s+=mThingSVG(U,t,o);i++;continue}let j=i;while(j<L.length&&L[j].t==='shape'&&(L[j].a||'water')===(t.a||'water'))j++;const R=L.slice(i,j);
+    s+=R.map(x=>`<polygon points="${thingPoly(x).map(q=>q.join(',')).join(' ')}" fill="none" stroke="var(--m-shore)" stroke-width="14" stroke-linejoin="round" pointer-events="none"${+x.alpha>0&&+x.alpha<1?` opacity="${+x.alpha}"`:''}/>`).join('')+R.map(x=>mThingSVG(U,x,o)).join('');i=j}return s}
+const mRnd1=v=>Math.round(v*10)/10;
+const LW={road:7,river:12,cliff:5,path:4,wall:14};
+/* walk along a line, one spot every d pixels */
+function mWalk(L,d,f){let n=0;for(let i=0;i<L.length-1;i++){const a=L[i],b=L[i+1],s=Math.hypot(b[0]-a[0],b[1]-a[1]);if(n>d||i===0){n=0;if(f(a[0],a[1]))return true}for(let j=d;j<s;j+=d)if(f(a[0]+(b[0]-a[0])*j/s,a[1]+(b[1]-a[1])*j/s))return true;n+=s}const e=L[L.length-1];return !!(e&&f(e[0],e[1]))}
+/* fewer points for a line drawn by hand */
+function mSimplify(P,e){if(P.length<3)return P;const keep=new Uint8Array(P.length);keep[0]=keep[P.length-1]=1;const st=[[0,P.length-1]];while(st.length){const [a,b]=st.pop();let m=0,k=-1;for(let i=a+1;i<b;i++){const d=dSeg(P[i][0],P[i][1],P[a],P[b]);if(d>m){m=d;k=i}}if(m>e&&k>0){keep[k]=1;st.push([a,k],[k,b])}}return P.filter((q,i)=>keep[i])}
+
+/* ---------- the globe: maths ---------- */
+let G_NOW=0;
+const gR=V=>V.size[0]/(2*Math.PI);
+const gVec=(x,y,W,H)=>{const l=x/W*2*Math.PI,f=Math.PI/2-Math.max(0,Math.min(1,y/H))*Math.PI,c=Math.cos(f);return [c*Math.sin(l),Math.sin(f),c*Math.cos(l)]};
+const gXY=(v,W,H)=>{let l=Math.atan2(v[0],v[2]);if(l<0)l+=2*Math.PI;return [l/(2*Math.PI)*W,(Math.PI/2-Math.asin(Math.max(-1,Math.min(1,v[1]))))/Math.PI*H]};
+const gDot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],gX=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],gN=a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return [a[0]/l,a[1]/l,a[2]/l]};
+/* the ends of the sheet meet: keep everything on it, and the sheet twice as wide as high */
+function mGlobeNorm(m){if(m.kind!=='world'){delete m.globe;return}m.globe=1;const W=Math.max(1200,Math.min(6000,Math.round(m.size[0]/2)*2)),H=W/2;m.size=[W,H];const w=x=>((x%W)+W)%W,mid=L=>L.reduce((s,q)=>s+q[0]/L.length,0),sh=L=>{const k=Math.floor(mid(L)/W)*W;return k?L.map(q=>[q[0]-k,q[1]]):L};
+  m.things.forEach(t=>{if(Array.isArray(t.line)&&t.line.length){const n=sh(t.line);if(n!==t.line){t.line=n;t.x=n[0][0];t.y=n[0][1]}}else t.x=w(+t.x||0)});m.places.forEach(p=>p.x=w(+p.x||0));m.areas.forEach(a=>{if(a.line.length)a.line=sh(a.line)});if(Array.isArray(m.party))m.party=[w(m.party[0]),m.party[1]]}
+const G_S=new WeakMap();
+function gStroke(s,W,H){let c=G_S.get(s.p);if(c&&c.r===s.r&&c.W===W)return c;const R=W/(2*Math.PI),V=s.p.map(q=>gVec(q[0],q[1],W,H));c={r:s.r,W,a:Math.min(1.4,s.r/R),V,seg:[]};
+  for(let i=0;i<V.length-1;i++){const x=gX(V[i],V[i+1]),l=Math.hypot(...x);if(l>1e-7){const n=[x[0]/l,x[1]/l,x[2]/l];c.seg.push([V[i],n,gX(n,V[i]),Math.atan2(l,gDot(V[i],V[i+1])),V[i+1]])}}G_S.set(s.p,c);return c}
+function gOn(p,c){const k=Math.cos(c.a);for(const v of c.V)if(gDot(p,v)>=k)return true;const sn=Math.sin(c.a);for(const [a,n,q,th] of c.seg){if(Math.abs(gDot(p,n))>sn)continue;const an=Math.atan2(gDot(p,q),gDot(p,a));if(an>=0&&an<=th)return true}return false}
+function mCoveredG(m,x,y){const W=m.size[0],H=m.size[1],any=L=>pip(x,y,L)||pip(x-W,y,L)||pip(x+W,y,L);x=((x%W)+W)%W;let hid=true;for(const a of m.areas)if(a.line.length>2&&any(a.line))hid=a.state!=='shown';const p=gVec(x,y,W,H);
+  for(const s of m.brush)if(gOn(p,gStroke(s,W,H)))hid=s.k!=='show';if(!hid)for(const t of m.things)if(t.t==='room'&&t.closed&&any(thingPoly(t)))return true;return hid}
+function gMiles(m,a,b){const W=m.size[0],H=m.size[1],u=gVec(a[0],a[1],W,H),v=gVec(b[0],b[1],W,H),an=Math.atan2(Math.hypot(...gX(u,v)),gDot(u,v));return Math.round(an/(2*Math.PI)*W/100*(+m.grid.mi||1000)*10)/10}
+/* a brush stroke on a ball: round spots joined by bands, every piece turning the same way */
+function gPieces(s,W,H){const c=gStroke(s,W,H);if(c.P)return c.P;const P=[],cs=Math.cos(c.a),sn=Math.sin(c.a),turn=(L,o)=>{const a=gX([L[0][0]-o[0],L[0][1]-o[1],L[0][2]-o[2]],[L[1][0]-o[0],L[1][1]-o[1],L[1][2]-o[2]]);return gDot(a,o)>0?L.slice().reverse():L};
+  c.V.forEach(a=>{const u=gN(gX(a,Math.abs(a[1])<.9?[0,1,0]:[1,0,0])),w=gX(a,u),L=[];for(let i=0;i<28;i++){const t=i/28*2*Math.PI,x=Math.cos(t)*sn,y=Math.sin(t)*sn;L.push([a[0]*cs+u[0]*x+w[0]*y,a[1]*cs+u[1]*x+w[1]*y,a[2]*cs+u[2]*x+w[2]*y])}P.push(turn(L,a))});
+  c.seg.forEach(([a,n,q,th])=>{const k=Math.max(1,Math.ceil(th/.1)),A=[],B=[];for(let i=0;i<=k;i++){const t=th*i/k,o=[0,1,2].map(j=>a[j]*Math.cos(t)+q[j]*Math.sin(t));A.push([0,1,2].map(j=>o[j]*cs+n[j]*sn));B.push([0,1,2].map(j=>o[j]*cs-n[j]*sn))}const L=A.concat(B.reverse()),o=gN([0,1,2].map(j=>L.reduce((z,v)=>z+v[j],0)));P.push(turn(L,o))});return c.P=P}
+/* the same stroke on the flat sheet: wide near the poles, and over the edge it comes back on the other side */
+function gFlatPath(s,W,H){const c=gStroke(s,W,H);if(c.d)return c.d;let d='';gPieces(s,W,H).forEach(L=>{let px=null;const Q=L.map(v=>{let [x,y]=gXY(v,W,H);if(px!=null)x+=Math.round((px-x)/W)*W;px=x;return [x,y]});let e=gXY(L[0],W,H)[0];e+=Math.round((px-e)/W)*W;const tw=e-Q[0][0];
+    if(Math.abs(tw)>W/2){const py=L.reduce((z,v)=>z+v[1],0)>0?0:H;Q.push([e,Q[0][1]],[e,py],[Q[0][0],py])}const x0=Math.min(...Q.map(q=>q[0])),x1=Math.max(...Q.map(q=>q[0]));
+    [0,-W,W].forEach(o=>{if(x1+o<-60||x0+o>W+60)return;let R=Q;const ar=Q.reduce((z,q,i)=>{const r=Q[(i+1)%Q.length];return z+q[0]*r[1]-r[0]*q[1]},0);if(ar<0)R=Q.slice().reverse();d+='M'+R.map(q=>mRnd1(q[0]+o)+' '+mRnd1(q[1])).join('L')+'Z'})});return c.d=d}
+function gMaskB(V,s,i){return G_NOW?`<path data-gs="${i}" fill="${s.k?'#000':'#fff'}"/>`:`<path d="${gFlatPath(s,V.size[0],V.size[1])}" fill="${s.k?'#000':'#fff'}"/>`}
+function gMaskA(V,a){const W=V.size[0];return (V.globe&&!G_NOW?[0,-W,W]:[0]).map(o=>`<polygon points="${a.l.map(q=>(q[0]+o)+','+q[1]).join(' ')}" fill="${a.s?'#000':'#fff'}"/>`).join('')}
+/* on the flat sheet of a globe, a thing over the edge shows on both sides */
+function gCopies(L,W){const O=[];L.forEach(t=>{O.push(t);const xs=Array.isArray(t.line)&&t.line.length?t.line.map(q=>q[0]):[t.x-(+t.w||50)/2,t.x+(+t.w||50)/2],x0=Math.min(...xs),x1=Math.max(...xs),sh=d=>Object.assign({},t,{x:t.x+d},t.line?{line:t.line.map(q=>[q[0]+d,q[1]])}:{});if(x0<0)O.push(sh(W));if(x1>W)O.push(sh(-W))});return O}
+
+/* ---------- the globe: drawing. The flat drawing is made first, then every shape in it is put on the ball ---------- */
+function mvGlobe(v,V){if(!V||!V.globe||v.flat){v.g=null;return false}if(!v.g||v.gid!==V.id){v.gid=V.id;v.g=v.gs&&v.gs.id===V.id?v.gs:{id:V.id,lon:Math.PI,lat:.3}}v.gs=v.g;return true}
+function mvHome(v,V){if(!v.g)return [0,0,V.size[0],V.size[1]];const R=gR(V)*1.06;return [-R,-R,2*R,2*R]}
+function mvTurn(v,x,y){if(!v.g||!v.V)return;v.g.lon=x/v.V.size[0]*2*Math.PI;v.g.lat=Math.max(-1.55,Math.min(1.55,Math.PI/2-y/v.V.size[1]*Math.PI));if(v.gx)gApply(v)}
+function gBase(g){const a=Math.sin(g.lon),b=Math.cos(g.lon),c=Math.sin(g.lat),d=Math.cos(g.lat);return [b,-a,c,d,a]}
+function gView(B,p){const x=p[0]*B[0]+p[2]*B[1],t=p[0]*B[4]+p[2]*B[0];return [x,p[1]*B[3]-t*B[2],p[1]*B[2]+t*B[3]]}
+function gToMap(v,sx,sy){const R=gR(v.V),W=v.V.size[0],H=v.V.size[1],B=gBase(v.g);let x=sx/R,y=-sy/R;const r=Math.hypot(x,y);v.off=r>1;if(r>.9995){x*=.9995/r;y*=.9995/r}const z=Math.sqrt(Math.max(0,1-x*x-y*y)),Y=y*B[3]+z*B[2],t=z*B[3]-y*B[2];
+  let q=gXY([x*B[0]+t*B[4],Y,x*B[1]+t*B[0]],W,H),ref=v.drag?v.lx:gRef(v);if(ref!=null)q[0]+=Math.round((ref-q[0])/W)*W;v.lx=q[0];return q}
+function gRef(v){const L=v.key==='edit'?ED.pts:v.key==='dm'?(MAPT.tool==='travel'?TRV.pts:MAPT.pts):null;return L&&L.length?L[L.length-1][0]:null}
+const gF=n=>Math.round(n*10)/10;
+function gLoop(vs,B,R,pole){const n=vs.length,Q=new Array(n);let all=true,none=true;for(let i=0;i<n;i++){const q=Q[i]=gView(B,vs[i]);if(q[2]>=0)none=false;else all=false}
+  const disc=`M${gF(-R)} 0A${gF(R)} ${gF(R)} 0 1 1 ${gF(R)} 0A${gF(R)} ${gF(R)} 0 1 1 ${gF(-R)} 0Z`,pt=q=>gF(q[0]*R)+' '+gF(-q[1]*R);
+  if(none)return pole&&pole()?disc:'';if(all){let ar=0;for(let i=0;i<n;i++){const a=Q[i],b=Q[(i+1)%n];ar+=a[0]*-b[1]-b[0]*-a[1]}return (ar<0&&pole?disc:'')+'M'+Q.map(pt).join('L')+'Z'}
+  let st=0;while(!(Q[st][2]<0&&Q[(st+1)%n][2]>=0))st++;const runs=[],cut=(a,b)=>{const t=a[2]/(a[2]-b[2]),x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t,l=Math.hypot(x,y)||1;return [x/l,y/l,0]};let cur=null;
+  for(let i=0;i<n;i++){const a=Q[(st+i)%n],b=Q[(st+i+1)%n];if(a[2]<0&&b[2]>=0){cur=[cut(a,b),b];runs.push(cur)}else if(a[2]>=0&&b[2]<0){cur.push(cut(a,b));cur=null}else if(cur&&b[2]>=0)cur.push(b)}
+  const an=q=>Math.atan2(-q[1],q[0]),In=runs.map(r=>an(r[0])),used=new Set();let d='';runs.forEach((r,i)=>{if(used.has(i))return;let k=i,g=0;d+='M';while(!used.has(k)&&g++<999){used.add(k);d+=runs[k].map(pt).join('L');const e=an(runs[k][runs[k].length-1]);let bj=k,bd=9;In.forEach((x,j)=>{if(used.has(j)&&j!==i)return;let w=x-e;while(w<-1e-6)w+=2*Math.PI;if(w<bd){bd=w;bj=j}});
+      if(bd>8)break;d+=`A${gF(R)} ${gF(R)} 0 ${bd>Math.PI?1:0} 1 ${pt(runs[bj][0])}`;if(bj===i)break;d+='L';k=bj}d+='Z'});return d}
+function gPath(vs,B,R,skip,zm){zm=zm||0;let d='',on=false,p=null;for(let i=0;i<vs.length;i++){const q=gView(B,vs[i]),s=skip&&skip[i];if(q[2]>=zm){d+=(on&&!s?'L':'M')+gF(q[0]*R)+' '+gF(-q[1]*R);on=true}else on=false;p=q}return d}
+function gDense(P,W,H,shut){const O=[],n=P.length,st=W/90;for(let i=0;i<(shut?n:n-1);i++){const a=P[i],b=P[(i+1)%n],k=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/st));for(let j=0;j<k;j++)O.push([a[0]+(b[0]-a[0])*j/k,a[1]+(b[1]-a[1])*j/k])}if(!shut&&n)O.push(P[n-1]);return O}
+const gPts=s=>{const a=String(s||'').trim().split(/[\s,]+/).map(Number),o=[];for(let i=0;i+1<a.length;i+=2)if(isFinite(a[i])&&isFinite(a[i+1]))o.push([a[i],a[i+1]]);return o};
+const SVGN='http://www.w3.org/2000/svg';
+function gInit(v,V,o){const svg=v.svg,W=V.size[0],H=V.size[1],R=gR(V),X=v.gx={L:[],ui:new Map(),W,H,R,V},vec=q=>gVec(q[0],q[1],W,H),mk=(t,a)=>{const e=document.createElementNS(SVGN,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+  const big={x:-R*1.4,y:-R*1.4,width:R*2.8,height:R*2.8};svg.querySelectorAll('filter[filterUnits=userSpaceOnUse],mask').forEach(e=>{for(const k in big)e.setAttribute(k,big[k])});svg.querySelectorAll('mask>rect').forEach(e=>{for(const k in big)e.setAttribute(k,big[k])});
+  const bg=svg.querySelector('.ml-bg'),r0=bg.querySelector('rect'),pic=bg.querySelector('image'),url=pic&&pic.getAttribute('href');bg.innerHTML='';bg.appendChild(mk('circle',{r:R,fill:r0.getAttribute('fill')}));X.bg=bg.firstChild;gPicSet(v,url);
+  svg.querySelectorAll('.ml-grid').forEach(e=>e.remove());svg.querySelectorAll('rect.ml-fog').forEach(e=>{const c=mk('circle',{r:R+1});[...e.attributes].forEach(a=>{if(!['x','y','width','height'].includes(a.name))c.setAttribute(a.name,a.value)});e.replaceWith(c)});
+  if(V.grid&&V.grid.show!=='off'){const g=mk('g',{class:'ml-grat',fill:'none',stroke:'var(--m-grid)','stroke-width':1,opacity:V.grid.show==='strong'?.5:.22,'pointer-events':'none'});for(let a=0;a<360;a+=30)gAddL(X,g,Array.from({length:37},(_,i)=>vec([a/360*W,i/36*H])));for(let a=30;a<180;a+=30)gAddL(X,g,Array.from({length:73},(_,i)=>vec([i/72*W,a/180*H])));svg.querySelector('.ml-under').before(g)}
+  const poly=(e,P,shut)=>{if(P.length<2){e.remove();return}
+    if(shut&&P.length>2){let ar=0;P.forEach((a,i)=>{const b=P[(i+1)%P.length];ar+=a[0]*b[1]-b[0]*a[1]});if(ar<0)P=P.slice().reverse();const D=gDense(P,W,H,true),vs=D.map(vec),p=mk('path',{});[...e.attributes].forEach(a=>{if(a.name!=='points')p.setAttribute(a.name,a.value)});const fl=e.getAttribute('fill')!=='none',st=e.getAttribute('stroke');
+      if(fl){if(st&&st!=='none')p.removeAttribute('stroke');p.setAttribute('fill-rule','evenodd');e.before(p);X.L.push({e:p,vs,pole:()=>{const c=gXY([Math.cos(v.g.lat)*Math.sin(v.g.lon),Math.sin(v.g.lat),Math.cos(v.g.lat)*Math.cos(v.g.lon)],W,H);return pip(c[0],c[1],P)||pip(c[0]-W,c[1],P)||pip(c[0]+W,c[1],P)}})}
+      if(st&&st!=='none'){const q=mk('path',{});[...e.attributes].forEach(a=>{if(!['points','fill','data-th','class'].includes(a.name))q.setAttribute(a.name,a.value)});q.setAttribute('fill','none');q.setAttribute('pointer-events','none');e.before(q);const D2=D.concat([D[0]]),lim=q2=>q2[1]<=1||q2[1]>=H-1?'y':Math.abs(q2[0])<1||Math.abs(q2[0]-W)<1?'x':'';X.L.push({e:q,vs:D2.map(vec),line:1,zm:.2,skip:D2.map((q2,i)=>{const a=lim(q2),b=i&&lim(D2[i-1]);return !!(a&&(b||!i))})})}
+      e.remove();return}
+    const p=mk('path',{});[...e.attributes].forEach(a=>{if(a.name!=='points')p.setAttribute(a.name,a.value)});p.setAttribute('fill','none');e.replaceWith(p);X.L.push({e:p,vs:gDense(P,W,H,false).map(vec),line:1})};
+  const walk=g=>[...g.children].forEach(e=>{const t=e.tagName.toLowerCase(),tf=e.getAttribute('transform')||'';if(t==='defs'||t==='filter'||t==='clippath'||e===bg)return;if(e.classList.contains('ml-ui')||e.classList.contains('ml-grat')||e.classList.contains('ml-fog'))return;
+    if(e.dataset&&e.dataset.gs!=null){const s=(V.hide.b||[])[+e.dataset.gs];X.L.push({e,many:gPieces(s,W,H)});return}
+    if(/^translate/.test(tf)){gBill(X,e);return}if(t==='g'||t==='mask'){walk(e);return}
+    if(t==='polygon')poly(e,gPts(e.getAttribute('points')),true);else if(t==='polyline')poly(e,gPts(e.getAttribute('points')),false);else if(t==='circle')X.L.push({e,at:vec([+e.getAttribute('cx')||0,+e.getAttribute('cy')||0])})});
+  walk(svg);const df=svg.querySelector('defs');df.insertAdjacentHTML('beforeend',`<radialGradient id="${o.U}shade" cx=".38" cy=".32" r=".72"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#05070f" stop-opacity=".2"/><stop offset="1" stop-color="#05070f" stop-opacity=".5"/></radialGradient>`);
+  df.insertAdjacentHTML('beforeend',`<clipPath id="${o.U}ball"><circle r="${R+1}"/></clipPath>`);['.ml-floor','.ml-under','.ml-normal','.ml-over'].forEach(c=>{const g=svg.querySelector(c);g.setAttribute('clip-path',`url(#${o.U}ball)`)});const over=svg.querySelector('.ml-over');over.after(mk('circle',{r:R,fill:`url(#${o.U}shade)`,'pointer-events':'none'}));svg.querySelector('.ml-glow').before(mk('circle',{r:R+1.5,fill:'none',stroke:'#9db8dc','stroke-opacity':.55,'stroke-width':2.5,'pointer-events':'none'}));
+  X.ug=svg.querySelector('.ml-ui');gApply(v)}
+function gAddL(X,g,vs){const p=document.createElementNS(SVGN,'path');g.appendChild(p);X.L.push({e:p,vs,line:1})}
+function gBill(X,e){const m=/^translate\(\s*(-?[\d.]+)[ ,]+(-?[\d.]+)\s*\)(.*)$/.exec(e.getAttribute('transform')||'');if(!m)return null;const r={e,at:gVec(+m[1],+m[2],X.W,X.H),rest:m[3]||'',b:1};X.L.push(r);return r}
+function gApply(v){const X=v.gx;if(!X||!v.g)return;const B=gBase(v.g),R=X.R;for(const r of X.L)gOne(r,B,R);gUI(v,1);gPicDraw(v)}
+function gOne(r,B,R){if(r.many){let d='';for(const L of r.many)d+=gLoop(L,B,R,null);r.e.setAttribute('d',d);return}if(r.line){r.e.setAttribute('d',gPath(r.vs,B,R,r.skip,r.zm));return}if(r.vs){r.e.setAttribute('d',gLoop(r.vs,B,R,r.pole));return}
+  const q=gView(B,r.at),hid=q[2]<.12;r.e.style.display=hid?'none':'';if(hid)return;const x=gF(q[0]*R),y=gF(-q[1]*R);if(r.b){const k=r.e.hasAttribute('data-pl')||r.e.hasAttribute('data-pin')?1:Math.max(.4,Math.sqrt(q[2]));r.last=`translate(${x} ${y})${k<1?` scale(${Math.round(k*100)/100})`:''}${r.rest}`;r.e.setAttribute('transform',r.last)}else{r.e.setAttribute('cx',x);r.e.setAttribute('cy',y)}}
+/* what the tools draw while you work, in map numbers: a twin on the ball follows it */
+function gUI(v,all){const X=v.gx;if(!X||!v.g||!X.ug)return;const B=gBase(v.g),R=X.R,W=X.W,H=X.H,vec=q=>gVec(q[0],q[1],W,H);
+  X.L.forEach(r=>{if(r.b&&r.last!=null&&r.e.getAttribute('transform')!==r.last){const m=/^translate\(\s*(-?[\d.]+)[ ,]+(-?[\d.]+)\s*\)(.*)$/.exec(r.e.getAttribute('transform')||'');if(m){r.at=gVec(+m[1],+m[2],W,H);r.rest=m[3].replace(/^ scale\([\d.]+\)/,'');gOne(r,B,R)}}});
+  const U=X.ui;[...X.ug.children].forEach(e=>{if(e.__tw)return;const t=e.tagName.toLowerCase();let r=U.get(e);
+    if(t==='polyline'||t==='polygon'||t==='line'){const k=t==='line'?['x1','y1','x2','y2'].map(a=>e.getAttribute(a)).join(','):e.getAttribute('points');if(!r){const p=document.createElementNS(SVGN,'path');p.__tw=1;[...e.attributes].forEach(a=>{if(!['points','x1','y1','x2','y2'].includes(a.name))p.setAttribute(a.name,a.value)});if(t!=='polygon')p.setAttribute('fill','none');e.after(p);e.style.display='none';r={p,k:null};U.set(e,r)}
+      if(r.k!==k){r.k=k;const P=gPts(k);r.vs=P.length?gDense(t==='polygon'?P.concat([P[0]]):P,W,H,false).map(vec):[]}else if(!all)return;r.p.setAttribute('d',gPath(r.vs,B,R));return}
+    if(t==='circle'||t==='rect'){if(!r){const c=t==='circle',w=+e.getAttribute('width')||0,h=+e.getAttribute('height')||0;r={at:vec(c?[+e.getAttribute('cx')||0,+e.getAttribute('cy')||0]:[(+e.getAttribute('x')||0)+w/2,(+e.getAttribute('y')||0)+h/2]),w,h};U.set(e,r)}else if(!all)return;const q=gView(B,r.at);e.style.display=q[2]<0?'none':'';if(t==='circle'){e.setAttribute('cx',gF(q[0]*R));e.setAttribute('cy',gF(-q[1]*R))}else{e.setAttribute('x',gF(q[0]*R-r.w/2));e.setAttribute('y',gF(-q[1]*R-r.h/2))}return}
+    if(t==='g'||t==='text'){if(!r){const m=/^translate\(\s*(-?[\d.]+)[ ,]+(-?[\d.]+)\s*\)(.*)$/.exec(e.getAttribute('transform')||'');if(!m)return;r={e,at:gVec(+m[1],+m[2],W,H),rest:m[3],b:1};U.set(e,r)}else if(!all)return;gOne(r,B,R)}});
+  for(const [e,r] of U)if(!e.isConnected){if(r.p)r.p.remove();U.delete(e)}}
+/* a background picture wrapped on the ball */
+const G_T={};
+function gPicSet(v,url){v.gpu=url||'';if(!url){if(v.gcv){v.gcv.remove();v.gcv=null}return}if(!G_T[url]){const T=G_T[url]={};const i=new Image();i.onload=()=>{try{const w=Math.min(2048,i.naturalWidth),h=Math.round(w/2),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,w,h);T.d=x.getImageData(0,0,w,h);T.px=new Uint32Array(T.d.data.buffer);T.w=w;T.h=h}catch(e){T.bad=1}mvRedraw(v.key)};i.onerror=()=>{T.bad=1};i.src=url}
+  if(!v.gcv||!v.gcv.isConnected){v.gcv=document.createElement('canvas');v.gcv.className='mv-gc'}v.el.insertBefore(v.gcv,v.el.firstChild)}
+function gPicDraw(v){const T=v.gpu&&G_T[v.gpu],c=v.gcv;if(!T||!T.px||!c||!v.svg)return;v.gx.bg.setAttribute('fill','none');const r=v.el.getBoundingClientRect();if(!r.width)return;const q=v.drag?.45:Math.min(1,1000/r.width),w=Math.max(2,Math.round(r.width*q)),h=Math.max(2,Math.round(r.height*q));if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+  const x=c.getContext('2d'),D=x.createImageData(w,h),O=new Uint32Array(D.data.buffer),[vx,vy,vw,vh]=v.vb,k=Math.max(vw/w,vh/h),ox=vx+vw/2-w/2*k,oy=vy+vh/2-h/2*k,R=v.gx.R,B=gBase(v.g),P2=2*Math.PI;
+  for(let j=0;j<h;j++){const y=-(oy+(j+.5)*k)/R;for(let i=0;i<w;i++){const X=(ox+(i+.5)*k)/R,s=X*X+y*y;if(s>1)continue;const z=Math.sqrt(1-s),Y=y*B[3]+z*B[2],t=z*B[3]-y*B[2];let l=Math.atan2(X*B[0]+t*B[4],X*B[1]+t*B[0]);if(l<0)l+=P2;const u=Math.min(T.w-1,l/P2*T.w|0),f=Math.min(T.h-1,(.5-Math.asin(Y>1?1:Y<-1?-1:Y)/Math.PI)*T.h|0);O[j*w+i]=T.px[f*T.w+u]}}x.putImageData(D,0,0)}
+function mvPanG(v,D,e,k){const g=v.g,R=gR(v.V);if(!D.g0)D.g0=[g.lon,g.lat];g.lon=D.g0[0]-(e.clientX-D.sx)*k/R/Math.max(.35,Math.cos(D.g0[1]));g.lat=Math.max(-1.55,Math.min(1.55,D.g0[1]+(e.clientY-D.sy)*k/R));if(!v.raf)v.raf=requestAnimationFrame(()=>{v.raf=0;gApply(v)})}
+/* screen pixels to map pixels, for dots and handles that should stay the same size on screen */
+function mvPx(v){const r=v&&v.el.getBoundingClientRect();return v&&v.vb&&r&&r.width&&r.height?Math.max(v.vb[2]/r.width,v.vb[3]/r.height):1}
+
+/* ---------- full screen: the map with its own tools, nothing else ---------- */
+const MF_BOX={edit:'.ed',dm:'.dmap',dmb:'.cbm-split',pl:'.plmap'};
+const MV_I={full:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',less:'<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>',fit:'<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M8 12h8M12 9v6"/>',globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 2.6 4 5.4 4 8.5s-1 5.9-4 8.5c-3-2.6-4-5.4-4-8.5s1-5.900 4-8.500"/>',flat:'<rect x="3" y="6" width="18" height="12" rx="1.500"/><path d="M9 6v12M15 6v12M3 12h18"/>'};
+const mvIc=k=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MV_I[k]}</svg>`;
+function mvBtns(key,V){const on=document.documentElement.dataset.mf===key,v=MV[key],b=(a,l,h,x)=>`<button type="button" data-act="${a}" data-k="${key}"${x||''} aria-label="${l}" title="${l}">${h}</button>`;
+  return `<div class="mv-ui mv-zoom">${MF_BOX[key]?b('mvFull',on?'Leave full screen':'Full screen',mvIc(on?'less':'full')):''}${b('mvZoom','Zoom in','+',' data-v="in"')}${b('mvZoom','Zoom out','−',' data-v="out"')}${b('mvZoom',V.globe&&!v.flat?'Whole globe':'Whole map',mvIc('fit'),' data-v="fit"')}${V.globe?b('mvFlat',v.flat?'Show as a globe':'Show as a flat sheet',mvIc(v.flat?'globe':'flat')):''}</div>`}
+function mvFull(key){const r=document.documentElement,was=r.dataset.mf||'';if(key)r.dataset.mf=key;else delete r.dataset.mf;const fs=document.fullscreenElement;
+  try{if(key&&!fs&&r.requestFullscreen)r.requestFullscreen().then(()=>{try{navigator.keyboard&&navigator.keyboard.lock&&navigator.keyboard.lock(['Escape']).catch(()=>{})}catch(e){}}).catch(()=>{});else if(!key&&fs&&document.exitFullscreen)document.exitFullscreen().catch(()=>{})}catch(e){}
+  [...new Set([was,key])].forEach(k=>{if(k&&MV[k])[60,350].forEach(t=>setTimeout(()=>{const v=MV[k];if(!v.el.isConnected)return;v.draw()},t))})}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.documentElement.dataset.mf)mvFull('')});
+const _render78=render;render=function(){const r=_render78.apply(this,arguments),k=document.documentElement.dataset.mf;if(k&&!MV_DRAG&&!document.querySelector('#app '+(MF_BOX[k]||'.none')))mvFull('');return r};
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'||!document.documentElement.dataset.mf||e.defaultPrevented)return;if(document.querySelector('#modal.open'))return;if(SY.dm&&SY.dm.edit)return;e.preventDefault();mvFull('')});
+/* ---------- the editor: one strip of tools on the map, their options above it, the chosen thing on the right ---------- */
+Object.assign(ED,{tool:'sel',how:'pts',curv:null,lk:'river',sk:'land',rh:'rect',ro:{line:1,shape:2,room:0,wall:0},lw:{},tp:true,col:'',snap:null,stamp:'b:pine',ssz:1,jit:true,set:['b:pine'],srad:80,sden:3,er:30,pt:-1,free:null,ly:true});
+const ED_IC={sel:'<path d="M5 3l14 8-6 2-3 6z"/>',hand:'<path d="M7 12V6.500a1.500 1.500 0 0 1 3 0V11V4.500a1.500 1.500 0 0 1 3 0V11V5.500a1.500 1.500 0 0 1 3 0V12V8.500a1.500 1.500 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.500a6 6 0 0 1-4.800-2.400L4 14.500a1.500 1.500 0 0 1 2.300-1.900z"/>',line:'<path d="M4 19C6 9 11 17 13 11S17 5 20 5"/><circle cx="4" cy="19" r="1.500"/><circle cx="20" cy="5" r="1.500"/>',shape:'<path d="M5 9c1-4 6-5 9-4s7 4 6 8-3 3-5 5-7 2-9-1 0-5-1-8z"/>',room:'<path d="M4 5h16v14h-6M10 19H4z"/>',wall:'<path d="M3 6h18v12H3zM3 12h18M9 6v6M15 6v6M6 12v6M12 12v6M18 12v6"/>',stamp:'<path d="M12 3l6 9H6zM12 9l7 10H5zM12 19v3"/>',scatter:'<path d="M7 3l3 6H4zM17 6l3 6h-6zM9 13l3.500 7h-7z"/><path d="M17 16v.1M20 19v.1M15.500 20v.1"/>',text:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',tok:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',snd:'<path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/>',erase:'<path d="M9 20h11M5.500 16.500l9-10a2 2 0 0 1 3 0l2.500 2.500a2 2 0 0 1 0 3L12 20H9z"/>'};
+const edIc=k=>`<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ED_IC[k]}</svg>`;
+const ED_TOOLS=[['sel','Select','V','Click a thing to change it, drag it to move it'],['hand','Hand','H','Drag the map around. Holding Space does the same'],0,['line','Line','L','Rivers, roads, paths and cliffs'],['shape','Land','S','Coasts, lakes, woods and other areas'],['room','Room','R','A room for a battle map','battle'],['wall','Wall','W','A wall nobody walks through','battle'],0,['stamp','Picture','P','Pick a picture, then click where it goes'],['scatter','Scatter','B','Paint many at once: a forest in one stroke'],['text','Words','T','Write on the map'],['erase','Erase','E','Rub out pictures, words and lines'],0,['tok','Tokens','M','Where the party starts and which monsters wait','battle'],['snd','Sounds','','Music and sounds for this map']];
+const edSnapOn=m=>ED.snap==null?m.kind==='battle':ED.snap;
+const edCurv=k=>ED.curv==null?(k==='line'||k==='shape'):ED.curv;
+const _edSnapI78=edSnapI,_edSnapH78=edSnapH;
+edSnapI=function(m,p,free){return _edSnapI78(m,p,edSnapOn(m)?free:!free)};edSnapH=function(m,p,free){return _edSnapH78(m,p,edSnapOn(m)?free:!free)};
+const edGrp=()=>/^line:/.test(ED.draw)?'line':/^shape:/.test(ED.draw)?'shape':ED.draw==='wall'?'wall':ED.draw==='room'||ED.draw==='rect'?'room':'';
+function edToolSet(k){ED.tool=k;ED.pts=[];ED.hov=null;ED.free=null;ED.rect=null;ED.pt=-1;ED.q='';if(k==='stamp'||k==='scatter')ED.tab='pic';else if(k==='tok'||k==='snd')ED.tab=k;
+  ED.draw=k==='line'?'line:'+ED.lk:k==='shape'?'shape:'+ED.sk:k==='room'?(ED.rh==='rect'?'rect':'room'):k==='wall'?'wall':k==='text'?'text':'';if(k!=='sel'&&k!=='hand')ED.sel=[];render();mvRedraw('edit')}
+const _edName78=edName;edName=function(t){if(!t.name&&t.t==='shape')return {land:'Land',water:'Water',forest:'Woods',rock:'Rock',sand:'Sand',snow:'Snow'}[t.a]||'Shape';return _edName78(t)};
+/* the look a new line gets from the options above the map */
+function edStyle(g,a){const o={};if(edCurv(g))o.sm=1;const r=+ED.ro[g]||0;if(r)o.ro=r;if(g==='line'){const w=+ED.lw[a]||0;if(w&&w!==LW[a])o.lw=w;if(a==='river'&&ED.tp)o.tp=1}if(g==='wall'&&+ED.lw.wall)o.w=+ED.lw.wall;if(ED.col&&g!=='room')o.color=ED.col;return o}
+const edOb=(on,a,l,t)=>`<button class="btn sm ob${on?' on':''}" data-act="ed8" ${a}${t?` title="${t}"`:''} aria-pressed="${on?'true':'false'}">${l}</button>`;
+const edObG=(l,b)=>`<span class="ob-g">${l?`<span class="ob-l">${l}</span>`:''}${b}</span>`;
+function edOptsHTML(m){ED.dock='';const T=ED.tool,g=T==='line'||T==='shape'||T==='room'||T==='wall'?T:'',snap=edObG('',edOb(edSnapOn(m),'data-k="snap"','Snap to squares','On: points jump to the squares. Hold Alt to do the opposite'));let h='';
+  if(T==='sel')h=`<span class="hint">${ED.sel.length?'Drag to move it. Its settings are on the right.':'Click a thing to change it. Drag empty ground to move the map.'}</span>${snap}`;
+  if(T==='hand')h='<span class="hint">Drag to move the map. The wheel zooms.</span>';
+  if(g){const K=g==='line'?[['river','River'],['road','Road'],['path','Path'],['cliff','Cliff']]:g==='shape'?[['land','Land'],['water','Water'],['forest','Woods'],['rock','Rock'],['sand','Sand'],['snow','Snow']]:[],how=g==='room'?[['rect','Box'],['pts','Click points'],['free','Draw freely']]:g==='shape'?[['pts','Click points'],['free','Draw freely'],['oval','Circle']]:[['pts','Click points'],['free','Draw freely']],cur=g==='room'?ED.rh:how.some(x=>x[0]===ED.how)?ED.how:'pts',a=ED.lk;
+    if(K.length)h+=edObG('Kind',K.map(([k,l])=>edOb((g==='line'?ED.lk:ED.sk)===k,`data-k="kind" data-v="${k}"`,l)).join(''));
+    h+=edObG('How',how.map(([k,l])=>edOb(cur===k,`data-k="how" data-v="${k}"`,l)).join(''));
+    if(!(g==='room'&&cur==='rect')&&cur!=='oval')h+=edObG('Line',edOb(!edCurv(g),'data-k="curv" data-v="0"','Straight')+edOb(edCurv(g),'data-k="curv" data-v="1"','Curved'));
+    if(!(g==='room'&&cur==='rect'))h+=edObG('Edge',[[0,'Smooth'],[1,'Natural'],[2,'Rough'],[3,'Wild']].map(([k,l])=>edOb((+ED.ro[g]||0)===k,`data-k="ro" data-v="${k}"`,l)).join(''));
+    if(g==='line'||g==='wall'){const w=+ED.lw[g==='wall'?'wall':a]||LW[g==='wall'?'wall':a];h+=edObG('Width',`<input type="range" min="2" max="60" value="${w}" data-ed8r="lw" aria-label="Width"><b class="ob-n">${w}</b>`)}
+    if(g==='line'&&a==='river')h+=edObG('',edOb(ED.tp,'data-k="tp"','Widens on the way','Starts thin at the spring and gets wide towards the sea'));
+    if(g!=='room')h+=edObG('Colour',`<input type="color" value="${ED.col||'#6a8fa8'}" data-ed8c aria-label="Colour for new ones">${ED.col?edOb(false,'data-k="col" data-v=""','Normal colour'):''}`);h+=snap;
+    const n=(ED.pts||[]).length,need=g==='line'||g==='wall'?2:3;ED.dock=`<span class="hint">${cur==='pts'?(n?`${n} point${n===1?'':'s'}. Double-click or press Enter to finish.`:g==='line'?(a==='river'?'Click where the river starts, then along it.':'Click where it starts, then along it.'):'Click round the edge.'):cur==='free'?'Hold the button and draw.':'Drag from corner to corner.'}</span>${n?`<button class="btn sm primary" data-act="edFinish" ${n>=need?'':'disabled'}>Finish</button><button class="btn sm" data-act="ed8" data-k="ptback">Undo point</button><button class="btn sm ghost" data-act="ed8" data-k="ptx">Cancel</button>`:''}`}
+  if(T==='stamp')h=edObG('Size',`<input type="range" min="20" max="400" step="10" value="${Math.round(ED.ssz*100)}" data-ed8r="ssz" aria-label="Size"><b class="ob-n">${Math.round(ED.ssz*100)}%</b>`)+edObG('',edOb(ED.jit,'data-k="jit"','Vary size a little','Each one comes out slightly different, so they look less copied'))+snap;if(T==='stamp')ED.dock='<span class="hint">Click the map to put it there. Click again for another.</span>';
+  if(T==='scatter')h=edObG('Brush',`<input type="range" min="20" max="300" step="5" value="${ED.srad}" data-ed8r="srad" aria-label="Brush size"><b class="ob-n">${ED.srad}</b>`)+edObG('How many',[[1,'Few'],[3,'Some'],[6,'Many']].map(([k,l])=>edOb(ED.sden===k,`data-k="sden" data-v="${k}"`,l)).join(''))+edObG('Size',`<input type="range" min="20" max="300" step="10" value="${Math.round(ED.ssz*100)}" data-ed8r="ssz" aria-label="Size"><b class="ob-n">${Math.round(ED.ssz*100)}%</b>`)+edObG('',edOb(ED.jit,'data-k="jit"','Vary size'));if(T==='scatter')ED.dock=`<span class="hint">${ED.set.length?'Hold the button and paint.':'Pick one or more pictures on the right first.'}</span>`;
+  if(T==='erase')h=edObG('Eraser',`<input type="range" min="8" max="200" value="${ED.er}" data-ed8r="er" aria-label="Eraser size"><b class="ob-n">${ED.er}</b>`);if(T==='erase')ED.dock='<span class="hint">Rubs out pictures, words and lines. Land, rooms and locked things stay.</span>';
+  if(T==='text')h='<span class="hint">Click where the words go.</span>'+snap;
+  if(T==='tok')h=`<span class="hint">${ED.draw?mE(edDrawHint()):'Pick what to place on the right.'}</span>${ED.draw?'<button class="btn sm" data-act="ed8" data-k="tokx">Stop placing</button>':''}`;
+  if(T==='snd')h='<span class="hint">Choose the sounds on the right.</span>';
+  return `<div class="ed-opts">${h}</div>`}
+edHTML=function(){const D=SY.dm,m=edMap();if(!m)return `<div class="card"><p class="hint">Opening the map…</p><button class="btn" data-act="edDone">Back</button></div>`;edViewSetup();
+  const seg=(k,cur,L)=>L.map(([v,l])=>`<button class="btn sm ob${cur===v?' on':''}" data-act="edLook" data-k="${k}" data-v="${v}">${l}</button>`).join('');
+  const look=ED.look?`<div class="ed-opts ed-look">${edObG('Background',seg('bg',m.look.bg,MAP_LOOKS[m.kind==='battle'?'battle':'world']))}${m.kind==='battle'?edObG('Floor',seg('floor',m.look.floor,MAP_LOOKS.floor)):''}${edObG(m.globe?'Lines':'Grid',seg('grid',m.grid.show,[['off','Off'],['light','Light'],['strong','Strong']]))}
+    ${typeof drvOn==='function'&&drvOn()?`<button class="btn sm ${m.look.pic?'primary':''}" data-act="lookPic">My picture…</button>`:''}<button class="btn sm ghost" data-act="edLookSave">Use this look for new maps</button></div>`:'';
+  const strip=ED.pv?'':`<nav class="ed-strip" aria-label="Tools">${ED_TOOLS.filter(t=>!t||!t[4]||t[4]===m.kind).map(t=>t?`<button class="${ED.tool===t[0]?'on':''}" data-act="ed8" data-k="tool" data-v="${t[0]}" title="${t[3]}${t[2]?' ('+t[2]+')':''}" aria-pressed="${ED.tool===t[0]}">${edIc(t[0])}<span>${t[1]}</span></button>`:'<i></i>').join('')}</nav>`;
+  return `<div class="ed ed2${ED.pv?' is-pv':''}"><div class="ed-top card"><h2>${ED.pv?'What players see':'Editing'}: ${mE(m.name)}</h2><span class="sp"></span>${ED.pv?'':`<button class="btn sm" data-act="edUndo">Undo</button><button class="btn sm" data-act="edRedo">Redo</button><button class="btn sm ${ED.look?'primary':''}" data-act="edLookT">Map look</button>`}
+    <button class="btn sm ${ED.pv?'primary':''}" data-act="edPv">${ED.pv?'Back to editing':'See as a player'}</button><button class="btn sm primary" data-act="edDone">Done</button></div>
+  <div class="ed-grid"><div class="ed-main card">${ED.pv?'':look+edOptsHTML(m)}<div class="ed-work">${strip}<div class="ed-cv"><div class="map-slot" data-mv="edit"></div>${ED.pv||!ED.dock?'':`<div class="ed-dock">${ED.dock}</div>`}</div></div>${typeof sndBarHTML==='function'?sndBarHTML():''}
+    <div class="mnote">${typeof ppicNote==='function'?ppicNote(m):''}${ED.pv?'This is exactly what players get.':'Shift adds to the selection. Delete deletes, Ctrl+Z undoes. Hold Space to move the map.'}</div></div>
+  ${ED.pv?'':`<aside class="ed-side card">${edSideHTML(m)}</aside>`}</div></div>`};
+function edSideHTML(m){const T=ED.tool;if(T==='stamp'||T==='scatter'||T==='tok'||T==='snd'){ED.tab=T==='tok'?'tok':T==='snd'?'snd':'pic';let h=edAddHTML(m).replace(/<h3>Add<\/h3><div class="seg ed-tabs">[\s\S]*?<\/div>/,`<h3>${{stamp:'Pictures',scatter:'What to scatter',tok:'Tokens',snd:'Sounds'}[T]}</h3>`);
+    if(ED.tab==='pic'){const on=T==='stamp'?[ED.stamp]:ED.set;h=h.replace(/class="ed-it" data-act="(edAdd|edAddA)" data-v="([^"]*)"/g,(x,a,k)=>on.includes((a==='edAdd'?'b:':'')+k)?x.replace('ed-it"','ed-it on" aria-pressed="true"'):x);
+      const nm=on.map(a=>[a,a.startsWith('b:')?(BI[a.slice(2)]||[''])[0]:'My picture']);h=h.replace('</h3>',`</h3><div class="ed-pick">${nm.map(([a,n])=>`<button class="chip on" data-act="ed8" data-k="unpick" data-v="${mE(a)}" ${T==='stamp'?'disabled':'title="Take it out"'}>${a.startsWith('b:')&&BI[a.slice(2)]?`<svg viewBox="-55 -55 110 110" width="20" height="20" class="mv-ico">${BI[a.slice(2)][2]}</svg>`:''}${mE(n)}${T==='scatter'?' ×':''}</button>`).join('')||'<span class="hint">Nothing picked yet.</span>'}</div>`)}return h}
+  return edPanelHTML(m)+edLayersHTML(m)}
+/* ---------- layers: everything on the map, top to bottom ---------- */
+function edLyOf(t){return tShut(t)?'land':t.z==='over'||t.z==='under'?t.z:'normal'}
+function edLyRows(m){const G={over:new Map(),normal:new Map(),under:new Map(),land:new Map()};m.things.slice().reverse().forEach(t=>{const L=G[edLyOf(t)],n=edName(t)+(t.t==='text'&&t.text?': '+t.text:''),k=t.t==='pic'||t.t==='mon'?n:t.id;const r=L.get(k)||{n,ids:[],T:[]};r.ids.push(t.id);r.T.push(t);L.set(k,r)});return G}
+function edLayersHTML(m){const G=edLyRows(m),sel=new Set(ED.sel);return `<details class="ed-ly" ${ED.ly?'open':''}><summary data-act="ed8" data-k="ly">Layers <span class="hint">${m.things.length}</span></summary>${[['over','Over tokens'],['normal','Normal'],['under','Under'],['land',m.kind==='battle'?'Rooms and ground':'Land and water']].map(([k,l])=>G[k].size?`<h4>${l}</h4>${[...G[k]].slice(0,60).map(([key,r])=>{const me=r.T.every(t=>t.see==='me'),lk=r.T.every(t=>t.lock),q=`data-ly="${k}" data-key="${mE(key)}"`;return `<div class="ed-lr${r.ids.every(i=>sel.has(i))?' on':''}"><button class="ed-ln" data-act="ed8" data-k="lysel" ${q}>${mE(r.n)}${r.ids.length>1?` <small>×${r.ids.length}</small>`:''}</button><button data-act="ed8" data-k="lyeye" ${q} title="${me?'Only you see it. Click to let players see it':'Players can see it. Click to hide it'}" aria-label="${me?'Show to players':'Hide from players'}">${me?'🚫':r.T.some(t=>t.see!=='all')?'👥':'👁'}</button><button data-act="ed8" data-k="lylock" ${q} title="${lk?'Unlock':'Lock in place'}" aria-label="${lk?'Unlock':'Lock in place'}" class="${lk?'':'dim'}">${lk?'🔒':'🔓'}</button></div>`}).join('')}`:'').join('')||'<p class="hint">Nothing here yet.</p>'}</details>`}
+/* ---------- the panel: rows for curves, and the shape of the world ---------- */
+const _edPanelHTML78=edPanelHTML;edPanelHTML=function(m){let h=_edPanelHTML78.apply(this,arguments);const S0=edSel(m),who='<div class="ed-row"><span class="ed-l">Who sees it',ins=x=>{const i=h.indexOf(who);h=i>=0?h.slice(0,i)+x+h.slice(i):h+x},b=(on,f,v,l,t)=>`<button class="btn sm ob${on?' on':''}" data-act="ed8t" data-f="${f}" data-v="${v}"${t?` title="${t}"`:''}>${l}</button>`;
+  if(!S0.length){if(m.kind!=='world')return h;const cut=l=>{const i=h.indexOf(`<div class="ed-row"><span class="ed-l">${l}</span>`);if(i<0)return;const j=h.indexOf('</div>',i);h=h.slice(0,i)+h.slice(j+6)};if(m.globe){cut('Size');cut('Grid')}cut('One square');
+    const mi=Math.round((+m.grid.mi||10)*m.size[0]/100),x=edRow('The world is',`<span class="ob-g">${b(!m.globe,'globe','0','Flat')}${b(!!m.globe,'globe','1','A globe')}</span>`)+edRow(m.globe?'All the way round':'From side to side',`<span class="ed-wh"><input type="number" min="1" max="100000" data-ed8mi value="${mi}" aria-label="Miles"> miles</span>`)+(m.things.some(t=>Array.isArray(t.line)&&t.line.length>2&&!t.sm)?edRow('Coasts, rivers and roads',`<button class="btn sm" data-act="ed8t" data-f="allcurv" data-v="1">Make them all curved</button>`):'');
+    const i=h.indexOf('<p class="hint">Click anything');return i>=0?h.slice(0,i)+x+h.slice(i):h+x}
+  if(S0.length>1){const L=S0.filter(t=>Array.isArray(t.line));if(L.length)ins(edRow('Line',`<span class="ob-g">${b(L.every(t=>!t.sm),'sm','','Straight')}${b(L.every(t=>t.sm),'sm','1','Curved')}</span>`));return h}
+  const t=S0[0];if(Array.isArray(t.line)){let x=edRow('Line',`<span class="ob-g">${b(!t.sm,'sm','','Straight')}${b(!!t.sm,'sm','1','Curved')}</span>`)+edRow('Edge',`<span class="ob-g">${[[0,'Smooth'],[1,'Natural'],[2,'Rough'],[3,'Wild']].map(([k,l])=>b((+t.ro||0)===k,'ro',k,l)).join('')}</span>`);
+    if(t.t==='line'){const w=+t.lw||LW[t.a]||7;x+=edRow('Width',`<span class="ed-wh"><input type="range" min="2" max="60" value="${w}" data-ed8w aria-label="Width"><b>${w}</b></span>`);if(t.a==='river')x+=edRow('From spring to sea',`<span class="ob-g">${b(!t.tp,'tp','','Same width')}${b(!!t.tp,'tp','1','Gets wider')}</span>`)+`<div class="chips"><button class="btn sm ghost" data-act="ed8t" data-f="flipl" data-v="1">Turn the flow round</button></div>`}
+    if(ED.pt>=0&&t.line[ED.pt])x+=edRow('This point',`<span class="ob-g">${t.sm?b(!(t.cn||[]).includes(ED.pt),'cn','','Curve')+b((t.cn||[]).includes(ED.pt),'cn','1','Sharp corner'):''}<button class="btn sm" data-act="ed8t" data-f="ptdel" data-v="1" ${t.line.length>(tShut(t)?3:2)?'':'disabled'}>Remove point</button></span>`);
+    else x+='<p class="hint">Drag a white dot to move it. Drag a small dot between two to bend the line there.</p>';ins(x)}
+  if(t.t!=='mon'&&t.t!=='sound'){const i=h.indexOf('<div class="ed-foot">');if(i>=0)h=h.slice(0,i+21)+`<button class="btn sm" data-act="ed8t" data-f="order" data-v="1" title="Draw it above its neighbours">Bring forward</button><button class="btn sm" data-act="ed8t" data-f="order" data-v="-1" title="Draw it below its neighbours">Send back</button>`+h.slice(i+21)}
+  return h};
+/* ---------- what the tools show on the map ---------- */
+const edP=P=>P.map(q=>mRnd1(q[0])+','+mRnd1(q[1])).join(' ');
+function edDraft(pts){const g=edGrp(),a=ED.draw.split(':')[1];return tLine(Object.assign({id:'draft',t:g==='shape'||g==='room'?'shape':'line',a,line:pts},edStyle(g,a),{ro:0}))}
+function edOval(r){const [a,b]=r,cx=(a[0]+b[0])/2,cy=(a[1]+b[1])/2,rx=Math.abs(b[0]-a[0])/2,ry=Math.abs(b[1]-a[1])/2;return Array.from({length:10},(_,i)=>[mRnd(cx+rx*Math.cos(i/10*2*Math.PI)),mRnd(cy+ry*Math.sin(i/10*2*Math.PI))])}
+edUI=function(m){let s='';const g=edG(m),k=mvPx(MV.edit)||1,col='#f0b440';(m.start||[]).forEach((q,i)=>{s+=`<g transform="translate(${q[0]} ${q[1]})" class="ed-start" pointer-events="none"><circle r="${g*.36}" fill="rgba(47,93,138,.25)" stroke="#2f5d8a" stroke-width="3" stroke-dasharray="6 4"/><text text-anchor="middle" dominant-baseline="central" font-size="${g*.36}" font-weight="800" fill="#2f5d8a">${i+1}</text></g>`});
+  const shut=edGrp()==='shape'||edGrp()==='room';if(ED.pts&&ED.pts.length)s+=`<polyline class="ed-dr" points="${edP(edDraft(ED.pts))}" fill="${shut?'rgba(240,180,64,.15)':'none'}" stroke="${col}" stroke-width="${3*k}" pointer-events="none"/>${ED.pts.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="${(i?5:7)*k}" fill="${i?col:'#fff'}" stroke="${col}" stroke-width="${2*k}" pointer-events="none"/>`).join('')}`;
+  if(ED.free)s+=`<polyline class="ed-fr" points="${edP(ED.free)}" fill="none" stroke="${col}" stroke-width="${3*k}" pointer-events="none"/>`;
+  if(ED.rect){const [a,b]=ED.rect,P=ED.drag&&ED.drag.k==='oval'?mCurve(edOval(ED.rect),true,[]):[[a[0],a[1]],[b[0],a[1]],[b[0],b[1]],[a[0],b[1]]];s+=`<polygon points="${edP(P)}" fill="rgba(240,180,64,.2)" stroke="${col}" stroke-width="${3*k}" pointer-events="none"/>`}
+  const S0=edSel(m);if(S0.length>=1&&!ED.pv&&S0.length<40)S0.forEach(t=>{if(Array.isArray(t.line)&&t.line.length>1){const L=tLine(t);s+=`<polyline points="${edP(tShut(t)?L.concat([L[0]]):L)}" fill="none" stroke="#2f5d8a" stroke-width="${2*k}" stroke-dasharray="${6*k} ${4*k}" pointer-events="none"/>`}});
+  if(S0.length===1&&!ED.pv){const t=S0[0];if(Array.isArray(t.line)&&t.line.length){if(!t.lock){const L=t.line,n=L.length,D=tLine(Object.assign({},t,{ro:0,id:t.id+'~'})),near=(a,b)=>{const c=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(!t.sm)return c;let bd=1e9,r=c;for(const q of D){const d=Math.abs(Math.hypot(q[0]-a[0],q[1]-a[1])-Math.hypot(q[0]-b[0],q[1]-b[1]))+Math.hypot(q[0]-c[0],q[1]-c[1])*.6;if(d<bd){bd=d;r=q}}return r};
+      for(let i=0;i<(tShut(t)?n:n-1);i++){const a=L[i],b=L[(i+1)%n];if(Math.hypot(a[0]-b[0],a[1]-b[1])<34*k)continue;const c=near(a,b);s+=`<circle cx="${mRnd1(c[0])}" cy="${mRnd1(c[1])}" r="${4.5*k}" fill="#cfe0f2" stroke="#2f5d8a" stroke-width="${1.5*k}" data-h="b${i}" class="ed-hd"/>`}
+      L.forEach((q,i)=>{const on=i===ED.pt,c=t.sm&&(t.cn||[]).includes(i);s+=c?`<rect x="${q[0]-6*k}" y="${q[1]-6*k}" width="${12*k}" height="${12*k}" fill="${on?col:'#fff'}" stroke="#2f5d8a" stroke-width="${2.5*k}" data-h="v${i}" class="ed-hd"/>`:`<circle cx="${q[0]}" cy="${q[1]}" r="${7*k}" fill="${on?col:'#fff'}" stroke="#2f5d8a" stroke-width="${2.5*k}" data-h="v${i}" class="ed-hd"/>`})}}
+    else if(t.t!=='mon'&&!t.lock){const P=thingPoly(t),r=(+t.rot||0)*Math.PI/180,o=(+t.h||50)/2+24*k,top=[t.x+Math.sin(r)*o,t.y-Math.cos(r)*o];s+=`<line x1="${t.x}" y1="${t.y}" x2="${mRnd1(top[0])}" y2="${mRnd1(top[1])}" stroke="#2f5d8a" stroke-width="${2*k}" pointer-events="none"/><circle cx="${mRnd1(top[0])}" cy="${mRnd1(top[1])}" r="${7*k}" fill="#fff" stroke="#2f5d8a" stroke-width="${2.5*k}" data-h="rot" class="ed-hd"/><rect x="${mRnd1(P[2][0]-7*k)}" y="${mRnd1(P[2][1]-7*k)}" width="${14*k}" height="${14*k}" fill="#fff" stroke="#2f5d8a" stroke-width="${2.5*k}" data-h="size" class="ed-hd"/>`}}
+  return s};
+/* ---------- the tools ---------- */
+function edBase(a,g){const k=String(a).startsWith('b:')?a.slice(2):'',c=k&&BI[k]?BI[k][1]:'';return !k?g*2:c==='terrain'?g*2.2:c==='places'?g*2:['pine','oak','forest','bed','table','rug'].includes(k)?g*1.6:g}
+function edPut(m,a,p,vary){const k=a.startsWith('b:')?a.slice(2):'',g=edG(m),b=edBase(a,g),door=ED_DOORS.includes(k),s=ED.ssz*(vary?.8+Math.random()*.45:1),t={id:mid('t'),t:door?'door':'pic',a,x:mRnd(p[0]),y:mRnd(p[1]),w:Math.max(8,mRnd(b*s)),h:Math.max(8,mRnd(b*s)),bw:mRnd(b),bh:mRnd(b),rot:0,z:ED_OVER.includes(k)&&m.kind==='battle'?'over':ED_UNDER.includes(k)?'under':'normal',see:'all',use:door?'open':'none'};if(door)t.open=false;
+  if(vary&&!door&&Math.random()<.5&&k!=='town')t.flip=true;m.things.push(t);return t}
+let ED_RAF=0;const edSoon=()=>{if(!ED_RAF)ED_RAF=requestAnimationFrame(()=>{ED_RAF=0;mvRedraw('edit');edCur()})};
+/* the round cursor of the eraser and the scatter brush */
+function edCur(p){const v=MV.edit;if(p)ED.cp=p;if(!v||!v.svg)return;const r=ED.tool==='erase'?ED.er:ED.tool==='scatter'?ED.srad:0;let c=v.svg.querySelector('.ed-cur');if(!r||!ED.cp||ED.pv){if(c)c.remove();return}if(!c){c=document.createElementNS(SVGN,'circle');c.setAttribute('class','ed-cur');c.setAttribute('pointer-events','none');v.svg.appendChild(c)}
+  let q=ED.cp;if(v.g){const V=v.V,z=gView(gBase(v.g),gVec(q[0],q[1],V.size[0],V.size[1])),R=gR(V);q=[z[0]*R,-z[1]*R]}c.setAttribute('cx',q[0]);c.setAttribute('cy',q[1]);c.setAttribute('r',r);c.setAttribute('stroke-width',2*mvPx(v))}
+const edDist=(m,a,b)=>{if(!m.globe)return Math.hypot(a[0]-b[0],a[1]-b[1]);const u=gVec(a[0],a[1],...m.size),v=gVec(b[0],b[1],...m.size);return Math.atan2(Math.hypot(...gX(u,v)),gDot(u,v))*m.size[0]/(2*Math.PI)};
+function edRub(m,p){const r=ED.er,n=m.things.length;m.things=m.things.filter(t=>{if(t.lock||tShut(t)||t.t==='mon'||t.t==='sound')return true;if(Array.isArray(t.line)){let hit=false;mWalk(tLine(t),Math.max(4,r/2),(x,y)=>{if(edDist(m,p,[x,y])<=r)return hit=true});return !hit}return edDist(m,p,[t.x,t.y])>r+Math.min(+t.w||50,+t.h||50)*.25});return n!==m.things.length}
+function edSpray(m,p){for(let i=0;i<ED.sden;i++){if(!ED.set.length)return;const a=Math.random()*2*Math.PI,r=Math.sqrt(Math.random())*ED.srad,k=ED.set[Math.floor(Math.random()*ED.set.length)],lat=m.globe?Math.max(.15,Math.sin(Math.PI*p[1]/m.size[1])):1,q=[p[0]+Math.cos(a)*r/lat,Math.max(0,Math.min(m.size[1],p[1]+Math.sin(a)*r))],b=edBase(k,edG(m))*ED.ssz*.42;if(m.things.some(t=>t.t==='pic'&&edDist(m,q,[t.x,t.y])<b))continue;edPut(m,k,q,ED.jit)}m.things.length}
+const _edTool78=edTool;edTool=function(){const B=_edTool78();return {get pan(){return false},grab(){return true},
+  down(p,e,v){const m=edMap();if(!m||ED.pv)return false;if(ED.space||ED.tool==='hand'||e.button===1||e.button===2)return false;const hd=e.target.closest&&e.target.closest('[data-h]'),S0=edSel(m),T=ED.tool,g=edGrp();
+    if(hd&&S0.length===1){const h=hd.dataset.h,t=S0[0];
+      if(h[0]==='b'){const i=+h.slice(1)+1;mapUndoPush(m);t.line=t.line.slice();t.line.splice(i,0,[mRnd(p[0]),mRnd(p[1])]);t.cn=(t.cn||[]).map(c=>c>=i?c+1:c);if((t.t==='line'||t.t==='shape')&&!t.sm)t.sm=1;if(!t.cn.length)delete t.cn;ED.pt=i;ED.drag={k:'v'+i,t,p0:p,o:JSON.parse(JSON.stringify(t)),moved:1};mvRedraw('edit');return}
+      ED.pt=h[0]==='v'?+h.slice(1):-1;return B.down(p,e,v)}
+    if(v.g&&v.off)return false;
+    if(T==='erase'){mapUndoPush(m);ED.drag={k:'erase'};if(edRub(m,p))edSoon();return}
+    if(T==='scatter'){if(!ED.set.length){toast({label:'Pick a picture first',sub:'on the right',total:'!',parts:[]});return}mapUndoPush(m);ED.drag={k:'scatter',l:p};edSpray(m,p);edSoon();return}
+    if(g&&g!=='room'&&ED.how==='free'||g==='room'&&ED.rh==='free'){ED.sel=[];ED.free=[[p[0],p[1]]];ED.drag={k:'free'};mvRedraw('edit');return}
+    if(g==='shape'&&ED.how==='oval'){ED.rect=[p.slice(),p.slice()];ED.drag={k:'oval'};return}
+    if(!ED.draw&&T==='sel'){const th=e.target.closest&&e.target.closest('[data-th]'),t=th&&m.things.find(x=>x.id===th.dataset.th);if(t&&tShut(t)&&!ED.sel.includes(t.id)&&!e.shiftKey)return false}
+    if(T!=='sel'&&!ED.draw)return false;return B.down(p,e,v)},
+  move(p,e,v){const m=edMap(),d=ED.drag;if(!m||!d)return;if(d.k==='erase'){edCur(p);if(edRub(m,p))edSoon();return}if(d.k==='scatter'){edCur(p);if(edDist(m,p,d.l)>ED.srad*.45){d.l=p;edSpray(m,p);edSoon()}return}
+    if(d.k==='free'){const l=ED.free[ED.free.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])<3*mvPx(v))return;ED.free.push([p[0],p[1]]);const L=v.svg.querySelector('.ed-fr');if(L)L.setAttribute('points',edP(ED.free));return}
+    if(d.k==='oval'){ED.rect[1]=e.shiftKey?[ED.rect[0][0]+Math.sign(p[0]-ED.rect[0][0])*Math.max(Math.abs(p[0]-ED.rect[0][0]),Math.abs(p[1]-ED.rect[0][1])),ED.rect[0][1]+Math.sign(p[1]-ED.rect[0][1])*Math.max(Math.abs(p[0]-ED.rect[0][0]),Math.abs(p[1]-ED.rect[0][1]))]:p;mvRedraw('edit');return}
+    B.move(p,e,v)},
+  up(p,e,v,Dr){const m=edMap(),d=ED.drag;if(!m||!d)return;if(d.k==='erase'||d.k==='scatter'){ED.drag=null;mapSave(m);render();return}
+    if(d.k==='free'){ED.drag=null;const f=ED.free||[];ED.free=null;const px=mvPx(v),shut=edGrp()==='shape'||edGrp()==='room';let P=mSimplify(f,(edCurv(edGrp())?4:3)*px);if(shut&&P.length>3&&Math.hypot(P[0][0]-P[P.length-1][0],P[0][1]-P[P.length-1][1])<14*px)P.pop();const long=f.reduce((s,q,i)=>i?s+Math.hypot(q[0]-f[i-1][0],q[1]-f[i-1][1]):0,0);
+      if(long<24*px||P.length<(shut?3:2)){mvRedraw('edit');return}ED.pts=P.map(q=>[mRnd(q[0]),mRnd(q[1])]);edFinish();return}
+    if(d.k==='oval'){ED.drag=null;const r=ED.rect;ED.rect=null;if(!r||Math.abs(r[0][0]-r[1][0])<20||Math.abs(r[0][1]-r[1][1])<20){mvRedraw('edit');return}ED.pts=edOval(r);edFinish(1);return}
+    if(d.k==='rect'){B.up(p,e,v,Dr);if(ED.sel.length)ED.pt=-1;return}
+    if(d.k==='move'&&!d.moved)ED.pt=-1;return B.up(p,e,v,Dr)},
+  click(p,e,v,tg){const m=edMap();if(!m||ED.pv)return;const T=ED.tool,g=edGrp();if(ED.space||T==='hand'||(v.g&&v.off&&T!=='sel'))return;
+    if(T==='stamp'){if(!ED.stamp)return;mapUndoPush(m);edPut(m,ED.stamp,edSnapH(m,p,e.altKey),ED.jit&&m.kind==='world');mapSave(m);render();return}
+    if(T==='sel'&&!ED.draw){const th=tg&&tg.closest&&tg.closest('[data-th]'),t=th&&m.things.find(x=>x.id===th.dataset.th);ED.pt=-1;if(t){if(e.shiftKey&&!ED.sel.includes(t.id))ED.sel.push(t.id);else ED.sel=[t.id];ED.more=false;render();mvRedraw('edit');return}return B.click(p,e,v,tg)}
+    if(g&&g!=='room'||ED.draw==='room'){const now=Date.now(),l=ED.lc;ED.lc={t:now,x:e.clientX,y:e.clientY};const n=(ED.pts||[]).length;if(l&&now-l.t<380&&Math.hypot(l.x-e.clientX,l.y-e.clientY)<9&&n>=(g==='line'||g==='wall'?2:3)){ED.lc=null;edFinish();return}
+      if(!n){ED.sel=[]}const q=edSnapI(m,p,e.altKey),P=ED.pts=ED.pts||[],f=P[0];if((g==='shape'||g==='room')&&n>2&&Math.hypot(q[0]-f[0],q[1]-f[1])<12*mvPx(v)){edFinish();return}if(n&&P[n-1][0]===q[0]&&P[n-1][1]===q[1])return;P.push(q);ED.hov=null;render();mvRedraw('edit');return}
+    const was=ED.draw;B.click(p,e,v,tg);if(was==='text'){ED.tool='sel';render();mvRedraw('edit')}},
+  hover(p,e,v){const m=edMap();if(!m)return;if(ED.tool==='erase'||ED.tool==='scatter')edCur(p);if(ED.pts&&ED.pts.length){const L=v.svg&&v.svg.querySelector('.ed-dr');if(L)L.setAttribute('points',edP(edDraft(ED.pts.concat([edSnapI(m,p,e.altKey)]))))}}}};
+edFinish=function(plain){const m=edMap(),dr=ED.draw,g=edGrp(),open=g==='line'||g==='wall',P=(ED.pts||[]).filter((q,i,a)=>!i||q[0]!==a[i-1][0]||q[1]!==a[i-1][1]);if(!m||!g||P.length<(open?2:3))return;const a=dr.split(':')[1];mapUndoPush(m);
+  const t=Object.assign(g==='room'?{t:'room',edge:12,name:'Room '+(m.things.filter(q=>q.t==='room').length+1),z:'under'}:g==='wall'?{t:'wall',w:14,z:'normal'}:g==='shape'?{t:'shape',a,z:'under'}:{t:'line',a,z:'under'},edStyle(g,a),plain===1?{sm:1}:{},{id:mid('t'),line:P.map(q=>q.slice()),x:P[0][0],y:P[0][1],see:'all',use:'none'});
+  /* new land joins the land that is there and stays under the lakes, unless it is an island drawn in one */
+  const c=edCenter(t),li=t.a==='land'&&t.t==='shape'?m.things.reduce((r,x,i)=>x.t==='shape'&&x.a==='land'?i:r,-1):-1,isl=li>=0&&m.things.some((x,i)=>i>li&&x.t==='shape'&&x.a!=='land'&&pip(c[0],c[1],thingPoly(x)));
+  if(li>=0&&!isl)m.things.splice(li+1,0,t);else m.things.push(t);ED.pts=[];ED.hov=null;ED.sel=[t.id];ED.pt=-1;mapSave(m);render();mvRedraw('edit')};
+/* ---------- buttons ---------- */
+const _act70=act70;act70=function(el){const d=el.dataset||{},a=d.act;if(VIEW!=='dm'||!SY.dm||!/^ed/.test(a||''))return _act70(el);const D=SY.dm,m=edMap();if(!m)return _act70(el);
+  if(a==='edAdd'||a==='edAddA'){const k=(a==='edAdd'?'b:':'')+d.v;if(ED.tool==='scatter'){const i=ED.set.indexOf(k);if(i<0)ED.set.push(k);else ED.set.splice(i,1)}else{ED.stamp=k;ED.tool='stamp'}render();return true}
+  if(a==='edDraw'){_act70(el);if(ED.draw==='start'||ED.draw.startsWith('mon:'))ED.tool='tok';render();return true}
+  if(a==='edPv'){ED.pts=[];ED.tool='sel';return _act70(el)}
+  if(a==='ed8t'){const S0=edSel(m),v=d.v;if(d.f==='globe'){if(!!m.globe===(v==='1'))return true;mapUndoPush(m);if(v==='1')gConvert(m);else delete m.globe;ED.sel=[];mapSave(m);const V=MV.edit;if(V)V.sz='';render();mvRedraw('edit');return true}
+    if(d.f==='allcurv'){mapUndoPush(m);m.things.forEach(t=>{if(Array.isArray(t.line)&&t.line.length>2&&(t.t==='line'||t.t==='shape')){t.sm=1;if(!t.ro)t.ro=t.t==='shape'?2:1}});mapSave(m);render();mvRedraw('edit');return true}
+    if(!S0.length)return true;mapUndoPush(m);const t=S0[0];
+    if(d.f==='order'){const L=m.things,i=L.indexOf(t),s=+v,ly=edLyOf(t);let j=i+s;while(L[j]&&edLyOf(L[j])!==ly)j+=s;if(L[j]){L.splice(i,1);L.splice(j,0,t)}else toast({label:s>0?'It is already on top':'It is already at the back',sub:'of its layer',total:'✓',parts:[]})}
+    else if(d.f==='ptdel'){if(t.line.length>(tShut(t)?3:2)){const i=ED.pt;t.line=t.line.filter((q,j)=>j!==i);t.cn=(t.cn||[]).filter(c=>c!==i).map(c=>c>i?c-1:c);ED.pt=-1}}
+    else if(d.f==='cn'){const s=new Set(t.cn||[]);if(v)s.add(ED.pt);else s.delete(ED.pt);t.cn=[...s]}
+    else if(d.f==='flipl'){const n=t.line.length;t.line=t.line.slice().reverse();if(t.cn)t.cn=t.cn.map(c=>n-1-c);t.x=t.line[0][0];t.y=t.line[0][1];ED.pt=-1}
+    else S0.forEach(x=>{if(!Array.isArray(x.line))return;if(d.f==='sm'||d.f==='tp'){if(v)x[d.f]=1;else delete x[d.f]}else if(d.f==='ro'){if(+v)x.ro=+v;else delete x.ro}});mapSave(m);render();mvRedraw('edit');return true}
+  if(a!=='ed8'){const r=_act70(el);if(a==='edDel'||a==='edCopy'||a==='edUndo'||a==='edRedo')ED.pt=-1;return r}
+  const v=d.v,G=()=>ED.tool==='line'||ED.tool==='shape'||ED.tool==='room'||ED.tool==='wall'?ED.tool:'line',ly=()=>{const r=edLyRows(m)[d.ly];return r&&r.get(d.key)};
+  switch(d.k){case 'tool':edToolSet(v);return true;
+    case 'kind':if(ED.tool==='line')ED.lk=v;else ED.sk=v;ED.draw=ED.tool+':'+v;break;
+    case 'how':if(ED.tool==='room'){ED.rh=v;ED.draw=v==='rect'?'rect':'room'}else ED.how=v;ED.pts=[];break;
+    case 'curv':ED.curv=v==='1';break;case 'ro':ED.ro[G()]=+v;break;case 'tp':ED.tp=!ED.tp;break;case 'col':ED.col='';break;case 'snap':ED.snap=!edSnapOn(m);break;case 'jit':ED.jit=!ED.jit;break;case 'sden':ED.sden=+v;break;
+    case 'ptback':ED.pts=(ED.pts||[]).slice(0,-1);break;case 'ptx':ED.pts=[];break;case 'tokx':ED.draw='';break;case 'unpick':ED.set=ED.set.filter(x=>x!==v);break;case 'ly':ED.ly=!ED.ly;break;
+    case 'lysel':{const r=ly();if(r){ED.tool='sel';ED.draw='';ED.sel=r.ids.slice();ED.pt=-1}break}
+    case 'lyeye':case 'lylock':{const r=ly();if(!r)break;mapUndoPush(m);const lk=d.k==='lylock',on=lk?!r.T.every(t=>t.lock):r.T.every(t=>t.see==='me');r.T.forEach(t=>{if(lk){if(on)t.lock=true;else delete t.lock}else t.see=on?'all':'me'});mapSave(m);break}}
+  render();mvRedraw('edit');return true};
+document.addEventListener('input',e=>{const t=e.target;if(!t||!t.dataset||VIEW!=='dm'||!SY.dm||!SY.dm.edit)return;const m=edMap();if(!m)return;
+  if(t.dataset.ed8r){const k=t.dataset.ed8r,n=+t.value;if(k==='lw')ED.lw[ED.tool==='wall'?'wall':ED.lk]=n;else if(k==='ssz')ED.ssz=n/100;else ED[k]=n;const b=t.nextElementSibling;if(b)b.textContent=k==='ssz'?n+'%':n;edCur();return}
+  if(t.matches('[data-ed8c]')){ED.col=t.value;return}
+  if(t.matches('[data-ed8w]')){const S0=edSel(m);if(!S0.length)return;if(!ED.typing){mapUndoPush(m);ED.typing=1}S0.forEach(x=>x.lw=+t.value);const b=t.nextElementSibling;if(b)b.textContent=t.value;mvRedraw('edit');clearTimeout(ED.tT);ED.tT=setTimeout(()=>{ED.typing=0;mapSave(edMap())},500)}});
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.matches||VIEW!=='dm'||!SY.dm||!SY.dm.edit)return;if(t.matches('[data-ed8c]')){render();return}if(t.matches('[data-ed8mi]')){const m=edMap(),n=Math.max(1,Math.min(100000,+t.value||0));if(!m||!n)return;mapUndoPush(m);m.grid.mi=Math.round(n/m.size[0]*100*1000)/1000;mapSave(m);setTimeout(render,0)}});
+/* keys: one letter per tool, like a drawing program */
+document.addEventListener('keydown',e=>{if(VIEW!=='dm'||!SY.dm||!SY.dm.edit||ED.pv)return;const tg=e.target;if(tg&&tg.closest&&tg.closest('input:not([type=range]):not([type=checkbox]):not([type=color]),textarea,select,[contenteditable]'))return;if(document.querySelector('#modal.open'))return;const m=edMap();if(!m)return;const stop=()=>{e.preventDefault();e.stopImmediatePropagation()},k=e.key;
+  if(k===' '&&!(tg&&tg.closest&&tg.closest('button,summary'))||k===' '&&ED.space){stop();ED.space=1;const v=MV.edit;if(v)v.el.classList.add('mv-hand');return}
+  if(k==='Escape'){stop();if(ED.pts&&ED.pts.length){ED.pts=[];render();mvRedraw('edit')}else if(ED.tool!=='sel'){edToolSet('sel')}else if(ED.sel.length){ED.sel=[];ED.pt=-1;render();mvRedraw('edit')}else if(document.documentElement.dataset.mf)mvFull('');return}
+  if((k==='Backspace'||k==='Delete')&&ED.pts&&ED.pts.length){stop();ED.pts=ED.pts.slice(0,-1);render();mvRedraw('edit');return}
+  if((k==='Backspace'||k==='Delete')&&ED.pt>=0&&edSel(m).length===1){const t=edSel(m)[0];if(Array.isArray(t.line)&&t.line.length>(tShut(t)?3:2)&&t.line[ED.pt]){stop();act70({dataset:{act:'ed8t',f:'ptdel',v:'1'}});return}}
+  if(e.ctrlKey||e.metaKey||e.altKey)return;if(k==='['||k===']'){const f=ED.tool==='erase'?'er':ED.tool==='scatter'?'srad':'';if(f){stop();ED[f]=Math.max(8,Math.min(300,Math.round(ED[f]*(k===']'?1.2:1/1.2))));render();edCur()}return}
+  if(k==='f'||k==='F'){stop();mvFull(document.documentElement.dataset.mf==='edit'?'':'edit');return}
+  const T=ED_TOOLS.find(t=>t&&t[2]&&t[2]===k.toUpperCase()&&(!t[4]||t[4]===m.kind));if(T&&k.length===1){stop();edToolSet(T[0])}},true);
+document.addEventListener('keyup',e=>{if(e.key===' '&&ED.space){ED.space=0;if(MV.edit)MV.edit.el.classList.remove('mv-hand')}},true);
+const _edOpen78=edOpen;edOpen=function(){Object.assign(ED,{tool:'sel',pt:-1,free:null,rect:null,snap:null,curv:null,space:0});const r=_edOpen78.apply(this,arguments);setTimeout(()=>{const e=document.querySelector('.ed2');if(e&&!document.documentElement.dataset.mf){const y=e.getBoundingClientRect().top;if(y>60)window.scrollBy({top:y-52})}},120);return r};
+/* ---------- the globe and full screen buttons on every map ---------- */
+const _act73=act73;act73=function(el){const d=el.dataset||{};if(d.act==='mvFull'){mvFull(document.documentElement.dataset.mf===d.k?'':d.k);return true}if(d.act==='mvFlat'){const v=MV[d.k];if(v){v.flat=!v.flat;v.sz='';v.fkey=null;v.draw()}return true}
+  if(d.act==='mapCurvT'){MAPT.curv=!MAPT.curv;render();return true}return _act73(el)};
+/* ---------- new maps ---------- */
+function gConvert(m){const [w,h]=m.size,W=Math.max(2400,Math.min(6000,Math.max(w*1.6,2*h*1.25))),H=W/2,dx=Math.round((W-w)/2),dy=Math.round((H-h)/2),P=L=>L.map(q=>[q[0]+dx,q[1]+dy]);m.size=[Math.round(W),Math.round(H)];m.globe=1;m.grid.mi=Math.round(24900/W*100*100)/100;
+  m.things.forEach(t=>{t.x=(+t.x||0)+dx;t.y=(+t.y||0)+dy;if(t.line)t.line=P(t.line)});m.places.forEach(p=>{p.x+=dx;p.y+=dy});m.areas.forEach(a=>a.line=P(a.line));m.brush.forEach(b=>b.p=P(b.p));m.glows.forEach(g=>g.p=P(g.p));if(m.party)m.party=[m.party[0]+dx,m.party[1]+dy];Object.values(isObj(m.ppins)?m.ppins:{}).forEach(L=>Array.isArray(L)&&L.forEach(p=>{p.x+=dx;p.y+=dy}))}
+function mapWorldG(m,blank){m.size=[2400,1200];m.globe=1;m.look.bg='sea';m.grid.mi=1037.5;m.grid.show='light';if(blank)return m;const T=m.things=[],S=(a,line,o)=>T.push(Object.assign({id:mid('t'),t:'shape',a,line,x:line[0][0],y:line[0][1],z:'under',see:'all',sm:1,ro:2},o||{})),L=(a,line,o)=>T.push(Object.assign({id:mid('t'),t:'line',a,line,x:line[0][0],y:line[0][1],z:'under',see:'all',sm:1,ro:1},o||{})),B=(a,A,w,h)=>A.forEach(([x,y])=>T.push({id:mid('t'),t:'pic',a:'b:'+a,x,y,w,h,z:'normal',see:'all'}));
+  S('land',[[930,330],[1060,270],[1200,300],[1330,260],[1450,330],[1500,430],[1430,520],[1470,620],[1360,700],[1260,640],[1180,720],[1080,660],[1010,560],[900,500],[880,410]],{ro:3});S('land',[[260,380],[380,300],[500,340],[590,430],[560,540],[620,640],[540,780],[440,860],[380,760],[400,640],[300,560],[230,470]],{ro:3});
+  S('land',[[1720,560],[1850,480],[2010,520],[2120,610],[2090,730],[1960,800],[1820,770],[1730,680]],{ro:3});S('land',[[1660,250],[1780,210],[1880,260],[1840,340],[1720,350]]);S('land',[[1100,880],[1200,850],[1290,890],[1250,960],[1140,960]]);S('land',[[760,760],[820,740],[850,790],[800,830],[750,810]]);S('land',[[2230,330],[2310,310],[2340,370],[2280,410],[2220,390]]);
+  S('water',[[1180,420],[1260,390],[1330,430],[1300,490],[1210,500]],{ro:1});S('forest',[[960,400],[1050,360],[1120,420],[1080,500],[980,480]],{ro:2});S('sand',[[1860,590],[1960,570],[2020,640],[1960,710],[1870,690]],{ro:1});
+  S('snow',[[0,0],[2400,0],[2400,110],[2100,150],[1750,115],[1400,160],[1050,120],[700,155],[350,115],[0,110]],{cn:[0,1,2,9],ro:0});S('snow',[[0,1080],[400,1050],[800,1090],[1200,1045],[1600,1085],[2000,1050],[2400,1080],[2400,1200],[0,1200]],{cn:[0,6,7,8],ro:0});
+  L('river',[[1390,390],[1410,460],[1380,520],[1400,580],[1330,630],[1300,665]],{tp:1,lw:12});L('river',[[470,400],[450,480],[480,560],[450,640],[395,690]],{tp:1,lw:11});L('road',[[1010,520],[1090,570],[1180,560],[1260,560],[1330,520]]);
+  B('mountain',[[1360,330],[1410,360],[1300,310],[440,370],[500,400],[380,380],[1790,560],[1840,530]],76,66);B('forest',[[1010,420],[1060,440],[520,620],[500,700],[1780,280]],64,60);B('hill',[[1140,620],[560,500],[1930,740]],70,46);B('town',[[1010,525],[1335,515]],58,46);
+  m.places=[{id:mid('p'),rid:mid('r'),name:'First town',x:1010,y:500,icon:'town',state:'hidden',as:'dot',rumor:'',pub:'',see:'all'}];return m}
+const _mapCoast78=mapCoast;mapCoast=function(){const m=_mapCoast78.apply(this,arguments);m.things.forEach(t=>{if(!t.line)return;t.sm=1;t.ro=t.t==='shape'?(t.a==='land'?3:1):1;if(t.a==='land')t.cn=[0,1,2,3];if(t.a==='river'){t.tp=1;t.lw=16}});return m};
+const _mapNewObj78=mapNewObj;mapNewObj=function(kind,tpl,name){if(kind==='world'&&/^globe/.test(tpl||'')){const m=_mapNewObj78.call(this,'world','none',name);return mapNorm(mapWorldG(m,tpl==='globe0'))}return _mapNewObj78.apply(this,arguments)};
+const MNEW_G=(on)=>`<svg viewBox="0 0 120 80" aria-hidden="true"><circle cx="60" cy="40" r="34" fill="#8fb0bf"/>${on?'<path d="M40 24c8-8 20-7 26-3s2 9 8 12-2 12-10 11-8 9-14 5-3-11-8-13-5-8-2-12zM74 50c6-3 13 0 11 6s-9 9-12 5-2-9 1-11z" fill="#c4d0a0" stroke="#e8dfb9" stroke-width="1.500"/>':''}<path d="M26 40h68M60 6c12 9 16 21 16 34S72 65 60 74C48 65 44 53 44 40S48 15 60 6" fill="none" stroke="#2e2a33" stroke-opacity=".25"/></svg>`,MNEW_F=(on)=>`<svg viewBox="0 0 120 80" aria-hidden="true"><rect x="10" y="8" width="100" height="64" rx="4" fill="${on?'#8fb0bf':'#e9dfc3'}"/>${on?'<path d="M44 8c-8 10 4 16-3 24s6 14 2 22 6 12 8 18h59V8z" fill="#c4d0a0" stroke="#e8dfb9" stroke-width="2"/><path d="M96 24c-12 4-16 12-28 12s-14 8-26 8" fill="none" stroke="#8fb0bf" stroke-width="3"/>':''}</svg>`;
+mapNewAskHTML=function(){const U=mapTplsAll(),c=(k,t,l,s,p)=>`<button class="mnew-c" data-act="mapNewGo" data-k="${k}" data-tpl="${t}">${p||''}<b>${l}</b><span>${s}</span></button>`;return `<div class="mbox wide mnew"><h2>New map</h2><div class="fl"><label>Name<input id="mapNm" placeholder="The Sunken Keep"></label></div>
+  <h3>World: a globe</h3><div class="mnew-g">${c('world','globe','Globe with land','A whole planet you can spin, with land to change',MNEW_G(1))}${c('world','globe0','Empty globe','Only sea. Draw your own continents',MNEW_G(0))}</div>
+  <h3>World: a flat map</h3><div class="mnew-g">${c('world','coast','Coast','A coast, a lake, a river and a town to change',MNEW_F(1))}${c('world','blank','Blank page','Empty parchment',MNEW_F(0))}</div>
+  <h3>Battle map</h3><div class="chips">${U.map(([k,l])=>`<span class="mtpl"><button class="btn" data-act="mapNewGo" data-k="battle" data-tpl="${k}">${mE(l)}</button>${k.startsWith('u:')?`<button class="btn sm ghost" data-act="edTplDel" data-v="${mE(k)}" aria-label="Delete template ${mE(l)}">×</button>`:''}</span>`).join('')}</div>
+  <h3>From a file</h3><label class="btn sm">Open a map another DM shared<input type="file" accept=".json,application/json" data-mapfile hidden></label>
+  <div class="mfoot"><button class="btn" data-ma="cancel">Cancel</button></div></div>`};
+/* ---------- the Map tab ---------- */
+const _dmMapTab78=dmMapTab;dmMapTab=function(){let h=_dmMapTab78.apply(this,arguments);h=h.replace('data-tpl="coast">Make a world map</button>','data-tpl="coast">Make a flat map</button><button class="btn primary" data-act="mapNew" data-k="world" data-tpl="globe">Make a globe</button>');
+  if(MAPT.tool==='area')h=h.replace('<button class="btn sm primary" data-act="mapAreaGo"',`<button class="btn sm ob${MAPT.curv?' on':''}" data-act="mapCurvT">Curved edge</button><button class="btn sm primary" data-act="mapAreaGo"`);return h};
+const _act66=act66;act66=function(el){const d=el.dataset||{};if(d.act==='mapAreaGo'&&MAPT.curv&&MAPT.pts&&MAPT.pts.length>2)MAPT.pts=mSimplify(mCurve(MAPT.pts,true,[]),1.5).map(q=>[mRnd(q[0]),mRnd(q[1])]);return _act66(el)};
+const _mapToolUI78=mapToolUI;mapToolUI=function(m){const T=MAPT;if(T.tool==='area'&&T.curv&&T.pts&&T.pts.length>2){const k=T.pts,h=T.hov;T.hov=null;let s=_mapToolUI78.apply(this,arguments);T.hov=h;return s+`<polygon points="${edP(mCurve(k,true,[]))}" fill="none" stroke="#f0b440" stroke-width="3" pointer-events="none"/>`}return _mapToolUI78.apply(this,arguments)};
 /* ---------- v26 screens ---------- */
 /* stop edits of locked library entries before the editor opens */
 function lkTarget(el){const a=el.dataset.act,d=el.dataset;
@@ -13735,14 +14161,17 @@ function rosterHTML(){
   <div class="mfoot"><span class="hint">Sheet ${esc(BUILD)}${acKey()?' · '+acLine():''}</span><button class="btn primary" data-ma="cancel">Done</button></div></div>`;
 }
 function rStart(){
-  const jg=SY.user?Object.entries(SY.games).filter(([,x])=>x.role!=='dm'&&x.role!=='own'):[],first=!R.chars.some(e=>!e.dmb),jf=first&&jg.length>0,g1=jf&&jg.length===1?jg[0]:null;
-  const list=(R.chars.some(e=>!e.dmb)?`<section class="st-sec"><h2>Your characters</h2>${rosterGroups(R.chars.filter(e=>!e.dmb))}</section>`:'')+invBanner()+(jf?'':syOnlineHTML())+storeHTML();
-  return `<div class="st-page"><header class="st-hero"><div class="st-d20" aria-hidden="true">20</div><div><h1>${R.chars.length?'Characters':'Welcome'}</h1><p>${R.chars.length?'Open a character, or start a new one.':'Make your first character step by step, or bring one in from a backup file.'}</p></div></header>
-  ${jf?syOnlineHTML():''}<div class="st-go">${first&&!jf&&syOn()?'<button class="st-card" data-act="jnGo"><b>Join your DM\'s game</b><span>Sign in with Google, then type the code your DM gave you.</span></button>':''}<button class="st-card" data-act="wizStart"${g1?` data-g="${g1[0]}"`:''}><b>${g1?'Create a character for '+esc(g1[1].name||'this game'):'Create a new character'}</b><span>Class, species, background, ability scores, skills, gear and spells, one step at a time. Works for 2024 and 2014 rules.</span></button>
-  <button class="st-card" data-act="import"><b>Import a backup</b><span>A file made with Export, from any version of this sheet, or a file with all your characters.</span></button>
-  ${ACTIVE?`<button class="st-card" data-act="stBack"><b>Back to ${esc(S.name||'your character')}</b><span>Go back to the sheet you had open.</span></button>`:''}</div>
-  ${list}${legacyAvailable().length?`<div class="note5">Found characters saved by older versions of this sheet in this browser. <button class="btn sm" data-act="charLegacy">Bring them in</button></div>`:''}
-  <p class="hint st-foot">${SY.user?'Characters in an online game are saved online too. Others are only in this browser, so use Export now and then.':'Everything is saved in this browser only. Use Export now and then to keep a backup file.'} <button class="btn sm ghost" data-act="viewOpen">Text size and contrast</button></p>${acNote()?`<p class="hint st-foot">${acNote()}</p>`:''}</div>`;
+  const mine=R.chars.filter(e=>!e.dmb),first=!mine.length,jg=SY.user?Object.entries(SY.games).filter(([,x])=>x.role!=='dm'&&x.role!=='own'):[],g1=first&&jg.length===1?jg[0]:null;
+  const online=syOn()&&!SY.user?`<section class="st-sec sy-sec st-join"><div class="st-jt"><h2>${first?'Join your DM\'s game':'Online games'}</h2><p>Sign in with Google, then type the code your DM gave you. Running the game yourself? Sign in to start one.</p></div>
+    <button class="btn primary" data-act="syIn">Sign in with Google</button>
+    ${SY.join?`<p class="note5">You were invited with code <b>${esc(SY.join)}</b>. Sign in to join.</p>`:''}<p class="hint">${SY_PRIV}</p></section>`:syOnlineHTML();
+  const go=`<div class="st-go"><button class="st-card" data-act="wizStart"${g1?` data-g="${g1[0]}"`:''}><b>${g1?'Create a character for '+esc(g1[1].name||'this game'):'Create a new character'}</b><span>One step at a time, from class and species to gear and spells. Works for 2024 and 2014 rules.</span></button>
+    <button class="st-card" data-act="import"><b>Import a backup</b><span>A file made with Export, from any version of this sheet, or a file with all your characters.</span></button></div>`;
+  const list=first?'':`<section class="st-sec"><h2>Your characters</h2>${rosterGroups(mine)}</section>`;
+  return `<div class="st-page st-v2"><header class="st-hero"><div class="st-d20" aria-hidden="true">20</div><div class="st-ht"><h1>${first?'Welcome':'Characters'}</h1><p>${first?'Join a game, make your first character, or bring one in from a backup file.':'Open a character, or start a new one.'}</p></div>${ACTIVE?`<button class="btn primary" data-act="stBack">Back to ${esc(S.name||'your character')}</button>`:''}</header>
+  ${apprBanner()}${legacyAvailable().length?`<div class="note5">Found characters saved by older versions of this sheet in this browser. <button class="btn sm" data-act="charLegacy">Bring them in</button></div>`:''}
+  ${list}${first&&syOn()?online+go:go+online}
+  <footer class="st-foot">${!first||storeUse()>2.5*1024*1024?storeHTML():''}<p class="hint">${SY.user?'Characters in an online game are saved online too. Others are only in this browser, so use Export now and then.':'Everything is saved in this browser only. Use Export now and then to keep a backup file.'}</p><button class="btn sm ghost" data-act="viewOpen">Text size and contrast</button>${acNote()?`<p class="hint st-ac">${acNote()}</p>`:''}</footer></div>`;
 }
 /* ---------- imports: a character, a file of characters, or homebrew ---------- */
 function impReceive(text,file){
@@ -13956,7 +14385,7 @@ function syOnlineHTML(inPanel){
   ${!SY.meLoaded?'<p class="hint">Loading your games…</p>':gs.length?`<div class="gm-l">${gs.map(card).join('')}</div>`:'<p class="hint">You are not in any game yet.</p>'}
   <div class="sy-forms"><div class="sy-f"><label>Join a game</label><div class="chips"><input id="syCode" data-sy="code" value="${esc(SY.form.code||SY.join||'')}" placeholder="Code from your DM" maxlength="12" autocomplete="off"><button class="btn primary" data-act="syJoin">Join</button></div></div>
   <div class="sy-f"><label>Start a game as DM</label><div class="chips"><input id="syGName" data-sy="gname" value="${esc(SY.form.gname||'')}" placeholder="Game name, e.g. Curse of Strahd" maxlength="80"><button class="btn" data-act="syNew">Start</button></div></div>${SY.adminReal?`<div class="sy-f"><label>Test game (admins)</label><div class="chips"><button class="btn" data-act="demoGo" title="A new game you DM, with 3 level-5 characters you own, NPCs, quests, shops, notes, a bestiary and a Tonight page">🧪 Make a test game, filled in</button></div><p class="hint">Makes a new game with three level-5 characters, NPCs, quests, shops, notes, secrets and a Tonight page. Its SRD monsters go into the shared monster list (skipped if one with the same name is there). When you're done, delete it with its Delete button in your games list here.</p></div>`:''}
-  ${syOwnG()?'':'<div class="sy-f"><label>No DM? Keep your characters online anyway</label><div class="chips"><button class="btn" data-act="syOwn">Make my own table</button></div></div>'}</div>
+  ${syOwnG()?'':'<div class="sy-f"><label>No DM? Save online anyway</label><div class="chips"><button class="btn" data-act="syOwn">Make my own table</button></div></div>'}</div>
   <p class="hint">${SY_PRIV}</p></section>`}
 function syGamesPanel(){return `<div class="mbox wide"><h2>Online games</h2>${syOnlineHTML(true)||'<p>Online games are not set up.</p>'}<div class="mfoot"><button class="btn ghost" data-act="syCfgOpen">Online setup</button><button class="btn primary" data-ma="cancel">Done</button></div></div>`}
 function syncSettingsHTML(){if(!syOn())return `<div class="fld set"><label>Online games</label><button class="btn sm" data-act="syCfgOpen">Set up</button></div>`;
