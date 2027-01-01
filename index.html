@@ -4010,7 +4010,7 @@ html[data-theme=dark] .pnt-tips img,[data-theme=dark] .pnt-tips img{filter:inver
 .cs-mapbtn small{opacity:.7}
 .tn-map{display:inline-flex;align-items:center;gap:6px;margin:0}
 /* turn order: one line per creature */
-.dm-cb .cb-row{grid-template-columns:48px minmax(0,1fr) 130px auto 40px;grid-template-areas:none;min-height:56px;padding:6px 10px;gap:10px;align-items:center}
+.dm-cb .cb-row{grid-template-columns:48px minmax(0,1fr) 130px auto 40px;grid-template-areas:"i n h d x";min-height:56px;padding:6px 10px;gap:10px;align-items:center}
 .dm-cb .cb-row .cb-nt small{display:inline;margin-left:6px}
 .dm-cb .cb-cl{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
 .dm-cb .cb-cl .chip,.dm-cb .cb-cl .cbc{font-size:11.5px;padding:1px 7px}
@@ -4217,20 +4217,9 @@ html.fm95 .cbm-map>.mbar-strip:has(.dw-bar){display:none!important}
 .dm2 .dm-st>span,.dm2 .ab-box{border:0!important;background:none!important;box-shadow:none!important}
 .dm2 .cb-row{border-left:0;border-right:0;border-radius:0;box-shadow:none}
 @media (pointer:coarse){.dm2 :is(.btn,button.chip,select,input:not([type=checkbox]):not([type=radio]):not([type=range])){min-height:44px}.dm2 .seg>button{min-height:44px}}
-/* ---------- DM5: one top row, tabs and pages in one row ---------- */
-.dm2 .dm-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.dm2 .dm-top .dm-id{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.dm2 .dm-top .dm-id>.hint{display:none}
-.dm2 .dm-top .dm-id h1{font-size:20px;margin:0}
-.dm2 .dm95-dice{display:flex;align-items:center;gap:6px;flex:1;min-width:280px;margin:0;padding:0;border:0;background:none}
-.dm2 .dm95-dice #dmExpr{flex:1;min-width:120px}
-.dm2 .dm95-dice .dm-last{display:none}
+/* DM5 top row: taken back out in v95b, the top is as it was */
 .dm95-more{position:relative}.dm95-more>summary{list-style:none;cursor:pointer;min-width:28px;height:var(--c-h,32px);display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;padding:0 6px}.dm95-more>summary::-webkit-details-marker{display:none}
 .dm95-more>.fm-pop{right:0;top:calc(100% + 4px)}
-.dm2 .dm-tabs{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
-.dm2 .dm-tabs .dm95-sub{margin:0 0 0 auto;padding:0;border:0;background:none;display:flex;gap:6px;flex-wrap:wrap}
-.dm2 .dm-tabs .dm95-sub:empty{display:none}
-@media (max-width:760px){.dm2 .dm95-dice{flex-basis:100%}.dm2 .dm-tabs{overflow-x:auto;flex-wrap:nowrap;mask-image:linear-gradient(90deg,#000 88%,transparent)}.dm2 .dm-tabs .dm95-sub{flex-wrap:nowrap}}
 /* ---------- DM4: the month as a grid ---------- */
 .tmg-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}.tmg-h h3{margin:0}.tmg-h .chips{margin-left:auto}
 .tmg-g{display:grid;grid-template-columns:repeat(var(--wk,7),minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
@@ -4247,11 +4236,261 @@ html.fm95 .cbm-map>.mbar-strip:has(.dw-bar){display:none!important}
 .tb-big{padding:14px 0 18px;border-bottom:1px solid var(--line);margin-bottom:12px}.tb-big p{font-size:22px;line-height:1.35;margin:0 0 10px;font-family:var(--serif,inherit)}
 /* first steps */
 .fs95 ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}.fs95 li.done{color:var(--muted)}
-.dm2 .dm-top .dm95-dice{border:0!important;box-shadow:none!important;padding:0!important;background:none!important}
-@media (min-width:1200px){.dm2 .dm-top{flex-wrap:nowrap}.dm2 .dm-top>.chips{flex-wrap:nowrap}.dm2 .dm-top .dm-id{flex-direction:column;align-items:flex-start;gap:2px}}
 /* phone: Next turn at the bottom in a fight, nothing wider than the screen */
 @media (max-width:600px){.dm2 .dm-cb .cb-head [data-act=cbNext],.dm2 .cb-bar [data-act=cbNext]{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;min-height:48px;padding:0 18px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
   .dm2{max-width:100vw;overflow-x:hidden}.dm2 .dm-body>*{max-width:100%;box-sizing:border-box}}
+/* v96: the version at the bottom right */
+#verTag{position:fixed;right:6px;bottom:3px;z-index:29;font:500 11px/1 var(--f-body,system-ui);color:var(--muted,#888);opacity:.75;pointer-events:none;user-select:none;letter-spacing:.02em}
+@media print{#verTag{display:none}}
+/* ---------- v96 B1: the fight bar ---------- */
+#fb96{position:fixed;left:0;right:0;bottom:0;z-index:42;pointer-events:none;font-family:var(--f-body,system-ui,sans-serif)}
+#fb96>*{pointer-events:auto}
+html.fb96 body{padding-bottom:140px}
+.fb-bar{position:relative;height:136px;display:grid;grid-template-columns:minmax(260px,1fr) auto minmax(260px,1fr);align-items:center;gap:16px;padding:0 20px 0 24px;background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -10px 30px rgba(0,0,0,.28);color:var(--ink,var(--text))}
+.fb-left{display:flex;align-items:center;gap:18px;min-width:0}
+.fb-who{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fb-name{font-weight:700;font-size:31px;line-height:1.1;font-family:var(--f-disp,Georgia,serif);color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fb-sub{font-size:15px;color:var(--muted)}
+.fb-nt{font-size:13px;color:var(--muted)}.fb-nt .lnk{font-size:13px}
+.fb-face{--sz:52px;position:relative;flex:none;width:var(--sz);height:var(--sz);border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--rc) calc(var(--p)*1%),color-mix(in srgb,var(--ink,#fff) 14%,transparent) 0)}
+.fb-face::before{content:"";position:absolute;inset:calc(var(--sz)*.07);border-radius:50%;background:var(--panel2,var(--panel))}
+.fb-face>img,.fb-face>b{position:relative;width:calc(var(--sz)*.82);height:calc(var(--sz)*.82);border-radius:50%;object-fit:cover}
+.fb-face>b{display:grid;place-items:center;font-weight:700;font-size:calc(var(--sz)*.34);line-height:1;font-family:var(--f-body,system-ui,sans-serif);color:var(--ink,var(--text));background:color-mix(in srgb,var(--rc) 22%,var(--panel))}
+.fb-face.hid{opacity:.5}.fb-face.down{filter:grayscale(1);opacity:.5}
+.fb-eye{position:absolute;right:-2px;top:-2px;width:16px;height:16px;border-radius:50%;background:var(--panel);border:1px solid var(--line)}
+.fb-eye::after{content:"";position:absolute;left:3px;right:3px;top:7px;height:1.5px;background:var(--ink,var(--text));transform:rotate(-30deg)}
+.fb-mid{display:flex;align-items:flex-start;gap:14px}
+.fb-gap{width:20px}
+.fb-b{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;color:var(--ink,var(--text));cursor:pointer;padding:0;font-weight:500;font-size:14px;line-height:1.1;font-family:var(--f-body,system-ui,sans-serif);min-width:64px}
+.fb-c{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);background:color-mix(in srgb,var(--ink,#fff) 5%,var(--panel))}
+.fb-b.big .fb-c{width:72px;height:72px}
+.fb-c svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fb-b.big .fb-c svg{width:30px;height:30px}
+.fb-b:hover .fb-c{border-color:color-mix(in srgb,var(--gold,#e8c27a) 60%,var(--line))}
+.fb-b.on .fb-c{border-color:var(--gold,#e8c27a);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold,#e8c27a) 35%,transparent)}
+.fb-b.on .fb-l{font-weight:700}
+.fb-n{display:inline-block;min-width:18px;padding:0 5px;border-radius:9px;background:var(--accent);color:#fff;font-size:11px;line-height:18px}
+.fb-right{display:flex;align-items:center;justify-content:flex-end;gap:22px}
+.fb-next{width:104px;height:104px;border-radius:50%;border:3px solid color-mix(in srgb,#fff 40%,var(--bad));background:var(--bad);color:#fff;font-weight:700;font-size:18px;line-height:1.05;font-family:var(--f-disp,Georgia,serif);cursor:pointer;padding:8px;box-shadow:0 6px 18px color-mix(in srgb,var(--bad) 35%,transparent)}
+.fb-next:hover{filter:brightness(1.08)}
+.fb-pop{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:3;min-width:300px;max-width:min(560px,calc(100vw - 20px));padding:12px;border-radius:12px;background:var(--panel);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:10px}
+.fb-hpr{display:flex;gap:8px}.fb-hpr input{width:110px}
+.fb-tmp{display:flex;align-items:center;gap:8px;font-size:14px}.fb-tmp input{width:80px}
+.fb-cond{display:flex;flex-direction:column;gap:6px}
+.fb-pop-more{min-width:260px;gap:2px}
+.fb-pop-move{min-width:0;font-size:14px}
+.fb-hint{position:absolute;left:50%;bottom:148px;transform:translateX(-50%);padding:9px 14px;border-radius:10px;background:color-mix(in srgb,#000 78%,var(--panel));color:#fff;font-size:15px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.fb-hint span{opacity:.7;margin-left:6px}
+/* the list */
+.fl96{position:relative;max-height:55vh;display:flex;flex-direction:column;background:var(--panel);border-top:3px solid var(--bad);color:var(--ink,var(--text))}
+.fl-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 34px 0;border-bottom:1px solid var(--line);flex:none;flex-wrap:wrap}
+.fl-tabs,.fl-mode{display:flex;align-items:center;gap:22px}
+.fl-mode>span{color:var(--muted);font-size:15px}
+.fl-tab{border:0;background:none;color:var(--muted);font-weight:500;font-size:16px;line-height:1;font-family:var(--f-body,system-ui,sans-serif);padding:8px 0 12px;border-bottom:3px solid transparent;cursor:pointer}
+.fl-tab.on{color:var(--ink,var(--text));border-bottom-color:var(--bad);font-weight:600}
+.fl-why{font-size:13px;color:var(--muted)}
+.fl-body{overflow:auto;padding:14px 34px 18px}
+.fl-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 32px}
+.fl-cols.all>.fl-g+.fl-g{border-left:1px solid var(--line);padding-left:32px}
+.fl-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:2px 0 8px}
+.fl-h b{font-weight:700;font-size:19px;line-height:1.2;font-family:var(--f-disp,Georgia,serif);color:var(--bad)}.fl-h span{font-size:13px;color:var(--muted)}
+.fl-r{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px;width:100%;min-height:28px;padding:3px 8px;margin:0 -8px;border:0;border-radius:6px;background:none;color:var(--ink,var(--text));font-weight:500;font-size:15.5px;line-height:1.3;font-family:var(--f-body,system-ui,sans-serif);text-align:left;cursor:pointer;box-sizing:content-box}
+.fl-r:hover,.fl-r.on{background:color-mix(in srgb,var(--ink,#fff) 9%,transparent)}
+.fl-r.pale{opacity:.55}
+.fl-m{font-size:14px;color:var(--muted);white-space:nowrap}.fl-r.on .fl-m{color:var(--ink,var(--text))}
+.fl-s{grid-column:1/-1;font-size:13px;color:var(--muted)}
+.fl-ask{font-style:normal;font-size:13px;color:var(--bad);margin-left:6px}
+.fl-t{font-size:15px;line-height:1.4;margin:0 0 6px}.fl-tl{color:var(--muted)}
+/* the note */
+.fn96{position:fixed;z-index:43;min-width:300px;max-width:min(420px,calc(100vw - 20px));padding:16px 18px;border-radius:12px;background:color-mix(in srgb,#000 82%,var(--panel));color:#fff;box-shadow:0 12px 34px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:12px}
+.fn-l{display:flex;align-items:center;gap:12px}
+.fn-big{font-weight:700;font-size:34px;line-height:1;font-family:var(--f-disp,Georgia,serif)}
+.fn-w{display:flex;flex-direction:column;gap:2px}.fn-w b{font-size:16px}.fn-w span{font-size:13.5px;opacity:.75}
+.fn-b{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fn-k{border:1.5px solid transparent;border-radius:20px;padding:7px 16px;font-weight:600;font-size:14.5px;line-height:1;font-family:var(--f-body,system-ui,sans-serif);cursor:pointer;background:none;color:#fff}
+.fn-k.main{background:#f6cf7a;color:#2a2110}.fn-k.line{border-color:#f6cf7a;color:#f6cf7a}.fn-k.quiet{padding:7px 4px;opacity:.85}
+.fn-rows{display:flex;flex-direction:column;gap:4px}.fn-r{display:flex;align-items:center;gap:10px;font-size:14.5px}.fn-r>span{flex:1}
+.fn-r em{font-style:normal;font-size:13px}.fn-r em.hit{color:#ff9d8a}.fn-r em.miss{color:#9bd3a8}.fn-r em.wait{opacity:.7}
+/* faces on top in full screen */
+#fm95 .fs96{position:fixed;top:10px;left:50%;transform:translateX(-50%);display:flex;align-items:flex-start;gap:14px;z-index:2}
+.fs-t{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;color:#fff;cursor:pointer;padding:0;font-weight:500;font-size:14px;line-height:1;font-family:var(--f-body,system-ui,sans-serif);text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.fs-t.now .fs-l{font-weight:700}.fs-t.sel .fb-face{outline:3px solid var(--gold,#e8c27a);outline-offset:2px}
+.fs-n{position:absolute;right:-4px;top:30px;min-width:18px;height:18px;border-radius:9px;background:var(--bad);color:#fff;font-weight:700;font-size:11px;line-height:18px;font-family:var(--f-body,system-ui,sans-serif);font-style:normal;border:2px solid var(--panel)}
+.fs-t.now .fs-n{top:54px}
+.fs-l{max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fs-rd{display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff;font-size:14px;padding-top:10px;text-shadow:0 1px 3px rgba(0,0,0,.8)}.fs-rd b{font-weight:700;font-size:22px;line-height:1;font-family:var(--f-disp,Georgia,serif)}
+.fs-more{align-self:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink,var(--text));font-weight:700;cursor:pointer}
+#fm95 .fs-pop{position:fixed;top:120px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;min-width:260px;max-height:60vh;overflow:auto;padding:6px;border-radius:12px;background:var(--panel);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.fs-pop .fm-mi{display:flex;align-items:center;gap:10px}.fs-pop small{margin-left:auto;color:var(--muted)}
+/* the map tools, on the left */
+.ft96{position:absolute;left:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:5}
+#fm95 .ft96{position:fixed;left:14px;top:calc(50% - 68px)}
+.ft-b{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:64px;padding:8px 4px;border:0;border-radius:10px;background:none;color:#fff;font-weight:500;font-size:13.5px;line-height:1;font-family:var(--f-body,system-ui,sans-serif);cursor:pointer;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.ft-b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))}
+.ft-b:hover{background:rgba(0,0,0,.25)}.ft-b.on{background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 2px var(--gold,#e8c27a)}
+.ft-pop{position:absolute;left:calc(100% + 8px);top:0;min-width:230px;z-index:6}
+.ft96-tr{position:absolute;right:14px;top:12px;display:flex;align-items:center;gap:12px;z-index:5}
+#fm95 .ft96-tr{position:fixed;right:14px;top:12px}
+.ft-hid{display:flex;align-items:center;gap:6px;color:#fff;font-size:13.5px;text-shadow:0 1px 3px rgba(0,0,0,.8)}.ft-hid svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7}
+.ft-strip{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);padding:6px 10px;border-radius:12px;background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.3);display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:calc(100vw - 40px)}
+/* the full screen: no more old strip, tools or cards */
+html.fb96 #fm95 .fm-top,html.fb96 #fm95 .fm-bot,html.fb96 #fm95 .fm-bl,html.fb96 #fm95 .fm-tl,html.fb96 #fm95 .fm-tr,html.fb96 #fm95 .fmc{display:none!important}
+html.fb96 #fm95 .dw-fm{bottom:150px}
+html.fb96 #aimbar{display:none!important}
+html.fb96[data-mf=dmb] .cbm-map>.mbar-strip{display:none!important}
+html.fb96[data-mf=dmb] .mv-zoom{bottom:148px!important}
+/* the normal page with a map: turn order column, map, bar; the rest moves into the bar and More */
+html.fb96-map:not([data-mf=dmb]) .dm-cb .cbm-split{display:grid!important;grid-template-columns:226px minmax(0,1fr)!important;gap:0!important;align-items:start}
+html.fb96-map:not([data-mf=dmb]) .dm-cb .cbm-col,html.fb96-map:not([data-mf=dmb]) .dm-cb .cbm-map>.mbar,html.fb96-map:not([data-mf=dmb]) .dm-cb .cbm-map>.mbar-strip,html.fb96-map:not([data-mf=dmb]) .dm-cb .cbm-map>.snd-bar,html.fb96-map:not([data-mf=dmb]) .dm-cb .cbm-map>.mnote,html.fb96-map:not([data-mf=dmb]) .dm-cb .cb-xp,html.fb96-map:not([data-mf=dmb]) .dm-cb .cb-undo{display:none!important}
+html.fb96-map:not([data-mf=dmb]) .dm-cb .cbm-map{position:relative;padding:0!important;border-radius:0 12px 12px 0;overflow:hidden}
+html.fb96 .dm-cb .cb-head [data-act=cbNext],html.fb96 .dm-cb .cb-head [data-act=cbPrev],html.fb96 .dm-cb .cb-tgbar,html.fb96 .dm-cb .cb-pend,html.fb96 .dm-cb .cbp-side .cbp,html.fb96 .dm-cb .cbp-leg{display:none!important}
+html.fb96.fb96-snd .dm-cb .cbm-map>.snd-bar{display:flex!important}
+.fb-col{background:var(--panel);border-radius:12px 0 0 12px;padding:14px 0;min-height:360px;align-self:stretch}
+.fb-col h3{font-weight:700;font-size:22px;line-height:1;font-family:var(--f-disp,Georgia,serif);margin:0 18px 12px}
+.fc-r{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px 18px;cursor:pointer}
+.fc-r:hover{background:color-mix(in srgb,var(--ink,#fff) 5%,transparent)}
+.fc-r.now{background:color-mix(in srgb,var(--bad) 14%,transparent)}.fc-r.sel{box-shadow:inset 3px 0 0 var(--gold,#e8c27a)}
+.fc-n{display:flex;flex-direction:column;min-width:0}.fc-n b{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fc-n small{font-size:13px;color:var(--muted)}
+.fc-i{width:44px;min-height:0!important;height:26px;padding:0 4px!important;text-align:center;opacity:0;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit}
+.fc-r:hover .fc-i,.fc-i:focus{opacity:1}
+.ft-wrap{position:absolute;inset:0;pointer-events:none;z-index:4}.ft-wrap>*{pointer-events:auto}
+.ft-wrap .ft-strip{position:fixed}
+@media (max-width:1100px){.fb-bar{grid-template-columns:auto 1fr auto;gap:10px;padding:0 12px}.fb-name{font-size:24px}.fb-mid{gap:8px}.fb-gap{width:6px}.fb-b{min-width:54px}}
+
+html.fb96-map:not([data-mf=dmb]) .dm-cb .cbm-map .map-slot{aspect-ratio:auto!important;width:100%!important;max-height:none!important}
+html.fb96-map:not([data-mf=dmb]) .dm-cb .sg-wrap{width:100%}
+/* no editor bar on tokens in a running fight */
+html.fb96 .mv[data-mv=dmb] .mv-tbar,html.fb96 .map-slot[data-mv=dmb] .mv-tbar{display:none!important}
+html.fb96-map:not([data-mf=dmb]) .ft96-tr{right:66px}
+/* ---------- v96 B2: what a monster can still do ---------- */
+.fe-dots{display:flex;align-items:center;gap:14px;margin-top:4px;flex-wrap:wrap}
+.fe-d{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--ink,var(--text));font-size:14px;font-weight:600;cursor:pointer;padding:2px 0;font-family:inherit}
+.fe-d i{width:12px;height:12px;border-radius:50%;background:#46b96a;border:2px solid #46b96a;box-sizing:border-box}
+.fe-d.used{opacity:.5;font-weight:500}.fe-d.used i{background:none;border-color:currentColor}
+.fe-off{font-size:13px;color:var(--bad)}
+.fb-l small{display:block;font-size:12px;color:var(--muted);margin-top:2px;font-weight:400}
+.fe-ask{position:absolute;left:24px;bottom:calc(100% + 10px);padding:9px 14px;border-radius:10px;background:color-mix(in srgb,#000 80%,var(--panel));color:#fff;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.fe-ask .lnk{color:#f6cf7a;font-weight:600;margin-left:8px}.fe-ask .quiet{color:#fff;opacity:.75;font-weight:400}
+#fb96{display:flex;flex-direction:column}#fb96 .fe-ask{position:relative;left:auto;bottom:auto;align-self:flex-start;margin:0 0 10px 24px}
+/* the fight without a map */
+html.fe-nomap .dm-cb>.cb-split,html.fb96 .dm-cb>.cb-undo,html.fb96 .dm-cb>.cb-xp{display:none!important}
+.fe96{margin-top:10px;background:var(--panel);border-radius:12px;overflow:hidden}
+.fe-h{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;border-bottom:1px solid var(--line)}
+.fe-h h3{margin:0;font-weight:700;font-size:24px;font-family:var(--f-disp,Georgia,serif)}
+.fe-h .lnk{font-weight:600}
+.fe-r{display:grid;grid-template-columns:52px 48px minmax(150px,1.2fr) minmax(120px,3fr) 100px minmax(140px,1.2fr);align-items:center;gap:16px;padding:14px 24px;border-bottom:1px solid var(--line);cursor:pointer}
+.fe-r:hover{background:color-mix(in srgb,var(--ink,#fff) 4%,transparent)}
+.fe-r.now{background:color-mix(in srgb,var(--bad) 12%,transparent)}.fe-r.sel{box-shadow:inset 3px 0 0 var(--gold,#e8c27a)}
+.fe-r.pick:hover{box-shadow:inset 0 0 0 1.5px var(--bad)}.fe-r.hid{opacity:.6}
+.fe-i{width:46px;min-height:0!important;height:30px;padding:0 4px!important;text-align:center;font-size:17px;font-weight:600;color:var(--muted);border:1px solid transparent;border-radius:6px;background:transparent}
+.fe-r:hover input.fe-i,input.fe-i:focus{border-color:var(--line)}
+.fe-n{display:flex;flex-direction:column;min-width:0}.fe-n b{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fe-n small{font-size:13.5px;color:var(--muted)}
+.fe-hp{height:7px;border-radius:4px;background:color-mix(in srgb,var(--ink,#fff) 14%,transparent);overflow:hidden}.fe-hp i{display:block;height:100%;background:#46b96a;border-radius:4px}
+.fe-hv{font-size:16px;text-align:right;white-space:nowrap}
+.fe-rt{display:flex;align-items:center;justify-content:flex-end;gap:10px;font-size:14px;color:var(--muted);text-align:right}
+.fe-ch{color:#e8b94a}.fe-c{color:var(--muted)}
+.fe-tick{display:inline-flex;align-items:center;gap:6px;color:var(--ink,var(--text))}
+.fe-hint{display:flex;align-items:center;justify-content:center;gap:8px;padding:18px;font-size:15.5px}.fe-hint span{color:var(--muted)}
+@media (max-width:900px){.fe-r{grid-template-columns:40px 40px minmax(0,1fr) 80px;gap:10px;padding:10px 12px}.fe-hp{display:none}.fe-rt{grid-column:3/-1;justify-content:flex-start}}
+html.fe-delay .fs-t,html.fe-delay .fc-r,html.fe-delay .fe-r{cursor:copy}
+html.fe-delay .fs-t:hover::after,html.fe-delay .fe-r:hover{box-shadow:inset 0 -3px 0 var(--gold,#e8c27a)}
+/* ---------- v96 B3: spells and the Change window ---------- */
+.sp-two{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.fl-all{margin-top:6px;font-size:15px;text-decoration:underline}
+.fl-r.txt .fl-m{font-style:italic}
+.fl-lv{display:inline-flex;gap:4px;margin-left:6px}.fl-lvb{min-width:26px;height:22px;border-radius:11px;border:1px solid var(--line);background:none;color:inherit;font-size:12.5px;cursor:pointer}.fl-lvb:hover{border-color:var(--gold,#e8c27a)}
+.fl-cols.sp{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.sp-info p{font-size:15px;line-height:1.45;margin:0}
+.fl-new{font-style:normal;font-size:12px;color:var(--gold,#e8c27a);margin-left:4px}
+.sp-link input{width:180px;margin:0 6px}
+.ch96{width:min(1100px,calc(100vw - 24px));max-width:none}
+.ch-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}
+.ch-top h2{margin:0;font-family:var(--f-disp,Georgia,serif);color:var(--accent)}
+.ch-keep{display:flex;align-items:center;gap:8px}
+.ch-grp{display:flex;gap:8px;margin-top:10px}
+.ch-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 28px;margin-top:10px}
+.ch-cols section+section{border-left:1px solid var(--line);padding-left:28px}
+.ch-cols h3{font-family:var(--f-disp,Georgia,serif);color:var(--accent);margin:8px 0 10px;font-size:19px}
+.ch-r{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px}
+.ch-r small{color:var(--muted)}
+.ch-n{display:flex;align-items:center;gap:10px}.ch-n b{min-width:26px;text-align:center;font-size:17px}
+.ch-b{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:none;color:inherit;font-size:16px;line-height:1;cursor:pointer}
+.ch-f{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:12px}.ch-f .fl{display:flex;flex-direction:column;gap:4px;margin:0}
+.ch-add{grid-column:1/-1;display:flex;align-items:center;gap:12px}
+@media (max-width:700px){.ch-cols section+section{border-left:0;padding-left:0}.ch-f{grid-template-columns:1fr}}
+/* ---------- v96 B4: the phone ---------- */
+@media (max-width:600px){
+  html.fb96 body{padding-bottom:160px}
+  .fb-bar{height:auto;grid-template-columns:1fr auto;grid-template-areas:"who right" "mid mid";gap:6px 10px;padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
+  .fb-left{grid-area:who;gap:10px}.fb-left .fb-face{--sz:0px;display:none}
+  .fb-name{font-size:22px}.fb-sub{font-size:13px}.fb-who{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 10px}.fe-dots{flex-basis:100%;gap:10px;margin:0}
+  .fb-right{grid-area:right;gap:14px;align-self:start}
+  .fb-right .fb-b{min-width:0}.fb-right .fb-b .fb-c{display:none}.fb-right .fb-b .fb-l{font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center}
+  .fb-mid{grid-area:mid;justify-content:space-between;align-items:center;gap:6px}
+  .fb-mid .fb-b:not(.big),.fb-mid .fb-gap{display:none}
+  .fb-b.big .fb-c{width:60px;height:60px}
+  .fb-next{position:absolute;right:12px;bottom:calc(8px + env(safe-area-inset-bottom));width:84px;height:84px;font-size:16px}
+  .fb-mid{padding-right:96px}
+  /* More keeps Undo and More in the top row: More is moved there */
+  .fb-pop{left:12px;right:12px;transform:none;min-width:0;max-width:none}
+  .fl96{max-height:50vh}
+  .fl-top{padding:8px 14px 0;gap:8px}.fl-tabs{gap:16px;overflow-x:auto;flex-wrap:nowrap;max-width:100%;scrollbar-width:none}.fl-mode{display:none}
+  .fl-body{padding:10px 14px 14px}.fl-cols,.fl-cols.all,.fl-cols.sp{grid-template-columns:1fr!important}.fl-cols.all>.fl-g+.fl-g{border-left:0;padding-left:0;margin-top:10px}.sp-two{grid-template-columns:1fr}
+  .fl-r{min-height:44px;font-size:16px}
+  #fm95 .fs96{left:0;right:0;transform:none;justify-content:flex-start;overflow-x:auto;padding:0 12px;scrollbar-width:none;gap:10px}
+  .fs-t .fb-face{--sz:46px!important}.fs-t.now .fb-face{--sz:60px!important}.fs-l{font-size:12px;max-width:64px}
+  .ft96{top:auto!important;bottom:200px;transform:none}#fm95 .ft96{top:auto!important;bottom:200px}
+  .ft-b span{display:none}.ft-b{min-width:44px;min-height:44px}
+  .fn96{min-width:0;left:12px!important;right:12px;max-width:none}
+  .fe-ask{margin:0 12px 8px!important;font-size:14px}
+  .fb-hint{white-space:normal;left:12px;right:12px;transform:none;bottom:176px;text-align:center}
+  .fe96 .fe-r{grid-template-columns:36px 40px minmax(0,1fr) 70px}
+}
+/* the phone's top row: Undo and More as words */
+@media (max-width:600px){.fb-bar .fb-right [data-act=fmUndo]{order:1}}
+/* ---------- Paper: the same round buttons with a thin line, red for the active one, no glow ---------- */
+[data-look=paper] .fb-bar{box-shadow:0 -4px 14px rgba(60,40,20,.12)}
+[data-look=paper] .fb-c{background:transparent;border:1px solid var(--line)}
+[data-look=paper] .fb-b.on .fb-c{background:var(--bad);border-color:var(--bad);color:#fff;box-shadow:none}
+[data-look=paper] .fb-b.on .fb-l{color:var(--bad)}
+[data-look=paper] .fb-next{box-shadow:none;border:2px solid color-mix(in srgb,#fff 55%,var(--bad))}
+[data-look=paper] .fl96{background:var(--panel)}
+[data-look=paper] .fn96{background:#2b241c;color:#fff}
+[data-look=paper] .fl-r:hover,[data-look=paper] .fl-r.on{background:color-mix(in srgb,#b08a4a 22%,transparent)}
+[data-look=paper] .ft-b{color:var(--ink,#2b241c);text-shadow:none;background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line)}
+[data-look=paper] .ft-b svg{filter:none}
+[data-look=paper] .fs-t,[data-look=paper] .fs-rd{color:var(--ink,#2b241c);text-shadow:none}
+[data-look=paper] #fm95 .fs96{background:color-mix(in srgb,var(--panel) 92%,transparent);padding:8px 16px;border-radius:0 0 14px 14px;top:0}
+@media (max-width:600px){.fl-tab{min-height:44px;padding:0}.fe-d{min-height:44px}.fl-all{min-height:44px}.fl-top{padding-top:0}}
+@media (min-width:1200px){.fl-cols.all{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.fl-cols.all>.fl-g.fl-spl{grid-column:span 2}}
+.fl-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* v97 N1 */
+/* one look for every slider: no padding, border or background, so the handle reaches both ends of the track */
+input[type=range],.ed-opts input[type=range],.mf-row input[type=range],.snd-v input[type=range]{padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0;accent-color:var(--accent);margin:0;min-height:0;height:22px;vertical-align:middle;cursor:pointer}
+input[type=range]:disabled{cursor:default;opacity:.5}
+input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mfr-n.n97{margin-left:6px}
+.snd-v{display:inline-flex;align-items:center;gap:6px}.snd-vl{min-width:4.2em}
+/* first steps again: a small "?" on Overview */
+.fs97q{display:flex;justify-content:flex-end;margin:0 0 6px}
+.fs97b{min-width:26px;width:26px;height:26px;border-radius:50%!important;padding:0!important;font-weight:600;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.fs95 li{display:flex;align-items:center;gap:8px}
+.fs-tick{width:14px;height:14px;border-radius:50%;background:var(--accent);flex:none;position:relative}
+.fs-tick::after{content:"";position:absolute;left:4px;top:2px;width:4px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+/* who the DM's Player view is for */
+.pv97{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:13px;color:var(--muted);font-family:var(--f-body,system-ui,sans-serif)}
+.pv97 select{width:auto;min-width:160px}
+/* v97 N2: snap to grid */
+.mv-zoom .snap97{display:inline-flex;align-items:center;justify-content:center}
+.mv-zoom .snap97.on{color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.ed-strip .snap97{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+.ed-strip .snap97.on,.mf-tools .snap97.on{color:var(--accent)}
+.ed-strip .snap97 span{font-size:12px}
+.mf-tools .snap97:not(.on) svg{opacity:.75}
+.n2-hint{flex-basis:100%;font-size:12.5px;color:var(--muted)}
+.lr97 text{paint-order:normal}
+.mf-tools .mf-t.snap97.on{background:none;border-color:var(--accent);color:var(--accent)}
+.mf-tools .mf-t.snap97{min-width:48px}
 </style>
 </head>
 <body>
@@ -5025,7 +5264,7 @@ const FSTYLE_LV={fighter:1,paladin:2,ranger:2};
 
 /* ---------- state ---------- */
 let S=null,C={},saveT=null;
-const BUILD='v95';
+const BUILD='v102';
 /* objects keyed by ids or dice: take the saved one as it is, never fill it in from the defaults */
 const MAPS=new Set(['skillProf','hitReady','fight','ui.bag','ui.craftN','ui.miVar','ui.open','ui.mif','ui.spf','slots.used','slots.ov']);
 function mergeDefaults(d,s,p){
@@ -10462,7 +10701,7 @@ function atkGrant(f){if(!grantsAtk(f))return false;S.turn.paidAtk=paidAtkLeft()+
 /* ---------- v49: "new version" notice, class numbers that grow on level up, timed buffs, the DM's session recap ---------- */
 
 /* ===== what's new (old versions read this block from the new page, so keep it plain JSON) ===== */
-const WHATSNEW=/*WHATSNEW:*/{"v": "v95", "items": ["Nothing lost: DM changes are kept on this device until they're online, two devices editing at once are merged instead of one wiping the other, and the top bar says Saved, Saving… or No internet.", "Start a fight with a map chosen right in the Start window, and open it straight in full screen. On the full-screen map: the turn order on top, Next turn, tools at the bottom, and a card next to the creature you click, with its attacks and a Stat block button.", "Aim on the map: Attack shows the reach, the chance to hit and the distance; click the target and it rolls. Areas (Fire Breath, cones, lines, circles) follow the mouse, show who's inside (yellow for friends) and roll for all of them. Big creatures count if the shape covers half of any square they stand on.", "Sides: every creature is with the party, against it, or neither. Change it in the card's ⋯, and choose what players see.", "The free monsters (341) are in every game, with filters; your monsters and random tables are now per game. Adding monsters has its own window with the difficulty bar.", "Players can draw on the battle map, if you allow it in Player access or under More, Players drawing: pen, arrow, line, circle, eraser, five colours.", "The drawing room: Draw and Things and walls at the top of the editor, Shapes, Select (move, copy, flip, turn), Mirror, new brushes and your own, bring in pictures as layers, save one layer as a picture, a reference picture, the last 5 versions, and Find walls.", "End of a fight: tick who counts for XP and which loot to roll. Deleted NPCs, quests, shops, notes, monsters, tables, maps and events go to a Bin for 30 days, with Undo right away.", "Time: the month as a grid, click a day to add an event or go there. Random tables: ready tables to start, How often, Insert, and a big result.", "The DM screen: the roll strip in the top row, pages next to the tabs, words instead of emojis on buttons, separate choice buttons, fewer boxes, a first-steps card, and keys in a fight (N, B, U, Esc; ? shows them)."]};
+const WHATSNEW=/*WHATSNEW:*/{"v": "v102", "items": ["With Only what the character sees on, a battle map starts without cover. Players see what their characters see, and you no longer have to uncover everything first. Without sight, nothing changes: black until you uncover it.", "The brush with sight on: Cover hides a place even right in front of them, Remove cover takes that away again (never more than they can see), and They know this part adds it to what they remember. Old Uncover strokes count as nothing while sight is on, and come back if you switch it off.", "You see covered places with slanted lines, and what nobody sees now stays paler.", "A selected light shows a solid circle for bright and a dashed one for dim, with the feet on them. Drag a handle to make it bigger or smaller in steps of 5 ft. A cone light has a handle to turn it. Walls are taken into account.", "New switch on a light: Show the circles when it is not selected. Only you see them. The circles also show in the fight's Light window, and follow the pointer while you place a light.", "Snap to grid is a magnet button in the editor's bar and next to the zoom buttons in a fight. Press G to switch it. It is kept with each map, Alt still does the opposite, and Ctrl K finds it under grid, snap or squares."]};
 const VER_KEY='dnd-seenBuild';
 var VER={tag:null,newB:'',news:null,hid:'',busy:false};
 function verNum(b){const m=String(b||'').match(/v(\d+)/);return m?+m[1]:0}
@@ -12239,7 +12478,9 @@ function segX(a,b,c,d){const o=(p,q,r)=>Math.sign((q[0]-p[0])*(r[1]-p[1])-(q[1]-
 function thingPoly(t){if(Array.isArray(t.line)&&t.line.length>2)return tLine(t);const w=(+t.w||50)/2,h=(+t.h||50)/2,r=(+t.rot||0)*Math.PI/180,c=Math.cos(r),s=Math.sin(r);
   return [[-w,-h],[w,-h],[w,h],[-w,h]].map(([x,y])=>[t.x+x*c-y*s,t.y+x*s+y*c])}
 /* hidden for players? Areas first, then brush strokes in order: the last one wins. A closed room is always hidden. */
-function mCovered(m,x,y){if(m.globe)return mCoveredG(m,x,y);let hid=true;for(const a of m.areas)if(a.line.length>2&&pip(x,y,a.line))hid=a.state!=='shown';
+/* v97: with "Only what the character sees" on, a battle map starts without cover: only Cover strokes (and closed rooms) hide */
+function mSgOn(m){if(!m||m.kind!=='battle'||m.globe)return false;const n=m.sightNow,g=m.sight;if(n&&typeof n==='object'&&n.on!=null)return !!n.on;if(g&&typeof g==='object'&&g.on!=null)return !!g.on;return false}
+function mCovered(m,x,y){if(m.globe)return mCoveredG(m,x,y);let hid=!mSgOn(m);for(const a of m.areas)if(a.line.length>2&&pip(x,y,a.line))hid=a.state!=='shown';
   for(const s of m.brush)if(onStroke(x,y,s))hid=s.k!=='show';
   if(!hid)for(const t of m.things)if(t.t==='room'&&t.closed&&pip(x,y,thingPoly(t)))return true;return hid}
 const mSees=(t,c)=>t.see==='all'||(Array.isArray(t.see)&&!!c&&t.see.includes(c));
@@ -12255,7 +12496,7 @@ function mThin(p,d){if(p.length<3)return p;const o=[p[0]];for(let i=1;i<p.length
 /* ---------- the players' copy: built field by field, never copied and trimmed ---------- */
 function gridPub(m){const g=m.grid;return {kind:g.kind,px:g.px,ft:g.ft,show:g.show,mi:g.mi}}
 function lookPub(m){const l=m.look;return {bg:l.bg,floor:l.floor,color:l.color,pic:l.ppic||''}}   /* ppic: the blacked-out players' picture, never the original */
-function maskFor(m){return {a:m.areas.filter(a=>a.line.length>2).map(a=>({l:a.line,s:a.state==='shown'?1:0})),b:m.brush.map(s=>({k:s.k==='show'?1:0,r:s.r,p:s.p})),r:m.things.filter(t=>t.t==='room'&&t.closed).map(t=>thingPoly(t).map(q=>[mRnd(q[0]),mRnd(q[1])]))}}
+function maskFor(m){return {sg:mSgOn(m)?1:0,a:m.areas.filter(a=>a.line.length>2).map(a=>({l:a.line,s:a.state==='shown'?1:0})),b:m.brush.map(s=>({k:s.k==='show'?1:0,r:s.r,p:s.p})),r:m.things.filter(t=>t.t==='room'&&t.closed).map(t=>thingPoly(t).map(q=>[mRnd(q[0]),mRnd(q[1])]))}}
 function placePub(p){return {id:p.id,name:String(p.name||'').slice(0,80),x:mRnd(p.x),y:mRnd(p.y),icon:p.icon,pub:String(p.pub||'').slice(0,600),map:p.mapShown||''}}
 function thingPub(t){const o={id:t.id,t:t.t,x:mRnd(t.x),y:mRnd(t.y),w:mRnd(t.w),h:mRnd(t.h),rot:mRnd(t.rot),z:t.z};
   if(t.t==='pic'||t.t==='door'||t.t==='shape'||t.t==='line')o.a=String(t.pa||t.a||'');if(Array.isArray(t.line)){o.line=t.line;if(t.sm)o.sm=1;if(+t.ro)o.ro=+t.ro;if(Array.isArray(t.cn)&&t.cn.length)o.cn=t.cn;if(+t.lw)o.lw=+t.lw;if(t.tp)o.tp=1}if(t.color)o.color=String(t.color).slice(0,20);
@@ -12380,7 +12621,7 @@ function mTokSVG(V,k,o){const g=mGridPx(V),r=g*0.42*(+k.sz||1),ring={pc:'var(--m
   ${hp}${k.cond?`<circle cx="${r*.75}" cy="${-r*.75}" r="${r*.3}" fill="#b7791f" stroke="#fff" stroke-width="2"/>`:''}</g>`}
 /* the fog: players get solid #000 where hidden (soft edges only over shown land); the DM gets the same parts darkened */
 function mMaskSVG(U,V,id,blur){const W=V.size[0],H=V.size[1],h=V.hide||{a:[],b:[],r:[]};
-  return `<mask id="${U}${id}" maskUnits="userSpaceOnUse" x="-50" y="-50" width="${W+100}" height="${H+100}"><rect x="-50" y="-50" width="${W+100}" height="${H+100}" fill="#fff"/><g${blur?` filter="url(#${U}soft)"`:''}>
+  return `<mask id="${U}${id}" maskUnits="userSpaceOnUse" x="-50" y="-50" width="${W+100}" height="${H+100}"><rect x="-50" y="-50" width="${W+100}" height="${H+100}" fill="${h.sg?'#000':'#fff'}"/><g${blur?` filter="url(#${U}soft)"`:''}>
   ${(h.a||[]).map(a=>gMaskA(V,a)).join('')}
   ${(h.b||[]).map((s,i)=>V.globe?gMaskB(V,s,i):s.p.length===1?`<circle cx="${s.p[0][0]}" cy="${s.p[0][1]}" r="${s.r}" fill="${s.k?'#000':'#fff'}"/>`:`<polyline points="${s.p.map(q=>q.join(',')).join(' ')}" fill="none" stroke="${s.k?'#000':'#fff'}" stroke-width="${s.r*2}" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
   ${(h.r||[]).map(P=>`<polygon points="${P.map(q=>q.join(',')).join(' ')}" fill="#fff"/>`).join('')}</g></mask>`}
@@ -14031,7 +14272,7 @@ Object.assign(ED,{tool:'sel',how:'pts',curv:null,lk:'river',sk:'land',rh:'rect',
 const ED_IC={sel:'<path d="M5 3l14 8-6 2-3 6z"/>',hand:'<path d="M7 12V6.500a1.500 1.500 0 0 1 3 0V11V4.500a1.500 1.500 0 0 1 3 0V11V5.500a1.500 1.500 0 0 1 3 0V12V8.500a1.500 1.500 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.500a6 6 0 0 1-4.800-2.400L4 14.500a1.500 1.500 0 0 1 2.300-1.900z"/>',line:'<path d="M4 19C6 9 11 17 13 11S17 5 20 5"/><circle cx="4" cy="19" r="1.500"/><circle cx="20" cy="5" r="1.500"/>',shape:'<path d="M5 9c1-4 6-5 9-4s7 4 6 8-3 3-5 5-7 2-9-1 0-5-1-8z"/>',room:'<path d="M4 5h16v14h-6M10 19H4z"/>',wall:'<path d="M3 6h18v12H3zM3 12h18M9 6v6M15 6v6M6 12v6M12 12v6M18 12v6"/>',stamp:'<path d="M12 3l6 9H6zM12 9l7 10H5zM12 19v3"/>',scatter:'<path d="M7 3l3 6H4zM17 6l3 6h-6zM9 13l3.500 7h-7z"/><path d="M17 16v.1M20 19v.1M15.500 20v.1"/>',text:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',tok:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',snd:'<path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/>',erase:'<path d="M9 20h11M5.500 16.500l9-10a2 2 0 0 1 3 0l2.500 2.500a2 2 0 0 1 0 3L12 20H9z"/>'};
 const edIc=k=>`<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ED_IC[k]}</svg>`;
 const ED_TOOLS=[['sel','Select','V','Click a thing to change it, drag it to move it'],['hand','Hand','H','Drag the map around. Holding Space does the same'],0,['line','Line','L','Rivers, roads, paths and cliffs'],['shape','Land','S','Coasts, lakes, woods and other areas'],['room','Room','R','A room for a battle map','battle'],['wall','Wall','W','A wall nobody walks through','battle'],0,['stamp','Picture','P','Pick a picture, then click where it goes'],['scatter','Scatter','B','Paint many at once: a forest in one stroke'],['text','Words','T','Write on the map'],['erase','Erase','E','Rub out pictures, words and lines'],0,['tok','Tokens','M','Where the party starts and which monsters wait','battle'],['snd','Sounds','','Music and sounds for this map']];
-const edSnapOn=m=>ED.snap==null?m.kind==='battle':ED.snap;
+const edSnapOn=m=>ED.snap!=null?ED.snap:m&&m.snap!=null?!!m.snap:!!m&&m.kind==='battle';
 const edCurv=k=>ED.curv==null?(k==='line'||k==='shape'):ED.curv;
 const _edSnapI78=edSnapI,_edSnapH78=edSnapH;
 edSnapI=function(m,p,free){return _edSnapI78(m,p,edSnapOn(m)?free:!free)};edSnapH=function(m,p,free){return _edSnapH78(m,p,edSnapOn(m)?free:!free)};
@@ -14169,7 +14410,7 @@ const _act70=act70;act70=function(el){const d=el.dataset||{},a=d.act;if(VIEW!=='
   switch(d.k){case 'tool':edToolSet(v);return true;
     case 'kind':if(ED.tool==='line')ED.lk=v;else ED.sk=v;ED.draw=ED.tool+':'+v;break;
     case 'how':if(ED.tool==='room'){ED.rh=v;ED.draw=v==='rect'?'rect':'room'}else ED.how=v;ED.pts=[];break;
-    case 'curv':ED.curv=v==='1';break;case 'ro':ED.ro[G()]=+v;break;case 'tp':ED.tp=!ED.tp;break;case 'col':ED.col='';break;case 'snap':ED.snap=!edSnapOn(m);break;case 'jit':ED.jit=!ED.jit;break;case 'sden':ED.sden=+v;break;
+    case 'curv':ED.curv=v==='1';break;case 'ro':ED.ro[G()]=+v;break;case 'tp':ED.tp=!ED.tp;break;case 'col':ED.col='';break;case 'snap':m.snap=!edSnapOn(m);ED.snap=null;mapSave(m);break;case 'jit':ED.jit=!ED.jit;break;case 'sden':ED.sden=+v;break;
     case 'ptback':ED.pts=(ED.pts||[]).slice(0,-1);break;case 'ptx':ED.pts=[];break;case 'tokx':ED.draw='';break;case 'unpick':ED.set=ED.set.filter(x=>x!==v);break;case 'ly':ED.ly=!ED.ly;break;
     case 'lysel':{const r=ly();if(r){ED.tool='sel';ED.draw='';ED.sel=r.ids.slice();ED.pt=-1}break}
     case 'lyeye':case 'lylock':{const r=ly();if(!r)break;mapUndoPush(m);const lk=d.k==='lylock',on=lk?!r.T.every(t=>t.lock):r.T.every(t=>t.see==='me');r.T.forEach(t=>{if(lk){if(on)t.lock=true;else delete t.lock}else t.see=on?'all':'me'});mapSave(m);break}}
@@ -16971,7 +17212,7 @@ function sgCharHTML(m,x,dis){const D=SY.dm,pc=x.k==='pc',cd=pc?((D.cards||{})[x.
     if(def)h+=w86Row('Bright',`<span class="mfr-ct">${def[2]} ft</span>`)+w86Row('Dim after',`<span class="mfr-ct">${def[3]} ft</span>`);
     h+=`<div class="mfr"><span class="mfr-l sgw-big">Lit</span><div class="mfr-c"><button type="button" class="mfr-swb${lt.on?' on':''}" role="switch" aria-checked="${!!lt.on}" aria-label="Lit" data-act="sgFlame" data-v="${mE(x.id)}"${dis}></button></div></div>`;
     if(lt.k==='lantern')h+=w86Row('Hood',`<span class="mfr-ch"><button type="button" class="mfr-b${lt.hood?'':' on'}" data-act="sgHood" data-v="${mE(x.id)}" data-h="0"${dis}>Up</button><button type="button" class="mfr-b${lt.hood?' on':''}" data-act="sgHood" data-v="${mE(x.id)}" data-h="1"${dis}>Down</button></span>`);
-    if(def&&def[5]==='cone')h+=w86Row('Points to',`<input type="range" class="mfr-r" min="0" max="345" step="15" value="${+lt.fc||0}" data-sgfc="${mE(x.id)}" data-fmt="turn" aria-label="Points to"${dis}><button type="button" class="mfr-n" data-mfnum>${+lt.fc||0}°</button>`)}
+    if(def&&def[5]==='cone')h+=w86Row('Points to',`<input type="range" class="mfr-r" min="0" max="360" step="15" value="${+lt.fc||0}" data-sgfc="${mE(x.id)}" data-fmt="turn" aria-label="Points to"${dis}><button type="button" class="mfr-n" data-mfnum>${+lt.fc||0}°</button>`)}
   h+=`<hr class="mfr-sep"><div class="sgw-h2">Senses${pc?', from the sheet':''}</div>`;
   [['dv','Darkvision','dark'],['bs','Blindsight','blind'],['tr','Tremorsense','tremor'],['ts','Truesight','truesight']].forEach(([f,l,bf])=>{const v=E[f]||0,ch=ov[f]!=null&&ov[f]!=='',src=+(base[bf]||base[f]||0);
     h+=w86Row(l,`<input type="range" class="mfr-r" min="0" max="120" step="5" value="${v}" data-sgsense="${f}" data-row="${mE(x.id)}" data-fmt="ft" aria-label="${l}"${dis}><button type="button" class="mfr-n" data-mfnum>${v?v+' ft':'None'}</button>${ch?`<button type="button" class="mfr-x" data-act="sgSenseX" data-f="${f}" data-v="${mE(x.id)}" title="Back to ${src?src+' ft':'none'}${pc?' from the sheet':''}" aria-label="Back"${dis}>×</button>`:''}`)});
@@ -17042,7 +17283,7 @@ const _w86Body87=w86Body;w86Body=function(m,S0){let h=_w86Body87.apply(this,argu
     const sw=(f,on,l)=>`<div class="mfr"><span class="mfr-l sgw-big">${l}</span><div class="mfr-c"><button type="button" class="mfr-swb${on?' on':''}" role="switch" aria-checked="${!!on}" aria-label="${l}" data-act="sgItSw" data-f="${f}" data-id="${mE(t.id)}"${dis}></button></div></div>`;
     r+=w86Row('Bright',sl('b',b,'Bright'))+w86Row('Dim after',sl('d',dd,'Dim after'))+w86Row('Colour',`<input type="color" class="mfr-sw" value="${mE(col)}" data-sgitcol="${mE(t.id)}" aria-label="Colour"${dis}><span class="mfr-ct">${lt.col?'Changed':'Normal'}</span>`)
       +w86Row('Shape',`<span class="mfr-ch"><button type="button" class="mfr-b${sh!=='cone'?' on':''}" data-act="sgItSh" data-v="around" data-id="${mE(t.id)}"${dis}>Around</button><button type="button" class="mfr-b${sh==='cone'?' on':''}" data-act="sgItSh" data-v="cone" data-id="${mE(t.id)}"${dis}>Cone</button></span>`)
-      +(sh==='cone'?w86Row('Points to',`<input type="range" class="mfr-r" min="0" max="345" step="15" value="${+lt.fc||0}" data-sgit="fc" data-id="${mE(t.id)}" data-fmt="turn" aria-label="Points to"${dis}><button type="button" class="mfr-n" data-mfnum>${+lt.fc||0}°</button>`):'')
+      +(sh==='cone'?w86Row('Points to',`<input type="range" class="mfr-r" min="0" max="360" step="15" value="${+lt.fc||0}" data-sgit="fc" data-id="${mE(t.id)}" data-fmt="turn" aria-label="Points to"${dis}><button type="button" class="mfr-n" data-mfnum>${+lt.fc||0}°</button>`):'')
       +sw('on',lt.on!==false,'Lit')+sw('fl',lt.fl!==false,'Flickers')}
   /* "Blocks sight" is in group 2; light rows go after it, before Players can */
   const i=h.indexOf('<hr class="mfr-sep">',h.indexOf('Blocks sight'));return i>0?h.slice(0,i)+r+h.slice(i):h+r};
@@ -18697,7 +18938,9 @@ let TN95=false;const _tnoteShow95=tnoteShow;tnoteShow=function(){if(!TN95)return
 const _toast95=toast;toast=function(e,stick){const fromWin=M&&Date.now()-MCLK95<1500;TN95=!!fromWin;try{if(!fromWin&&typeof _toast68==='function')return _toast68.apply(this,arguments);return _toast95.apply(this,arguments)}finally{TN95=false}};
 /* ---------- 9. the admin button moves into the DM screen's top bar ---------- */
 const _render95e=render;render=function(){const r=_render95e.apply(this,arguments);try{const dm=VIEW==='dm'&&!!SY.dm;document.documentElement.classList.toggle('dm-view',dm);
-    if(dm&&SY.adminReal){const lv=document.querySelector('#app [data-act=dmLeave]');if(lv&&!document.querySelector('#app .dm-adm')){const n=Object.keys((typeof ADM!=='undefined'&&ADM.pend)||{}).length;lv.insertAdjacentHTML('beforebegin',`<button type="button" class="btn sm dm-adm" data-act="adToggle">Admin${n?` <b class="dm-admn">${n}</b>`:''}</button>`)}}}catch(e){}return r};
+    if(dm&&SY.adminReal){const lv=document.querySelector('#app .dm-top [data-act=dmClose]');if(lv&&!document.querySelector('#app .dm-adm')){const n=Object.keys((typeof ADM!=='undefined'&&ADM.pend)||{}).length;lv.insertAdjacentHTML('beforebegin',`<button type="button" class="btn dm-adm" data-act="adToggle">Admin${n?` <b class="dm-admn">${n}</b>`:''}</button>`)}}}catch(e){}return r};
+/* Esc closes the admin panel too */
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'||typeof ADM==='undefined'||!ADM.open||document.querySelector('#modal.open'))return;ADM.open=false;ADM.dirty=true;admDraw();e.preventDefault()});
 /* v95 F1: the whole fight from the map in full screen.
    The map fills the screen; a strip with the turn order on top, tools at the bottom,
    a card next to the clicked creature, the stat block in a big window. Only on the DM's page:
@@ -18819,15 +19062,15 @@ const _act95d=act73;act73=function(el){const d=el.dataset||{},a=d.act,D=SY.dm;
     case 'fmMenu':FM.menu=FM.menu===d.v?'':d.v;fmLayer();return true;
     case 'fmMap':{FM.menu='';const c=cbmGet();if(d.v&&d.v!==c.id){c.id=d.v;c.view='map';mapLoad(d.v);const m=mapOf(d.v);if(m)try{cbmPlace(m)}catch(e){}cbmSave();fightPub()}render();return true}
     case 'fmSetup':FM.menu='';mvFull('');D.cbSet=true;render();return true;
-    case 'fmEnd':FM.menu='';mvFull('');return _act95d({dataset:{act:'cbEnd'}});
+    case 'fmEnd':FM.menu='';mvFull('');return act0({dataset:{act:'cbEnd'}});
     case 'fmLeave':FM.menu='';mvFull('');render();return true;
     case 'fmList':fmUiSet('tl',fmUi().tl?null:1);render();return true;
     case 'fmSnd':FM.snd=!FM.snd;fmLayer();return true;
-    case 'fmUndo':{const k=FMU.pop();if(k==='map')return _act95d({dataset:{act:'cbmUndo'}});if(k==='cb')return _act95d({dataset:{act:'cbUndo'}});return _act95d({dataset:{act:'cbUndo'}})}
+    case 'fmUndo':{const k=FMU.pop();if(k==='map')return act0({dataset:{act:'cbmUndo'}});if(k==='cb')return act0({dataset:{act:'cbUndo'}});return act0({dataset:{act:'cbUndo'}})}
     case 'fmHp':{const i=document.querySelector(`#fm95 [data-fmamt="${CSS.escape(d.id)}"]`),n=Math.abs(Math.round(+(i&&i.value)||0));if(!n)return true;let t=document.getElementById('cba-'+d.id);
-      if(!t){t=document.createElement('input');t.id='cba-'+d.id;t.hidden=true;document.body.appendChild(t);setTimeout(()=>t.remove(),0)}t.value=n;if(i)i.value='';return _act95d({dataset:{act:d.v,id:d.id}})}
+      if(!t){t=document.createElement('input');t.id='cba-'+d.id;t.hidden=true;document.body.appendChild(t);setTimeout(()=>t.remove(),0)}t.value=n;if(i)i.value='';return act0({dataset:{act:d.v,id:d.id}})}
     case 'fmStat':{const x=fmRow(d.id);if(x)openPanel('fmstat',fmStatHTML(x));return true}
-    case 'fmStatDo':{if(d.v==='cbDelay'){closeModal();fmDelay(d.id);return true}closeModal();return act73({dataset:{act:d.v,id:d.id}})}
+    case 'fmStatDo':{if(d.v==='cbDelay'){closeModal();fmDelay(d.id);return true}closeModal();return act0({dataset:{act:d.v,id:d.id}})}
   }
   if(a==='cbRm'&&d.id){if(FM.pin===d.id)FM.pin='';if(CBT.sel===d.id)CBT.sel=''}
   if(a==='cbmTool'||a==='cbmPv')FM.menu='';
@@ -18900,7 +19143,7 @@ function aimMapOk(){const D=SY.dm,c=cbmGet(),m=cbmMap();return !!D&&!!m&&(c.view
 function aimFeet(m,a,b,x,y){const P=cbmPos(m),p=P[cbmKey(a)],q=P[cbmKey(b)];if(!p||!q)return null;const gf=+m.grid.ft||5;let f=mFeet(m,p,q);f-=((cbmSize(a)-1)+(cbmSize(b)-1))*gf/2;return Math.max(gf,Math.round(f/gf)*gf)}
 function aimAc(t){const D=SY.dm;if(t.k==='pc'){const v=(D.cards||{})[t.c]||{};return parseInt(v.ac)||0}if(t.k==='mon'){const m=cbMon(t);return parseInt(m&&m.ac)||0}return parseInt(t.ac)||0}
 function aimChance(bonus,ac,mode){if(!ac)return null;let p=(21-(ac-bonus))/20;p=Math.max(.05,Math.min(.95,p));if(mode==='adv')p=1-(1-p)*(1-p);else if(mode==='dis')p=p*p;return Math.round(p*100)}
-function aimStart(x,a,kind){const m=cbmMap(),P=cbmPos(m);if(!P[cbmKey(x)])return false;const A=monAim(a);if(kind==='use'&&A.k!=='area'&&A.k!=='many')return false;
+function aimStart(x,a,kind){const m=cbmMap(),P=cbmPos(m);if(!P[cbmKey(x)])return false;const A=monAim(a);if(kind==='use'&&A.k!=='area'&&A.k!=='many'&&!(A.k==='one'&&(a.kind==='save'||(a.dmg||[]).length)))return false;
   AIM={xid:x.id,aid:a.id,A,kind,picked:[],bad:'',hover:null,o:null,to:null,placed:null};document.documentElement.classList.add('aiming');if(A.k==='area'&&A.sh==='around'){aimAroundPlace()}mvRedraw('dmb');aimBar();return true}
 function aimStop(){AIM=null;document.documentElement.classList.remove('aiming');const b=document.getElementById('aimbar');if(b)b.remove();mvRedraw('dmb');if(typeof fmLayer==='function')fmLayer()}
 function aimRow(){return AIM&&cbpFind(AIM.xid)}
@@ -19215,7 +19458,7 @@ async function pnhUpload(files){const m=edMap();if(!m)return;closeModal();files=
     const dx=PNH_UP.fit==='sq'?0:(W-dw)/2,dy=PNH_UP.fit==='sq'?0:(H-dh)/2,S=pnhBegin(m,x,s),bb=[0,0,W,H];pnhCommit(S,[bb]);s.ctx.drawImage(im,dx,dy,dw,dh);pnhDone(S,[bb]);URL.revokeObjectURL(url);
     if(Math.max(iw,ih)>Math.max(W,H)*1.05)toast({label:'Made smaller to fit',sub:`${iw}×${ih} became ${Math.round(Math.min(dw,W))}×${Math.round(Math.min(dh,H))} at this detail`,total:'↘',parts:[]});x.n=x.n&&!/^Paint/.test(x.n)?x.n:f.name.replace(/\.[^.]+$/,'').slice(0,30);n++}
   if(n){mapSave(m);render()}}
-function actEdLayerAdd(m){try{act73({dataset:{act:'pntLy',k:'add',v:'new'}})}catch(e){}}
+function actEdLayerAdd(m){try{act0({dataset:{act:'pntLy',k:'add',v:'new'}})}catch(e){}}
 /* one layer as a picture */
 function pnhSaveLayer(){const m=edMap();if(!m)return;const x=pntActive(m,false);if(!x)return;const s=PNT.L[pntKey(m,x.id)];if(!s)return;s.cv.toBlob(b=>{if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(x.n||'layer').replace(/[^\w\- ]+/g,'')+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png')}
 /* ---------- a reference picture: only on this device ---------- */
@@ -19344,14 +19587,14 @@ let TB_FOCUS=null;document.addEventListener('focusin',e=>{const t=e.target;if(t&
 /* ---------- fight keys: N next turn, B back, U undo, Esc closes the card; ? shows them ---------- */
 document.addEventListener('keydown',e=>{const D=SY.dm;if(VIEW!=='dm'||!D||D.ro||D.tab!=='combat'&&!document.documentElement.classList.contains('fm95'))return;if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;if(document.querySelector('#modal.open'))return;
   if(!D.combat||!D.combat.on)return;const k=e.key;let a='';if(k==='n'||k==='N')a='cbNext';else if(k==='b'||k==='B')a='cbPrev';else if(k==='u'||k==='U')a='cbUndo';else if(k==='?'){e.preventDefault();openPanel('keys',`<div class="mbox"><h2>Keys in a fight</h2><p><b>N</b> next turn · <b>B</b> back · <b>U</b> undo · <b>Esc</b> closes the card</p><div class="mfoot"><span></span><button class="btn primary" data-ma="cancel">OK</button></div></div>`);return}
-  else if(k==='Escape'&&D.cbOpen&&!document.documentElement.classList.contains('fm95')){D.cbOpen='';render();return}if(a){e.preventDefault();act73({dataset:{act:a}})}});
+  else if(k==='Escape'&&D.cbOpen&&!document.documentElement.classList.contains('fm95')){D.cbOpen='';render();return}if(a){e.preventDefault();act0({dataset:{act:a}})}});
 /* ---------- first steps for a new DM, on Overview; it goes away by itself ---------- */
 function fsSteps(){const D=SY.dm,C=D.cards||{},mons=Object.keys(D.mons||{}).length,cb=D.combat||{},hs=(D.hand||D.handouts||[]);return [
   ['Make the game',true,''],['Invite the players',Object.keys(C).length>0,'dmInvite'],['Add a monster',mons>0,'fs:mon'],['Run a fight',!!(cb.list&&cb.list.length)||!!D.fsFight,'fs:combat'],['Send a handout',!!(Array.isArray(hs)?hs.length:Object.keys(hs||{}).length),'fs:hand']]}
 function fsHTML(){const D=SY.dm;if(D.ro)return '';let off=false;try{off=localStorage.getItem('dnd.fs.'+D.g)==='1'}catch(e){}if(off)return '';const L=fsSteps();if(L.every(x=>x[1])){try{localStorage.setItem('dnd.fs.'+D.g,'1')}catch(e){}return ''}
   return `<section class="dm-quick fs95"><div class="tmg-h"><h3>First steps</h3><button type="button" class="btn sm ghost" data-act="fsOff">Hide</button></div><ol>${L.map(([l,done,a])=>`<li class="${done?'done':''}">${done?`<s>${l}</s>`:a?`<button type="button" class="lnk" data-act="fsGo" data-v="${a}">${l}</button>`:l}</li>`).join('')}</ol></section>`}
 /* ---------- putting it together after each render ---------- */
-const _render95i=render;render=function(){if(!render.n95){render.n95=1;dm95Names()}const r=_render95i.apply(this,arguments);try{if(VIEW==='dm'&&SY.dm){dm95Top();const D=SY.dm;if((D.tab||'home')==='home'){const b=document.querySelector('#app .dm2 .dm-body');if(b&&!b.querySelector('.fs95')){const h=fsHTML();if(h)b.insertAdjacentHTML('afterbegin',h)}}emoStrip(document.querySelector('#app .dm2'));const mb=document.querySelector('#modal.open');if(mb)emoStrip(mb)}
+const _render95i=render;render=function(){if(!render.n95){render.n95=1;dm95Names()}const r=_render95i.apply(this,arguments);try{if(VIEW==='dm'&&SY.dm){const D=SY.dm;if((D.tab||'home')==='home'){const b=document.querySelector('#app .dm2 .dm-body');if(b&&!b.querySelector('.fs95')){const h=fsHTML();if(h)b.insertAdjacentHTML('afterbegin',h)}}emoStrip(document.querySelector('#app .dm2'));const mb=document.querySelector('#modal.open');if(mb)emoStrip(mb)}
     const fm=document.getElementById('fm95');if(fm)emoStrip(fm)}catch(e){console.warn('dm95',e)}return r};
 const _openPanel95i=openPanel;openPanel=function(){const r=_openPanel95i.apply(this,arguments);try{if(VIEW==='dm')emoStrip(document.getElementById('modal'))}catch(e){}return r};
 const _act95i=act73;act73=function(el){const d=el.dataset||{},a=d.act,D=SY.dm;
@@ -19365,13 +19608,642 @@ const _act95i=act73;act73=function(el){const d=el.dataset||{},a=d.act,D=SY.dm;
       t.value=(t.value?t.value+' ':'')+ins;t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));t.focus();return true}
     case 'tb95Copy':{const R=D.tb95Res;if(R&&navigator.clipboard)navigator.clipboard.writeText(R.t).catch(()=>{});toast({label:'Copied',sub:R?R.t:'',total:'✓',parts:[]});return true}
     case 'fsOff':try{localStorage.setItem('dnd.fs.'+D.g,'1')}catch(e){}render();return true;
-    case 'fsGo':{const v=d.v||'';if(v.startsWith('fs:')){D.tab=v.slice(3);render();return true}return _act95i({dataset:{act:v}})}
+    case 'fsGo':{const v=d.v||'';if(v.startsWith('fs:')){D.tab=v.slice(3);render();return true}return act0({dataset:{act:v}})}
   }
   const r=_act95i(el);
   if(a==='tbNew'&&D){const t=(SY.tabs||{})[D.tbSel];if(t&&t.rows.length<3){while(t.rows.length<3)t.rows.push({id:mid('r'),w:1,text:''});tabPut(t);render()}}
   if(a==='tbRoll'&&D){const L=D.tabLog||[];if(L[0])D.tb95Res={id:d.id,t:L[0].t};render()}
   return r};
 window.__m95i={emoStrip,tmGridHTML,TMG,fsSteps};
+/* v96: the version, small at the bottom right of every page, DM and players alike. It follows the build: v96 → b0.0.96, v96b → b0.0.96.2 */
+function verText(){const m=String(typeof BUILD!=='undefined'?BUILD:'').match(/v(\d+)([a-z]?)/);if(!m)return '';return 'b0.0.'+m[1]+(m[2]?'.'+(m[2].charCodeAt(0)-96):'')}
+function verTag(){let el=document.getElementById('verTag');if(!el){el=document.createElement('div');el.id='verTag';el.setAttribute('aria-label','Version');document.body.appendChild(el)}const t=verText();if(el.textContent!==t)el.textContent=t}
+const _render96a=render;render=function(){const r=_render96a.apply(this,arguments);try{verTag()}catch(e){}return r};
+/* v96 B1: the fight bar. One bar at the bottom during a fight (full screen and the normal page):
+   whose turn it is on the left, Attack / Move / Delay and Health / Stat block / More in the middle, Undo and Next turn on the right.
+   Attack opens the list on top of the bar; the result of a roll stands as a note next to the target.
+   Faces on top in full screen, a column on the left on the normal page. Only on the DM's page: nothing here is sent anywhere. */
+const FB={sel:'',last:'',list:false,tab:{},pop:'',hov:null,useAny:'',done:null,nextAsk:false,legAll:false,mode:{},slid:null,fromList:false,msg:''};
+function fbOn(){const D=SY.dm;return VIEW==='dm'&&!!D&&!D.edit&&!!D.combat&&D.combat.on&&D.combat.list.length>0&&((D.tab||'home')==='combat'||document.documentElement.dataset.mf==='dmb')}
+function fbCur(){const cb=SY.dm.combat;return cb.list[cb.turn]||null}
+function fbWho(){const cb=SY.dm.combat;const s=FB.sel&&cb.list.find(r=>r.id===FB.sel);return s||fbCur()}
+function fbMapOn(){const c=cbmGet();return !!cbmMap()&&(c.view==='map'||document.documentElement.dataset.mf==='dmb')}
+function fbHp(x){const D=SY.dm;if(x.k==='pc'){const v=(D.cards||{})[x.c]||{},h=v.hp||{};return {cur:+h.cur||0,max:+h.max||0,ac:v.ac||''}}const m=cbMon(x);return {cur:+x.hp||0,max:+x.max||0,ac:x.ac||(m&&String(m.ac||'').split(' ')[0])||''}}
+function fbSideC(x){const s=cbSide(x);return s==='party'?'#4f8fe0':s==='foe'?'#d9523f':'#9b9489'}
+function fbFace(x,px,cls){const h=fbHp(x),p=h.max?Math.max(0,Math.min(100,Math.round(h.cur/h.max*100))):100,pic=cbmPic(x),down=x.k!=='pc'&&h.max&&h.cur<=0;
+  return `<span class="fb-face${cls?' '+cls:''}${x.hide?' hid':''}${down?' down':''}" style="--sz:${px}px;--p:${p};--rc:${fbSideC(x)}">${pic?`<img src="${mE(pic)}" alt="" loading="lazy">`:`<b>${mE(cbmLetter(x))}</b>`}${x.hide?'<i class="fb-eye" aria-hidden="true"></i>':''}</span>`}
+const FB_IC={atk:'<path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/>',move:'<path d="M8 14c-1.5 0-3-1-3-4s1.5-6 3-6 3 2 3 5-1.5 5-3 5z"/><path d="M6 17.5a2 2 0 1 0 4 0"/><path d="M16 10c1.5 0 3 1 3 4s-1.5 5-3 5-3-1.5-3-4 1.5-5 3-5z"/><path d="M14 6.5a2 2 0 1 1 4 0"/>',delay:'<path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/>',hp:'<path d="M12 20s-7-4.5-7-10a3.9 3.9 0 0 1 7-2.5A3.9 3.9 0 0 1 19 10c0 5.5-7 10-7 10z"/>',stat:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',more:'<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>',undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',sheet:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/>',leg:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',measure:'<path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>',reveal:'<path d="M4 20c4 0 6-2 7-5l6-6a2.1 2.1 0 0 0-3-3l-6 6c-3 1-4 3-4 8z"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',full:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',unfull:'<path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/>',eye:'<path d="M3 3l18 18"/><path d="M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a16 16 0 0 1-2.6 3.1M6.6 6.6C4.3 8.1 3 12 3 12s4 6 9 6a9 9 0 0 0 4-.9"/>'};
+function fbIc(k){return `<svg viewBox="0 0 24 24" aria-hidden="true">${FB_IC[k]||''}</svg>`}
+function fbBtn(k,l,act,big,on,extra){return `<button type="button" class="fb-b${big?' big':''}${on?' on':''}" data-act="${act}"${extra||''} aria-pressed="${!!on}"><span class="fb-c">${fbIc(k)}</span><span class="fb-l">${l}</span></button>`}
+/* ---------- the bar ---------- */
+function fbBarHTML(){const D=SY.dm,ro=D.ro,cur=fbCur(),x=fbWho();if(!x)return '';const h=fbHp(x),mine=cur&&x.id===cur.id,mon=x.k==='mon',map=fbMapOn();
+  const sub=[h.max?`${h.cur} of ${h.max}`:'',h.ac?`armor class ${mE(h.ac)}`:''].filter(Boolean).join(', ');
+  const legs=!mon||!mine?fbLegMons():[],nleg=legs.reduce((a,r)=>a+fbLegLeft(r),0);
+  let mid='';
+  if(mon)mid+=fbBtn('atk','Attack','fbAtk',1,FB.list&&!FB.legAll)+(map&&!ro?fbBtn('move','Move','fbMove',1,!!(typeof FE!=='undefined'&&FE.move)):'')+(!ro&&mine?fbBtn('delay','Delay','fbDelay',1,!!(typeof FE!=='undefined'&&FE.delay)):'');
+  else if(!ro&&mine)mid+=fbBtn('delay','Delay','fbDelay',1,!!(typeof FE!=='undefined'&&FE.delay));
+  if(!mon&&nleg&&!ro)mid+=fbBtn('leg',`Legendary <b class="fb-n">${nleg}</b>`,'fbLeg',1,FB.list&&FB.legAll);
+  mid+=`<span class="fb-gap"></span>`+(ro?'':fbBtn('hp','Health','fbPop',0,FB.pop==='hp',' data-v="hp"'))+(mon?fbBtn('stat','Stat block','fbStat',0):x.k==='pc'&&x.c?fbBtn('sheet','Full sheet','dmSheet',0,0,` data-c="${mE(x.c)}"`):'')+fbBtn('more','More','fbPop',0,FB.pop==='more',' data-v="more"');
+  const name=`<div class="fb-who"><b class="fb-name">${mE(x.name)}</b><span class="fb-sub">${sub}</span>${!mine&&cur?`<span class="fb-nt">Not its turn · <button type="button" class="lnk" data-act="fbBack">Back to ${mE(cur.name)}</button></span>`:''}</div>`;
+  return `<div class="fb-bar" role="region" aria-label="The fight"><div class="fb-left">${fbFace(x,76)}${name}</div><div class="fb-mid">${mid}</div>
+    <div class="fb-right">${ro?'':fbBtn('undo','Undo','fmUndo',0)}${innerWidth<=600?fbBtn('more','More','fbPop',0,FB.pop==='more',' data-v="more"'):''}${ro?'':`<button type="button" class="fb-next" data-act="cbNext">Next turn</button>`}</div>${fbPopHTML(x)}</div>`}
+function fbPopHTML(x){const D=SY.dm;if(!FB.pop||D.ro)return '';
+  if(FB.pop==='hp'){const inF=D.combat.list.some(y=>y.id===x.id),h=fbHp(x);return `<div class="fb-pop fb-pop-hp" role="dialog" aria-label="Health of ${mE(x.name)}"><div class="fb-hpr"><input type="number" min="0" inputmode="numeric" placeholder="Amount" data-fbamt aria-label="Amount"><button type="button" class="btn danger" data-act="fbHurt">Hurt</button><button type="button" class="btn" data-act="fbHeal">Heal</button></div>
+    ${x.k!=='pc'?`<label class="fb-tmp">Temporary hit points <input type="number" min="0" value="${+x.temp||0}" data-fbtemp aria-label="Temporary hit points"></label>`:''}
+    <div class="fb-cond"><span class="hint">Conditions</span><div class="chips">${rowConds(x).map(c=>cbCondChip(x,c,false)).join('')}${inF?cbCondSel(x):''}</div></div></div>`}
+  if(FB.pop==='more'){const s=cbSide(x),b=(act,l,ex,cls)=>`<button type="button" class="fm-mi${cls?' '+cls:''}" data-act="${act}" data-id="${mE(x.id)}"${ex||''}>${l}</button>`;
+    return `<div class="fb-pop fb-pop-more" role="menu">${x.k==='mon'?b('cbHide',x.hide?'Show to the players':'Hide from the players'):''}${x.k==='mon'?b('cbpSave','Saving throw…'):''}
+      <b class="fm-ph">Side</b>${[['party','With the party'],['foe','Against the party'],['none','Neither']].map(([v,l])=>b('cbSide',l,` data-v="${v}" aria-pressed="${s===v}"`,s===v?'on':'')).join('')}
+      <label class="fm-mi fm-chk">Players see <select data-cbsideshown="${mE(x.id)}"><option value="">the real side</option>${[['party','with the party'],['foe','against'],['none','neither']].map(([v,l])=>`<option value="${v}"${x.sideShown===v?' selected':''}>${l}</option>`).join('')}</select></label><hr>${b('cbRm','Remove from the fight','','bad')}</div>`}
+  if(FB.pop==='move')return `<div class="fb-pop fb-pop-move"><span>Drag ${mE(x.name)} where it goes. Dragging any token works too.</span></div>`;
+  return ''}
+/* ---------- the list on top of the bar ---------- */
+function fbLegMons(){const cb=SY.dm.combat,cur=fbCur();return cb.list.filter(r=>r.k==='mon'&&r!==cur&&cbMon(r)&&((cbMon(r).legend||{}).list||[]).length&&!(r.max&&r.hp<=0))}
+function fbLegN(m){return +((m.legend||{}).n)||3}
+function fbLegLeft(r){const m=cbMon(r);return Math.max(0,fbLegN(m)-(+r.la||0))}
+function fbRng(a){const A=monAim(a);if(A.k==='area'&&(A.sh==='cone'||A.sh==='line'||A.sh==='around'))return `${A.ft} ft ${A.sh==='around'?'around':A.sh}`;const r=Math.max(A.rg,A.rgL);return r?`${A.rg}${A.rgL>A.rg?'/'+A.rgL:''} ft`:''}
+function fbLeft(x,a){const bits=[];if(usesN(a)){const n=usesN(a),u=Math.min(n,+((x.ud||{})[a.id])||0);bits.push(n-u?`${n-u} left`:'none left')}if(rcMin(a))bits.push(x.rc&&x.rc[a.id]===0?`recharges on ${rcMin(a)}${rcMin(a)<6?'–6':''}`:'ready');return bits}
+function fbUsedUp(x,a){return (usesN(a)&&Math.min(usesN(a),+((x.ud||{})[a.id])||0)>=usesN(a))||(rcMin(a)&&x.rc&&x.rc[a.id]===0)}
+function fbReach(x,a){if(!fbMapOn())return true;const m=cbmMap(),A=monAim(a);if(A.k==='area'||A.k==='self')return true;const lim=Math.max(A.rg,A.rgL,A.thL||0)||5;return cbmRows().some(t=>t.id!==x.id&&!t.out&&cbFoe(x,t)&&(()=>{const f=aimFeet(m,x,t);return f!=null&&f<=lim})())}
+function fbRowHTML(x,a,g,pale,right){const used=fbUsedUp(x,a),far=!fbReach(x,a),ask=FB.useAny===x.id+'|'+a.id;const meta=cbpMeta(cbMon(x),a);
+  return `<button type="button" class="fl-r${pale||used||far?' pale':''}${FB.hov&&FB.hov.a===a.id&&FB.hov.x===x.id?' on':''}" data-act="flUse" data-id="${mE(x.id)}" data-a="${mE(a.id)}" data-g="${g}" data-fbhov="${mE(x.id)}|${mE(a.id)}"><span class="fl-n">${mE(a.name)}${ask?' <em class="fl-ask">Use it anyway? Click again</em>':''}</span><span class="fl-m">${mE(right!=null?right:[fbRng(a)].concat(fbLeft(x,a)).filter(Boolean).join(', '))}</span>${far&&!used?'<span class="fl-s">Nobody in reach</span>':''}${meta&&FB.hov&&FB.hov.a===a.id&&FB.hov.x===x.id?`<span class="fl-s">${mE(meta)}</span>`:''}</button>`}
+function fbGroups(x){const m=cbMon(x);if(!m)return [];const cur=fbCur(),mine=cur&&cur.id===x.id,G=[];
+  const main=(m.actions||[]).filter(a=>a&&a.name&&!/^multiattack/i.test(a.name)&&a.kind!=='other'||(a&&(a.dmg||[]).some(d=>String(d.d||'').trim())&&!/^multiattack/i.test(a.name||''))),bon=(m.bonus||[]).filter(a=>a&&a.name),weap=main.every(a=>['mw','rw','mrw'].includes(a.kind));
+  const mul=cbpMulti(m);if(main.length||bon.length)G.push({k:'atk',t:weap&&!bon.length?'Weapons':'Attacks',note:mul?fbMulti(m,mul):'',rows:main.map(a=>[a,'atk']).concat(bon.map(a=>[a,'bon']))});
+  {const sl=((m.spell||{}).lines||[]).filter(l=>String(l.list||'').trim()),sa=monActs(m).concat(m.traits||[]).find(q=>q&&/spellcasting/i.test(q.name||''));
+    if(sl.length)G.push({k:'spl',t:'Spells',note:[m.spell.atk?sgn(+m.spell.atk)+' to hit':'',m.spell.dc?'save '+m.spell.dc:''].filter(Boolean).join(', '),text:sl});
+    else if(sa&&String(sa.desc||'').trim())G.push({k:'spl',t:'Spells',note:'',text:[{label:'',list:String(sa.desc).replace(/\s+/g,' ').trim()}]})}
+  const L=(m.legend||{}).list||[];if(L.length){const n=fbLegN(m),left=Math.max(0,n-(+x.la||0));G.push({k:'leg',t:'Legendary',note:`${left} left${mine?', on other turns':''}`,leg:1,pale:mine,rows:L.map(l=>[l,'leg'])})}
+  const R=(m.reactions||[]).filter(a=>a&&a.name);if(R.length)G.push({k:'rx',t:'Reactions',note:+x.rx?'used':'',rows:R.map(a=>[a,'rx'])});
+  return G}
+function fbMulti(m,txt){const W={one:1,two:2,three:3,four:4,five:5};const out=[];(m.actions||[]).forEach(a=>{if(!a||!a.name||/^multiattack/i.test(a.name))return;const re=new RegExp('(one|two|three|four|five|\\d+)\\s+'+a.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i'),mm=String(txt).match(re);if(mm)out.push((W[mm[1].toLowerCase()]||+mm[1])+' '+a.name)});return out.join(', ')}
+function fbGroupHTML(x,g){const head=`<div class="fl-h"><b>${mE(g.t)}</b>${g.note?`<span>${mE(g.note)}</span>`:''}</div>`;
+  if(g.text)return head+g.text.map(l=>`<div class="fl-t"><span class="fl-tl">${mE(l.label||'')}</span> ${mE(l.list||'')}</div>`).join('');
+  return head+g.rows.map(([a,k])=>k==='leg'?fbLegRowHTML(x,a,g.pale):fbRowHTML(x,a,k,k==='rx'&&+x.rx)).join('')}
+function fbLegRowHTML(x,l,pale){const m=cbMon(x),c=+l.cost||1,left=fbLegLeft(x);return `<button type="button" class="fl-r${pale||left<c?' pale':''}" data-act="flLeg" data-id="${mE(x.id)}" data-n="${mE(l.name)}" data-d="${c}"><span class="fl-n">${mE(l.name)}</span><span class="fl-m">${c}</span></button>`}
+function fbListHTML(){const D=SY.dm;if(!FB.list)return '';let body='',tabs=[],x=fbWho();
+  if(FB.legAll){const L=fbLegMons();body=`<div class="fl-cols">${L.map(r=>{const m=cbMon(r);return `<div class="fl-g"><div class="fl-h"><b>${mE(r.name)}</b><span>${fbLegLeft(r)} of ${fbLegN(m)} left</span></div>${m.legend.list.map(l=>fbLegRowHTML(r,l,false)).join('')}</div>`}).join('')}</div>`;
+    return `<div class="fl96" role="dialog" aria-label="Legendary actions"><div class="fl-top"><div class="fl-tabs"><span class="fl-tab on">Legendary</span></div></div><div class="fl-body">${body}</div></div>`}
+  if(!x||x.k!=='mon')return '';const G=fbGroups(x);if(!G.length)return `<div class="fl96"><div class="fl-body"><p class="hint">${mE(x.name)} has nothing to attack with. Add it in the monster editor.</p></div></div>`;
+  let t=FB.tab[x.id]||'all';if(t!=='all'&&!G.some(g=>g.k===t))t='all';
+  const md=(FB.mode[x.id])||cbpAuto(x,null).mode||'normal',why=!FB.mode[x.id]?cbpAuto(x,null).why:'';
+  tabs=G.length>1?[['all','All']].concat(G.map(g=>[g.k,g.t])):[];
+  const show=t==='all'?G:G.filter(g=>g.k===t);
+  body=`<div class="fl-cols${t==='all'?' all':''}">${show.map(g=>`<div class="fl-g fl-${g.k}">${fbGroupHTML(x,g)}</div>`).join('')}</div>`;
+  return `<div class="fl96" role="dialog" aria-label="Attacks of ${mE(x.name)}"><div class="fl-top"><div class="fl-tabs" role="tablist">${tabs.map(([k,l])=>`<button type="button" role="tab" class="fl-tab${t===k?' on':''}" data-act="fbTab" data-v="${k}" aria-selected="${t===k}">${l}</button>`).join('')}</div>
+    <div class="fl-mode"><span>Roll with</span>${[['normal','Normal'],['adv','Advantage'],['dis','Disadvantage']].map(([k,l])=>`<button type="button" class="fl-tab${md===k?' on':''}" data-act="fbMode" data-v="${k}" aria-pressed="${md===k}">${l}</button>`).join('')}${why?`<em class="fl-why">${mE(why)}</em>`:''}</div></div><div class="fl-body">${body}</div></div>`}
+/* roll mode: the list's choice, once, then back to Normal */
+const _cbpModeFor96=cbpModeFor;cbpModeFor=function(x,a){const v=x&&FB.mode[x.id];if(v)return {mode:v,why:'',set:true};return _cbpModeFor96.apply(this,arguments)};
+const _cbpWithMode96=cbpWithMode;cbpWithMode=function(x,a,fn){try{return _cbpWithMode96.apply(this,arguments)}finally{if(x)delete FB.mode[x.id]}};
+/* ---------- the note with the result, next to the target ---------- */
+function fnHTML(){const D=SY.dm,P=D.pend;if(FB.done&&Date.now()-FB.done.at<4000&&!P)return `<div class="fn96" data-fnt="${mE(FB.done.t||'')}"><div class="fn-l"><div class="fn-w"><b>${mE(FB.done.txt)}</b><span>${mE(FB.done.sub||'')}</span></div></div><div class="fn-b">${D.ro?'':'<button type="button" class="fn-k" data-act="fnUndo">Undo</button>'}</div></div>`;
+  if(!P||!(P.rows||[]).length)return '';const ro=D.ro,one=P.rows.length===1,r0=P.rows[0],tname=r=>mE(r.name);
+  if(FB.nextAsk){const n=P.rows.reduce((a,r)=>a+pendAmt(r),0);return `<div class="fn96 ask" data-fnt="${mE(r0.id)}"><div class="fn-l"><div class="fn-w"><b>${n} damage to ${one?tname(r0):P.rows.length+' targets'} isn't applied.</b><span>Apply it, or leave it out?</span></div></div><div class="fn-b"><button type="button" class="fn-k main" data-act="fnApply" data-v="full">Apply</button><button type="button" class="fn-k" data-act="fnLeave">Leave it out</button></div></div>`}
+  if(P.kind==='atk'){const anyHit=P.rows.some(r=>r.hit);
+    if(!P.rolled){if(one){const r=r0;return r.hit?`<div class="fn96" data-fnt="${mE(r.id)}"><div class="fn-l"><b class="fn-big">${r.roll!=null?r.roll:''}</b><div class="fn-w"><b>${r.crit?'critical hit on':'hits'} ${tname(r)}</b><span>${mE(P.name)}${r.ac!=null?', armor class '+r.ac:''}</span></div></div><div class="fn-b">${ro?'':'<button type="button" class="fn-k main" data-act="fnDmg">Damage</button>'}</div></div>`
+          :`<div class="fn96" data-fnt="${mE(r.id)}"><div class="fn-l"><b class="fn-big">${r.roll!=null?r.roll:''}</b><div class="fn-w"><b>misses ${tname(r)}</b><span>${mE(P.name)}${r.ac!=null?', armor class '+r.ac:''}</span></div></div><div class="fn-b">${ro?'':`<button type="button" class="fn-k quiet" data-act="fnHit" data-id="${mE(r.id)}">Hits anyway</button>`}</div></div>`}
+      return `<div class="fn96" data-fnt="${mE(r0.id)}"><div class="fn-w"><b>${mE(P.name)}</b></div><div class="fn-rows">${P.rows.map(r=>`<div class="fn-r"><span>${tname(r)}</span><b>${r.roll!=null?r.roll:''}</b><em class="${r.hit?'hit':'miss'}">${r.crit?'critical':r.hit?'hits':'misses'}</em>${!r.hit&&!ro?`<button type="button" class="fn-k quiet" data-act="fnHit" data-id="${mE(r.id)}">Hits anyway</button>`:''}</div>`).join('')}</div><div class="fn-b">${!ro&&anyHit?'<button type="button" class="fn-k main" data-act="fnDmg">Damage</button>':''}${ro?'':`<button type="button" class="fn-k quiet" data-act="fnLeave">${anyHit?'Nothing':'OK'}</button>`}</div></div>`}}
+  const hitR=P.rows.filter(r=>P.kind!=='atk'||r.hit),dt=String(P.dmgT||'').replace(/^[^a-z]*\d+d\d+[^a-z]*/i,'').trim();
+  if(hitR.length===1&&P.kind==='atk'){const r=hitR[0],n=pendAmt(Object.assign({},r,{mode:'full'})),hf=Math.floor(n/2);
+    return `<div class="fn96" data-fnt="${mE(r.id)}"><div class="fn-l"><b class="fn-big">${n}</b><div class="fn-w"><b>${mE(fbDmgType(P))} to ${tname(r)}</b><span>${mE(P.dmgRoll||P.dmgT||'')}</span></div></div><div class="fn-b">${ro?'':`<button type="button" class="fn-k main" data-act="fnApply" data-v="full">Apply ${n}</button><button type="button" class="fn-k line" data-act="fnApply" data-v="half">Half, ${hf}</button><button type="button" class="fn-k quiet" data-act="fnLeave">Nothing</button>`}</div></div>`}
+  const pcsOpen=P.kind==='save'&&P.rows.some(r=>{const x=cbFind(r.id);return x&&x.k==='pc'&&!r.save});
+  return `<div class="fn96" data-fnt="${mE(r0.id)}"><div class="fn-w"><b>${mE(P.name)} hits ${hitR.length}</b>${P.kind==='save'?`<span>DC ${P.dc} ${ABN[P.ab]||''} save</span>`:''}</div><div class="fn-rows">${hitR.map(r=>{const x=cbFind(r.id);return `<div class="fn-r"><span>${tname(r)}</span>${P.kind==='save'?(r.save?`<em class="${r.save.ok?'miss':'hit'}">${r.save.t} ${r.save.ok?'saved':'failed'}</em>`:`<em class="wait">${x&&x.k==='pc'?'their roll':'save?'}</em>${ro?'':`<button type="button" class="fn-k quiet" data-act="pendSv" data-id="${mE(r.id)}" data-v="1">Saved</button><button type="button" class="fn-k quiet" data-act="pendSv" data-id="${mE(r.id)}" data-v="0">Failed</button>`}`):''}<b>${pendAmt(r)}</b></div>`}).join('')}</div>
+    <div class="fn-b">${ro?'':`${pcsOpen?'<button type="button" class="fn-k line" data-act="pendRollAll">Roll their saves</button>':''}<button type="button" class="fn-k main" data-act="fnApply" data-v="each">Apply for all</button><button type="button" class="fn-k quiet" data-act="fnLeave">Nothing</button>`}</div></div>`}
+function fbDmgType(P){const m=String(P.dmgT||'').match(/\b(acid|bludgeoning|cold|fire|force|lightning|necrotic|piercing|poison|psychic|radiant|slashing|thunder)\b/i);return m?m[1].toLowerCase():'damage'}
+function fnPlace(){const el=document.querySelector('#fb96 .fn96');if(!el)return;const id=el.dataset.fnt,x=id&&cbmRows().find(r=>r.id===id),p=x&&fbMapOn()?fmScr(x):null,W=innerWidth,H=innerHeight,w=el.offsetWidth,h=el.offsetHeight,bot=H-150-(document.querySelector('#fb96 .fl96')?document.querySelector('#fb96 .fl96').offsetHeight:0);
+  if(!p||fmPhone()){el.style.left=Math.round((W-w)/2)+'px';el.style.top=Math.max(70,bot-h-14)+'px';return}
+  const c=[[p.x+p.r+14,p.y-h/2],[p.x-p.r-14-w,p.y-h/2],[p.x-w/2,p.y+p.r+14],[p.x-w/2,p.y-p.r-14-h]];let best=null;
+  c.forEach(([X,Y],i)=>{const cx=Math.max(8,Math.min(W-w-8,X)),cy=Math.max(70,Math.min(bot-h,Y));const nx=Math.max(cx,Math.min(p.x,cx+w)),ny=Math.max(cy,Math.min(p.y,cy+h)),cov=Math.hypot(nx-p.x,ny-p.y)<p.r+6;const s=i+(cov?1000:0)+Math.abs(cx-X)+Math.abs(cy-Y);if(!best||s<best.s)best={s,cx,cy}});
+  el.style.left=Math.round(best.cx)+'px';el.style.top=Math.round(best.cy)+'px'}
+/* ---------- faces on top in full screen ---------- */
+fmStripHTML=function(){const D=SY.dm,cb=D.combat,cur=fbCur(),seen=new Set(),toks=[];cb.list.forEach((x,i)=>{if(x.gid){if(seen.has(x.gid))return;seen.add(x.gid)}toks.push(x)});
+  const ci=Math.max(0,toks.findIndex(x=>cur&&(x.id===cur.id||(x.gid&&x.gid===cur.gid))));const order=toks.slice(ci).concat(toks.slice(0,ci)),max=fmPhone()?5:9,shown=order.slice(0,max),rest=order.length-shown.length,sel=fbWho();
+  let h='';shown.forEach((x,j)=>{if(j>0&&(ci+j)===toks.length)h+=`<span class="fs-rd">Round<b>${(+cb.round||1)+1}</b></span>`;const n=x.gid?cb.list.filter(y=>y.gid===x.gid).length:1;
+    h+=`<button type="button" class="fs-t${j===0?' now':''}${sel&&sel.id===x.id&&j?' sel':''}" data-act="fbSel" data-id="${mE(x.id)}" title="${mE(x.name)}">${fbFace(x,j===0?78:52)}${n>1?`<i class="fs-n">${n}</i>`:''}<span class="fs-l">${mE(x.gid?String(x.name).replace(/\s*\d+$/,'')+'s':x.name)}</span></button>`});
+  if(ci===0&&shown.length===toks.length){}if(rest>0)h+=`<button type="button" class="fs-more" data-act="fbAllOrder">+${rest}</button>`;
+  return `<div class="fs96" role="toolbar" aria-label="Turn order">${h}</div>${FB.pop==='order'?fbOrderPopHTML():''}`};
+function fbOrderPopHTML(){const cb=SY.dm.combat;return `<div class="fs-pop" role="menu">${cb.list.map((x,i)=>`<button type="button" class="fm-mi${i===cb.turn?' on':''}" data-act="fbSel" data-id="${mE(x.id)}">${fbFace(x,28)} ${mE(x.name)} <small>${+x.init||0}</small></button>`).join('')}</div>`}
+/* the map tools: on the left; Full screen at the top right */
+function fbToolsHTML(full){const D=SY.dm,m=cbmMap(),ro=D.ro,T=CBT.tool;if(!m)return '';const rooms=ro?[]:cbmClosedRooms(m);
+  const t=(k,ic,l,act,ex)=>`<button type="button" class="ft-b${(act==='cbmTool'&&T===k)||(k==='sgWin'&&SG.win)?' on':''}" data-act="${act}"${ex||''}>${fbIc(ic)}<span>${l}</span></button>`;
+  const more=FB.pop==='tools'?`<div class="fm-pop ft-pop" role="menu">${ro?'':`<button type="button" class="fm-mi${T==='area'?' on':''}" data-act="cbmTool" data-v="area">Spell area</button><button type="button" class="fm-mi${T==='draw'?' on':''}" data-act="cbmTool" data-v="draw">Draw</button><button type="button" class="fm-mi" data-act="dwWin">Players drawing</button><button type="button" class="fm-mi${T==='look'?' on':''}" data-act="cbmTool" data-v="look">Map look</button>`}
+    <button type="button" class="fm-mi" data-act="fbSnd">Sounds and music</button><button type="button" class="fm-mi" data-act="marchOpen">Marching order</button><button type="button" class="fm-mi" data-act="tblOpen">Table screen</button><button type="button" class="fm-mi" data-act="cbmPv" data-v="${CBT.view==='dm'?'pv':'dm'}">${CBT.view==='dm'?'As a player':'Back to the DM view'}</button>
+    ${rooms.map(r=>`<button type="button" class="fm-mi" data-act="cbmRoom" data-id="${mE(r.id)}">Open ${mE(r.name||'the room')}</button>`).join('')}${ro?'':`<button type="button" class="fm-mi" data-act="cbmShow">${m.shown?'Hide the map from players':'Show the map to players'}</button><button type="button" class="fm-mi" data-act="cbmEdit">Edit the map</button><button type="button" class="fm-mi" data-act="cs95menu">Change the map</button>`}</div>`:'';
+  return `<div class="ft96${full?' full':''}">${ro?'':t('measure','measure','Measure','cbmTool',' data-v="measure"')+t('brush','reveal','Reveal','cbmTool',' data-v="brush"')+t('sgWin','light','Light','sgWin')}${t('more','more','More','fbPop',' data-v="tools"')}${more}</div>
+    <div class="ft96-tr">${m.shown?'':`<span class="ft-hid">${fbIc('eye')}Hidden from players</span>`}<button type="button" class="ft-b" data-act="${full?'fmLeave':'fbFull'}">${fbIc(full?'unfull':'full')}<span>${full?'Leave full screen':'Full screen'}</span></button></div>
+    ${CBT.tool&&CBT.tool!=='move'&&CBT.tool!=='draw'?`<div class="ft-strip">${fbStripFor()}</div>`:''}`}
+function fbStripFor(){const el=document.querySelector('#app .cbm-map>.mbar-strip');return el?el.innerHTML:''}
+fmCornersHTML=function(){return fbToolsHTML(true)+(CBT.tool==='draw'&&SY.dm&&!SY.dm.ro?dwBarHTML('dw-fm'):'')};
+fmCards=function(){return []};
+/* ---------- the column on the normal page ---------- */
+function fbColHTML(){const D=SY.dm,cb=D.combat,sel=fbWho();return `<div class="fb-col" aria-label="Turn order"><h3>Round ${+cb.round||1}</h3>${cb.list.map((x,i)=>{const h=fbHp(x);return `<div class="fc-r${i===cb.turn?' now':''}${sel&&sel.id===x.id&&i!==cb.turn?' sel':''}" role="button" tabindex="0" data-act="fbSel" data-id="${mE(x.id)}">${fbFace(x,40)}<span class="fc-n"><b>${mE(x.name)}</b><small>${h.max?`${h.cur} of ${h.max}`:''}</small></span>${D.ro?'':`<input class="fc-i" type="number" value="${+x.init||0}" data-fbinit="${mE(x.id)}" aria-label="Initiative of ${mE(x.name)}">`}</div>`}).join('')}</div>`}
+/* ---------- drawing it all ---------- */
+function fbLayer(){const on=fbOn(),root=document.documentElement;root.classList.toggle('fb96',on);root.classList.toggle('fb96-map',on&&fbMapOn());let el=document.getElementById('fb96');
+  if(!on){if(el)el.remove();FB.list=false;FB.pop=FB.pop==='tools'?'':FB.pop;return}
+  if(!el){el=document.createElement('div');el.id='fb96';document.body.appendChild(el)}
+  const cur=fbCur();if(FB.last!==(cur&&cur.id)){FB.last=cur&&cur.id;FB.sel='';FB.useAny='';if(FB.list&&!FB.legAll&&cur&&cur.k!=='mon')FB.list=false}
+  let h='';try{h=fbListHTML()+fbBarHTML()+fnHTML()+(AIM?`<div class="fb-hint">${mE(FB.msg||'Click who it attacks.')} <span>Esc goes back to the list.</span></div>`:'')}catch(e){console.warn('fb',e)}
+  if(h!==FB.html){const a=document.activeElement,keep=a&&el.contains(a)&&a.matches('input')?{s:a.dataset.fbamt!=null?'[data-fbamt]':a.dataset.fbtemp!=null?'[data-fbtemp]':'',v:a.value}:null,sc=(el.querySelector('.fl-body')||{}).scrollTop||0;
+    el.innerHTML=h;FB.html=h;const b=el.querySelector('.fl-body');if(b)b.scrollTop=sc;if(keep&&keep.s){const i=el.querySelector(keep.s);if(i){i.value=keep.v;i.focus()}}}
+  fnPlace();fbSlide();fbNormalPage();clearTimeout(FB.lt);FB.lt=setTimeout(()=>{try{fnPlace();fbSlide()}catch(e){}},80)}
+function fbNormalPage(){if(document.documentElement.dataset.mf==='dmb'||!fbMapOn())return;const split=document.querySelector('#app .dm-cb .cbm-split, #app .cbm-split');if(!split)return;
+  let col=split.querySelector(':scope>.fb-col');const h=fbColHTML();if(!col||col.dataset.h!==h){if(col)col.remove();split.insertAdjacentHTML('afterbegin',h);col=split.querySelector(':scope>.fb-col');col.dataset.h=h}
+  const card=split.querySelector('.cbm-map');if(card&&!card.querySelector(':scope>.ft-wrap')){card.insertAdjacentHTML('afterbegin',`<div class="ft-wrap">${fbToolsHTML(false)}</div>`)}
+  const slot=card&&card.querySelector('.map-slot');if(slot){const top=slot.getBoundingClientRect().top+scrollY,hh=Math.max(360,innerHeight-136-16-Math.max(0,top-scrollY));if(Math.abs((parseFloat(slot.style.height)||0)-hh)>4){slot.style.height=hh+'px';setTimeout(()=>mvRedraw('dmb'),0)}}}
+/* the map slides up when the list opens, so the attacker stays in view; the zoom never changes */
+function fbSlide(){const v=MV.dmb,L=document.querySelector('#fb96 .fl96');if(!v||!v.svg||!fbMapOn()){FB.slid=null;return}
+  if(L&&!FB.slid){const x=fbWho(),p=x&&fmScr(x);if(!p)return;const limit=L.getBoundingClientRect().top-40;if(p.y<limit)return;const M=v.svg.getScreenCTM();if(!M)return;const k=Math.abs(M.d)||1,dy=(p.y-Math.max(120,limit*0.55))/k;FB.slid={dy,vb:v.vb.slice()};v.vb=[v.vb[0],v.vb[1]+dy,v.vb[2],v.vb[3]];v.setVB()}
+  else if(!L&&FB.slid){const s=FB.slid;FB.slid=null;if(!AIM){v.vb=[v.vb[0],v.vb[1]-s.dy,v.vb[2],v.vb[3]];v.setVB()}}}
+const _render96b=render;render=function(){const r=_render96b.apply(this,arguments);try{if(SY.dm&&CBT.sel!==FB.selC){FB.selC=CBT.sel;if(CBT.sel&&SY.dm.combat.list.some(y=>y.id===CBT.sel))FB.sel=CBT.sel}fbLayer()}catch(e){console.warn('fb',e)}return r};
+addEventListener('resize',()=>{if(fbOn()){fnPlace();fbNormalPage()}});
+/* hovering a row draws its range on the map */
+document.addEventListener('pointerover',e=>{const r=e.target.closest&&e.target.closest('[data-fbhov]');const v=r?r.dataset.fbhov:'';const cur=FB.hov?FB.hov.x+'|'+FB.hov.a:'';if(v===cur||AIM)return;if(v){const [x,a]=v.split('|');FB.hov={x,a}}else if(!e.target.closest||!e.target.closest('.fl96'))FB.hov=null;else return;
+  document.querySelectorAll('#fb96 .fl-r.on').forEach(b=>b.classList.remove('on'));if(r)r.classList.add('on');mvRedraw('dmb')});
+const _cbmUI96=cbmUI;cbmUI=function(m){let s=_cbmUI96.apply(this,arguments);try{if(!AIM&&FB.hov&&FB.list){const x=cbpFind(FB.hov.x),a=x&&cbpAct(x,FB.hov.a);if(x&&a){AIM={xid:x.id,aid:a.id,A:monAim(a),kind:'prev',picked:[]};try{s+=aimSVG(m)}finally{AIM=null}}}}catch(e){AIM=null}return s};
+/* Esc: the aim goes back to the list; then the list, a pop-up, the selection */
+addEventListener('keydown',e=>{if(!fbOn()||document.querySelector('#modal.open'))return;
+  if(e.key==='Escape'){if(AIM){e.preventDefault();e.stopImmediatePropagation();aimStop();if(FB.fromList){FB.list=true}render();return}
+    if(FB.pop){FB.pop='';render();e.preventDefault();e.stopImmediatePropagation();return}if(FB.list){FB.list=false;FB.legAll=false;FB.hov=null;render();e.preventDefault();e.stopImmediatePropagation();return}
+    if(FB.sel){FB.sel='';CBT.sel='';render();e.preventDefault();e.stopImmediatePropagation();return}}
+  if(e.key==='Enter'&&!/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||'')){const b=document.querySelector('#fb96 .fn96 .fn-k.main');if(b){e.preventDefault();b.click()}}},true);
+document.addEventListener('pointerdown',e=>{if(!fbOn())return;const t=e.target;if(FB.pop&&!(t.closest&&t.closest('.fb-pop,.fm-pop,.fs-pop,[data-act=fbPop],[data-act=fbAllOrder]'))){FB.pop='';setTimeout(render,0)}
+  if(FB.list&&t.closest&&t.closest('.mv')&&!AIM){FB.list=false;FB.legAll=false;FB.hov=null;setTimeout(render,0)}},true);
+document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t&&t.dataset&&t.dataset.fbamt!=null){e.preventDefault();act0({dataset:{act:'fbHurt'}})}});
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset)return;const D=SY.dm;if(!D)return;
+  if(t.dataset.fbtemp!=null){const x=fbWho();if(x&&x.k!=='pc'){x.temp=Math.max(0,+t.value||0);cbSaveR();render()}}
+  if(t.dataset.fbinit!=null){const x=D.combat.list.find(y=>y.id===t.dataset.fbinit);if(x){const cur=fbCur();x.init=+t.value||0;cbSortList();cbSaveR();render()}}});
+/* the aiming line above the bar, and "back to the list" */
+const _aimStart96=aimStart;aimStart=function(x,a,kind){const r=_aimStart96.apply(this,arguments);if(r){FB.msg=monAim(a).k==='area'?'Click to place it.':monAim(a).k==='many'?`Click who it hits, up to ${monAim(a).n}.`:'Click who it attacks.';FB.fromList=FB.list;FB.list=false;FB.hov=null;render()}return r};
+const _aimBar96=aimBar;aimBar=function(){if(fbOn()){const b=document.getElementById('aimbar');if(b)b.remove();if(AIM&&AIM.bad&&!/!$/.test(AIM.bad)){FB.msg=AIM.bad}return}return _aimBar96.apply(this,arguments)};
+/* ---------- using a row ---------- */
+function fbUse(x,a,g){const D=SY.dm;const k=x.id+'|'+a.id;if(fbUsedUp(x,a)&&FB.useAny!==k){FB.useAny=k;render();return}FB.useAny='';
+  if(g==='rx'){x.rx=1;cbSaveR()}
+  const act=isAtk(a)?'cbpAtk':'cbpUse';if(act==='cbpUse'&&!((a.dmg||[]).some(d=>String(d.d||'').trim())||a.kind==='save')){toast({label:x.name+': '+a.name,sub:String(a.desc||'').slice(0,160),total:'·',parts:[]});render();return}
+  FB.list=false;FB.legAll=false;return act0({dataset:{act,id:x.id,a:a.id}})}
+/* a legendary action: spend it, and if it is one of its attacks, aim that */
+function fbLegUse(x,name,cost){const m=cbMon(x);if(!m)return;if(fbLegLeft(x)<cost){toast({label:'Not enough legendary actions',sub:`${x.name} has ${fbLegLeft(x)} left this round`,total:'!',parts:[]});return}
+  x.la=(+x.la||0)+cost;cbSaveR();const base=String(name).replace(/\s*\(costs?.*$/i,'').trim().toLowerCase(),a=monActs(m).find(q=>q.name&&String(q.name).toLowerCase()===base)||monActs(m).find(q=>q.name&&base.includes(String(q.name).toLowerCase())&&(isAtk(q)||q.kind==='save'));
+  FB.list=false;FB.legAll=false;if(a&&(isAtk(a)||a.kind==='save'||(a.dmg||[]).length)){FB.sel=x.id;CBT.sel=x.id;act0({dataset:{act:isAtk(a)?'cbpAtk':'cbpUse',id:x.id,a:a.id}});return}
+  const l=(m.legend.list||[]).find(q=>q.name===name);toast({label:x.name+': '+name,sub:String((l&&l.desc)||'').slice(0,160),total:'⚡',parts:[]});render()}
+/* ---------- actions ---------- */
+const _act96b=act73;act73=function(el){const d=el.dataset||{},a=d.act,D=SY.dm;if(!a||!D)return _act96b(el);
+  switch(a){
+    case 'fbAtk':FB.legAll=false;FB.list=!FB.list;FB.pop='';FB.hov=null;render();return true;
+    case 'fbLeg':FB.legAll=!(FB.list&&FB.legAll);FB.list=FB.legAll;FB.pop='';render();return true;
+    case 'fbTab':{const x=fbWho();if(x)FB.tab[x.id]=d.v;render();return true}
+    case 'fbMode':{const x=fbWho();if(x){if(d.v==='normal')FB.mode[x.id]='normal';else FB.mode[x.id]=d.v}render();return true}
+    case 'flUse':{const x=cbpFind(d.id),ac=x&&cbpAct(x,d.a);if(x&&ac)return fbUse(x,ac,d.g);return true}
+    case 'flLeg':{const x=cbpFind(d.id);if(x)fbLegUse(x,d.n,+d.d||1);return true}
+    case 'fbPop':FB.pop=FB.pop===d.v?'':d.v;if(d.v==='hp')setTimeout(()=>{const i=document.querySelector('#fb96 [data-fbamt]');if(i)i.focus()},30);render();return true;
+    case 'fbHurt':case 'fbHeal':{const x=fbWho(),i=document.querySelector('#fb96 [data-fbamt]'),n=Math.abs(Math.round(+(i&&i.value)||0));if(!x||!n)return true;let t=document.getElementById('cba-'+x.id);if(!t){t=document.createElement('input');t.id='cba-'+x.id;t.hidden=true;document.body.appendChild(t);setTimeout(()=>t.remove(),0)}t.value=n;if(i)i.value='';return act0({dataset:{act:a==='fbHurt'?'cbHurt':'cbHeal',id:x.id}})}
+    case 'fbStat':{const x=fbWho();if(x&&x.k==='mon')openPanel('fmstat',fmStatHTML(x));return true}
+    case 'fbBack':FB.sel='';CBT.sel='';render();return true;
+    case 'fbSel':{const x=D.combat.list.find(y=>y.id===d.id);if(!x)return true;const cur=fbCur();FB.sel=cur&&cur.id===x.id?'':x.id;CBT.sel=x.id;FB.pop='';FB.list=false;if(fbMapOn()&&!fmInView(x))fmFocus(x);mvRedraw('dmb');render();return true}
+    case 'fbAllOrder':FB.pop=FB.pop==='order'?'':'order';render();return true;
+    case 'fbMove':CBT.tool='move';FB.pop=FB.pop==='move'?'':'move';render();return true;
+    case 'fbDelay':{const x=fbWho();if(x){fmDelay(x.id);FB.sel=''}return true}
+    case 'fbSnd':FB.pop='';if(typeof FM!=='undefined'){FM.snd=!FM.snd}render();return true;
+    case 'fbFull':mvFull('dmb');return true;
+    case 'fnHit':{const P=D.pend;if(!P)return true;const r=P.rows.find(q=>q.id===d.id);if(r){r.hit=true}render();return true}
+    case 'fnDmg':return act0({dataset:{act:'pendDmg'}});
+    case 'fnApply':{const P=D.pend;if(!P)return true;FB.nextAsk=false;const hitR=P.rows.filter(r=>P.kind!=='atk'||r.hit);if(d.v==='full'||d.v==='half')hitR.forEach(r=>{r.mode=d.v});
+      const one=hitR.length===1?hitR[0]:null,amt=one?pendAmt(one):0,typ=fbDmgType(P),x0=one&&cbFind(one.id),h0=x0?fbHp(x0):null;const r=act0({dataset:{act:'pendApply'}});
+      if(one){const now=h0&&h0.max?Math.max(0,h0.cur-amt):null;FB.done={at:Date.now(),t:one.id,txt:`${one.name} took ${amt} ${typ}`,sub:now!=null?`${h0.cur}, now ${now} of ${h0.max}`:''}}else FB.done={at:Date.now(),t:(hitR[0]||{}).id,txt:`Damage applied to ${hitR.length}`,sub:''};
+      setTimeout(()=>{if(FB.done&&Date.now()-FB.done.at>=3900){FB.done=null;render()}},4100);render();return r}
+    case 'fnLeave':FB.nextAsk=false;return act0({dataset:{act:'pendX'}});
+    case 'fnUndo':FB.done=null;return act0({dataset:{act:'fmUndo'}});
+    case 'cbNext':{const P=D.pend;if(fbOn()&&P&&(P.rolled||P.kind!=='atk')&&P.rows.some(r=>(P.kind!=='atk'||r.hit)&&pendAmt(r)>0)&&!FB.nextAsk){FB.nextAsk=true;render();return true}FB.nextAsk=false;FB.list=false;FB.pop='';FB.sel='';FB.done=null;if(D.pend)D.pend=null;if(AIM)aimStop();break}
+  }
+  if(a==='cbmTool'||a==='sgWin'||a==='cs95menu'||a==='cbmEdit')FB.pop='';
+  return _act96b(el)};
+window.__m96b={slide:()=>{try{FB.slid=null;fbSlide();return JSON.stringify(FB.slid)}catch(e){return String(e)}},vb:()=>MV.dmb&&MV.dmb.vb.slice(),FB,fbOn,fbWho,fbGroups,fbLayer,fnHTML,fbListHTML,fbBarHTML};
+/* v96 B2: what a monster can still do this turn (action, bonus action, reaction, movement, multiattack),
+   the fight without a map (the whole width, click a row to attack), Move on the map, and Delay by clicking who to wait for.
+   All of it lives on the fight's rows (combat), is saved with the fight and comes back with Undo. */
+const FE={ask:null,move:null,delay:'',naim:null,mvH:null,dragS:null};
+function feOn(){const D=SY.dm;return !!D&&D.combat&&D.combat.cnt!==false}
+function feUse(x){if(!x.use||typeof x.use!=='object')x.use={};return x.use}
+function feMon(x){return x&&x.k==='mon'?cbMon(x):null}
+/* how many of each it has, from the monster (plus changes made in this fight, B3) */
+function feHas(x){const m=feMon(x),ov=(x&&x.ov)||{};const a=+ov.na||1,b=ov.nb!=null?+ov.nb:((m&&(m.bonus||[]).length)?1:0),r=ov.nr!=null?+ov.nr:1;return {a,b,r}}
+function feSpeed(x){const D=SY.dm,ov=(x&&x.ov)||{};if(ov.spd!=null)return +ov.spd;if(x.k==='pc'){const v=(D.cards||{})[x.c]||{};return parseInt(v.speed)||30}const m=feMon(x);if(!m)return 30;const s=m.speed;if(s&&typeof s==='object')return +s.walk||Math.max(+s.fly||0,+s.swim||0,+s.climb||0)||30;return parseInt(s)||30}
+function feSpeedOther(x){const m=feMon(x),s=m&&m.speed;if(!s||typeof s!=='object')return '';return ['fly','swim','climb','burrow'].filter(k=>+s[k]).map(k=>`${k} ${s[k]}`).join(', ')}
+function feLeft(x){const h=feHas(x),u=feUse(x);return {a:Math.max(0,h.a+(+u.ea||0)-(+u.a||0)),b:Math.max(0,h.b-(+u.b||0)),r:Math.max(0,h.r-(+x.rx||0)),mv:Math.max(0,feSpeed(x)-(+u.mv||0))}}
+function feOff(x){const C=(typeof rowConds==='function'?rowConds(x):x.conds||[]).map(c=>String(typeof c==='string'?c:c&&c.n||'').toLowerCase());const k=['stunned','paralyzed','incapacitated','unconscious','petrified'].find(c=>C.some(q=>q.startsWith(c)));return k||''}
+/* the multiattack count: "2 Scimitar, 1 Dagger" counted down */
+function feMulti(x){const m=feMon(x);if(!m)return null;const t=cbpMulti(m);if(!t)return null;const W={one:1,two:2,three:3,four:4,five:5,six:6},c={};let mm;
+  const pool=String(t).match(/makes (one|two|three|four|five|six|\d+) (?:\w+ )?attacks/i);
+  (m.actions||[]).forEach(a=>{if(!a||!a.name||/^multiattack/i.test(a.name))return;const re=new RegExp('(one|two|three|four|five|six|\\d+)\\s+(?:\\w+\\s+)?'+a.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i');if((mm=String(t).match(re)))c[a.id]=W[mm[1].toLowerCase()]||+mm[1]});
+  if(pool&&(!Object.keys(c).length||/any combination/i.test(t))){const n=W[pool[1].toLowerCase()]||+pool[1],ids=(m.actions||[]).filter(a=>a&&a.name&&!/^multiattack/i.test(a.name)&&(isAtk(a)||String(t).includes(a.name))).map(a=>a.id);const o={};ids.forEach(id=>{o[id]=n});o.__pool=n;return o}
+  return Object.keys(c).length?c:null}
+function feMaUsed(x,c,id){const u=feUse(x).ma||{};if(c.__pool)return +u.__pool||0;return +u[id]||0}
+function feMultiText(x){const c=feMulti(x),m=feMon(x);if(!c)return '';if(c.__pool){const l=Math.max(0,c.__pool-feMaUsed(x,c));return `${l} attack${l===1?'':'s'}`}return Object.entries(c).map(([id,n])=>{const a=(m.actions||[]).find(q=>q.id===id);const l=Math.max(0,n-feMaUsed(x,c,id));return `${l} ${a?a.name:''}`}).join(', ')}
+/* what a row needs: action, bonus, reaction, legendary, nothing */
+function feNeeds(x,a,g){const cur=SY.dm.combat.list[SY.dm.combat.turn];if(g==='leg')return 'leg';if(g==='rx')return 'r';if(g==='bon')return 'b';if(cur&&cur.id!==x.id&&!(x.gid&&cur.gid===x.gid))return 'r';if(g==='lair')return '';return 'a'}
+function feFree(x,a,g){const need=feNeeds(x,a,g);if(!feOn()||!need||need==='leg')return true;const L=feLeft(x);if(need==='a'){const c=feMulti(x),u=feUse(x);if(c&&c[a.id]&&(+u.a||0)>0&&(u.maOpen)){const left=c[a.id]-feMaUsed(x,c,a.id);if(left>0)return true}return L.a>0}if(need==='b')return L.b>0;if(need==='r')return L.r>0;return true}
+/* mark what was used, on the click that rolls */
+function feMark(x,a,g){if(!feOn()||!x)return;const need=feNeeds(x,a,g);if(!need||need==='leg')return;const U=undoOpen({dataset:{act:'feUse'}});try{const u=feUse(x);
+    if(need==='a'){const c=feMulti(x);if(c&&c[a.id]){u.ma=u.ma||{};const k=c.__pool?'__pool':a.id;if(u.maOpen&&(c[a.id]-(+u.ma[k]||0))>0){u.ma[k]=(+u.ma[k]||0)+1}else{u.a=(+u.a||0)+1;u.maOpen=1;u.ma={[k]:1}}}else{u.a=(+u.a||0)+1;u.maOpen=0}}
+    else if(need==='b')u.b=(+u.b||0)+1;else if(need==='r')x.rx=(+x.rx||0)+1;cbSaveR()}finally{undoClose(U)}}
+/* the roll: cbTarget is where every attack and power rolls */
+let FE_ROLL=null;const _cbTarget96c=cbTarget;cbTarget=function(m,a,who,r){const res=_cbTarget96c.apply(this,arguments);try{const R=FE_ROLL;FE_ROLL=null;if(R&&a&&R.a===a.id){const x=cbpFind(R.x);if(x)feMark(x,a,R.g)}}catch(e){}return res};
+/* a fresh turn: everything comes back, at the start of its own turn */
+const _cbTurnStart96c=cbTurnStart;cbTurnStart=function(x){try{cbGroup(x).forEach(r=>{r.use={}})}catch(e){}return _cbTurnStart96c.apply(this,arguments)};
+/* ---------- the dots in the bar ---------- */
+function feDotsHTML(x){if(!feOn()||!x||x.k!=='mon')return '';const h=feHas(x),L=feLeft(x),off=feOff(x),m=feMon(x),hasR=(m.reactions||[]).length||(m.actions||[]).some(a=>a&&(a.kind==='mw'||a.kind==='mrw'));
+  const dot=(k,l,ok)=>`<button type="button" class="fe-d${ok&&!off?'':' used'}" data-act="feTog" data-v="${k}" aria-pressed="${!ok}" title="${ok?'Free: click to mark it used':'Used: click to give it back'}"><i></i>${l}</button>`;
+  return `<div class="fe-dots">${dot('a',h.a+(+feUse(x).ea||0)>1?`${L.a} of ${h.a+(+feUse(x).ea||0)} Actions`:'Action',L.a>0)}${h.b?dot('b','Bonus',L.b>0):''}${hasR?dot('r','Reaction',L.r>0):''}${off?`<span class="fe-off">${mE(off)}</span>`:''}</div>`}
+const _fbBarHTML96c=fbBarHTML;fbBarHTML=function(){let h=_fbBarHTML96c.apply(this,arguments);const x=fbWho();if(!x)return h;const d=feDotsHTML(x);if(d)h=h.replace('</div></div><div class="fb-mid">',d+'</div></div><div class="fb-mid">');
+  if(x.k==='mon'&&fbMapOn()){const L=feLeft(x);h=h.replace('<span class="fb-l">Move</span>',`<span class="fb-l">Move${feOn()?`<small>${L.mv} ft left</small>`:''}</span>`)}return h};
+/* the list: pale rows when what they need is used up, and the multiattack count */
+const _fbRowHTML96c=fbRowHTML;fbRowHTML=function(x,a,g,pale,right){const free=feFree(x,a,g);return _fbRowHTML96c.call(this,x,a,g,pale||!free,right)};
+const _fbGroups96c=fbGroups;fbGroups=function(x){const G=_fbGroups96c.apply(this,arguments);try{if(!feOn())return G;const L=feLeft(x),off=feOff(x),g=G.find(q=>q.k==='atk');if(g){const mt=feMultiText(x);const mLeft=mt&&/[1-9]/.test(mt);g.note=off?off:mt&&(L.a>0||(feUse(x).maOpen&&mLeft))?mt:L.a<=0?'Action used':g.note}
+    const rx=G.find(q=>q.k==='rx');if(rx)rx.note=L.r>0?'':'Reaction used'}catch(e){}return G};
+const _fbListHTML96c=fbListHTML;fbListHTML=function(){let h=_fbListHTML96c.apply(this,arguments);if(h&&FE.ask){h=h.replace('<div class="fl96"',`<div class="fe-ask">${mE(FE.ask.msg)} <button type="button" class="lnk" data-act="feGive">${FE.ask.give}</button> <button type="button" class="lnk quiet" data-act="feAny">Use it anyway</button></div><div class="fl96"`)}return h};
+/* using a row now asks once if what it needs is used up, and remembers what the roll uses */
+const _fbUse96c=fbUse;fbUse=function(x,a,g){if(feOn()&&!feFree(x,a,g)&&!(FE.ask&&FE.ask.k===x.id+'|'+a.id&&FE.ask.ok)){const need=feNeeds(x,a,g);FE.ask={k:x.id+'|'+a.id,x:x.id,a:a.id,g,need,msg:`${need==='a'?'Action':need==='b'?'Bonus action':'Reaction'} used${need==='a'&&feUse(x).last?' for '+feUse(x).last:''}.`,give:need==='a'?'Give another action':need==='b'?'Give another bonus action':'Give another reaction'};render();return}
+  FE.ask=null;FE_ROLL={x:x.id,a:a.id,g};if(g!=='rx'&&g!=='leg')feUse(x).last=a.name;if(!fbMapOn())return feNoMapStart(x,a,g);return _fbUse96c.apply(this,arguments)};
+/* legendary: spend the cost, never the action */
+const _fbLegUse96c=fbLegUse;fbLegUse=function(x,name,cost){FE_ROLL=null;return _fbLegUse96c.apply(this,arguments)};
+/* ---------- the fight without a map: the whole width ---------- */
+function feTableHTML(){const D=SY.dm,cb=D.combat,ro=D.ro,sel=fbWho(),N=FE.naim,att=N&&cbpFind(N.x),ac=att&&cbpAct(att,N.a);
+  const rows=cb.list.map((x,i)=>{const h=fbHp(x),p=h.max?Math.max(0,Math.min(100,h.cur/h.max*100)):0,conds=(typeof rowConds==='function'?rowConds(x):[]).map(c=>String(typeof c==='string'?c:c.n||'')).filter(Boolean);
+    let right=i===cb.turn?'<span class="hint">its turn</span>':'';
+    if(N&&x.id!==N.x){const ch=ac&&isAtk(ac)?aimChance(+ac.hit||0,aimAc(x),(FB.mode[att.id]||cbpModeFor(att,ac).mode)):null;right=N.kind==='area'||N.kind==='many'?`<label class="fe-tick"><input type="checkbox" data-fepick="${mE(x.id)}"${N.picked.includes(x.id)?' checked':''}> ${N.kind==='area'?'in it':'hit'}</label>`:ch!=null?`<b class="fe-ch">${ch}% to hit</b>`:''}
+    if(conds.length)right+=`<span class="fe-c">${mE(conds.join(', '))}</span>`;
+    return `<div class="fe-r${i===cb.turn?' now':''}${sel&&sel.id===x.id&&i!==cb.turn?' sel':''}${N&&x.id!==N.x?' pick':''}${x.hide?' hid':''}" role="button" tabindex="0" data-act="feRow" data-id="${mE(x.id)}">
+      ${ro?`<span class="fe-i">${+x.init||0}</span>`:`<input class="fe-i" type="number" value="${+x.init||0}" data-fbinit="${mE(x.id)}" aria-label="Initiative of ${mE(x.name)}">`}${fbFace(x,48)}<span class="fe-n"><b>${mE(x.name)}</b><small>${h.ac?'Armor class '+mE(h.ac):''}</small></span>
+      <span class="fe-hp"><i style="width:${p}%"></i></span><b class="fe-hv">${h.max?`${h.cur} of ${h.max}`:''}</b><span class="fe-rt">${right}</span></div>`}).join('');
+  const hint=N?`<div class="fe-hint"><b>${mE(ac?ac.name:'')}.</b> ${N.kind==='area'?'Tick who is in it, then Cast.':N.kind==='many'?`Click who it hits, up to ${N.n}, then Cast.`:'Click who it attacks.'} <span>Esc goes back to the list.</span>${(N.kind==='area'||N.kind==='many')&&N.picked.length?' <button type="button" class="btn sm primary" data-act="feCast">Cast</button>':''}</div>`:'';
+  return `<div class="fe96"><div class="fe-h"><h3>Round ${+cb.round||1}</h3>${ro?'':'<span class="chips"><button type="button" class="lnk" data-act="cs95menu">Add a map</button></span>'}</div><div class="fe-l">${rows}</div>${hint}</div>`}
+function feNoMapStart(x,a,g){const A=monAim(a);const kind=A.k==='area'?'area':A.k==='many'?'many':'one';FE.naim={x:x.id,a:a.id,g,kind,n:A.n||1,picked:[],use:!isAtk(a)};FB.list=false;FB.fromList=true;render()}
+function feNoMapFire(){const D=SY.dm,N=FE.naim;if(!N)return;const x=cbpFind(N.x),a=x&&cbpAct(x,N.a),m=x&&cbMon(x);FE.naim=null;if(!x||!a||!m||!N.picked.length){render();return}
+  D.tg=[...new Set(N.picked)];D.tgAuto=false;FE_ROLL={x:x.id,a:a.id,g:N.g};if(N.use)cbTarget(m,a,x.name,'dmg');else cbpWithMode(x,a,()=>cbTarget(m,a,x.name,'atk'));cbpTgKeep();render()}
+function feNoMapPage(){const D=SY.dm;if(!fbOn()||fbMapOn()||document.documentElement.dataset.mf==='dmb')return;const host=document.querySelector('#app .dm-cb');if(!host)return;let t=host.querySelector(':scope>.fe96');const h=feTableHTML();
+  if(!t||t.dataset.h!==h){if(t)t.remove();const anchor=host.querySelector(':scope>.cb-split')||host.querySelector(':scope>.cbm-split')||null;if(anchor)anchor.insertAdjacentHTML('beforebegin',h);else host.insertAdjacentHTML('beforeend',h);t=host.querySelector('.fe96');if(t)t.dataset.h=h}}
+/* ---------- Move on the map ---------- */
+function feMoveSVG(m){const M=FE.move;if(!M)return '';const x=cbpFind(M.x)||cbmRows().find(r=>r.id===M.x);if(!x)return '';const P=cbmPos(m),c=P[cbmKey(x)];if(!c)return '';const g=mGridPx(m),gf=+m.grid.ft||5,left=feLeft(x).mv,k=mvK('dmb')||1,half=g*cbmSize(x)/2,r=left/gf*g+half;
+  return `<rect x="${mRnd(c[0]-r)}" y="${mRnd(c[1]-r)}" width="${mRnd(2*r)}" height="${mRnd(2*r)}" rx="${g*.15}" fill="rgba(110,170,240,.08)" stroke="#6fa8e8" stroke-width="${2.5*k}"/><g class="fe-live"></g>`}
+function feMoveLive(m,p){const v=MV.dmb,G=v&&v.svg&&v.svg.querySelector('.fe-live'),M=FE.move;if(!G||!M)return;const x=cbpFind(M.x)||cbmRows().find(r=>r.id===M.x),P=cbmPos(m),c=P[cbmKey(x)];if(!c)return;const k=mvK('dmb')||1,q=cbmSnap(m,p,cbmSize(x)),gf=+m.grid.ft||5,f=Math.round(mFeet(m,c,q)/gf)*gf,left=feLeft(x).mv,over=Math.max(0,f-left);
+  let s=`<line x1="${c[0]}" y1="${c[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${over?'#e0533d':'#f2e6c8'}" stroke-width="${3*k}" stroke-dasharray="${2*k} ${7*k}" stroke-linecap="round"/><circle cx="${q[0]}" cy="${q[1]}" r="${mGridPx(m)*cbmSize(x)/2}" fill="none" stroke="#fff" stroke-width="${2*k}" stroke-dasharray="${5*k} ${4*k}"/>`;
+  const t=over?`${f} ft · ${over} ft too far`:`${f} ft · ${left-f} ft left`;s+=`<g transform="translate(${q[0]+mGridPx(m)*.6} ${q[1]}) scale(${k})"><text x="0" y="0" font-size="20" font-weight="700" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">${mE(t)}</text>${feSpeedOther(x)?`<text x="0" y="18" font-size="12" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke">${mE(feSpeedOther(x))}</text>`:''}</g>`;G.innerHTML=s}
+function feMoveTo(m,p){const M=FE.move;const x=cbpFind(M.x);if(!x)return;const P=cbmPos(m),key=cbmKey(x),c=P[key];if(!c)return;const q=cbmSnap(m,p,cbmSize(x)),gf=+m.grid.ft||5,f=Math.round(mFeet(m,c,q)/gf)*gf;
+  const U=undoOpen({dataset:{act:'feMove'}});try{P[key]=[q[0],q[1]];feUse(x).mv=(+feUse(x).mv||0)+f;cbmSave();cbSaveR()}finally{undoClose(U)}try{fightPub()}catch(e){}FE.move=null;FB.pop='';mvRedraw('dmb');render()}
+const _cbmUI96c=cbmUI;cbmUI=function(m){let s=_cbmUI96c.apply(this,arguments);try{if(FE.move&&!AIM)s+=feMoveSVG(m)}catch(e){}return s};
+const _cbmTool96c=cbmTool;cbmTool=function(){const b=_cbmTool96c.apply(this,arguments);return new Proxy(b,{get(o,k){if(!FE.move||AIM)return o[k];if(k==='pan')return true;if(k==='down'||k==='up'||k==='move'||k==='grab')return undefined;
+    if(k==='hover')return (p)=>{const m=cbmMap();if(m)feMoveLive(m,p)};if(k==='click')return (p)=>{const m=cbmMap();if(m)feMoveTo(m,p)};return o[k]}})};
+/* dragging a token counts as well */
+document.addEventListener('pointerdown',e=>{if(!fbOn())return;const t=e.target.closest&&e.target.closest('.map-slot[data-mv=dmb] [data-tok]');if(!t){FE.dragS=null;return}const m=cbmMap(),x=cbmRows().find(r=>r.id===t.dataset.tok);if(!m||!x)return;const q=cbmPos(m)[cbmKey(x)];FE.dragS=q?{id:x.id,q:q.slice()}:null},true);
+document.addEventListener('pointerup',()=>{const S=FE.dragS;FE.dragS=null;if(!S||!fbOn())return;setTimeout(()=>{const m=cbmMap(),x=SY.dm.combat.list.find(r=>r.id===S.id);if(!m||!x)return;const q=cbmPos(m)[cbmKey(x)];if(!q||(q[0]===S.q[0]&&q[1]===S.q[1]))return;const gf=+m.grid.ft||5;feUse(x).mv=(+feUse(x).mv||0)+Math.round(mFeet(m,S.q,q)/gf)*gf;cbSaveR();render()},60)});
+/* ---------- Delay: click who it should wait for ---------- */
+function feDelayTo(id,after){const D=SY.dm,cb=D.combat,L=cb.list,i=L.findIndex(r=>r.id===id);if(i<0||id===after)return;const x=L[i],cur=L[cb.turn],wasCur=cur&&cur.id===x.id;const U=undoOpen({dataset:{act:'feDelay'}});try{
+    let nextId=wasCur?(L[(i+1)%L.length]||{}).id:cur&&cur.id;const wrap=wasCur&&i+1>=L.length;L.splice(i,1);const j=L.findIndex(r=>r.id===after);L.splice(j+1,0,x);
+    if(nextId===x.id)nextId=(L[(j+2)%L.length]||{}).id;cb.turn=Math.max(0,L.findIndex(r=>r.id===nextId));if(wrap)cb.round=(+cb.round||1)+1;
+    const a=L.find(r=>r.id===after);if(a&&a.init!=null){x.init=+a.init;x.delayed=1}cbSaveR();if(wasCur){const n=L[cb.turn];if(n)try{cbTurnStart(n)}catch(e){}}}finally{undoClose(U)}
+  toast({label:`${x.name} waits`,sub:`and goes after ${(L.find(r=>r.id===after)||{}).name||''}`,total:'⏳',parts:[]});FE.delay='';FB.sel='';render()}
+const _fbBarHTML96c2=fbBarHTML;fbBarHTML=function(){let h=_fbBarHTML96c2.apply(this,arguments);if(FE.delay){const x=cbpFind(FE.delay);h+=`<div class="fb-hint">Click who ${mE(x?x.name:'it')} should wait for. <span>Esc cancels.</span></div>`}else if(FE.move){const x=cbpFind(FE.move.x);h+=`<div class="fb-hint">Click where it goes. <span>Up to ${x?feLeft(x).mv:0} ft. Esc cancels.</span></div>`}return h};
+/* ---------- Count what monsters use: in Fight setup ---------- */
+const _dmCombat96c=dmCombat;dmCombat=function(){let h=_dmCombat96c.apply(this,arguments);try{const D=SY.dm;if(D&&D.cbSet&&!D.ro)h=h.replace('<div class="chips cb-show">',`<div class="chips cb-show"><label class="chk"><input type="checkbox" data-fecnt${D.combat.cnt===false?'':' checked'}> Count what monsters use (action, bonus action, reaction, movement)</label>`)}catch(e){}return h};
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset)return;const D=SY.dm;if(!D)return;if(t.dataset.fecnt!=null){D.combat.cnt=t.checked?undefined:false;if(t.checked)delete D.combat.cnt;cbSaveR();render()}
+  if(t.dataset.fepick!=null&&FE.naim){const id=t.dataset.fepick,P=FE.naim.picked,i=P.indexOf(id);if(t.checked&&i<0)P.push(id);if(!t.checked&&i>=0)P.splice(i,1);render()}});
+const _render96c=render;render=function(){const r=_render96c.apply(this,arguments);try{if(!fbOn()){FE.naim=null;FE.move=null;FE.delay=''}feNoMapPage();document.documentElement.classList.toggle('fe-nomap',fbOn()&&!fbMapOn());document.documentElement.classList.toggle('fe-delay',!!FE.delay)}catch(e){console.warn('fe',e)}return r};
+addEventListener('keydown',e=>{if(e.key!=='Escape'||!fbOn()||document.querySelector('#modal.open'))return;if(FE.naim){FE.naim=null;FB.list=true;render();e.preventDefault();e.stopImmediatePropagation();return}if(FE.move){FE.move=null;FB.pop='';render();mvRedraw('dmb');e.preventDefault();e.stopImmediatePropagation();return}if(FE.delay){FE.delay='';render();e.preventDefault();e.stopImmediatePropagation()}},true);
+const _act96c=act73;act73=function(el){const d=el.dataset||{},a=d.act,D=SY.dm;if(!a||!D)return _act96c(el);
+  switch(a){
+    case 'feTog':{const x=fbWho();if(!x)return true;const U=undoOpen({dataset:{act:'feTog'}});try{const u=feUse(x),L=feLeft(x);if(d.v==='a'){if(L.a>0)u.a=(+u.a||0)+1;else{u.a=Math.max(0,(+u.a||0)-1);u.maOpen=0}}else if(d.v==='b'){u.b=L.b>0?(+u.b||0)+1:0}else if(d.v==='r'){x.rx=L.r>0?(+x.rx||0)+1:0}cbSaveR()}finally{undoClose(U)}render();return true}
+    case 'feGive':{const A=FE.ask;if(!A)return true;const x=cbpFind(A.x);if(x){const u=feUse(x);if(A.need==='a')u.ea=(+u.ea||0)+1;else if(A.need==='b')u.b=Math.max(0,(+u.b||0)-1);else x.rx=Math.max(0,(+x.rx||0)-1);cbSaveR()}FE.ask=null;const ac=x&&cbpAct(x,A.a);if(x&&ac)return fbUse(x,ac,A.g);render();return true}
+    case 'feAny':{const A=FE.ask;if(!A)return true;A.ok=true;const x=cbpFind(A.x),ac=x&&cbpAct(x,A.a);if(x&&ac)return fbUse(x,ac,A.g);return true}
+    case 'feRow':{const x=D.combat.list.find(r=>r.id===d.id);if(!x)return true;if(FE.delay){feDelayTo(FE.delay,x.id);return true}
+      if(FE.naim&&x.id!==FE.naim.x){const N=FE.naim;if(N.kind==='one'){N.picked=[x.id];feNoMapFire();return true}const i=N.picked.indexOf(x.id);if(i>=0)N.picked.splice(i,1);else if(N.kind==='area'||N.picked.length<N.n)N.picked.push(x.id);if(N.kind==='many'&&N.picked.length>=N.n){feNoMapFire();return true}render();return true}
+      return act0({dataset:{act:'fbSel',id:x.id}})}
+    case 'feCast':feNoMapFire();return true;
+    case 'fbMove':{const x=fbWho();if(!x||!fbMapOn())return true;FE.move=FE.move?null:{x:x.id};FB.pop='';FB.list=false;mvRedraw('dmb');render();return true}
+    case 'fbDelay':{const x=fbWho();if(!x)return true;FE.delay=FE.delay?'':x.id;FB.list=false;FB.pop='';render();return true}
+    case 'fbSel':if(FE.delay&&d.id){feDelayTo(FE.delay,d.id);return true}break;
+    case 'cbNext':FE.ask=null;FE.naim=null;FE.move=null;FE.delay='';break;
+  }
+  if(a==='fbAtk'){FE.ask=null;FE.naim=null;FE.move=null}
+  return _act96c(el)};
+window.__m96c={FE,feLeft,feUse,feMulti,feMultiText,feHas,feDelayTo,feFree};
+/* v96 B3: a monster's spells, read from its spell lines and linked to the spell library, counted on the creature in the fight
+   (slots per level, uses per day), cast like attacks (aim, roll, damage). And "Change it": changing a monster in the middle of a fight,
+   only in this fight or in the library too. Saved as what was used (never what is left), so raising a number shows at once. */
+const SPX={};/* spell and added actions by id, for the places that look actions up on the monster */
+function spLibMap(){if(spLibMap.m)return spLibMap.m;const M={};(typeof SRD_SPELLS!=='undefined'?SRD_SPELLS:[]).forEach(s=>{M[String(s.n).toLowerCase()]=s});spLibMap.m=M;return M}
+function spClean(n){return String(n||'').replace(/\(.*?\)/g,'').replace(/[*†]/g,'').trim()}
+function spFind(n,x){const k=spClean(n).toLowerCase(),L=(SY.dm&&SY.dm.combat&&SY.dm.combat.spLink)||{};return spLibMap()[(L[k]||k)]||null}
+function spOrd(n){return ['Cantrips','1st','2nd','3rd','4th','5th','6th','7th','8th','9th'][n]||n+'th'}
+/* read the spell lines of the monster (with what was changed in this fight) */
+function spParse(x){const m=cbMon(x);if(!m||!m.spell)return null;const S=m.spell,lines=(S.lines||[]).filter(l=>String(l.list||'').trim());if(!lines.length)return null;const ov=(x.ov||{}).slots||{};
+  const dc=(typeof spDC==='function'?spDC(m):+S.dc||10),atk=(typeof spAtk==='function'?spAtk(m):+S.atk||0),lv=S.lv||{},G=[];
+  lines.forEach((l,i)=>{const lab=String(l.label||'');let g;let mm;
+    if(/cantrip/i.test(lab))g={k:'will',cantrip:1};else if(/at will/i.test(lab))g={k:'will'};
+    else if((mm=lab.match(/(\d+)(?:st|nd|rd|th)?[- ]level[^(]*\((\d+)\s*slots?\)/i)))g={k:'slot',lvl:+mm[1],slots:+mm[2]};
+    else if((mm=lab.match(/(\d+)\s*\/\s*day(\s*each)?/i)))g={k:'day',n:+mm[1],each:!!mm[2]};else g={k:'will'};
+    g.label=lab;g.key='g'+i;if(g.k==='slot'&&ov[g.lvl]!=null)g.slots=+ov[g.lvl];
+    g.spells=String(l.list).split(/,|;/).map(s=>s.trim()).filter(Boolean).map(n=>{const lib=spFind(n,x),nm=spClean(n);return {name:nm,lib,lvl:g.k==='slot'?g.lvl:(lv[nm.toLowerCase()]!=null?+lv[nm.toLowerCase()]:(lib?lib.l:0))}});G.push(g)});
+  return {dc,atk,G}}
+function spUsed(x){const u=feUse(x);u.sl=u.sl||{};u.sd=u.sd||{};return u}
+function spLeft(x,g,s){const u=spUsed(x);if(g.k==='slot')return Math.max(0,g.slots-(+u.sl[g.lvl]||0));if(g.k==='day')return Math.max(0,g.n-(+u.sd[g.each?g.key+':'+s.name:g.key]||0));return null}
+function spDice(lib,lvl){if(!lib||!lib.dm)return '';if(lvl>lib.l&&lib.up&&lib.up[lvl])return lib.up[lvl];return lib.dm}
+function spAvg(d){let t=0;String(d||'').replace(/(\d+)d(\d+)/g,(a,n,s)=>{t+=n*(+s+1)/2;return a});return t}
+/* a spell as an action the fight already knows how to aim and roll */
+function spAct(x,g,s,lvl){const P=spParse(x),lib=s.lib,L=lvl||s.lvl,id=`sp:${g.key}:${spClean(s.name).toLowerCase().replace(/\W+/g,'-')}:${L}`;if(SPX[id])return SPX[id];
+  const txt=lib?String(lib.x||''):'',isA=/spell attack/i.test(txt),touch=/touch/i.test(String(lib&&lib.r||'')),d=spDice(lib,L);
+  const a={id,name:s.name+(lvl&&lib&&lvl!==lib.l?` (level ${lvl})`:''),kind:lib?(isA?(touch?'ms':'rs'):lib.sv?'save':'other'):'other',hit:String(P?P.atk:0),ab:'int',dmg:d?[{d,t:String(lib.dt||'').toLowerCase()}]:[],save:{ab:(lib&&lib.sv)||'dex',dc:String(P?P.dc:''),eff:/half as much/i.test(txt)?'half':'none',note:''},
+    reach:touch?'5 ft':'',range:lib?String(lib.r||''):'',desc:txt,recharge:'',uses:'',cost:1,target:'',aim:lib&&lib.aim?Object.assign({},lib.aim):undefined,_sp:{g:g.key,name:s.name,lvl:L,k:g.k,each:g.each,slot:g.k==='slot'},t:lib?lib.t:'Action'};SPX[id]=a;return a}
+/* places that look an action up by id find spells and added actions too */
+const _cbpAct96d=cbpAct;cbpAct=function(x,aid){if(aid&&SPX[aid])return SPX[aid];return _cbpAct96d.apply(this,arguments)};
+const _pendDamage96d=pendDamage;pendDamage=function(){const D=SY.dm,P=D&&D.pend,a=P&&SPX[P.aid],m=P&&monCache()[P.mid];if(a&&m){const L=m.actions||(m.actions=[]);L.push(a);try{return _pendDamage96d.apply(this,arguments)}finally{const i=L.indexOf(a);if(i>=0)L.splice(i,1)}}return _pendDamage96d.apply(this,arguments)};
+/* counting a spell: on the click that rolls, with the action, bonus or reaction it takes */
+const _feMark96d=feMark;feMark=function(x,a,g){if(a&&a._sp&&x&&!a._noSlot){const U=undoOpen({dataset:{act:'spUse'}});try{const u=spUsed(x),s=a._sp;if(s.k==='slot')u.sl[s.lvl]=(+u.sl[s.lvl]||0)+1;else if(s.k==='day'){const k=s.each?s.g+':'+s.name:s.g;u.sd[k]=(+u.sd[k]||0)+1}cbSaveR()}finally{undoClose(U)}}return _feMark96d.apply(this,arguments)};
+function spGroupOf(a){return /bonus/i.test(a.t||'')?'bon':/reaction/i.test(a.t||'')?'rx':'atk'}
+/* ---------- the list: a Spells tab by level (or by uses), and the strongest on All ---------- */
+function spRowHTML(x,g,s){const lib=s.lib,left=spLeft(x,g,s),a=lib?spAct(x,g,s):null,rng=a?fbRng(a):'',free=a?feFree(x,a,spGroupOf(a)):true;
+  const right=!lib?'text only':[rng,left!=null?(left?`${left} left`:'none left'):''].filter(Boolean).join(', ');
+  const on=FB.hov&&FB.hov.x===x.id&&a&&FB.hov.a===a.id;let lv='';if(on&&g.k==='slot'&&lib&&lib.up){const P=spParse(x),hi=P.G.filter(q=>q.k==='slot'&&q.lvl>g.lvl&&spLeft(x,q,s)>0).map(q=>q.lvl);if(hi.length)lv=`<span class="fl-lv">${[g.lvl].concat(hi).map(l=>`<button type="button" class="fl-lvb" data-act="spCast" data-id="${mE(x.id)}" data-g="${g.key}" data-n="${mE(s.name)}" data-l="${l}">${l}</button>`).join('')}</span>`}
+  return `<button type="button" class="fl-r${left===0||!free?' pale':''}${!lib?' txt':''}${on?' on':''}" data-act="spCast" data-id="${mE(x.id)}" data-g="${g.key}" data-n="${mE(s.name)}"${a?` data-fbhov="${mE(x.id)}|${mE(a.id)}"`:''}><span class="fl-n">${mE(s.name)}${FB.useAny===x.id+'|sp:'+s.name?' <em class="fl-ask">None left. Use it anyway? Click again</em>':''}</span><span class="fl-m">${mE(right)}</span>${lv?`<span class="fl-s">At level ${lv}</span>`:''}</button>`}
+function spCols(x,P){const slotC=P.G.some(g=>g.k==='slot');let cols=[];
+  if(slotC){const by={};P.G.forEach(g=>g.spells.forEach(s=>{const L=g.k==='slot'?g.lvl:s.lvl;(by[L]=by[L]||{g:g.k==='slot'?g:null,rows:[]}).rows.push([g,s])}));
+    cols=Object.keys(by).map(Number).sort((a,b)=>a-b).map(L=>{const o=by[L],left=o.g?spLeft(x,o.g,{name:''}):null;return {t:L?spOrd(L)+' level':'Cantrips',note:left!=null?`${left} left`:'',rows:o.rows}})}
+  else cols=P.G.map(g=>({t:g.label||'Spells',note:'',rows:g.spells.map(s=>[g,s])}));return cols}
+function spTabHTML(x){const P=spParse(x);if(!P)return '';const cols=spCols(x,P),mk=FB.hov&&SPX[FB.hov.a],lib=mk&&spFind(mk._sp.name);
+  return `<div class="fl-cols sp">${cols.map(c=>`<div class="fl-g"><div class="fl-h"><b>${mE(c.t)}</b>${c.note?`<span>${mE(c.note)}</span>`:''}</div>${c.rows.map(([g,s])=>spRowHTML(x,g,s)).join('')}</div>`).join('')}
+    ${lib?`<div class="fl-g sp-info"><div class="fl-h"><b>${mE(lib.n)}</b><span>${lib.l?spOrd(lib.l)+' level':'cantrip'}</span></div><p>${mE(spShort(lib,P))}</p></div>`:''}</div>`}
+function spShort(lib,P){const d=lib.dm?`${lib.dm} ${String(lib.dt||'').toLowerCase()}`:'',A=lib.aim||{};const where=A.k==='area'?`in a ${A.ft} ft ${A.sh==='cone'?'cone':A.sh==='line'?'line':A.sh==='square'?'square':'circle'}${A.rg?`, up to ${A.rg} ft away`:''}`:A.rg?`up to ${A.rg} ft away`:'';
+  return [d?d+' '+where:where,lib.sv?`${ABN[lib.sv]||lib.sv} save ${P.dc}${/half as much/i.test(lib.x||'')?', half on a success':''}`:/spell attack/i.test(lib.x||'')?`${sgn(P.atk)} to hit`:''].filter(Boolean).join('. ')+'.'}
+/* Spells in the groups: a tab of their own, and the strongest on All */
+const _fbGroups96d=fbGroups;fbGroups=function(x){const G=_fbGroups96d.apply(this,arguments),P=spParse(x);if(!P)return G;const i=G.findIndex(g=>g.k==='spl');
+  const all=[];P.G.forEach(g=>g.spells.forEach(s=>{if(s.lib&&(s.lib.dm||(s.lib.aim&&s.lib.aim.k!=='self')))all.push([g,s])}));all.sort((a,b)=>spAvg(spDice(b[1].lib,b[1].lvl))-spAvg(spDice(a[1].lib,a[1].lvl)));const n=P.G.reduce((a,g)=>a+g.spells.length,0);
+  const grp={k:'spl',t:'Spells',note:[P.atk?sgn(P.atk)+' to hit':'',P.dc?'save '+P.dc:''].filter(Boolean).join(', '),spl:1,top:all.slice(0,7),n};if(i>=0)G[i]=grp;else G.splice(1,0,grp);return G};
+const _fbGroupHTML96d=fbGroupHTML;fbGroupHTML=function(x,g){if(!g.spl)return _fbGroupHTML96d.apply(this,arguments);const t=FB.tab[x.id]||'all';
+  if(t==='spl')return spTabHTML(x);return `<div class="fl-h"><b>${mE(g.t)}</b>${g.note?`<span>${mE(g.note)}</span>`:''}</div><div class="sp-two">${g.top.map(([gg,s])=>spRowHTML(x,gg,s)).join('')}</div>${g.n>g.top.length?`<button type="button" class="lnk fl-all" data-act="fbTab" data-v="spl">All ${g.n} spells</button>`:''}`};
+/* casting */
+function spCast(x,gk,name,lvl){const P=spParse(x);if(!P)return;const g=P.G.find(q=>q.key===gk),s=g&&g.spells.find(q=>q.name===name);if(!g||!s)return;
+  if(!s.lib){FB.link={x:x.id,name};render();return}const left=spLeft(x,g,s),k=x.id+'|sp:'+s.name;if(left===0&&FB.useAny!==k){FB.useAny=k;render();return}FB.useAny='';
+  let gg=g;if(lvl&&g.k==='slot'&&+lvl!==g.lvl){gg=P.G.find(q=>q.k==='slot'&&q.lvl===+lvl)||g}const a=spAct(x,gg,s,lvl?+lvl:0);
+  if(a.kind==='other'||!(a.dmg.length||a.aim&&a.aim.k!=='self')){feMark(x,a,spGroupOf(a));toast({label:`${x.name} casts ${s.name}`,sub:String(s.lib.x||'').slice(0,180),total:'✦',parts:[]});FB.list=false;render();return}
+  return fbUse(x,a,spGroupOf(a))}
+/* a spell that isn't in the library: link it */
+function spLinkHTML(){const L=FB.link;if(!L)return '';return `<div class="fe-ask sp-link">${mE(L.name)} isn't in the library. Link it to <input list="spLinkL" data-splink placeholder="a spell" aria-label="Spell from the library"><datalist id="spLinkL">${Object.values(spLibMap()).map(s=>`<option value="${mE(s.n)}">`).join('')}</datalist> <button type="button" class="lnk quiet" data-act="spLinkX">Cancel</button></div>`}
+const _fbListHTML96d2=fbListHTML;fbListHTML=function(){let h=_fbListHTML96d2.apply(this,arguments);if(h&&FB.link)h=h.replace('<div class="fl96"',spLinkHTML()+'<div class="fl96"');return h};
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||t.dataset.splink==null||!FB.link)return;const lib=spLibMap()[String(t.value).toLowerCase()];if(!lib)return;const D=SY.dm;D.combat.spLink=D.combat.spLink||{};D.combat.spLink[spClean(FB.link.name).toLowerCase()]=lib.n.toLowerCase();cbSaveR();FB.link=null;render()});
+/* ---------- changes made in the fight: the monster plus this fight's changes, everywhere ---------- */
+const OVC=new WeakMap();
+const _cbMon96d=cbMon;cbMon=function(x){const m=_cbMon96d.apply(this,arguments);if(!m||!x||!x.ov||!Object.keys(x.ov).length)return m;const key=JSON.stringify(x.ov);let c=OVC.get(m);if(c&&c[x.id]&&c[x.id].k===key)return c[x.id].m;
+  const o=x.ov,mm=Object.assign({},m,{actions:(m.actions||[]).slice(),bonus:(m.bonus||[]).slice(),reactions:(m.reactions||[]).slice(),legend:Object.assign({},m.legend||{},{list:((m.legend||{}).list||[]).slice()})});
+  if(o.nla!=null)mm.legend.n=+o.nla;(o.add||[]).forEach(a=>{const e=chNorm(a);SPX[e.id]=e;if(e.cost==='leg')mm.legend.list.push(e);else if(e.cost==='b')mm.bonus.push(e);else if(e.cost==='r')mm.reactions.push(e);else mm.actions.push(e)});
+  if(!c){c={};OVC.set(m,c)}c[x.id]={k:key,m:mm};return mm};
+function chNorm(a){const e=Object.assign({recharge:a.per==='rc'?'5–6':'',uses:a.per==='day'?`${+a.n||1}/Day`:'',target:'',reach:'5 ft',range:'',hit:String(a.hit||''),ab:'str',dmg:a.d?[{d:a.d,t:a.t||''}]:[],save:{ab:'dex',dc:'',eff:'half',note:''},kind:a.hit?'mw':'other',desc:a.desc||''},a);
+  if(a.spell){const lib=spFind(a.spell);if(lib){const L=lib.l||0;const s={name:lib.n,lib,lvl:L},g={key:'ch'+a.id,k:'will'};const sa=spAct({id:'_'},g,s,L);Object.assign(e,{kind:sa.kind,dmg:sa.dmg,save:sa.save,range:sa.range,reach:sa.reach,aim:sa.aim,hit:sa.hit,_noSlot:!a.slot,desc:a.desc||('Casts '+lib.n)})}}
+  e.cost=a.cost==='leg'?'leg':a.cost;if(a.cost==='leg')e.cost='leg';e.legCost=+a.la||1;return e}
+/* legendary actions that were added: cost from the field; a spell in them aims and rolls like the spell */
+const _fbLegRowHTML96d=fbLegRowHTML;fbLegRowHTML=function(x,l,pale){if(l&&l.cost==='leg'){const c=+l.legCost||1,left=fbLegLeft(x);return `<button type="button" class="fl-r${pale||left<c?' pale':''}" data-act="flLeg" data-id="${mE(x.id)}" data-n="${mE(l.name)}" data-d="${c}"><span class="fl-n">${mE(l.name)}<em class="fl-new">${l.isNew?' new':''}</em></span><span class="fl-m">${c}</span></button>`}return _fbLegRowHTML96d.apply(this,arguments)};
+const _fbLegUse96d=fbLegUse;fbLegUse=function(x,name,cost){const m=cbMon(x),l=m&&((m.legend||{}).list||[]).find(q=>q.name===name&&q.cost==='leg');if(!l||!(l.dmg||[]).length&&!(l.aim&&l.aim.k!=='self'))return _fbLegUse96d.apply(this,arguments);
+  if(fbLegLeft(x)<cost){toast({label:'Not enough legendary actions',sub:`${x.name} has ${fbLegLeft(x)} left this round`,total:'!',parts:[]});return}x.la=(+x.la||0)+cost;cbSaveR();FB.list=false;FB.legAll=false;FB.sel=x.id;CBT.sel=x.id;return act0({dataset:{act:l.kind==='save'||!isAtk(l)?'cbpUse':'cbpAtk',id:x.id,a:l.id}})};
+/* ---------- the Change window ---------- */
+const CH={lib:false,all:false,kind:'leg',x:''};
+function chTarget(){const D=SY.dm,x=D.combat.list.find(r=>r.id===CH.x);if(!x)return [];return CH.all&&x.gid?cbGroup(x):[x]}
+function chVal(x,k){const m=_cbMon96d(x)||{},o=x.ov||{},e=m.eco||{};const has=feHas(x);return {na:has.a,nb:has.b,nr:has.r,nla:o.nla!=null?+o.nla:+((m.legend||{}).n)||0,nlr:o.nlr!=null?+o.nlr:(typeof legResN==='function'?legResN(m):0),spd:feSpeed(x)}[k]}
+function chHTML(){const D=SY.dm,x=D.combat.list.find(r=>r.id===CH.x);if(!x)return '';const P=spParse(x),grp=x.gid?cbGroup(x):[x];
+  const row=(k,l,step)=>`<div class="ch-r"><span>${l}</span><span class="ch-n"><button type="button" class="ch-b" data-act="chNum" data-k="${k}" data-d="-${step||1}" aria-label="Less">−</button><b>${chVal(x,k)}</b><button type="button" class="ch-b" data-act="chNum" data-k="${k}" data-d="${step||1}" aria-label="More">+</button></span></div>`;
+  const slots=P&&P.G.filter(g=>g.k==='slot');
+  const kinds=[['atk','Attack'],['spell','Spell'],['leg','Legendary'],['rx','Reaction'],['b','Bonus action']];
+  return `<div class="mbox ch96"><div class="ch-top"><h2>Change the ${mE(x.gid?String(x.name).replace(/\s*\d+$/,''):x.name)}</h2><span class="ch-keep"><span class="hint">Keep it</span><button type="button" class="btn sm${CH.lib?'':' primary'}" data-act="chLib" data-v="0">Only in this fight</button><button type="button" class="btn sm${CH.lib?' primary':''}" data-act="chLib" data-v="1">In the library too</button></span></div>
+    ${grp.length>1&&!CH.lib?`<div class="ch-grp"><button type="button" class="btn sm${CH.all?'':' primary'}" data-act="chAll" data-v="0">Only this one</button><button type="button" class="btn sm${CH.all?' primary':''}" data-act="chAll" data-v="1">All ${grp.length}</button></div>`:''}
+    <div class="ch-cols"><section><h3>Each turn</h3>${row('na','Actions')}${row('nb','Bonus actions')}${row('nr','Reactions')}${row('nla','Legendary actions')}${row('nlr','Legendary resistance')}${row('spd','Speed',5)}</section>
+    ${slots&&slots.length?`<section><h3>Spell slots left</h3>${slots.map(g=>`<div class="ch-r"><span>${spOrd(g.lvl)} <small>of ${g.slots}</small></span><span class="ch-n"><button type="button" class="ch-b" data-act="chSlot" data-l="${g.lvl}" data-d="-1">−</button><b>${spLeft(x,g,{name:''})}</b><button type="button" class="ch-b" data-act="chSlot" data-l="${g.lvl}" data-d="1">+</button></span></div>`).join('')}</section>`:''}
+    <section><h3>Add something</h3><div class="chips">${kinds.map(([k,l])=>`<button type="button" class="btn sm${CH.kind===k?' primary':''}" data-act="chKind" data-v="${k}">${l}</button>`).join('')}</div>
+      <div class="ch-f"><label class="fl">Name<input id="chName" maxlength="60" placeholder="${CH.kind==='leg'?'Fiery Retort':'Claw'}"></label>
+      ${CH.kind==='spell'||CH.kind==='leg'?`<label class="fl">Casts a spell <input id="chSpell" list="spLinkL2" placeholder="optional, like Fireball"><datalist id="spLinkL2">${Object.values(spLibMap()).map(s=>`<option value="${mE(s.n)}">`).join('')}</datalist></label>`:''}
+      ${CH.kind!=='spell'?`<label class="fl">To hit <input id="chHit" type="number" placeholder="+7"></label><label class="fl">Damage <input id="chDmg" placeholder="2d6+4"></label><label class="fl">Type <input id="chTyp" placeholder="slashing"></label>`:''}
+      <label class="fl">What it does<input id="chDesc" maxlength="300" placeholder="Casts Fireball"></label>
+      <label class="fl">It costs<select id="chCost">${[['a','Action'],['b','Bonus action'],['r','Reaction'],['leg','Legendary actions'],['none','Nothing']].map(([v,l])=>`<option value="${v}"${(CH.kind==='leg'&&v==='leg')||(CH.kind==='rx'&&v==='r')||(CH.kind==='b'&&v==='b')||(!['leg','rx','b'].includes(CH.kind)&&v==='a')?' selected':''}>${l}</option>`).join('')}</select></label>
+      <label class="fl">How many legendary actions<input id="chLa" type="number" min="1" value="${CH.kind==='leg'?2:1}"></label>
+      <label class="chk"><input type="checkbox" id="chSlotUse"${CH.kind==='spell'?' checked':''}> Uses a spell slot</label>
+      <label class="fl">Uses<select id="chPer"><option value="any">As often as you like</option><option value="day">Per day</option><option value="rc">Recharge</option></select></label>
+      <div class="ch-add"><button type="button" class="btn primary" data-act="chAdd">Add it</button><span class="hint">It is in the list right away.</span></div></div></section></div>
+    <div class="mfoot"><button type="button" class="btn ghost" data-act="chEdit">Edit everything</button><button type="button" class="btn primary" data-ma="cancel">Done</button></div></div>`}
+function chSaveLib(fn){const D=SY.dm,x=D.combat.list.find(r=>r.id===CH.x),m=x&&_cbMon96d(x);if(!m)return;const mm=JSON.parse(JSON.stringify(m));fn(mm);const old=m.id;
+  Promise.resolve(monPut(mm)).then(r=>{const nid=(r&&r.id)||mm.id;if(nid&&nid!==old)D.combat.list.forEach(y=>{if(y.m===old)y.m=nid});cbSaveR();render();setTimeout(()=>{if(M&&M.kind==='chg96')openPanel('chg96',chHTML())},200)}).catch(e=>toast({label:'Not saved in the library',sub:String(e&&e.message||e),total:'!',parts:[]}))}
+function chApply(k,v){const U=undoOpen({dataset:{act:'chg'}});try{chTarget().forEach(x=>{x.ov=x.ov||{};x.ov[k]=v});cbSaveR()}finally{undoClose(U)}}
+/* at the end of the fight: keep what was changed only in the fight? */
+let CH_ENDASK=false;
+function chEndHTML(L){return `<div class="mbox"><h2>Keep the changes?</h2>${L.map(x=>`<p>Changes to the <b>${mE(x.name)}</b> were made only in this fight.</p>`).join('')}<div class="mfoot"><button type="button" class="btn ghost" data-act="chEndGo" data-v="0">Only this fight</button><button type="button" class="btn primary" data-act="chEndGo" data-v="1">Keep them in the library</button></div></div>`}
+/* the window's way in: More, Change it */
+const _fbPopHTML96d=fbPopHTML;fbPopHTML=function(x){let h=_fbPopHTML96d.apply(this,arguments);if(FB.pop==='more'&&x&&x.k==='mon'&&!SY.dm.ro)h=h.replace('<div class="fb-pop fb-pop-more" role="menu">',`<div class="fb-pop fb-pop-more" role="menu"><button type="button" class="fm-mi" data-act="chOpen" data-id="${mE(x.id)}">Change it…</button>`);return h};
+const _act96d=act73;act73=function(el){const d=el.dataset||{},a=d.act,D=SY.dm;if(!a||!D)return _act96d(el);
+  switch(a){
+    case 'spCast':{const x=cbpFind(d.id);if(x)spCast(x,d.g,d.n,d.l);return true}
+    case 'spLinkX':FB.link=null;render();return true;
+    case 'chOpen':{CH.x=d.id;CH.lib=false;CH.all=false;FB.pop='';render();openPanel('chg96',chHTML());return true}
+    case 'chLib':CH.lib=d.v==='1';openPanel('chg96',chHTML());return true;
+    case 'chAll':CH.all=d.v==='1';openPanel('chg96',chHTML());return true;
+    case 'chKind':CH.kind=d.v;openPanel('chg96',chHTML());return true;
+    case 'chNum':{const x=D.combat.list.find(r=>r.id===CH.x);if(!x)return true;const k=d.k,v=Math.max(0,chVal(x,k)+(+d.d));
+      if(CH.lib){chSaveLib(mm=>{if(k==='nla'){mm.legend=mm.legend||{};mm.legend.n=v}else if(k==='spd'){mm.speed=Object.assign({},mm.speed,{walk:v})}else{mm.eco=Object.assign({},mm.eco||{},{[k]:v})}});if(k==='nlr'||k==='na'||k==='nb'||k==='nr')chApply(k,v)}else chApply(k,v);
+      render();openPanel('chg96',chHTML());return true}
+    case 'chSlot':{const x=D.combat.list.find(r=>r.id===CH.x),P=x&&spParse(x),g=P&&P.G.find(q=>q.k==='slot'&&q.lvl===+d.l);if(!g)return true;const U=undoOpen({dataset:{act:'chg'}});try{const u=spUsed(x);if(+d.d<0)u.sl[g.lvl]=(+u.sl[g.lvl]||0)+1;else if((+u.sl[g.lvl]||0)>0)u.sl[g.lvl]--;else{x.ov=x.ov||{};x.ov.slots=Object.assign({},x.ov.slots||{},{[g.lvl]:g.slots+1})}cbSaveR()}finally{undoClose(U)}render();openPanel('chg96',chHTML());return true}
+    case 'chAdd':{const v=i=>(($('#'+i)||{}).value||'').trim(),name=v('chName');if(!name){toast({label:'Give it a name',sub:'',total:'!',parts:[]});return true}
+      const item={id:mid('ch'),name,desc:v('chDesc'),spell:v('chSpell')||((v('chDesc').match(/^casts?\s+(.+)$/i)||[])[1]||''),hit:v('chHit'),d:v('chDmg'),t:v('chTyp').toLowerCase(),cost:CH.kind==='leg'?'leg':v('chCost')||'a',la:+v('chLa')||1,slot:!!($('#chSlotUse')||{}).checked,per:v('chPer')||'any',isNew:1};
+      if(item.cost==='leg')item.slot=!!($('#chSlotUse')||{}).checked&&CH.kind==='spell';
+      if(CH.lib)chSaveLib(mm=>{const e=Object.assign({},item);delete e.isNew;const L=e.cost==='leg'?(mm.legend.list=mm.legend.list||[]):e.cost==='b'?(mm.bonus=mm.bonus||[]):e.cost==='r'?(mm.reactions=mm.reactions||[]):(mm.actions=mm.actions||[]);L.push(chNorm(e))});
+      else{const U=undoOpen({dataset:{act:'chg'}});try{chTarget().forEach(x=>{x.ov=x.ov||{};x.ov.add=(x.ov.add||[]).concat([item])});cbSaveR()}finally{undoClose(U)}}
+      toast({label:`${name} added`,sub:CH.lib?'in the library too':'only in this fight',total:'✓',parts:[]});render();openPanel('chg96',chHTML());return true}
+    case 'chEdit':{const x=D.combat.list.find(r=>r.id===CH.x);closeModal();if(x)return act0({dataset:{act:'monEdit',id:x.m}});return true}
+    case 'chEndGo':{const L=D.combat.list.filter(r=>r.k==='mon'&&r.ov&&Object.keys(r.ov).length);closeModal();CH_ENDASK=true;if(d.v==='1'){const seen=new Set();L.forEach(x=>{if(seen.has(x.m))return;seen.add(x.m);CH.x=x.id;const o=x.ov;chSaveLib(mm=>{if(o.nla!=null){mm.legend=mm.legend||{};mm.legend.n=+o.nla}if(o.spd!=null)mm.speed=Object.assign({},mm.speed,{walk:+o.spd});['na','nb','nr'].forEach(k=>{if(o[k]!=null)mm.eco=Object.assign({},mm.eco||{},{[k]:+o[k]})});(o.add||[]).forEach(a2=>{const e=Object.assign({},a2);delete e.isNew;const Lx=e.cost==='leg'?(mm.legend.list=mm.legend.list||[]):e.cost==='b'?(mm.bonus=mm.bonus||[]):e.cost==='r'?(mm.reactions=mm.reactions||[]):(mm.actions=mm.actions||[]);Lx.push(chNorm(e))})})})}
+      return act0({dataset:{act:'cbEnd'}})}
+    case 'cbEnd':{const L=D.combat.list.filter(r=>r.k==='mon'&&r.ov&&Object.keys(r.ov).length);if(L.length&&!CH_ENDASK&&!D.ro){const seen=new Set(),U=L.filter(x=>!seen.has(x.m)&&seen.add(x.m));openPanel('chEnd',chEndHTML(U));return true}CH_ENDASK=false;break}
+    case 'cbNext':{const cur=D.combat.list[D.combat.turn];if(cur&&cur.ov&&cur.ov.add)cur.ov.add.forEach(a2=>{delete a2.isNew});break}
+  }
+  return _act96d(el)};
+/* monsters' own numbers from the library (eco) count too */
+const _feHas96d=feHas;feHas=function(x){const h=_feHas96d.apply(this,arguments),m=_cbMon96d(x),e=(m&&m.eco)||{},o=(x&&x.ov)||{};if(o.na==null&&e.na!=null)h.a=+e.na;if(o.nb==null&&e.nb!=null)h.b=+e.nb;if(o.nr==null&&e.nr!=null)h.r=+e.nr;return h};
+/* slots, uses per day and legendary resistance don't come back in the fight: only the turn's things do */
+cbTurnStart=(function(prev){return function(x){const keep=cbGroup(x).map(r=>[r,r.use&&{sl:r.use.sl,sd:r.use.sd}]);const res=prev.apply(this,arguments);keep.forEach(([r,k])=>{if(k){r.use=r.use||{};if(k.sl)r.use.sl=k.sl;if(k.sd)r.use.sd=k.sd}});return res}})(cbTurnStart);
+window.__m96d={spParse,spLeft,spAct,SPX,chHTML,CH,spCast};
+/* v96 B4: the fight bar on the phone (up to 600 px) and in Paper.
+   Phone: faces on top that swipe, the bar in two rows (name, health, dots, Undo, More; then Attack, Move, Delay, Next turn),
+   the list as a sheet of at most half the screen, and aiming by tapping twice (the first tap shows the note). */
+function fbIsPhone(){return innerWidth<=600}
+/* Health and Stat block go into More on the phone */
+const _fbPopHTML96e=fbPopHTML;fbPopHTML=function(x){let h=_fbPopHTML96e.apply(this,arguments);if(FB.pop==='more'&&fbIsPhone()&&x&&!SY.dm.ro){const add=`<button type="button" class="fm-mi" data-act="fbPop" data-v="hp">Health…</button>${x.k==='mon'?`<button type="button" class="fm-mi" data-act="fbStat">Stat block</button>`:x.c?`<button type="button" class="fm-mi" data-act="dmSheet" data-c="${mE(x.c)}">Full sheet</button>`:''}<hr>`;h=h.replace('role="menu">','role="menu">'+add)}return h};
+/* the faces swipe on the phone instead of stopping at five */
+const _fmStripHTML96e=fmStripHTML;fmStripHTML=function(){let h=_fmStripHTML96e.apply(this,arguments);return h};
+/* aiming by touch: the first tap shows the note, a second tap on the same one rolls */
+let AIM_TAP={id:'',t:0,touch:false};addEventListener('pointerdown',e=>{AIM_TAP.touch=e.pointerType==='touch'},true);
+const _aimClick96e=aimClick;aimClick=function(p,e){try{if(AIM&&AIM_TAP.touch&&AIM.A.k!=='area'){const m=cbmMap(),t=m&&aimTokAt(m,p);if(t&&AIM_TAP.id!==t.id){AIM_TAP.id=t.id;AIM.hover=t.id;aimLive(m,p);return}AIM_TAP.id=''}}catch(x){}return _aimClick96e.apply(this,arguments)};
+/* an area on the phone: drag it, then Cast here */
+const _aimFire96e=aimFire;aimFire=function(){AIM_TAP.id='';return _aimFire96e.apply(this,arguments)};
+const _fbBarHTML96e=fbBarHTML;fbBarHTML=function(){let h=_fbBarHTML96e.apply(this,arguments);if(fbIsPhone()&&AIM&&AIM.A.k==='area'&&AIM.shape&&!AIM.placed)h+=`<div class="fb-hint"><button type="button" class="btn sm primary" data-act="aimCastHere">Cast here</button> <span>Drag the map to move it.</span></div>`;return h};
+const _act96e=act73;act73=function(el){const d=el.dataset||{};if(d.act==='aimCastHere'&&AIM&&AIM.shape){AIM.placed=Object.assign({},AIM.shape,{placed:1});if(AIM.A.who==='pick'){aimBar();render();return true}aimFire();return true}return _act96e(el)};
+addEventListener('resize',()=>{if(fbOn())render()});
+/* v97 N1: the owner's notes, the quick bugs.
+   First steps come back (kept with the game, not only on this device), sliders reach their ends and look the same,
+   the music volume is kept even with nothing playing and effects follow it, a change on the Worlds page is drawn at once,
+   flat maps no longer show a sky strip, and the DM's Player view shows what a player really gets when sight is on. */
+/* ---------- 1. first steps: kept with the game's DM data ---------- */
+const _dmOpenMore97=dmOpenMore;dmOpenMore=function(){const r=_dmOpenMore97.apply(this,arguments);try{dmDataWatch('fs',v=>isObj(v)?v:{})}catch(e){}return r};
+function fsState(){const D=SY.dm;if(!D)return {};let s=isObj(D.fs)?D.fs:null;if(!s){let off=false;try{off=localStorage.getItem('dnd.fs.'+D.g)==='1'}catch(e){}s={off:off?1:0}}return s}
+function fsSet(o){const D=SY.dm;if(!D||D.ro)return;const s=Object.assign({},fsState(),o);D.fs=s;dmData('fs',s);try{localStorage.removeItem('dnd.fs.'+D.g)}catch(e){}}
+fsHTML=function(){const D=SY.dm;if(D.ro)return '';const s=fsState(),L=fsSteps(),all=L.every(x=>x[1]);if(s.off&&!s.show)return '';if(all&&!s.show)return '';
+  return `<section class="dm-quick fs95"><div class="tmg-h"><h3>First steps</h3><button type="button" class="btn sm ghost" data-act="fsOff">Hide</button></div><ol>${L.map(([l,done,a])=>`<li class="${done?'done':''}">${done?`<span class="fs-tick" aria-hidden="true"></span><s>${l}</s>`:a?`<button type="button" class="lnk" data-act="fsGo" data-v="${a}">${l}</button>`:l}</li>`).join('')}</ol></section>`};
+const _dmSetHTML97=dmSetHTML;dmSetHTML=function(){let h=_dmSetHTML97.apply(this,arguments);const D=SY.dm;if(!D||D.ro)return h;
+  return h.replace(`${'<div class="h">On this device</div>'}`,`<div class="fld set"><label>First steps</label><div class="chips"><button type="button" class="btn sm" data-act="fsShow">Show the first steps</button></div><div class="hint">The short list on Overview for a new DM: make the game, invite, a monster, a fight, a handout.</div></div><div class="h">On this device</div>`)};
+/* a small "?" on Overview opens them again */
+const _render97a=render;render=function(){const r=_render97a.apply(this,arguments);try{r97Pass()}catch(e){console.warn('n1',e)}return r};
+function r97Pass(){const D=SY.dm;
+  if(VIEW==='dm'&&D&&!D.ro&&(D.tab||'home')==='home'){const b=document.querySelector('#app .dm2 .dm-body');if(b&&!b.querySelector('.fs95')&&!b.querySelector('.fs97q')){b.insertAdjacentHTML('afterbegin','<div class="fs97q"><button type="button" class="btn sm ghost fs97b" data-act="fsShow" title="Show the first steps" aria-label="Show the first steps">?</button></div>')}}
+  sliderPass(document.getElementById('app'));const mo=document.querySelector('#modal.open');if(mo)sliderPass(mo);
+  worldsRedrawCheck();pvAsPass()}
+/* ---------- 13. sliders: typed numbers everywhere, and "Points to" reaches 360 ---------- */
+function sliderPass(root){if(!root)return;root.querySelectorAll('input[type=range]').forEach(r=>{if(r.dataset.sgfc!=null||r.dataset.sgit==='fc'){if(+r.max===345)r.max='360'}
+    const b=r.nextElementSibling;if(b&&b.classList&&b.classList.contains('mfr-n'))return;if(b&&b.tagName==='B'&&!b.dataset.n97){const n=document.createElement('button');n.type='button';n.className='mfr-n n97';n.setAttribute('data-mfnum','');n.title='Click to type a number';n.textContent=b.textContent;r.dataset.fmt=r.dataset.fmt||'';b.replaceWith(n)}})}
+/* ---------- 14. the music volume: kept by itself, used for what starts later, effects too ---------- */
+function sndVol(){const c=sndCfg();return c.vol!=null?Math.max(0,Math.min(1,+c.vol)):1}
+const _sndSend97=sndSend;sndSend=function(ch,a,o){o=Object.assign({},o||{});if(o.vol==null)o.vol=sndVol();return _sndSend97.call(this,ch,a,o)};
+sndFxSend=function(a){const D=SY.dm;if(!D||!a)return;sndFx(a,sndVol());if(sndWho()==='me')return;sndSend('fx',a,{vol:sndVol()})};
+const _sndBarHTML97=sndBarHTML;sndBarHTML=function(){let h=_sndBarHTML97.apply(this,arguments);const D=SY.dm;if(!h||!D)return h;const m=(D.sndLive||{}).music||{},v=Math.round((m.a&&m.vol!=null?+m.vol:sndVol())*100);
+  return h.replace(/<label class="snd-v">Volume <input type="range" min="0" max="100" step="5" data-sndvol value="\d+"/,`<label class="snd-v"><span class="snd-vl">${v?'Volume':'Muted'}</span> <input type="range" min="0" max="100" step="5" data-sndvol value="${v}"`)};
+document.addEventListener('input',e=>{const t=e.target;if(!t||!t.matches||!t.matches('[data-sndvol]')||!SY.dm||SY.dm.ro)return;const v=(+t.value||0)/100;const l=t.parentNode&&t.parentNode.querySelector('.snd-vl');if(l)l.textContent=v?'Volume':'Muted';
+  try{Object.values(SND.ch).forEach(c=>{if(c&&c.x&&(c.ch==='music'||c.ch==='place'))c.x=Object.assign({},c.x,{vol:v})});sndApplyVol()}catch(err){}
+  clearTimeout(SND.v97);SND.v97=setTimeout(()=>sndCfgSet(c=>{c.vol=v}),300)});
+/* a redraw never touches the volume slider while it is held */
+let SND_HOLD=false,SND_PEND=false;document.addEventListener('pointerdown',e=>{if(e.target&&e.target.matches&&e.target.matches('[data-sndvol]'))SND_HOLD=true},true);
+['pointerup','pointercancel'].forEach(ev=>addEventListener(ev,()=>{if(SND_HOLD){SND_HOLD=false;if(SND_PEND){SND_PEND=false;setTimeout(render,0)}}},true));
+const _render97b=render;render=function(){if(SND_HOLD){SND_PEND=true;return}return _render97b.apply(this,arguments)};
+/* ---------- 16. the Worlds page: a change is drawn on every map at once ---------- */
+let W97_SIG=null;
+function worldsRedrawCheck(){let s='';if(VIEW==='dm'&&SY.dm)s=String(SY.dm.worldsS||'')+'|'+String(w94SkyOn());else if(SY.tb&&SY.tb.pub){const P=SY.tb.pub;s=String((P.worlds||{}).d||'')+'|'+String((P.sky||{}).d||'')}
+  if(s===W97_SIG)return;const first=W97_SIG==null;W97_SIG=s;if(first)return;Object.keys(MV).forEach(k=>{try{mvRedraw(k)}catch(e){}})}
+const _wSave97=wSave;wSave=function(){const r=_wSave97.apply(this,arguments);setTimeout(()=>{W97_SIG='x';worldsRedrawCheck()},60);return r};
+/* ---------- flat maps: no sky strip; only globes show the other worlds behind them ---------- */
+const _mvSkyHTML97=mvSkyHTML;mvSkyHTML=function(key,V,gl,o){if(!gl)return '';return _mvSkyHTML97.apply(this,arguments)};
+/* ---------- 12 B. the DM's Player view with sight on: exactly what is sent, for one character or everyone ---------- */
+const PVAS={c:''};
+function pvSight(m){if(!m||typeof sightOn!=='function'||!sightOn(m))return null;const TK=_cbmTokPub86(m),c=PVAS.c||'_t';let d;try{d=sightDocFor(m,c,TK)}catch(e){return null}if(!d||d.all)return null;
+  const V0=mapForPlayers(m,''),ov=d.ov||{},things=(V0.things||[]).filter(t=>ov[t.id]!==0).map(t=>ov[t.id]?ov[t.id]:t);Object.keys(ov).forEach(id=>{if(ov[id]&&!things.some(t=>t.id===id))things.push(ov[id])});
+  return {V:Object.assign({},V0,{things}),sight:sightClientView(d),toks:cbmTokList(d.tk||{})}}
+const _cbmViewSetup97=cbmViewSetup;cbmViewSetup=function(){const r=_cbmViewSetup97.apply(this,arguments),v=mvGet('dmb'),g0=v.get;
+  v.get=()=>{const r0=g0();if(CBT.view==='dm'||!r0||SG.as)return r0;const m=cbmMap(),P=pvSight(m);if(!P)return r0;return {V:P.V,o:Object.assign({},r0.o,{mode:'player',U:'pvb',toks:P.toks,sight:P.sight,sel:[],ui:''})}};return r};
+const _mapViewSetup97=mapViewSetup;mapViewSetup=function(){const r=_mapViewSetup97.apply(this,arguments),v=mvGet('dm'),g0=v.get;
+  v.get=()=>{const r0=g0();const D=SY.dm;if(!r0||MAPT.view==='dm'||!D)return r0;const m=mapOf(D.mapSel),P=pvSight(m);if(!P)return r0;return {V:P.V,o:Object.assign({},r0.o,{mode:'player',U:'pv',toks:P.toks,sight:P.sight})}};return r};
+/* who the Player view is for: a small choice over the map while it is on */
+function pvAsPass(){const D=SY.dm;if(VIEW!=='dm'||!D||D.ro)return;[['dmb',CBT.view!=='dm'&&cbmMap()],['dm',MAPT&&MAPT.view!=='dm'&&mapOf(D.mapSel)]].forEach(([k,m])=>{const slot=document.querySelector(`#app .map-slot[data-mv="${k}"]`)||document.querySelector(`.map-slot[data-mv="${k}"]`);if(!slot)return;let el=slot.parentNode.querySelector(':scope>.pv97');
+    if(!m||!sightOn(m)){if(el)el.remove();return}const cs=dmCardsList(),h=`<label class="pv97">Player view for <select data-pvas>${[['','Everyone together']].concat(cs.map(([c,x])=>[c,x.name||'?'])).map(([c,l])=>`<option value="${mE(c)}"${PVAS.c===c?' selected':''}>${mE(l)}</option>`).join('')}</select></label>`;
+    if(!el){slot.insertAdjacentHTML('beforebegin',h)}else if(el.outerHTML!==h)el.outerHTML=h})}
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||t.dataset.pvas==null)return;PVAS.c=t.value;mvRedraw('dmb');mvRedraw('dm')});
+/* ---------- actions ---------- */
+const _act97a=act73;act73=function(el){const d=el.dataset||{},a=d.act;
+  switch(a){
+    case 'fsOff':fsSet({off:1,show:0});render();return true;
+    case 'fsShow':fsSet({off:0,show:1});closeModal();const D=SY.dm;if(D){D.tab='home'}render();return true;
+  }
+  return _act97a(el)};
+window.__m97a={fsState,sndVol,pvSight,PVAS,redraw:k=>mvRedraw(k),sky:()=>{const D=SY.dm,m=D&&mapOf(D.mapSel);return m?[m.id,m.globe,m.kind,JSON.stringify(skyBodies('dm',mapForPlayers(m,''),{})),w94SkyOn(),wList().length,wOfMap(m.id)]:null}};
+/* v97 N2: cover and sight, the light's radius, snap to grid.
+   With sight on a battle map starts without cover (see mCovered in e56): players see what their characters see, Cover hides,
+   Remove cover takes a cover away, They know this part adds to what they remember. The DM sees covered places with slanted lines.
+   A selected light shows its bright and dim circles with handles; a cone has a handle for its direction.
+   Snap to grid is one magnet button, kept with each map, key G. */
+const N2={lr:null,hov:null};
+/* ---------- the DM's view: covered places get slanted lines ---------- */
+const _mapSVG97=mapSVG;mapSVG=function(V,o){let s=_mapSVG97.apply(this,arguments);if(!o||o.mode!=='dm'||o.edit||!V||!V.hide||!V.hide.sg)return s;const U=o.U||'mv';
+  const a=`fill="#000" opacity=".55" mask="url(#${U}fm)"`,i=s.indexOf(a);if(i<0)return s;const j=s.lastIndexOf('<rect class="ml-fog"',i);if(j<0)return s;const g=mGridPx(V);const w=Math.max(10,Math.round(g*.34));
+  const pat=`<defs><pattern id="${U}hatch" patternUnits="userSpaceOnUse" width="${w}" height="${w}" patternTransform="rotate(45)"><rect width="${w}" height="${w}" fill="rgba(0,0,0,.32)"/><rect width="${Math.max(3,Math.round(w*.34))}" height="${w}" fill="#f08a70"/></pattern></defs>`;
+  return s.slice(0,j)+pat+s.slice(j,i)+`fill="url(#${U}hatch)" mask="url(#${U}fm)"`+s.slice(i+a.length)};
+/* a light standing under a cover stays on the DM's page */
+const _sightDocFor97=sightDocFor;sightDocFor=function(m){const o=_sightDocFor97.apply(this,arguments);try{if(o&&o.sc&&Array.isArray(o.sc.lights)&&mSgOn(m))o.sc=Object.assign({},o.sc,{lights:o.sc.lights.filter(L=>!mCovered(m,L.x,L.y))})}catch(e){}return o};
+/* ---------- the brush: its words with sight on ---------- */
+function n2MapNow(){const D=SY.dm;if(!D)return null;if(D.edit)return edMap();return D.tab==='combat'?cbmMap():mapOf(D.mapSel)}
+function n2BrushPass(){const D=SY.dm;if(VIEW!=='dm'||!D)return;
+  [['mapBr',()=>D.tab==='combat'?cbmMap():mapOf(D.mapSel)],['cbmBr',()=>cbmMap()],['pvBr',()=>edMap()]].forEach(([a,get])=>{const u=document.querySelector(`#app [data-act=${a}][data-v=show]`);if(!u)return;const m=get();if(!m||!mSgOn(m)){if(u.dataset.n2){u.textContent='Uncover';delete u.dataset.n2}return}
+    const seg=u.parentNode,h=seg.querySelector(`[data-act=${a}][data-v=hide]`);if(!u.dataset.n2){u.dataset.n2=1;u.textContent='Remove cover';u.title='Takes a cover away. Players are back to what their characters see, not more'}
+    if(h&&h.nextElementSibling!==u&&h.compareDocumentPosition(u)&Node.DOCUMENT_POSITION_PRECEDING)h.after(u);if(h)h.title='Players see nothing there, even right in front of them';
+    if(a==='cbmBr'&&!seg.querySelector('[data-v=know]')){const k=document.createElement('button');k.dataset.act='cbmBr';k.dataset.v='know';k.className=CBT.brush==='know'?'on':'';k.textContent='They know this part';k.title='The party remembers it as if they had seen it';u.after(k)}
+    const bar=seg.closest('.mf-row,.mbar-strip');if(bar&&!bar.querySelector('.n2-hint')){const hs=bar.querySelector('.mf-hint');const t='Players see what their characters see. Paint to hide something.';if(hs&&a==='pvBr')return;const sp=document.createElement('span');sp.className='mf-hint n2-hint';sp.textContent=t;bar.insertBefore(sp,bar.firstChild)}})}
+/* "They know this part" in the fight: uncover and remember, as on the map page */
+addEventListener('pointerup',()=>{const T=CBT;if(!T||!T.stroke||T.stroke.k!=='know')return;const s=T.stroke;s.k='show';const m=cbmMap();if(!m)return;setTimeout(()=>sightKnow(m,s.p.slice(),s.r),0)},true);
+/* ---------- the light's radius ---------- */
+function lrVals(m,lt){const k=lt.k==='lantern'&&lt.hood?'lanternd':lt.k,d=lightDef(k);const bft=k==='own'||lt.b!=null?+lt.b||0:d?d[2]:0,dft=k==='own'||lt.d!=null?+lt.d||0:d?d[3]:0;
+  return {bft,dft,b:sightPx(m,bft),R:sightPx(m,bft+dft),cone:(lt.sh||(d&&d[5]))==='cone',fc:+lt.fc||0}}
+function lrWedge(x,y,r,a,w){const p=t=>[x+r*Math.cos(t),y+r*Math.sin(t)],A=p(a-w),B=p(a+w);return `M${x} ${y}L${A[0].toFixed(1)} ${A[1].toFixed(1)}A${r} ${r} 0 0 1 ${B[0].toFixed(1)} ${B[1].toFixed(1)}Z`}
+/* o: {id, k (map units per screen pixel), h: which handles ('' | 'size' | 'dir' | 'all'), dim: only lines} */
+function lrSVG(m,x,y,lt,o){const v=lrVals(m,lt),k=o.k||1,id=String(o.id||'x').replace(/[^\w-]/g,'');if(v.R<=0&&!v.b)return '';const col='#f3c677',sw=2.2*k,a=v.fc*Math.PI/180,w=Math.PI/6;
+  let los=null;if(!o.dim)try{const L=sgLightAt(m,'lr'+id,x,y,Object.assign({},lt,{on:true}),sightSegs(m),null);los=L&&L.p}catch(e){}
+  const shape=(r,extra)=>v.cone?`<path d="${lrWedge(x,y,r,a,w)}" ${extra}/>`:`<circle cx="${x}" cy="${y}" r="${r}" ${extra}/>`;
+  let s=`<g class="lr97" data-lr="${mE(o.id||'')}" pointer-events="none">`;
+  if(los&&los.length>2){s+=`<clipPath id="lrc-${id}"><polygon points="${los.map(q=>q.join(',')).join(' ')}"/></clipPath><g clip-path="url(#lrc-${id})">${shape(v.R,'fill="rgba(255,205,120,.12)"')}${v.b?shape(v.b,'fill="rgba(255,205,120,.16)"'):''}</g>`}
+  if(v.b)s+=shape(v.b,`fill="none" stroke="${col}" stroke-width="${sw}" class="lr-b"`);
+  if(v.R>v.b)s+=shape(v.R,`fill="none" stroke="${col}" stroke-width="${sw*.9}" stroke-dasharray="${10*k} ${7*k}" class="lr-d"`);
+  if(o.h){const ang=v.cone?a:0,hp=r=>[x+r*Math.cos(ang),y+r*Math.sin(ang)],fs=12*k,hs=9*k;
+    const lab=(r,t,kind)=>{const [hx,hy]=hp(r),tw=(t.length*6.6+14)*k;return `<g class="lr-lab" transform="translate(${hx.toFixed(1)} ${hy.toFixed(1)})"><rect x="${-tw-hs}" y="${-11*k}" width="${tw}" height="${22*k}" rx="${4*k}" fill="rgba(20,16,12,.86)"/><text x="${-tw/2-hs}" y="${4.2*k}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">${t}</text>${o.h==='size'||o.h==='all'?`<rect class="lr97-h" data-lrh="${kind}" x="${-hs/2}" y="${-hs/2}" width="${hs}" height="${hs}" rx="${1.5*k}" fill="#fff" stroke="#c0392b" stroke-width="${1.6*k}" pointer-events="all" style="cursor:ew-resize"/>`:''}</g>`};
+    if(v.b)s+=lab(v.b,'bright '+v.bft,'b');if(v.R>v.b)s+=lab(v.R,'dim '+(v.bft+v.dft),'d');
+    if(v.cone&&(o.h==='dir'||o.h==='all')){const e=a+w,hx=x+(v.R||v.b)*Math.cos(e),hy=y+(v.R||v.b)*Math.sin(e);s+=`<circle class="lr97-h" data-lrh="fc" cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="${7*k}" fill="#fff" stroke="#c0392b" stroke-width="${1.6*k}" pointer-events="all" style="cursor:grab"><title>Turn the light</title></circle>`}}
+  return s+'</g>'}
+/* the editor: the selected light with handles, and lights marked "show the circles" */
+const _edUI97=edUI;edUI=function(m){let s=_edUI97.apply(this,arguments);try{if(!m||m.kind!=='battle'||ED.pv)return s;const k=mvPx(MV.edit)||1,one=ED.sel&&ED.sel.length===1?ED.sel[0]:'';
+    m.things.forEach(t=>{const lt=sgLightOf(t);if(!lt)return;if(t.id===one)s+=lrSVG(m,t.x,t.y,lt,{id:t.id,k,h:'all'});else if(lt.sc)s+=lrSVG(m,t.x,t.y,lt,{id:t.id,k,h:'',dim:1})});
+    if(one&&sgLightOf(m.things.find(t=>t.id===one)||{}))s+=`<g class="lr-tip" pointer-events="none"></g>`}catch(e){console.warn('lr',e)}return s};
+/* the fight: lights marked "show the circles", and the light of the character open in the Light window */
+const _cbmUI97=cbmUI;cbmUI=function(m){let s=_cbmUI97.apply(this,arguments)||'';try{if(!m||m.kind!=='battle'||CBT.view!=='dm')return s;const k=mvPx(MV.dmb)||1;
+    m.things.forEach(t=>{const lt=sgLightOf(t);if(lt&&lt.sc&&lt.on!==false)s+=lrSVG(m,t.x,t.y,lt,{id:t.id,k,h:'',dim:1})});
+    const x=SG.win&&SGC.cw&&cbmRows().find(r=>r.id===SGC.cw);if(x){const lt=x.k==='pc'?sgPcLight(x.c):x.lt,q=cbmPos(m)[cbmKey(x)];if(lt&&lt.k&&q)s+=lrSVG(m,q[0],q[1],lt,{id:'w'+x.id,k,h:'dir'})}}catch(e){console.warn('lr',e)}return s};
+/* dragging a handle */
+function lrPt(svg,e){const P=svg.createSVGPoint();P.x=e.clientX;P.y=e.clientY;const c=svg.getScreenCTM();if(!c)return null;const q=P.matrixTransform(c.inverse());return [q.x,q.y]}
+function lrTarget(g){const id=g.dataset.lr||'';if(id.startsWith('w')){const m=cbmMap(),x=m&&cbmRows().find(r=>r.id===id.slice(1));if(!x)return null;const q=cbmPos(m)[cbmKey(x)];return q?{m,key:'dmb',x:q[0],y:q[1],row:x,lt:x.k==='pc'?sgPcLight(x.c):x.lt}:null}
+  const m=edMap(),t=m&&m.things.find(z=>z.id===id);return t?{m,key:'edit',x:t.x,y:t.y,t,lt:sgLightOf(t)}:null}
+document.addEventListener('pointerdown',e=>{const h=e.target&&e.target.closest&&e.target.closest('.lr97-h');if(!h||!SY.dm||SY.dm.ro)return;const g=h.closest('.lr97'),svg=h.ownerSVGElement;const T=g&&lrTarget(g);if(!T||!T.lt||!svg)return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();N2.lr={T,kind:h.dataset.lrh,svg,g,lt:Object.assign({},T.lt)};try{h.setPointerCapture(e.pointerId)}catch(err){}},true);
+document.addEventListener('pointermove',e=>{const L=N2.lr;if(!L)return;e.preventDefault();e.stopPropagation();const p=lrPt(L.svg,e);if(!p)return;const T=L.T,m=T.m,dx=p[0]-T.x,dy=p[1]-T.y,v=lrVals(m,L.lt),ftPx=sightPx(m,1)||1;
+  if(L.kind==='fc'){let deg=Math.atan2(dy,dx)*180/Math.PI-30;deg=((Math.round(deg/15)*15)%360+360)%360;L.lt.fc=deg}
+  else{const ft=Math.max(0,Math.round(Math.hypot(dx,dy)/ftPx/5)*5);if(L.kind==='b'){const tot=v.bft+v.dft;L.lt.b=Math.min(ft,240);L.lt.d=Math.max(0,tot-L.lt.b)}else{L.lt.d=Math.max(0,ft-v.bft)}if(L.lt.k!=='own'&&L.lt.b==null)L.lt.b=v.bft;if(L.lt.d==null)L.lt.d=v.dft}
+  const k=(T.key==='edit'?mvPx(MV.edit):mvPx(MV.dmb))||1,tmp=document.createElementNS('http://www.w3.org/2000/svg','g');tmp.innerHTML=lrSVG(m,T.x,T.y,L.lt,{id:L.g.dataset.lr,k,h:T.key==='edit'?'all':'dir'});const ng=tmp.firstElementChild;if(ng&&L.g.isConnected){L.g.replaceWith(ng);L.g=ng}},true);
+['pointerup','pointercancel'].forEach(ev=>document.addEventListener(ev,e=>{const L=N2.lr;if(!L)return;N2.lr=null;e.stopPropagation();const T=L.T,lt=L.lt;
+  if(T.t){sgItemSet(T.t.id,x=>{['b','d','fc'].forEach(f=>{if(lt[f]!=null)x[f]=lt[f]})})}
+  else if(T.row){sgLtSet(T.row,Object.assign({},T.lt,{fc:lt.fc}));try{sightRedraw(T.m)}catch(err){}mvRedraw('dmb');render()}},true));
+/* the sliders: the circles follow while dragging */
+document.addEventListener('input',e=>{const t=e.target;if(!t||!t.dataset||!t.dataset.sgit)return;const m=edMap(),x=m&&m.things.find(z=>z.id===t.dataset.id);if(!x)return;const g=document.querySelector(`.mv[data-mv=edit] .lr97[data-lr="${CSS.escape(x.id)}"]`);if(!g)return;
+  const tmp=document.createElementNS('http://www.w3.org/2000/svg','g');tmp.innerHTML=lrSVG(m,x.x,x.y,sgLightOf(x),{id:x.id,k:mvPx(MV.edit)||1,h:'all'});if(tmp.firstElementChild)g.replaceWith(tmp.firstElementChild)});
+/* placing a light: the circles follow the pointer before the click */
+document.addEventListener('pointermove',e=>{if(N2.lr)return;const D=SY.dm;if(!D||!D.edit||ED.tool!=='stamp'||!ED.stamp)return;const el=e.target&&e.target.closest&&e.target.closest('.mv[data-mv=edit]');const old=document.querySelector('.mv[data-mv=edit] .lr97-hov');
+  if(!el){if(old)old.remove();return}const m=edMap(),lt=m&&m.kind==='battle'?sgLightOf({t:'pic',a:ED.stamp}):null,svg=el.querySelector('svg.mv-svg'),ui=svg&&svg.querySelector('.ml-ui');if(!lt||!ui){if(old)old.remove();return}
+  const p=lrPt(svg,e);if(!p)return;const k=mvPx(MV.edit)||1;const s=lrSVG(m,Math.round(p[0]),Math.round(p[1]),lt,{id:'hov',k,h:'',dim:1});const tmp=document.createElementNS('http://www.w3.org/2000/svg','g');tmp.innerHTML=s;const ng=tmp.firstElementChild;if(!ng)return;ng.classList.add('lr97-hov');if(old)old.replaceWith(ng);else ui.appendChild(ng)},true);
+/* "Show the circles when it is not selected" */
+const _w86Body97=w86Body;w86Body=function(m,S0){let h=_w86Body97.apply(this,arguments);const t=S0&&S0[0];if(!t||S0.length!==1||t.t!=='pic'||!m||m.kind!=='battle')return h;const lt=sgLightOf(t);if(!lt)return h;
+  const dis=SY.dm&&SY.dm.ro?' disabled':'',row=`<div class="mfr"><span class="mfr-l sgw-big">Show the circles when it is not selected</span><div class="mfr-c"><button type="button" class="mfr-swb${lt.sc?' on':''}" role="switch" aria-checked="${!!lt.sc}" aria-label="Show the circles when it is not selected" data-act="lr97Sc" data-id="${mE(t.id)}"${dis}></button></div></div>`;
+  const i=h.indexOf('data-act="sgItSw" data-f="fl"');if(i<0)return h;const j=h.indexOf('</div></div>',i);return j<0?h:h.slice(0,j+12)+row+h.slice(j+12)};
+/* ---------- snap to grid: one magnet button, kept with each map, key G ---------- */
+const MAGNET='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v7a6 6 0 0 0 12 0V4"/><path d="M6 4h4v7a2 2 0 0 0 4 0V4h4"/><path d="M6 8h4M14 8h4"/></svg>';
+function snapOn(m){if(!m)return false;if(SY.dm&&SY.dm.edit&&m===edMap())return edSnapOn(m);return m.snap!=null?!!m.snap:m.kind==='battle'}
+function snapToggle(){const D=SY.dm;if(!D||D.ro)return;const m=D.edit?edMap():D.tab==='combat'?cbmMap():null;if(!m)return;m.snap=!snapOn(m);ED.snap=null;mapSave(m);
+  toast({label:m.snap?'Snap to grid on':'Snap to grid off',sub:'Hold Alt to do the opposite',total:'',parts:[]});render();['edit','dmb'].forEach(k=>{try{mvRedraw(k)}catch(e){}})}
+const _mvBtns97=mvBtns;mvBtns=function(key,V){let h=_mvBtns97.apply(this,arguments);if(!SY.dm||SY.dm.ro||!(key==='dmb'||(key==='edit'&&N2.edFull&&!ED.pv)))return h;const m=key==='edit'?edMap():cbmMap();if(!m)return h;const on=snapOn(m);
+  return h.replace(/<\/div>$/,`<button type="button" class="snap97${on?' on':''}" data-act="snap97" aria-pressed="${on}" aria-label="Snap to grid (G)" title="Snap to grid (G). Hold Alt to do the opposite">${MAGNET}</button></div>`)};
+function n2SnapPass(){const D=SY.dm;if(VIEW!=='dm'||!D||!D.edit||D.ro)return;const nav=document.querySelector('#app .mf-tools')||document.querySelector('#app .ed-strip');if(!nav)return;const m=edMap();if(!m)return;const on=edSnapOn(m);let b=nav.querySelector('.snap97');
+  if(!b){nav.appendChild(document.createElement('i'));b=document.createElement('button');b.type='button';b.className=(nav.classList.contains('mf-tools')?'mf-t ':'')+'snap97';b.dataset.act='snap97';b.title='Snap to grid (G). Hold Alt to do the opposite';b.setAttribute('aria-label','Snap to grid (G)');b.innerHTML=MAGNET.replace(/width="18" height="18"/,'width="21" height="21"')+'<span>Snap</span>';nav.appendChild(b)}
+  b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));
+  /* no room left in the bar: the magnet goes next to the zoom buttons instead */
+  const z=document.querySelector('.mv[data-mv=edit] .mv-zoom');const full=nav.scrollWidth>nav.clientWidth+2;N2.edFull=full;if(full){b.hidden=true;if(b.previousElementSibling&&b.previousElementSibling.tagName==='I')b.previousElementSibling.hidden=true}
+  if(z){let zb=z.querySelector('.snap97');if(full&&!zb){zb=document.createElement('button');zb.type='button';zb.className='snap97';zb.dataset.act='snap97';zb.title='Snap to grid (G). Hold Alt to do the opposite';zb.setAttribute('aria-label','Snap to grid (G)');zb.innerHTML=MAGNET;z.appendChild(zb)}if(zb){zb.hidden=!full;zb.classList.toggle('on',on);zb.setAttribute('aria-pressed',String(on))}}}
+/* the fight's tokens: with snap off, a drop lands where it is let go (Alt still does the opposite) */
+['pointerdown','pointermove','pointerup'].forEach(ev=>document.addEventListener(ev,e=>{const D=SY.dm;if(!D||!e.target||!e.target.closest||!e.target.closest('.mv[data-mv=dmb]'))return;const m=cbmMap();if(!m||snapOn(m))return;
+  try{Object.defineProperty(e,'altKey',{value:!e.altKey,configurable:true})}catch(err){}},true));
+document.addEventListener('keydown',e=>{if(e.key!=='g'&&e.key!=='G')return;if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;const D=SY.dm;if(VIEW!=='dm'||!D||D.ro||M)return;
+  if(D.edit||(D.tab==='combat'&&cbmMap())){e.preventDefault();e.stopPropagation();snapToggle()}},true);
+/* the search finds it */
+const _ksIndex97=ksIndex;ksIndex=function(){const L=_ksIndex97.apply(this,arguments);try{if(SY.dm&&!SY.dm.ro)L.push({t:'Snap to grid',s:'Maps · squares, grid, snap, magnet (G)',ic:'▦',go:['act','snap97']})}catch(e){}return L};
+const _ksGo97=ksGo;ksGo=function(i){const x=KS.list[i];if(x&&x.go&&x.go[0]==='act'){const a=x.go[1],D=SY.dm;x.go=[(D&&D.tab)||'home','',''];const r=_ksGo97.apply(this,arguments);
+  if(a==='snap97'&&D&&!D.edit&&!(D.tab==='combat'&&cbmMap())){toast({label:'Open a map in the editor or a fight first',sub:'Then press G or the magnet button',total:'',parts:[]});return r}
+  setTimeout(()=>act0({dataset:{act:a}}),30);return r}return _ksGo97.apply(this,arguments)};
+/* ---------- after each render ---------- */
+const _render97n2=render;render=function(){const r=_render97n2.apply(this,arguments);try{n2BrushPass();n2SnapPass()}catch(e){console.warn('n2',e)}return r};
+const _act97b=act73;act73=function(el){const d=el.dataset||{},a=d.act;
+  if(a==='snap97'){snapToggle();return true}
+  if(a==='lr97Sc'){sgItemSet(d.id,lt=>{lt.sc=lt.sc?0:1});return true}
+  if(a==='cbmBr'&&d.v==='know'){CBT.brush='know';render();return true}
+  return _act97b(el)};
+window.__m97b={lrSVG,lrVals,snapOn,mSgOn:m=>mSgOn(m),N2};
 /* ---------- v26 screens ---------- */
 /* stop edits of locked library entries before the editor opens */
 function lkTarget(el){const a=el.dataset.act,d=el.dataset;
@@ -19564,14 +20436,14 @@ function admPanelHTML(){const me=SY.user.uid,pend=Object.entries(ADM.pend||{}).s
    ${full?`<section class="ad-s"><h3>Games</h3><button class="btn" data-act="adGames">See every game (read-only)</button></section>`:'<p class="hint ad-off">The list of every game is hidden while you see the app as a player. Switch to Full admin to use it. Each game\'s library is run by its DM.</p>'}
   </div>`}
 function admDraw(){const show=!!(SY.user&&SY.adminReal);let fab=document.getElementById('adFab'),pn=document.getElementById('adPanel');
-  if(!show){if(fab)fab.remove();if(pn)pn.remove();document.documentElement.classList.remove('ad-open');return}
+  if(!show){if(fab)fab.remove();if(pn)pn.remove();if(ADM.open){ADM.open=false;ADM.dirty=true}document.documentElement.classList.remove('ad-open');return}
   if(!fab){fab=document.createElement('button');fab.id='adFab';fab.type='button';fab.className='ad-fab';fab.dataset.act='adToggle';document.body.appendChild(fab)}
   const n=Object.keys(ADM.pend||{}).length,t=n?`Admin: ${n} waiting for approval`:'Admin';
   if(fab.dataset.n!==String(n)){fab.innerHTML=AD_ICON+(n?`<span class="ad-badge">${n}</span>`:'');fab.dataset.n=String(n)}
   fab.title=t;fab.setAttribute('aria-label',t);fab.setAttribute('aria-expanded',String(ADM.open));
-  if(!pn){pn=document.createElement('aside');pn.id='adPanel';pn.setAttribute('aria-label','Admin');document.body.appendChild(pn)}
+  if(!pn){pn=document.createElement('aside');pn.id='adPanel';pn.setAttribute('aria-label','Admin');document.body.appendChild(pn);ADM.dirty=true}
   pn.classList.toggle('open',ADM.open);pn.inert=!ADM.open;document.documentElement.classList.toggle('ad-open',ADM.open);
-  if(ADM.open&&ADM.dirty){ADM.dirty=false;const b=pn.querySelector('.ad-body'),top=b?b.scrollTop:0,f=document.activeElement,qf=f&&f.dataset&&f.dataset.adq!==undefined,pos=qf?f.selectionStart:0;
+  if(ADM.open&&(ADM.dirty||!pn.querySelector('.ad-head'))){ADM.dirty=false;const b=pn.querySelector('.ad-body'),top=b?b.scrollTop:0,f=document.activeElement,qf=f&&f.dataset&&f.dataset.adq!==undefined,pos=qf?f.selectionStart:0;
     let ph='';try{ph=SY.user?admPanelHTML():'<div class="ad-head"><span class="ad-t"><b>Admin</b></span><button class="btn sm ghost" data-act="adToggle" aria-label="Close the admin panel">×</button></div><div class="ad-body"><p class="hint">Sign in again to use the admin panel.</p></div>'}catch(e){console.error('admin panel',e);ADM.dirty=true;ph=`<div class="ad-head"><span class="ad-t"><b>Admin</b></span><button class="btn sm ghost" data-act="adToggle" aria-label="Close the admin panel">×</button></div><div class="ad-body"><p><b>The admin panel couldn't be drawn.</b></p><p class="hint">Please send this to the developer: ${esc(String(e&&e.message||e))}</p><p class="hint">${esc(String(e&&e.stack||'').split('\\n').slice(0,4).join(' · '))}</p></div>`}
     pn.innerHTML=ph;const b2=pn.querySelector('.ad-body');if(b2)b2.scrollTop=top;if(qf){const i=pn.querySelector('[data-adq]');if(i){i.focus();try{i.setSelectionRange(pos,pos)}catch(e){}}}}}
 function act29(el){const a=el.dataset.act,d=el.dataset;
