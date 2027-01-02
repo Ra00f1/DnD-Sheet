@@ -5607,7 +5607,7 @@ const FSTYLE_LV={fighter:1,paladin:2,ranger:2};
 
 /* ---------- state ---------- */
 let S=null,C={},saveT=null;
-const BUILD='v125';
+const BUILD='v126';
 /* objects keyed by ids or dice: take the saved one as it is, never fill it in from the defaults */
 const MAPS=new Set(['skillProf','hitReady','fight','ui.bag','ui.craftN','ui.miVar','ui.open','ui.mif','ui.spf','slots.used','slots.ov']);
 function mergeDefaults(d,s,p){
@@ -11044,7 +11044,7 @@ function atkGrant(f){if(!grantsAtk(f))return false;S.turn.paidAtk=paidAtkLeft()+
 /* ---------- v49: "new version" notice, class numbers that grow on level up, timed buffs, the DM's session recap ---------- */
 
 /* ===== what's new (old versions read this block from the new page, so keep it plain JSON) ===== */
-const WHATSNEW=/*WHATSNEW:*/{"v": "v125", "items": ["In a fight, a click on a token, a face at the top or a row in the turn list chooses the same person everywhere: the bar, the ring on the map and the list with their numbers and what they have left.", "Clicks count even if the mouse slips a little or something changes in that moment.", "Dragging a map no longer stops for a moment when a new edge comes into view.", "Planets: the sharp close-up is made in small steps after you rest, and the pictures leave the graphics card when you go to another page.", "The sky and weather behind the page stop while a map fills the screen.", "Safer: texts in spells, classes and powers can't carry code any more."]}/*:WHATSNEW*/;
+const WHATSNEW=/*WHATSNEW:*/{"v": "v126", "items": ["Dragging a map: names, health bars and the card next to a creature now move together with the map. They were a moment behind.", "Dragging is finer when you are zoomed in, and the card next to a creature stays on its side while you drag.", "Working out what each player can see waits until you let go of the map."]}/*:WHATSNEW*/;
 const VER_KEY='dnd-seenBuild';
 var VER={tag:null,newB:'',news:null,hid:'',busy:false};
 function verNum(b){const m=String(b||'').match(/v(\d+)/);return m?+m[1]:0}
@@ -12993,9 +12993,9 @@ function mvGet(key){if(MV[key])return MV[key];const el=document.createElement('d
   const v=MV[key]={key,el,vb:null,get:null,tool:null,pt:new Map(),draw(){if(!v.get)return;const r=v.get();if(!r){el.innerHTML='';return}v.V=r.V;
       const gl=mvGlobe(v,r.V),sz=r.V.size.join('x')+(gl?'g':'');if(!v.vb||v.sz!==sz){v.sz=sz;v.gx=null;v.vb=mvHome(v,r.V)}
       if(r.focus&&r.focus.key!==v.fkey){v.fkey=r.focus.key;if(r.focus.box&&gl)mvTurn(v,r.focus.box[0]+r.focus.box[2]/2,r.focus.box[1]+r.focus.box[3]/2);else if(r.focus.box){const [x,y,w,h]=r.focus.box,R=el.getBoundingClientRect(),ar=R.width&&R.height?R.width/R.height:1.4;let W2=w,H2=h;if(W2/H2<ar)W2=H2*ar;else H2=W2/ar;v.vb=[x+w/2-W2/2,y+h/2-H2/2,W2,H2]}}
-      r.o=Object.assign({U:'mv'+key+'-'},r.o,{vb:v.vb.map(n=>Math.round(n*10)/10).join(' ')});G_NOW=gl?1:0;let mh='';try{mh=mapSVG(r.V,r.o)}finally{G_NOW=0}v.gx=null;v.gcv=null;el.classList.toggle('mv-gl',gl);let sky='';try{sky=mvSkyHTML(key,r.V,gl,r.o)}catch(e){console.warn('sky',e)}el.innerHTML=sky+mh+(r.ui||'')+mvBtns(key,r.V);if(sky)try{mvSkyLay(el)}catch(e){}v.svg=el.querySelector('svg');if(gl)gInit(v,r.V,r.o)},
+      r.o=Object.assign({U:'mv'+key+'-'},r.o,{vb:v.vb.map(n=>Math.round(n*1000)/1000).join(' ')});G_NOW=gl?1:0;let mh='';try{mh=mapSVG(r.V,r.o)}finally{G_NOW=0}v.gx=null;v.gcv=null;el.classList.toggle('mv-gl',gl);let sky='';try{sky=mvSkyHTML(key,r.V,gl,r.o)}catch(e){console.warn('sky',e)}el.innerHTML=sky+mh+(r.ui||'')+mvBtns(key,r.V);if(sky)try{mvSkyLay(el)}catch(e){}v.svg=el.querySelector('svg');if(gl)gInit(v,r.V,r.o)},
     toMap(e){const s=v.svg;if(!s)return [0,0];const m=s.getScreenCTM();if(!m)return [0,0];const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());if(v.g&&v.V)return gToMap(v,p.x,p.y);return [p.x,p.y]},
-    setVB(){if(v.svg)v.svg.setAttribute('viewBox',v.vb.map(n=>Math.round(n*10)/10).join(' '));if(v.g)gPicDraw(v);if(key==='edit'){clearTimeout(v.zt);v.zt=setTimeout(()=>{if(!MV_DRAG)v.draw()},160)}},
+    setVB(){if(v.svg)v.svg.setAttribute('viewBox',v.vb.map(n=>Math.round(n*1000)/1000).join(' '));if(v.g)gPicDraw(v);if(key==='edit'){clearTimeout(v.zt);v.zt=setTimeout(()=>{if(!MV_DRAG)v.draw()},160)}},
     zoom(f,cx,cy){if(v.g)cx=cy=null;const [x,y,w,h]=v.vb,S=v.g?[gR(v.V),gR(v.V)]:v.V?v.V.size:[w,h],nw=Math.max(v.g?60:150,Math.min(Math.max(S[0],S[1]*w/h)*3,w*f)),nh=nw*h/w,px=cx==null?x+w/2:cx,py=cy==null?y+h/2:cy;
       v.vb=[px-(px-x)*nw/w,py-(py-y)*nh/h,nw,nh];v.setVB()},
     fit(){if(v.V){v.vb=mvHome(v,v.V);v.setVB()}},
@@ -14873,7 +14873,8 @@ function mvHook(v){const d=v.draw,s=v.setVB;
   v.setVB=function(){const r=s.apply(this,arguments);mvOvSoon(v);return r};
   const el=v.el;el.addEventListener('pointermove',()=>{const D=v.drag,on=!!(D&&D.moved&&!D.pan);if(on!==el.classList.contains('mv-dragging'))el.classList.toggle('mv-dragging',on)});
   const up=()=>{if(el.classList.contains('mv-dragging'))el.classList.remove('mv-dragging');mvOvSoon(v)};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)}
-function mvOvSoon(v){if(v.ovRaf)return;v.ovRaf=requestAnimationFrame(()=>{v.ovRaf=0;try{mvOvPos(v)}catch(e){}})}
+/* b0.0.126: in the same frame as the map (right after the code that moved it), or names and bars trail one frame behind */
+function mvOvSoon(v){if(v.ovRaf)return;v.ovRaf=1;queueMicrotask(()=>{v.ovRaf=0;v.ovNow=1;try{mvOvPos(v)}catch(e){}v.ovNow=0})}
 const _gApply80=gApply;gApply=function(v){const r=_gApply80.apply(this,arguments);if(v)mvOvSoon(v);return r};
 window.addEventListener('resize',()=>Object.values(MV).forEach(v=>{if(v.el.isConnected)mvOvSoon(v)}));
 
@@ -14937,7 +14938,7 @@ function mvOvPos(v){const L=v.ovL;if(!L||!L.isConnected||!v.svg)return;const R=m
   else if(c&&c.kind==='th'){let b=null;c.S.forEach(t=>{const el=v.svg.querySelector(`[data-th="${CSS.escape(t.id)}"]`),q=el&&el.getBoundingClientRect();if(!q||!q.width&&!q.height)return;b=b?{l:Math.min(b.l,q.left),r:Math.max(b.r,q.right),t:Math.min(b.t,q.top),b:Math.max(b.b,q.bottom)}:{l:q.left,r:q.right,t:q.top,b:q.bottom}});
     if(b)A={x:(b.l+b.r)/2-R.left,top:b.t-R.top,bot:b.b-R.top,l:b.l-R.left,r:b.r-R.left}}
   const vis=A&&A.bot>-10&&A.top<H+10&&A.r>-10&&A.l<W+10;
-  if(bar){bar.hidden=!vis;if(vis&&!bar.offsetWidth&&!v.el.classList.contains('mv-dragging')){mvOvSoon(v);return}if(vis){const bw=bar.offsetWidth,bh=bar.offsetHeight,gap=c&&c.kind==='th'?16:8;let top=A.bot+gap;if(top+bh>H-6)top=A.top-gap-bh;top=Math.max(6,Math.min(H-bh-6,top));const left=Math.max(6,Math.min(W-bw-6,A.x-bw/2));
+  if(bar){bar.hidden=!vis;if(vis&&!bar.offsetWidth&&!v.el.classList.contains('mv-dragging')&&!v.ovTry){v.ovTry=1;requestAnimationFrame(()=>{v.ovTry=0;mvOvPos(v)});return}if(vis){const bw=bar.offsetWidth,bh=bar.offsetHeight,gap=c&&c.kind==='th'?16:8;let top=A.bot+gap;if(top+bh>H-6)top=A.top-gap-bh;top=Math.max(6,Math.min(H-bh-6,top));const left=Math.max(6,Math.min(W-bw-6,A.x-bw/2));
     bar.style.left=left.toFixed(1)+'px';bar.style.top=top.toFixed(1)+'px';bar.classList.toggle('up',top<A.top)}}
   if(card){card.hidden=!vis;if(vis){const cw=card.offsetWidth,ch=card.offsetHeight,bb=bar&&!bar.hidden?{l:+bar.style.left.slice(0,-2),t:+bar.style.top.slice(0,-2),w:bar.offsetWidth,h:bar.offsetHeight}:null,
       hit=(x,y)=>bb&&x<bb.l+bb.w+6&&x+cw>bb.l-6&&y<bb.t+bb.h+6&&y+ch>bb.t-6,fits=(x,y)=>x>=6&&y>=6&&x+cw<=W-6&&y+ch<=H-6&&!hit(x,y),
@@ -19368,14 +19369,15 @@ function fmPlace(){const el=document.getElementById('fm95');if(!el)return;const 
     const tg=x&&x.k==='mon'&&D.combat.ltg?fmRow((D.combat.ltg||{})[x.id]):null,tp=tg?fmScr(tg):null;
     const cand=[[p.x+p.r+gap,p.y-h/2],[p.x-p.r-gap-w,p.y-h/2],[p.x-w/2,p.y+p.r+gap],[p.x-w/2,p.y-p.r-gap-h],[p.x+p.r+gap,p.y-h+24],[p.x-p.r-gap-w,p.y-24]];
     const hit=(cx,cy,q,rr)=>{const nx=Math.max(cx,Math.min(q.x,cx+w)),ny=Math.max(cy,Math.min(q.y,cy+h));return Math.hypot(nx-q.x,ny-q.y)<rr};
-    let best=null;cand.forEach(([cx,cy],i)=>{let s=i*.5;const ox=Math.max(0,-cx)+Math.max(0,cx+w-W),oy=Math.max(0,top-cy)+Math.max(0,cy+h-bot);s+=(ox+oy)*.2;
+    let best=null;const keep=MV_DRAG?c.dataset.side:'';cand.forEach(([cx,cy],i)=>{let s=i*.5-(keep===String(i)?60:0);const ox=Math.max(0,-cx)+Math.max(0,cx+w-W),oy=Math.max(0,top-cy)+Math.max(0,cy+h-bot);s+=(ox+oy)*.2;
       const X=Math.max(0,Math.min(W-w,cx)),Y=Math.max(top,Math.min(bot-h,cy));if(hit(X,Y,p,p.r+4))s+=1000;if(tp&&hit(X,Y,tp,tp.r+4))s+=400;
       all.forEach(([r,q])=>{if(r.id!==id&&hit(X,Y,q,q.r))s+=6});placed.forEach(([a,b,ww,hh])=>{if(X<a+ww&&X+w>a&&Y<b+hh&&Y+h>b)s+=300});
-      if(!best||s<best.s)best={s,X,Y}});
+      if(!best||s<best.s)best={s,X,Y,i}});c.dataset.side=best.i;
     c.style.left=Math.round(best.X)+'px';c.style.top=Math.round(best.Y)+'px';placed.push([best.X,best.Y,w,h])})}
 /* where everybody stands: a drag that moved nobody was a click */
 function fmPosS(){try{const m=cbmMap();return m?JSON.stringify(cbmPos(m)):''}catch(e){return ''}}
-function fmHook(){const v=MV.dmb;if(!v||v._fm)return;v._fm=1;const s=v.setVB,d=v.draw;v.setVB=function(){const r=s.apply(this,arguments);if(fmOn())requestAnimationFrame(fmPlace);return r};v.draw=function(){const r=d.apply(this,arguments);if(fmOn())requestAnimationFrame(fmPlace);return r};
+let FM_Q=0;function fmPlaceSoon(){if(FM_Q)return;FM_Q=1;queueMicrotask(()=>{FM_Q=0;try{fmPlace()}catch(e){}})}
+function fmHook(){const v=MV.dmb;if(!v||v._fm)return;v._fm=1;const s=v.setVB,d=v.draw;v.setVB=function(){const r=s.apply(this,arguments);if(fmOn())fmPlaceSoon();return r};v.draw=function(){const r=d.apply(this,arguments);if(fmOn())requestAnimationFrame(fmPlace);return r};
   /* a drag moves the token and opens nothing */
   v.el.addEventListener('pointerdown',()=>{FM.prevSel=CBT.sel;FM.moved=false;FM.pos0=fmPosS()},true);
   v.el.addEventListener('pointerup',()=>{const D=v.drag;FM.moved=!!(D&&D.moved&&!D.pan)&&CBT.tool==='move';if(FM.moved&&fmOn()){const was=FM.prevSel,p0=FM.pos0;setTimeout(()=>{if(fmPosS()===p0)return;CBT.sel=was;mvRedraw('dmb');fmLayer()},0)}},true)}
@@ -21702,7 +21704,7 @@ mvPx=function(v){const z=v&&v.el&&mv98Size(v.el);return v&&v.vb&&z&&z[0]&&z[1]?M
 mvK=function(key){const v=MV[key],z=v&&v.el&&mv98Size(v.el);return v&&v.vb&&z&&z[0]?v.vb[2]/z[0]:1};
 window.__m98k={stats:()=>Object.fromEntries(Object.entries(MV).map(([k,v])=>[k,{draws:v.draws||0,skips:v.skips||0}]))};
 /* the labels over the tokens are placed once per frame, after the browser has laid the page out by itself */
-const _mvOvPos98k=mvOvPos;mvOvPos=function(v){if(!v)return;if(v._ovq)return;v._ovq=requestAnimationFrame(()=>{v._ovq=0;try{_mvOvPos98k(v)}catch(e){}})};
+const _mvOvPos98k=mvOvPos;mvOvPos=function(v){if(!v)return;if(v.ovNow){/* moved by hand: at once */if(v._ovq){cancelAnimationFrame(v._ovq);v._ovq=0}return _mvOvPos98k(v)}if(v._ovq)return;v._ovq=requestAnimationFrame(()=>{v._ovq=0;try{_mvOvPos98k(v)}catch(e){}})};
 /* v98 (b0.0.120): Worlds and Battle maps on their own pages (TASK-worlds-and-battle-maps M1, M2 and the Sky of M3).
    World › Worlds: at the left the worlds with their maps (never battle maps); at the top Maps · Sky and "Earth › Whole planet".
    World › Battle maps: cards with a small picture, grouped: For the next evening, each place, Not at a place. Details at the right.
@@ -22144,6 +22146,11 @@ const _pxFrame98p=pxFrame;pxFrame=function(now){if(document.documentElement.clas
 let SL98_PAN=false;document.addEventListener('pointermove',e=>{const on=!!(MV_DRAG&&e.buttons);if(on&&!SL98_PAN){SL98_PAN=true;document.documentElement.classList.add('turn98')}},true);
 ['pointerup','pointercancel','blur'].forEach(k=>addEventListener(k,()=>{if(SL98_PAN){SL98_PAN=false;setTimeout(()=>{if(!Object.values(MV).some(v=>v.glOn))document.documentElement.classList.remove('turn98')},0)}},true));
 window.__m98p={SL98};
+/* v98 (b0.0.126): while a map is being moved, working out what every player can see waits until the map is let go (4 s at most) */
+const PAN98={t0:0};
+function pan98(){if(MV_DRAG&&Object.values(MV).some(v=>v.drag&&v.drag.pan&&v.drag.moved)){if(!PAN98.t0)PAN98.t0=Date.now();return Date.now()-PAN98.t0<4000}PAN98.t0=0;return false}
+const _sightPubNow98q=sightPubNow;sightPubNow=async function(id){if(pan98()){const m=mapOf(id);if(m)sightPub(m);return}return _sightPubNow98q.apply(this,arguments)};
+const _sgTick98q=sgTick;sgTick=function(){if(pan98())return;return _sgTick98q.apply(this,arguments)};
 /* ---------- v26 screens ---------- */
 /* stop edits of locked library entries before the editor opens */
 function lkTarget(el){const a=el.dataset.act,d=el.dataset;
